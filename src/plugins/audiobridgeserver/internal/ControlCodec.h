@@ -14,7 +14,7 @@ namespace AudioBridge::Internal {
 
     inline constexpr quint32 maximumStateBytes = 128 * 1024 * 1024;
     inline constexpr quint32 maximumBlockFrames = 4096;
-    inline constexpr int leaseMilliseconds = 5000;
+    inline constexpr int leaseMilliseconds = 30000;
 
     struct ControlRequest {
         quint64 connection;
