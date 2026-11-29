@@ -203,108 +203,108 @@
 <context>
     <name>Audio::AudioExporter</name>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="84"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="85"/>
         <source>Untitled</source>
         <translation type="unfinished">Untitled</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="388"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="389"/>
         <source>Invalid audio export configuration.</source>
         <translation type="unfinished">Invalid audio export configuration.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="391"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="392"/>
         <source>Cannot open file for writing.</source>
         <translation type="unfinished">Cannot open file for writing.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="394"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="395"/>
         <source>Audio format is not supported.</source>
         <translation type="unfinished">Audio format is not supported.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="397"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="398"/>
         <source>Cannot start audio exporting.</source>
         <translation type="unfinished">Cannot start audio exporting.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="400"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="401"/>
         <source>Audio exporting failed.</source>
         <translation type="unfinished">Audio exporting failed.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="403"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="404"/>
         <source>Cannot rename temporary files to target files.</source>
         <translation type="unfinished">Cannot rename temporary files to target files.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="406"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="407"/>
         <source>Audio exporting was cancelled.</source>
         <translation type="unfinished">Audio exporting was cancelled.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="409"/>
-        <location filename="../../audioexport/AudioExporter.cpp" line="749"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="410"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="770"/>
         <source>Unknown error.</source>
         <translation type="unfinished">Unknown error.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="497"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="498"/>
         <source>No file will be exported. Please check if any source is selected.</source>
         <translation type="unfinished">No file will be exported. Please check if any source is selected.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="500"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="501"/>
         <source>The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</source>
         <translation type="unfinished">The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="503"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="504"/>
         <source>The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</source>
         <translation type="unfinished">The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="506"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="507"/>
         <source>Unrecognized file name template. Please check the syntax of the file name template.</source>
         <translation type="unfinished">Unrecognized file name template. Please check the syntax of the file name template.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="509"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="510"/>
         <source>The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</source>
         <translation type="unfinished">The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="544"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="545"/>
         <source>Audio exporting is already running.</source>
         <translation type="unfinished">Audio exporting is already running.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="613"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="633"/>
         <source>Cannot open file for writing: %1</source>
         <translation type="unfinished">Cannot open file for writing: %1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="623"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="643"/>
         <source>Format not supported: %1</source>
         <translation type="unfinished">Format not supported: %1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="682"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="689"/>
         <source>Cannot reopen audio after exported</source>
         <translation type="unfinished">Cannot reopen audio after exported</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="671"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="695"/>
         <source>Audio export was rejected by a listener.</source>
         <translation type="unfinished">Audio export was rejected by a listener.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="701"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="722"/>
         <source>Internal Error</source>
         <translation type="unfinished">Internal Error</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="715"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="736"/>
         <source>Cannot rename temporary files to target files</source>
         <translation type="unfinished">Cannot rename temporary files to target files</translation>
     </message>
@@ -352,18 +352,18 @@
 <context>
     <name>Audio::EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="361"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="416"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="363"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="418"/>
         <source>Could not encode the audio.</source>
         <translation type="unfinished">Could not encode the audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="373"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="375"/>
         <source>Could not open the source audio.</source>
         <translation type="unfinished">Could not open the source audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="379"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="381"/>
         <source>The source audio sample rate is unsupported.</source>
         <translation type="unfinished">The source audio sample rate is unsupported.</translation>
     </message>
@@ -757,42 +757,42 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::EffectsContext</name>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="216"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="236"/>
         <source>Unknown Effect</source>
         <translation type="unfinished">Unknown Effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="227"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="247"/>
         <source>The effect &quot;%1&quot; is not registered.</source>
         <translation type="unfinished">The effect &quot;%1&quot; is not registered.</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="253"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="273"/>
         <source>Adding effect</source>
         <translation type="unfinished">Adding effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="291"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="311"/>
         <source>Removing effect</source>
         <translation type="unfinished">Removing effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="314"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="334"/>
         <source>Enabling effect</source>
         <translation type="unfinished">Enabling effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="314"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="334"/>
         <source>Disabling effect</source>
         <translation type="unfinished">Disabling effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="337"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="357"/>
         <source>Moving effect</source>
         <translation type="unfinished">Moving effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="498"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="518"/>
         <source>Editing effect</source>
         <translation type="unfinished">Editing effect</translation>
     </message>
@@ -1011,26 +1011,26 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::ProjectAudioAddOn</name>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="705"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="711"/>
         <source>Audio clip &quot;%1&quot; has no file specified</source>
         <translation type="unfinished">Audio clip &quot;%1&quot; has no file specified</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="708"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="714"/>
         <source>The file in audio clip &quot;%1&quot; is not found:
 %2</source>
         <translation type="unfinished">The file in audio clip &quot;%1&quot; is not found:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="713"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="719"/>
         <source>Failed to load audio file in audio clip &quot;%1&quot;:
 %2</source>
         <translation type="unfinished">Failed to load audio file in audio clip &quot;%1&quot;:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="718"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="724"/>
         <source>The file in audio clip &quot;%1&quot; has been moved.
 From: %2
 To: %3</source>
@@ -1039,21 +1039,21 @@ From: %2
 To: %3</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="727"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="733"/>
         <source>The file in audio clip &quot;%1&quot; has been changed:
 %2</source>
         <translation type="unfinished">The file in audio clip &quot;%1&quot; has been changed:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="724"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="730"/>
         <source>No checksum is recorded for the file in audio clip &quot;%1&quot;.
 %2</source>
         <translation type="unfinished">No checksum is recorded for the file in audio clip &quot;%1&quot;.
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="700"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="706"/>
         <source>Embedded audio is unavailable in audio clip &quot;%1&quot;.</source>
         <translation type="unfinished">Embedded audio is unavailable in audio clip &quot;%1&quot;.</translation>
     </message>
@@ -1816,7 +1816,7 @@ Estimated size of each file: %3</numerusform>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="64"/>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="123"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="238"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="244"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">Reveal in %1</translation>
     </message>
@@ -1842,7 +1842,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="108"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="231"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="237"/>
         <source>Update Path</source>
         <translation type="unfinished">Update Path</translation>
     </message>
@@ -1858,7 +1858,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="144"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="233"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="239"/>
         <source>Confirm the Change</source>
         <translation type="unfinished">Confirm the Change</translation>
     </message>
@@ -1869,7 +1869,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="159"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="235"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="241"/>
         <source>Confirm Current File</source>
         <translation type="unfinished">Confirm Current File</translation>
     </message>
@@ -2084,17 +2084,18 @@ Estimated size of each file: %3</numerusform>
 <context>
     <name>EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="556"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="558"/>
         <source>Could not store embedded audio.</source>
         <translation type="unfinished">Could not store embedded audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="565"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="567"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
         <source>Could not write embedded audio to the recovery directory.</source>
         <translation type="unfinished">Could not write embedded audio to the recovery directory.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="643"/>
         <source>Could not save embedded audio with key %1.</source>
         <translation type="unfinished">Could not save embedded audio with key %1.</translation>
     </message>

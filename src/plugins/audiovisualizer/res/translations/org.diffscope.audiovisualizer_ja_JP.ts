@@ -54,12 +54,12 @@
 <context>
     <name>AudioVisualizer::Internal::MasterTrackAddOn</name>
     <message>
-        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="71"/>
+        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="72"/>
         <source>Metronome</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="113"/>
+        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="115"/>
         <source>Device Output</source>
         <translation type="unfinished"></translation>
     </message>

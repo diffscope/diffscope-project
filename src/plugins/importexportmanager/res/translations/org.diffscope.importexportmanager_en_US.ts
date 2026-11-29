@@ -210,27 +210,27 @@
 <context>
     <name>ImportExportManager::Internal::FileImportExportAddOn</name>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="179"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="187"/>
         <source>Replace tempo and time signature</source>
         <translation type="unfinished">Replace tempo and time signature</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="180"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="188"/>
         <source>Do you want to replace the current tempo and time signature with those from the imported file?</source>
         <translation type="unfinished">Do you want to replace the current tempo and time signature with those from the imported file?</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="186"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="194"/>
         <source>Importing tracks</source>
         <translation type="unfinished">Importing tracks</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="219"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="228"/>
         <source>Import File</source>
         <translation type="unfinished">Import File</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="267"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="276"/>
         <source>Export File</source>
         <translation type="unfinished">Export File</translation>
     </message>

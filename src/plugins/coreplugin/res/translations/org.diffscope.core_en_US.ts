@@ -226,17 +226,17 @@
         <translation type="vanished">&lt;h3&gt;License&lt;/h3&gt;&lt;p&gt;Licensed under the Apache License, Version 2.0.&lt;br&gt;You may obtain a copy of the License at %1.&lt;/p&gt;&lt;p&gt;This application is distributed &lt;b&gt;AS IS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND&lt;/b&gt;, either express or implied.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="311"/>
+        <location filename="../../core/CoreInterface.cpp" line="337"/>
         <source>&lt;p&gt;A free, professional singing-voice-synthesis editor made for DiffSinger&lt;/p&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;Copyright © %2-%3 %4. All rights reserved.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; for more information.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;p&gt;A free, professional singing-voice-synthesis editor made for DiffSinger&lt;/p&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;Copyright © %2-%3 %4. All rights reserved.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; for more information.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="327"/>
+        <location filename="../../core/CoreInterface.cpp" line="353"/>
         <source>&lt;h3&gt;License&lt;/h3&gt;&lt;p&gt;Licensed under the Apache License, Version 2.0.&lt;br&gt;You may obtain a copy of the License at %1.&lt;/p&gt;&lt;p&gt;This application is distributed &lt;b&gt;AS IS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND&lt;/b&gt;, either express or implied.&lt;/p&gt;&lt;p&gt;This license does not apply to plugins. Please refer to Plugins to view the licenses applicable to each individual plugin.&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3&gt;License&lt;/h3&gt;&lt;p&gt;Licensed under the Apache License, Version 2.0.&lt;br&gt;You may obtain a copy of the License at %1.&lt;/p&gt;&lt;p&gt;This application is distributed &lt;b&gt;AS IS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND&lt;/b&gt;, either express or implied.&lt;/p&gt;&lt;p&gt;This license does not apply to plugins. Please refer to Plugins to view the licenses applicable to each individual plugin.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="341"/>
+        <location filename="../../core/CoreInterface.cpp" line="367"/>
         <source>&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Branch: %1&lt;br&gt;Commit: %2&lt;br&gt;Build date: %3&lt;br&gt;Toolchain: %4 %5 %6&lt;br&gt;Target platform: %7&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Branch: %1&lt;br&gt;Commit: %2&lt;br&gt;Build date: %3&lt;br&gt;Toolchain: %4 %5 %6&lt;br&gt;Target platform: %7&lt;/p&gt;</translation>
     </message>
@@ -458,12 +458,12 @@
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6597"/>
         <source>Create a project.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Create a project.</translation>
     </message>
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6598"/>
         <source>Create a project from an existing file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Create a project from an existing file.</translation>
     </message>
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6599"/>
@@ -2341,7 +2341,7 @@
 <context>
     <name>Core::CoreInterface</name>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="365"/>
+        <location filename="../../core/CoreInterface.cpp" line="391"/>
         <source>About %1</source>
         <translation>About %1</translation>
     </message>
@@ -3060,27 +3060,27 @@ Continue to bounce?</translation>
 <context>
     <name>Core::Internal::CorePlugin</name>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="203"/>
+        <location filename="../../internal/CorePlugin.cpp" line="204"/>
         <source>Initializing core plugin...</source>
         <translation>Initializing core plugin...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="225"/>
+        <location filename="../../internal/CorePlugin.cpp" line="226"/>
         <source>Plugins loading complete, preparing for subsequent initialization...</source>
         <translation type="unfinished">Plugins loading complete, preparing for subsequent initialization...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="249"/>
+        <location filename="../../internal/CorePlugin.cpp" line="250"/>
         <source>Initializing GUI...</source>
         <translation>Initializing GUI...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="527"/>
+        <location filename="../../internal/CorePlugin.cpp" line="530"/>
         <source>Last run terminated abnormally</source>
         <translation type="unfinished">Last run terminated abnormally</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="527"/>
+        <location filename="../../internal/CorePlugin.cpp" line="530"/>
         <source>%1 did not exit normally during its last run.
 
 To check for unsaved files, please go to Recovery Files.</source>
@@ -3089,7 +3089,7 @@ To check for unsaved files, please go to Recovery Files.</source>
 To check for unsaved files, please go to Recovery Files.</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="576"/>
+        <location filename="../../internal/CorePlugin.cpp" line="579"/>
         <source>Errors occurred while loading some plugins:
 
 %1
@@ -3102,12 +3102,12 @@ Please go to Plugins to see more details.</source>
 Please go to Plugins to see more details.</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="579"/>
+        <location filename="../../internal/CorePlugin.cpp" line="582"/>
         <source>%1 (%2)</source>
         <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="581"/>
+        <location filename="../../internal/CorePlugin.cpp" line="584"/>
         <source>Plugin Error</source>
         <translation type="unfinished">Plugin Error</translation>
     </message>
@@ -3115,17 +3115,17 @@ Please go to Plugins to see more details.</translation>
 <context>
     <name>Core::Internal::CoreProjectLifecycleStrategy</name>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="38"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="46"/>
         <source>Untitled</source>
         <translation type="unfinished">Untitled</translation>
     </message>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="42"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="50"/>
         <source>Unnamed track</source>
         <translation type="unfinished">Unnamed track</translation>
     </message>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="43"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="51"/>
         <source>Unnamed clip</source>
         <translation type="unfinished">Unnamed clip</translation>
     </message>
@@ -3218,12 +3218,12 @@ Please go to Plugins to see more details.</translation>
         <translation>Configure general behaviors of %1</translation>
     </message>
     <message>
-        <location filename="../../internal/settings/GeneralPage.cpp" line="184"/>
+        <location filename="../../internal/settings/GeneralPage.cpp" line="186"/>
         <source>Restart %1</source>
         <translation>Restart %1</translation>
     </message>
     <message>
-        <location filename="../../internal/settings/GeneralPage.cpp" line="184"/>
+        <location filename="../../internal/settings/GeneralPage.cpp" line="186"/>
         <source>Restart %1 to apply language changes?</source>
         <translation>Restart %1 to apply language changes?</translation>
     </message>
@@ -4478,35 +4478,35 @@ Continue?</translation>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="152"/>
         <source>Replace Current Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Replace Current Project</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="153"/>
         <source>The current project has unsaved changes. Do you want to discard them and open the selected project?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The current project has unsaved changes. Do you want to discard them and open the selected project?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="47"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="55"/>
         <source>DiffScope Project Exchange Format (*.dspx)</source>
         <translation type="unfinished">DiffScope Project Exchange Format (*.dspx)</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="47"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="55"/>
         <source>All Files (*)</source>
         <translation type="unfinished">All Files (*)</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="93"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="105"/>
         <source>Open DSPX Inspector</source>
         <translation type="unfinished">Open DSPX Inspector</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="99"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="111"/>
         <source>Failed to parse file content</source>
         <translation type="unfinished">Failed to parse file content</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="100"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="112"/>
         <source>%1
 
 You can check for problems in the file with DSPX Inspector.</source>
@@ -4564,13 +4564,13 @@ The file can still be opened, but it may cause potential problems.
 Do you want to continue opening it?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="135"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="252"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="174"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="297"/>
         <source>Potential document integrity issue</source>
         <translation type="unfinished">Potential document integrity issue</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="136"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="175"/>
         <source>The document integrity check failed while saving the file. The file can still be saved, but it may not be parsed correctly when opened again.
 
 Under normal circumstances, this problem should not occur. It may be caused by defects in %1 or some plugins.
@@ -4587,12 +4587,12 @@ If you are currently using Save or overwriting an existing file, it is recommend
 Do you want to continue?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="151"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="190"/>
         <source>File Modified Externally</source>
         <translation type="unfinished">File Modified Externally</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="152"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
         <source>The file has been modified by another program since it was last saved.
 
 Do you want to save as a new file or overwrite it?</source>
@@ -4601,69 +4601,69 @@ Do you want to save as a new file or overwrite it?</source>
 Do you want to save as a new file or overwrite it?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="154"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="193"/>
         <source>Save As...</source>
         <translation type="unfinished">Save As...</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="155"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
         <source>Overwrite</source>
         <translation type="unfinished">Overwrite</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="184"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="223"/>
         <source>Do you want to save before closing?</source>
         <translation type="unfinished">Do you want to save before closing?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="185"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="224"/>
         <source>If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</source>
         <translation type="unfinished">If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="204"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
         <source>Complete recovery failed</source>
         <translation type="unfinished">Complete recovery failed</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="205"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="244"/>
         <source>Complete recovery failed. Partial recovery will be attempted.</source>
         <translation type="unfinished">Complete recovery failed. Partial recovery will be attempted.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="220"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="260"/>
         <source>Failed to open file</source>
         <translation type="unfinished">Failed to open file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="226"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="266"/>
         <source>Failed to Load Project</source>
         <translation type="unfinished">Failed to Load Project</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="229"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="270"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
         <source>Failed to save file</source>
         <translation type="unfinished">Failed to save file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="232"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Failed to restore recovery file</source>
         <translation type="unfinished">Failed to restore recovery file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="232"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Cannot restore the recovery file.</source>
         <translation type="unfinished">Cannot restore the recovery file.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
         <source>The project cannot be saved in its current state.</source>
         <translation type="unfinished">The project cannot be saved in its current state.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
         <source>Choose a different path for the project copy.</source>
         <translation type="unfinished">Choose a different path for the project copy.</translation>
     </message>
@@ -4683,14 +4683,15 @@ Do you want to continue opening it?</translation>
 <context>
     <name>Core::ProjectWindowInterface</name>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="287"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="238"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="324"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="279"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="288"/>
         <source>Operation Conflict</source>
         <translation type="unfinished">Operation Conflict</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="288"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="239"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="325"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="280"/>
         <source>Please wait until the current operation is complete before proceeding.</source>
         <translation type="unfinished">Please wait until the current operation is complete before proceeding.</translation>
     </message>
@@ -5277,40 +5278,40 @@ Do you want to continue opening it?</translation>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="111"/>
         <source>When creating or opening a project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">When creating or opening a project</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="118"/>
         <source>Ask</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ask</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="119"/>
         <source>Open in New Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Open in New Window</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="120"/>
         <source>Open in Current Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Open in Current Window</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="68"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="70"/>
         <source>Startup</source>
         <translation>Startup</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="76"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="78"/>
         <source>When starting %1</source>
         <translation>When starting %1</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="80"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="82"/>
         <source>Open the home window</source>
         <translation>Open the home window</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="93"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="95"/>
         <source>Create a new project</source>
         <translation>Create a new project</translation>
     </message>
@@ -5319,169 +5320,169 @@ Do you want to continue opening it?</translation>
         <translation type="vanished">Open previous projects on startup automatically</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="106"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="129"/>
         <source>Close the home window after opening a project</source>
         <translation>Close the home window after opening a project</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="119"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="142"/>
         <source>Reopen the home window when the last project window closes</source>
         <translation type="unfinished">Reopen the home window when the last project window closes</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="134"/>
-        <location filename="../../qml/settings/GeneralPage.qml" line="154"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="157"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="177"/>
         <source>Language</source>
         <translation>Language</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="140"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="163"/>
         <source>Use system language</source>
         <translation>Use system language</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="181"/>
-        <location filename="../../qml/settings/GeneralPage.qml" line="213"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="204"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="236"/>
         <source>(Restart required)</source>
         <translation>(Restart required)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="188"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="211"/>
         <source>Notation</source>
         <translation type="unfinished">Notation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="196"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="219"/>
         <source>Middle C note name</source>
         <translation type="unfinished">Middle C note name</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="204"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="227"/>
         <source>C3</source>
         <translation type="unfinished">C3</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="205"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="228"/>
         <source>C4</source>
         <translation type="unfinished">C4</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="206"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="229"/>
         <source>C5</source>
         <translation type="unfinished">C5</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="219"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="242"/>
         <source>Notification</source>
         <translation>Notification</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="225"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="248"/>
         <source>Play sound alert when a notification bubble is sent</source>
         <translation>Play sound alert when a notification bubble is sent</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="232"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="255"/>
         <source>Timeout for auto hiding notification bubbles</source>
         <translation>Timeout for auto hiding notification bubbles</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="242"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="265"/>
         <source>milliseconds</source>
         <translation>milliseconds</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="246"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="269"/>
         <source>Reset All &quot;Do Not Show Again&quot;</source>
         <translation>Reset All &quot;Do Not Show Again&quot;</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="253"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="276"/>
         <source>Window</source>
         <translation type="unfinished">Window</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="259"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="282"/>
         <source>Memorize window position and size</source>
         <translation type="unfinished">Memorize window position and size</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="267"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="290"/>
         <source>Find Actions</source>
         <translation>Find Actions</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="274"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="297"/>
         <source>Number of &quot;recently used&quot; records</source>
         <translation>Number of &quot;recently used&quot; records</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="286"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="309"/>
         <source>Clear History</source>
         <translation>Clear History</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="295"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="318"/>
         <source>History cleared</source>
         <translation>History cleared</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="309"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="332"/>
         <source>Network Proxy</source>
         <translation>Network Proxy</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="315"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="338"/>
         <source>No proxy</source>
         <translation>No proxy</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="321"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="344"/>
         <source>Use system proxy</source>
         <translation>Use system proxy</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="327"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="350"/>
         <source>Manually configure proxy</source>
         <translation>Manually configure proxy</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="340"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="363"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="348"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="371"/>
         <source>SOCK5</source>
         <translation>SOCK5</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="349"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="372"/>
         <source>HTTP</source>
         <translation>HTTP</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="355"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="378"/>
         <source>Hostname</source>
         <translation>Hostname</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="364"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="387"/>
         <source>Port</source>
         <translation>Port</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="376"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="399"/>
         <source>Authentication</source>
         <translation>Authentication</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="387"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="410"/>
         <source>Username</source>
         <translation>Username</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="396"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="419"/>
         <source>Password</source>
         <translation>Password</translation>
     </message>
@@ -6688,7 +6689,7 @@ Do you want to continue opening it?</translation>
 <context>
     <name>ProjectActions</name>
     <message>
-        <location filename="../../qml/actions/ProjectActions.qml" line="62"/>
+        <location filename="../../qml/actions/ProjectActions.qml" line="38"/>
         <source>Click to show details</source>
         <translation>Click to show details</translation>
     </message>
@@ -6698,27 +6699,27 @@ Do you want to continue opening it?</translation>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="16"/>
         <source>Open Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Open Project</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="17"/>
         <source>Where do you want to open the project?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Where do you want to open the project?</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="20"/>
         <source>Open in New Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Open in New Window</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="21"/>
         <source>Open in Current Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Open in Current Window</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="28"/>
         <source>Do not ask again</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Do not ask again</translation>
     </message>
 </context>
 <context>
@@ -6783,9 +6784,17 @@ Do you want to continue opening it?</translation>
     </message>
 </context>
 <context>
+    <name>QFileDialog</name>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="59"/>
+        <source>Save As</source>
+        <translation type="unfinished">Save As</translation>
+    </message>
+</context>
+<context>
     <name>RecentFileAddOnActions</name>
     <message>
-        <location filename="../../qml/actions/RecentFileAddOnActions.qml" line="48"/>
+        <location filename="../../qml/actions/RecentFileAddOnActions.qml" line="49"/>
         <source>Clear Recent Files</source>
         <translation type="unfinished">Clear Recent Files</translation>
     </message>
@@ -6846,17 +6855,17 @@ If %1 exits abnormally, automatic recovery files will be displayed here.</transl
         <translation type="unfinished">Open</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="176"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="178"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">Reveal in %1</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="184"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="186"/>
         <source>Remove from &quot;Recovery Files&quot;</source>
         <translation type="unfinished">Remove from &quot;Recovery Files&quot;</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="184"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="186"/>
         <source>Remove from &quot;Recent Files&quot;</source>
         <translation type="unfinished">Remove from &quot;Recent Files&quot;</translation>
     </message>

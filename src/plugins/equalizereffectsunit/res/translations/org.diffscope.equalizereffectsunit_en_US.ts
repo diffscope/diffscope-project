@@ -17,92 +17,92 @@
 <context>
     <name>EqualizerEditor</name>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="85"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="96"/>
         <source>Equalizer response and output spectrum</source>
         <translation type="unfinished">Equalizer response and output spectrum</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="137"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="148"/>
         <source>Band %1</source>
         <translation type="unfinished">Band %1</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="139"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="150"/>
         <source>Frequency %1 Hz, gain %2 dB, Q %3</source>
         <translation type="unfinished">Frequency %1 Hz, gain %2 dB, Q %3</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="264"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="275"/>
         <source>Previous</source>
         <translation type="unfinished">Previous</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="271"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="282"/>
         <source>Next</source>
         <translation type="unfinished">Next</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="278"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="289"/>
         <source>Add</source>
         <translation type="unfinished">Add</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="285"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="296"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="297"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="308"/>
         <source>Disable</source>
         <translation type="unfinished">Disable</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="298"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="309"/>
         <source>Enable</source>
         <translation type="unfinished">Enable</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="308"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="319"/>
         <source>Solo</source>
         <translation type="unfinished">Solo</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="326"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="337"/>
         <source>Bell</source>
         <translation type="unfinished">Bell</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="338"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="349"/>
         <source>Low Shelf</source>
         <translation type="unfinished">Low Shelf</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="350"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="361"/>
         <source>High Shelf</source>
         <translation type="unfinished">High Shelf</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="372"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="383"/>
         <source>Frequency</source>
         <translation type="unfinished">Frequency</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="373"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="384"/>
         <source>Hz</source>
         <translation type="unfinished">Hz</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="389"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="400"/>
         <source>Gain</source>
         <translation type="unfinished">Gain</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="390"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="401"/>
         <source>dB</source>
         <translation type="unfinished">dB</translation>
     </message>
     <message>
-        <location filename="../../qml/EqualizerEditor.qml" line="406"/>
+        <location filename="../../qml/EqualizerEditor.qml" line="417"/>
         <source>Q</source>
         <translation type="unfinished">Q</translation>
     </message>

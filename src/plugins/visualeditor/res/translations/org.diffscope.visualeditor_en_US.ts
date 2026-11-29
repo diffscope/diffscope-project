@@ -783,220 +783,220 @@
 <context>
     <name>EditorPage</name>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="770"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="805"/>
         <source>Parameter Transforms</source>
         <translation type="unfinished">Parameter Transforms</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="780"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="815"/>
         <source>Preferred shift operation</source>
         <translation type="unfinished">Preferred shift operation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="785"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="820"/>
         <source>Translate values</source>
         <translation type="unfinished">Translate values</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="785"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="820"/>
         <source>Scale absolute values</source>
         <translation type="unfinished">Scale absolute values</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="792"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="827"/>
         <source>Preferred scale operation</source>
         <translation type="unfinished">Preferred scale operation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="797"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="832"/>
         <source>Endpoint line</source>
         <translation type="unfinished">Endpoint line</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="797"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="832"/>
         <source>Arithmetic mean</source>
         <translation type="unfinished">Arithmetic mean</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="153"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="157"/>
         <source>Move and Zoom</source>
         <translation type="unfinished">Move and Zoom</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="162"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="166"/>
         <source>Horizontal scroll</source>
         <translation type="unfinished">Horizontal scroll</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="175"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="179"/>
         <source>Zoom</source>
         <translation type="unfinished">Zoom</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="189"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="193"/>
         <source>Scroll by page</source>
         <translation type="unfinished">Scroll by page</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="195"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="199"/>
         <source>Horizontal zoom</source>
         <translation type="unfinished">Horizontal zoom</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="210"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="214"/>
         <source>Middle button/hand tool scroll mode</source>
         <translation type="unfinished">Middle button/hand tool scroll mode</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="217"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="221"/>
         <source>Dragging</source>
         <translation type="unfinished">Dragging</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="217"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="221"/>
         <source>Auto scrolling</source>
         <translation type="unfinished">Auto scrolling</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="225"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="229"/>
         <source>Snap</source>
         <translation type="unfinished">Snap</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="236"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="240"/>
         <source>Auto-snap length</source>
         <translation type="unfinished">Auto-snap length</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="245"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="249"/>
         <source>More compact</source>
         <translation type="unfinished">More compact</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="258"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="262"/>
         <source>More spacious</source>
         <translation type="unfinished">More spacious</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="264"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="268"/>
         <source>Temporarily disable snap when pressing %1</source>
         <translation type="unfinished">Temporarily disable snap when pressing %1</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="274"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="278"/>
         <source>Auto Page Scrolling</source>
         <translation type="unfinished">Auto Page Scrolling</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="284"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="288"/>
         <source>Retained area (%)</source>
         <translation type="unfinished">Retained area (%)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="297"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="301"/>
         <source>Trigger area (%)</source>
         <translation type="unfinished">Trigger area (%)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="310"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="314"/>
         <source>Animation duration (ms)</source>
         <translation type="unfinished">Animation duration (ms)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="322"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="326"/>
         <source>Use trigger area outside playback</source>
         <translation type="unfinished">Use trigger area outside playback</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="332"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="336"/>
         <source>Arrangement</source>
         <translation type="unfinished">Arrangement</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="343"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="347"/>
         <source>Track list position</source>
         <translation type="unfinished">Track list position</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="350"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="354"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Left</source>
         <translation type="unfinished">Left</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="350"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="354"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Right</source>
         <translation type="unfinished">Right</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="356"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="360"/>
         <source>Center piano roll when double-clicking a singing clip</source>
         <translation type="unfinished">Center piano roll when double-clicking a singing clip</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="366"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="370"/>
         <source>Piano Roll</source>
         <translation type="unfinished">Piano Roll</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="377"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="387"/>
         <source>Adjust vertical view during automatic page scrolling</source>
         <translation type="unfinished">Adjust vertical view during automatic page scrolling</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="392"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
         <source>If notes exceed the view height</source>
         <translation type="unfinished">If notes exceed the view height</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Align Top</source>
         <translation type="unfinished">Align Top</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Align Bottom</source>
         <translation type="unfinished">Align Bottom</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Center</source>
         <translation type="unfinished">Center</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Zoom to Fit</source>
         <translation type="unfinished">Zoom to Fit</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="408"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="414"/>
         <source>Black key width</source>
         <translation type="unfinished">Black key width</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="422"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="430"/>
         <source>Display piano key label on</source>
         <translation type="unfinished">Display piano key label on</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>All keys</source>
         <translation type="unfinished">All keys</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>C keys only</source>
         <translation type="unfinished">C keys only</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>None</source>
         <translation type="unfinished">None</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="435"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="443"/>
         <source>Pronunciation display position</source>
         <translation type="unfinished">Pronunciation display position</translation>
     </message>
@@ -1005,57 +1005,57 @@
         <translation type="obsolete">Pronunciation position</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="442"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="449"/>
         <source>Above note</source>
         <translation type="unfinished">Above note</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="442"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="449"/>
         <source>Below note</source>
         <translation type="unfinished">Below note</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="448"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="456"/>
         <source>Pitch curve display in note edit mode</source>
         <translation type="unfinished">Pitch curve display in note edit mode</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Automatic</source>
         <translation type="unfinished">Automatic</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Always show</source>
         <translation type="unfinished">Always show</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Always hide</source>
         <translation type="unfinished">Always hide</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="467"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="472"/>
         <source>Automatic display zoom threshold</source>
         <translation type="unfinished">Automatic display zoom threshold</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="483"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="489"/>
         <source>Warn of overlapping notes</source>
         <translation type="unfinished">Warn of overlapping notes</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="491"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="497"/>
         <source>Show lyric overlay</source>
         <translation type="unfinished">Show lyric overlay</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="506"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="510"/>
         <source>Lyric phrase gap threshold (ticks)</source>
         <translation type="unfinished">Lyric phrase gap threshold (ticks)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="520"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="524"/>
         <source>Show singer background</source>
         <translation type="unfinished">Show singer background</translation>
     </message>
@@ -1065,47 +1065,67 @@
         <translation type="unfinished">Singer background opacity</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="575"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="574"/>
         <source>Background alignment</source>
         <translation type="unfinished">Background alignment</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="601"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="594"/>
         <source>Horizontal margin</source>
         <translation type="unfinished">Horizontal margin</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="636"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="627"/>
         <source>Horizontal offset</source>
         <translation type="unfinished">Horizontal offset</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="669"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="658"/>
         <source>Vertical margin</source>
         <translation type="unfinished">Vertical margin</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="696"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="687"/>
         <source>Show all singer backgrounds when blending voices</source>
         <translation type="unfinished">Show all singer backgrounds when blending voices</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="715"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="702"/>
         <source>Singer background spacing</source>
         <translation type="unfinished">Singer background spacing</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="741"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="730"/>
+        <source>Show note boundaries in the phoneme panel</source>
+        <translation type="unfinished">Show note boundaries in the phoneme panel</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="743"/>
+        <source>Parameter panel overlay</source>
+        <translation type="unfinished">Parameter panel overlay</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="747"/>
+        <source>All phonemes</source>
+        <translation type="unfinished">All phonemes</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="758"/>
+        <source>Note boundaries</source>
+        <translation type="unfinished">Note boundaries</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="774"/>
         <source>Bottom panel opacity</source>
         <translation type="unfinished">Bottom panel opacity</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="806"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="841"/>
         <source>Miscellaneous</source>
         <translation type="unfinished">Miscellaneous</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="817"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="852"/>
         <source>Track cursor position</source>
         <translation type="unfinished">Track cursor position</translation>
     </message>
@@ -1181,94 +1201,114 @@
 <context>
     <name>ParameterTrack</name>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="419"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="277"/>
         <source>Transform Tool</source>
         <translation type="unfinished">Transform Tool</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="273"/>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="274"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="74"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="75"/>
         <source>None</source>
         <translation type="unfinished">None</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="362"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="166"/>
+        <source>Add Parameter Row</source>
+        <translation type="unfinished">Add Parameter Row</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="178"/>
+        <source>Remove Parameter Row</source>
+        <translation type="unfinished">Remove Parameter Row</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="198"/>
+        <source>Previous Parameter Row</source>
+        <translation type="unfinished">Previous Parameter Row</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="209"/>
+        <source>Next Parameter Row</source>
+        <translation type="unfinished">Next Parameter Row</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="220"/>
         <source>Edit</source>
         <translation type="unfinished">Edit</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="367"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="225"/>
         <source>Editing parameter</source>
         <translation type="unfinished">Editing parameter</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="374"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="232"/>
         <source>Swap</source>
         <translation type="unfinished">Swap</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="384"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="242"/>
         <source>Ref</source>
         <translation type="unfinished">Ref</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="389"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="247"/>
         <source>Reference parameter</source>
         <translation type="unfinished">Reference parameter</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="400"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="258"/>
         <source>Transform</source>
         <translation type="unfinished">Transform</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="416"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="274"/>
         <source>Pencil</source>
         <translation type="unfinished">Pencil</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="417"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="275"/>
         <source>Line</source>
         <translation type="unfinished">Line</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="418"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="276"/>
         <source>Fixing</source>
         <translation type="unfinished">Fixing</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="420"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="278"/>
         <source>Eraser</source>
         <translation type="unfinished">Eraser</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="421"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="279"/>
         <source>Range Select</source>
         <translation type="unfinished">Range Select</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="422"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="280"/>
         <source>Pointer</source>
         <translation type="unfinished">Pointer</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="423"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="281"/>
         <source>Pen</source>
         <translation type="unfinished">Pen</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="424"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="282"/>
         <source>Convert</source>
         <translation type="unfinished">Convert</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="425"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="283"/>
         <source>Anchors Select</source>
         <translation type="unfinished">Anchors Select</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="447"/>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="451"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="305"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="309"/>
         <source>Unsupported parameter</source>
         <translation type="unfinished">Unsupported parameter</translation>
     </message>
@@ -1727,27 +1767,27 @@
 <context>
     <name>VisualEditor::MasterTrackViewModelContextData</name>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="291"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="287"/>
         <source>Master</source>
         <translation type="unfinished">Master</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="361"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="363"/>
         <source>Editing master mute</source>
         <translation type="unfinished">Editing master mute</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="386"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="388"/>
         <source>Adjusting master gain</source>
         <translation type="unfinished">Adjusting master gain</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="416"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="418"/>
         <source>Adjusting master pan</source>
         <translation type="unfinished">Adjusting master pan</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="449"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="448"/>
         <source>Editing master multi-channel output</source>
         <translation type="unfinished">Editing master multi-channel output</translation>
     </message>
@@ -1788,8 +1828,8 @@
 <context>
     <name>VisualEditor::ParameterEditorContext</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1399"/>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1518"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1398"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1524"/>
         <source>None</source>
         <translation type="unfinished">None</translation>
     </message>
@@ -1797,12 +1837,12 @@
 <context>
     <name>VisualEditor::ParameterViewModelBindingPrivate</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="988"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="987"/>
         <source>Editing parameter transform</source>
         <translation type="unfinished">Editing parameter transform</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="989"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="988"/>
         <source>Editing parameter</source>
         <translation type="unfinished">Editing parameter</translation>
     </message>
@@ -1839,37 +1879,37 @@
 <context>
     <name>VisualEditor::TrackViewModelContextData</name>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="671"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="670"/>
         <source>Moving track</source>
         <translation type="unfinished">Moving track</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="708"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="707"/>
         <source>Editing track mute</source>
         <translation type="unfinished">Editing track mute</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="737"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="736"/>
         <source>Editing track solo</source>
         <translation type="unfinished">Editing track solo</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="765"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="764"/>
         <source>Renaming track</source>
         <translation type="unfinished">Renaming track</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="800"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="799"/>
         <source>Adjusting track gain</source>
         <translation type="unfinished">Adjusting track gain</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="836"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="835"/>
         <source>Adjusting track pan</source>
         <translation type="unfinished">Adjusting track pan</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="872"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="871"/>
         <source>Resizing track</source>
         <translation type="unfinished">Resizing track</translation>
     </message>

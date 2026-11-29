@@ -1804,80 +1804,80 @@ Some files could not be restored. Backups are in %2.
 <context>
     <name>Synth::Internal::CommandLineTool</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="189"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="196"/>
         <source>The command exited with code %1.</source>
         <translation type="unfinished">命令以代码 %1 退出。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="205"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="222"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="212"/>
         <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="229"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="236"/>
         <source>The command did not return valid JSON.</source>
         <translation type="unfinished">命令未返回有效的 JSON。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="207"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="214"/>
         <source>The selected command is not dspm.</source>
         <translation type="unfinished">所选命令不是 dspm。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="276"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="283"/>
         <source>The command reported an error.</source>
         <translation type="unfinished">命令报告了错误。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="176"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="183"/>
         <source>The command produced no output for %L1 seconds.</source>
         <translation type="unfinished">命令已持续 %L1 秒未产生输出。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="246"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="253"/>
         <source>Invalid JSON at output line %L1: %2
 %3</source>
         <translation type="unfinished">输出第 %L1 行的 JSON 无效：%2
 %3</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="250"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="257"/>
         <source>Output followed the final operation record:
 %1</source>
         <translation type="unfinished">最终操作记录之后仍有输出：
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="261"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="269"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="268"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="276"/>
         <source>Unexpected operation record:
 %1</source>
         <translation type="unfinished">意外的操作记录：
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="285"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="292"/>
         <source>Invalid operation summary:
 %1</source>
         <translation type="unfinished">操作摘要无效：
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="286"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="293"/>
         <source>The command completed without an operation summary.</source>
         <translation type="unfinished">命令已完成，但未提供操作摘要。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="287"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="294"/>
         <source>The package manager returned an invalid operation result:
 %1</source>
         <translation type="unfinished">包管理器返回了无效的操作结果：
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="80"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="87"/>
         <source>No package manager installation is selected. Configure it in Settings &gt; Synthesis &gt; Package Manager.</source>
         <translation type="unfinished">未选择包管理器安装。请在“设置 &gt; 合成 &gt; 包管理器”中配置。</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="85"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="92"/>
         <source>The command line tool does not exist:
 
 %1
@@ -2807,165 +2807,164 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::SynthesisProjectAddOn</name>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="306"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="399"/>
         <source>View Diagnostics</source>
         <translation type="unfinished">查看诊断信息</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="174"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="177"/>
         <source>Synthesized audio could not be prepared for the export sample rate</source>
         <translation type="unfinished">无法为导出采样率准备已合成的音频</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="217"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="220"/>
         <source>Synthesized audio positions could not be updated before export</source>
         <translation type="unfinished">无法在导出前更新已合成音频的位置</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="239"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="242"/>
         <source>The synthesis state could not be checked before audio export</source>
         <translation type="unfinished">无法在音频导出前检查合成状态</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="243"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="246"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="319"/>
         <source>Audio synthesis did not complete successfully</source>
         <translation type="unfinished">音频合成未成功完成</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="111"/>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="248"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="948"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="971"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="132"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="278"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1053"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1076"/>
         <source>The synthesis piece is no longer available</source>
         <translation type="unfinished">合成片段已不可用</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="121"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="142"/>
         <source>The project audio context is not available</source>
         <translation type="unfinished">工程音频上下文不可用</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="137"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="161"/>
         <source>Synthesized audio for the synthesis piece could not be added to the track</source>
         <translation type="unfinished">无法将合成片段的合成音频添加到轨道</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="147"/>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="255"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="171"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="285"/>
         <source>The synthesis piece is outside the visible range of its clip</source>
         <translation type="unfinished">合成片段超出所属剪辑的可见范围</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="176"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="204"/>
         <source>The synthesis piece overlaps another synthesis piece in the same clip</source>
         <translation type="unfinished">合成片段与同一剪辑内的其他合成片段重叠</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="199"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="229"/>
         <source>The synthesis piece is no longer waiting for synthesized audio</source>
         <translation type="unfinished">合成片段已不再等待合成音频</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="206"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="236"/>
         <source>The synthesized audio file could not be opened</source>
         <translation type="unfinished">无法打开合成音频文件</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="217"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="247"/>
         <source>Synthesized audio for the synthesis piece could not be prepared</source>
         <translation type="unfinished">无法准备合成片段的合成音频</translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="266"/>
+        <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="297"/>
         <source>Synthesized audio for the synthesis piece could not be repositioned</source>
         <translation type="unfinished">无法重新定位合成片段的合成音频</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1014"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1021"/>
         <source>Audio export cannot start while an edit is in progress. Finish or cancel the current edit and try again</source>
-        <translation type="unfinished">编辑进行中时无法开始音频导出。请完成或取消当前编辑后重试</translation>
+        <translation type="obsolete">编辑进行中时无法开始音频导出。请完成或取消当前编辑后重试</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1040"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1142"/>
         <source>Audio export cannot continue while an edit is in progress. Finish or cancel the current edit and try again</source>
         <translation type="unfinished">编辑进行中时无法继续音频导出。请完成或取消当前编辑后重试</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1060"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1177"/>
         <source>Audio synthesis could not be started for clip &quot;%1&quot;</source>
         <translation type="unfinished">无法为剪辑“%1”启动音频合成</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1075"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1191"/>
         <source>Audio export was stopped because clip &quot;%1&quot; contains a synthesis piece without completed audio</source>
         <translation type="unfinished">音频导出已停止，因为剪辑“%1”包含尚未完成音频的合成片段</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1081"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1196"/>
         <source>Audio export was stopped because audio synthesis was canceled for a synthesis piece in clip &quot;%1&quot;</source>
         <translation type="unfinished">音频导出已停止，因为剪辑“%1”中某个合成片段的音频合成已取消</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1093"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1205"/>
         <source>Unknown synthesis error</source>
         <translation type="unfinished">未知的合成错误</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1094"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1206"/>
         <source>Audio export was stopped because synthesis failed for a synthesis piece in clip &quot;%1&quot;: %2</source>
         <translation type="unfinished">音频导出已停止，因为剪辑“%1”中某个合成片段的合成失败：%2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1326"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1429"/>
         <source>The clip has no valid singer source</source>
         <translation type="unfinished">剪辑没有有效的歌手源</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1422"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1533"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1525"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1636"/>
         <source>The synthesis task could not be queued</source>
         <translation type="unfinished">无法将合成任务加入队列</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1503"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1606"/>
         <source>No healthy service can synthesize this synthesis piece</source>
         <translation type="unfinished">没有正常的服务可以合成此合成片段</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1755"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1858"/>
         <source>Resynthesize</source>
         <translation type="unfinished">重新合成</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1756"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1859"/>
         <source>The following clips cannot be resynthesized because their sources are not managed by a synthesis service:
 %1</source>
         <translation type="unfinished">以下剪辑无法重新合成，因为它们的源不受合成服务管理：
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2007"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2110"/>
         <source>The pronunciation result does not match the requested score</source>
         <translation type="unfinished">发音结果与请求的乐谱不匹配</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2009"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2112"/>
         <source>The phoneme result does not match the requested score</source>
         <translation type="unfinished">音素结果与请求的乐谱不匹配</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2011"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2114"/>
         <source>The duration result does not match the score for the requested synthesis piece</source>
         <translation type="unfinished">时长结果与所请求合成片段的乐谱不匹配</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2243"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2346"/>
         <source>Synthesis was canceled</source>
         <translation type="unfinished">合成已取消</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1333"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1436"/>
         <source>No healthy service supports the singers selected for this clip</source>
         <translation type="unfinished">没有正常的服务支持此剪辑所选的歌手</translation>
     </message>

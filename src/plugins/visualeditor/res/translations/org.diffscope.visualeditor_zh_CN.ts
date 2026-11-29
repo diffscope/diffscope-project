@@ -819,200 +819,200 @@
 <context>
     <name>EditorPage</name>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="770"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="805"/>
         <source>Parameter Transforms</source>
         <translation type="unfinished">参数变换</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="780"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="815"/>
         <source>Preferred shift operation</source>
         <translation type="unfinished">首选平移操作</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="785"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="820"/>
         <source>Translate values</source>
         <translation type="unfinished">平移数值</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="785"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="820"/>
         <source>Scale absolute values</source>
         <translation type="unfinished">缩放绝对值</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="792"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="827"/>
         <source>Preferred scale operation</source>
         <translation type="unfinished">首选缩放操作</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="797"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="832"/>
         <source>Endpoint line</source>
         <translation type="unfinished">端点连线</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="797"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="832"/>
         <source>Arithmetic mean</source>
         <translation type="unfinished">算术平均值</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="153"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="157"/>
         <source>Move and Zoom</source>
         <translation>移动和缩放</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="162"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="166"/>
         <source>Horizontal scroll</source>
         <translation>水平滚动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="175"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="179"/>
         <source>Zoom</source>
         <translation>缩放</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="189"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="193"/>
         <source>Scroll by page</source>
         <translation>按页滚动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="195"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="199"/>
         <source>Horizontal zoom</source>
         <translation>水平缩放</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="210"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="214"/>
         <source>Middle button/hand tool scroll mode</source>
         <translation>中键/手型工具滚动模式</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="217"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="221"/>
         <source>Dragging</source>
         <translation>拖动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="217"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="221"/>
         <source>Auto scrolling</source>
         <translation>自动滚动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="225"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="229"/>
         <source>Snap</source>
         <translation>对齐</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="236"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="240"/>
         <source>Auto-snap length</source>
         <translation>自动对齐长度</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="245"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="249"/>
         <source>More compact</source>
         <translation>更紧凑</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="258"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="262"/>
         <source>More spacious</source>
         <translation>更宽敞</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="264"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="268"/>
         <source>Temporarily disable snap when pressing %1</source>
         <translation>当按下 %1 时临时禁用对齐</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="274"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="278"/>
         <source>Auto Page Scrolling</source>
         <translation type="unfinished">自动页面滚动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="284"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="288"/>
         <source>Retained area (%)</source>
         <translation type="unfinished">保留区域（%）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="297"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="301"/>
         <source>Trigger area (%)</source>
         <translation type="unfinished">触发区域（%）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="310"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="314"/>
         <source>Animation duration (ms)</source>
         <translation type="unfinished">动画时长（ms）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="322"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="326"/>
         <source>Use trigger area outside playback</source>
         <translation type="unfinished">非播放时使用触发区域</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="332"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="336"/>
         <source>Arrangement</source>
         <translation>编曲</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="343"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="347"/>
         <source>Track list position</source>
         <translation>轨道列表位置</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="350"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="354"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Left</source>
         <translation>左侧</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="350"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="354"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Right</source>
         <translation>右侧</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="356"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="360"/>
         <source>Center piano roll when double-clicking a singing clip</source>
         <translation type="unfinished">双击歌声剪辑时使钢琴卷帘居中</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="366"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="370"/>
         <source>Piano Roll</source>
         <translation>钢琴卷帘</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="377"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="387"/>
         <source>Adjust vertical view during automatic page scrolling</source>
         <translation type="unfinished">自动逐页滚动期间调整垂直视图</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="392"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
         <source>If notes exceed the view height</source>
         <translation type="unfinished">音符超出视图高度时</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Align Top</source>
         <translation type="unfinished">顶部对齐</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Align Bottom</source>
         <translation type="unfinished">底部对齐</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
-        <location filename="../../qml/settings/EditorPage.qml" line="583"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="581"/>
         <source>Center</source>
         <translation type="unfinished">居中</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="400"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="407"/>
         <source>Zoom to Fit</source>
         <translation type="unfinished">缩放至适合</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="408"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="414"/>
         <source>Black key width</source>
         <translation type="unfinished">黑键宽度</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="435"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="443"/>
         <source>Pronunciation display position</source>
         <translation type="unfinished">发音显示位置</translation>
     </message>
@@ -1029,22 +1029,22 @@
         <translation type="vanished">简单</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="422"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="430"/>
         <source>Display piano key label on</source>
         <translation>在钢琴键上显示标签</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>All keys</source>
         <translation>所有琴键</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>C keys only</source>
         <translation>仅 C 键</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="429"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="436"/>
         <source>None</source>
         <translation>无</translation>
     </message>
@@ -1053,57 +1053,57 @@
         <translation type="vanished">发音位置</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="442"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="449"/>
         <source>Above note</source>
         <translation>音符上方</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="442"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="449"/>
         <source>Below note</source>
         <translation>音符下方</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="448"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="456"/>
         <source>Pitch curve display in note edit mode</source>
         <translation type="unfinished">音符编辑模式下的音高曲线显示</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Automatic</source>
         <translation type="unfinished">自动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Always show</source>
         <translation type="unfinished">总是显示</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="455"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="462"/>
         <source>Always hide</source>
         <translation type="unfinished">总是隐藏</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="467"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="472"/>
         <source>Automatic display zoom threshold</source>
         <translation type="unfinished">自动显示的缩放阈值</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="483"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="489"/>
         <source>Warn of overlapping notes</source>
         <translation type="unfinished">音符重叠时发出警告</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="491"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="497"/>
         <source>Show lyric overlay</source>
         <translation type="unfinished">显示歌词叠加层</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="506"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="510"/>
         <source>Lyric phrase gap threshold (ticks)</source>
         <translation type="unfinished">歌词乐句间隔阈值（刻）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="520"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="524"/>
         <source>Show singer background</source>
         <translation type="unfinished">显示歌手背景</translation>
     </message>
@@ -1113,47 +1113,67 @@
         <translation type="unfinished">歌手背景不透明度</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="575"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="574"/>
         <source>Background alignment</source>
         <translation type="unfinished">背景对齐</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="601"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="594"/>
         <source>Horizontal margin</source>
         <translation type="unfinished">水平边距</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="636"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="627"/>
         <source>Horizontal offset</source>
         <translation type="unfinished">水平偏移</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="669"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="658"/>
         <source>Vertical margin</source>
         <translation type="unfinished">垂直边距</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="696"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="687"/>
         <source>Show all singer backgrounds when blending voices</source>
         <translation type="unfinished">混合声线时显示所有歌手背景</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="715"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="702"/>
         <source>Singer background spacing</source>
         <translation type="unfinished">歌手背景间距</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="741"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="730"/>
+        <source>Show note boundaries in the phoneme panel</source>
+        <translation type="unfinished">在音素面板中显示音符边界</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="743"/>
+        <source>Parameter panel overlay</source>
+        <translation type="unfinished">参数面板叠加</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="747"/>
+        <source>All phonemes</source>
+        <translation type="unfinished">所有音素</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="758"/>
+        <source>Note boundaries</source>
+        <translation type="unfinished">音符边界</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/EditorPage.qml" line="774"/>
         <source>Bottom panel opacity</source>
         <translation type="unfinished">底部面板不透明度</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="806"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="841"/>
         <source>Miscellaneous</source>
         <translation>杂项</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/EditorPage.qml" line="817"/>
+        <location filename="../../qml/settings/EditorPage.qml" line="852"/>
         <source>Track cursor position</source>
         <translation>跟踪光标位置</translation>
     </message>
@@ -1229,94 +1249,114 @@
 <context>
     <name>ParameterTrack</name>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="419"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="277"/>
         <source>Transform Tool</source>
         <translation type="unfinished">变换工具</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="273"/>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="274"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="74"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="75"/>
         <source>None</source>
         <translation type="unfinished">无</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="362"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="166"/>
+        <source>Add Parameter Row</source>
+        <translation type="unfinished">添加参数行</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="178"/>
+        <source>Remove Parameter Row</source>
+        <translation type="unfinished">移除参数行</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="198"/>
+        <source>Previous Parameter Row</source>
+        <translation type="unfinished">上一个参数行</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="209"/>
+        <source>Next Parameter Row</source>
+        <translation type="unfinished">下一个参数行</translation>
+    </message>
+    <message>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="220"/>
         <source>Edit</source>
         <translation type="unfinished">编辑</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="367"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="225"/>
         <source>Editing parameter</source>
         <translation type="unfinished">编辑参数</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="374"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="232"/>
         <source>Swap</source>
         <translation type="unfinished">交换</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="384"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="242"/>
         <source>Ref</source>
         <translation type="unfinished">参考</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="389"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="247"/>
         <source>Reference parameter</source>
         <translation type="unfinished">参考参数</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="400"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="258"/>
         <source>Transform</source>
         <translation type="unfinished">变换</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="416"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="274"/>
         <source>Pencil</source>
         <translation type="unfinished">铅笔</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="417"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="275"/>
         <source>Line</source>
         <translation type="unfinished">直线</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="418"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="276"/>
         <source>Fixing</source>
         <translation type="unfinished">固定</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="420"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="278"/>
         <source>Eraser</source>
         <translation type="unfinished">橡皮</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="421"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="279"/>
         <source>Range Select</source>
         <translation type="unfinished">范围选择</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="422"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="280"/>
         <source>Pointer</source>
         <translation type="unfinished">指针</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="423"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="281"/>
         <source>Pen</source>
         <translation type="unfinished">钢笔</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="424"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="282"/>
         <source>Convert</source>
         <translation type="unfinished">转换</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="425"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="283"/>
         <source>Anchors Select</source>
         <translation type="unfinished">锚点选择</translation>
     </message>
     <message>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="447"/>
-        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="451"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="305"/>
+        <location filename="../../qml/additionaltracks/ParameterTrack.qml" line="309"/>
         <source>Unsupported parameter</source>
         <translation type="unfinished">不支持的参数</translation>
     </message>
@@ -1775,27 +1815,27 @@
 <context>
     <name>VisualEditor::MasterTrackViewModelContextData</name>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="291"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="287"/>
         <source>Master</source>
         <translation>主音轨</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="361"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="363"/>
         <source>Editing master mute</source>
         <translation>编辑主音轨静音</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="386"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="388"/>
         <source>Adjusting master gain</source>
         <translation>调整主音轨增益</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="416"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="418"/>
         <source>Adjusting master pan</source>
         <translation>调整主音轨声像</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="449"/>
+        <location filename="../../core/viewmodelbinding/MasterTrackViewModelContextData.cpp" line="448"/>
         <source>Editing master multi-channel output</source>
         <translation>编辑主音轨多声道输出</translation>
     </message>
@@ -1836,8 +1876,8 @@
 <context>
     <name>VisualEditor::ParameterEditorContext</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1399"/>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1518"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1398"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1524"/>
         <source>None</source>
         <translation type="unfinished">无</translation>
     </message>
@@ -1845,12 +1885,12 @@
 <context>
     <name>VisualEditor::ParameterViewModelBindingPrivate</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="988"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="987"/>
         <source>Editing parameter transform</source>
         <translation type="unfinished">编辑参数变换</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="989"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="988"/>
         <source>Editing parameter</source>
         <translation type="unfinished">编辑参数</translation>
     </message>
@@ -1887,37 +1927,37 @@
 <context>
     <name>VisualEditor::TrackViewModelContextData</name>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="671"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="670"/>
         <source>Moving track</source>
         <translation>移动轨道</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="708"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="707"/>
         <source>Editing track mute</source>
         <translation>编辑轨道静音</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="737"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="736"/>
         <source>Editing track solo</source>
         <translation>编辑轨道独奏</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="765"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="764"/>
         <source>Renaming track</source>
         <translation>重命名轨道</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="800"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="799"/>
         <source>Adjusting track gain</source>
         <translation>调整轨道增益</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="836"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="835"/>
         <source>Adjusting track pan</source>
         <translation>调整轨道声像</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="872"/>
+        <location filename="../../core/viewmodelbinding/TrackViewModelContextData.cpp" line="871"/>
         <source>Resizing track</source>
         <translation>调整轨道大小</translation>
     </message>

@@ -62,12 +62,12 @@
 <context>
     <name>AudioVisualizer::Internal::MasterTrackAddOn</name>
     <message>
-        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="71"/>
+        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="72"/>
         <source>Metronome</source>
         <translation type="unfinished">节拍器</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="113"/>
+        <location filename="../../internal/addon/MasterTrackAddOn.cpp" line="115"/>
         <source>Device Output</source>
         <translation type="unfinished">设备输出</translation>
     </message>

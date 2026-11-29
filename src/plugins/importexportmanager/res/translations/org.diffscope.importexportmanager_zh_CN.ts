@@ -210,27 +210,27 @@
 <context>
     <name>ImportExportManager::Internal::FileImportExportAddOn</name>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="179"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="187"/>
         <source>Replace tempo and time signature</source>
         <translation type="unfinished">替换曲速与拍号</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="180"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="188"/>
         <source>Do you want to replace the current tempo and time signature with those from the imported file?</source>
         <translation type="unfinished">要用导入文件中的曲速与拍号替换当前的曲速与拍号吗？</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="186"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="194"/>
         <source>Importing tracks</source>
         <translation type="unfinished">导入轨道</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="219"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="228"/>
         <source>Import File</source>
         <translation>导入文件</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="267"/>
+        <location filename="../../internal/addon/FileImportExportAddOn.cpp" line="276"/>
         <source>Export File</source>
         <translation>导出文件</translation>
     </message>

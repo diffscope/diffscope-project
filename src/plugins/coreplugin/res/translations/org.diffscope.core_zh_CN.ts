@@ -226,17 +226,17 @@
         <translation type="vanished">&lt;h3&gt;许可协议&lt;/h3&gt;&lt;p&gt;根据 Apache License, Version 2.0 授权。&lt;br&gt;你可以在 %1 获取许可协议副本。&lt;/p&gt;&lt;p&gt;本应用程序以&lt;b&gt;原样分发，不提供任何明示或暗示的担保或条件&lt;/b&gt;。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="311"/>
+        <location filename="../../core/CoreInterface.cpp" line="337"/>
         <source>&lt;p&gt;A free, professional singing-voice-synthesis editor made for DiffSinger&lt;/p&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;Copyright © %2-%3 %4. All rights reserved.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; for more information.&lt;/p&gt;</source>
         <translation>&lt;p&gt;为 DiffSinger 打造的自由且专业的歌声合成编辑器&lt;/p&gt;&lt;p&gt;版本 %1&lt;/p&gt;&lt;p&gt;版权所有 © %2-%3 %4。保留所有权利。&lt;/p&gt;&lt;p&gt;访问 &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; 获取更多信息。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="327"/>
+        <location filename="../../core/CoreInterface.cpp" line="353"/>
         <source>&lt;h3&gt;License&lt;/h3&gt;&lt;p&gt;Licensed under the Apache License, Version 2.0.&lt;br&gt;You may obtain a copy of the License at %1.&lt;/p&gt;&lt;p&gt;This application is distributed &lt;b&gt;AS IS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND&lt;/b&gt;, either express or implied.&lt;/p&gt;&lt;p&gt;This license does not apply to plugins. Please refer to Plugins to view the licenses applicable to each individual plugin.&lt;/p&gt;</source>
         <translation>&lt;h3&gt;许可协议&lt;/h3&gt;&lt;p&gt;根据 Apache License, Version 2.0 授权。&lt;br&gt;你可以在 %1 获取许可协议副本。&lt;/p&gt;&lt;p&gt;本应用程序以&lt;b&gt;原样分发，不提供任何明示或暗示的担保或条件&lt;/b&gt;。&lt;/p&gt;&lt;p&gt;此许可协议不适用于插件。请参阅“插件”以查看适用于每个插件的许可协议。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="341"/>
+        <location filename="../../core/CoreInterface.cpp" line="367"/>
         <source>&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Branch: %1&lt;br&gt;Commit: %2&lt;br&gt;Build date: %3&lt;br&gt;Toolchain: %4 %5 %6&lt;br&gt;Target platform: %7&lt;/p&gt;</source>
         <translation type="unfinished">&lt;h3&gt;构建信息&lt;/h3&gt;&lt;p&gt;分支：%1&lt;br&gt;提交：%2&lt;br&gt;构建日期：%3&lt;br&gt;工具链：%4 %5 %6&lt;br&gt;目标平台：%7&lt;/p&gt;</translation>
     </message>
@@ -458,12 +458,12 @@
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6597"/>
         <source>Create a project.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">创建工程。</translation>
     </message>
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6598"/>
         <source>Create a project from an existing file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">从现有文件创建工程。</translation>
     </message>
     <message>
         <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6599"/>
@@ -2341,7 +2341,7 @@
 <context>
     <name>Core::CoreInterface</name>
     <message>
-        <location filename="../../core/CoreInterface.cpp" line="365"/>
+        <location filename="../../core/CoreInterface.cpp" line="391"/>
         <source>About %1</source>
         <translation>关于 %1</translation>
     </message>
@@ -3060,27 +3060,27 @@ Continue to bounce?</source>
 <context>
     <name>Core::Internal::CorePlugin</name>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="203"/>
+        <location filename="../../internal/CorePlugin.cpp" line="204"/>
         <source>Initializing core plugin...</source>
         <translation>正在初始化核心插件...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="225"/>
+        <location filename="../../internal/CorePlugin.cpp" line="226"/>
         <source>Plugins loading complete, preparing for subsequent initialization...</source>
         <translation type="unfinished">插件加载完成，正在准备后续初始化...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="249"/>
+        <location filename="../../internal/CorePlugin.cpp" line="250"/>
         <source>Initializing GUI...</source>
         <translation>正在初始化图形界面...</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="527"/>
+        <location filename="../../internal/CorePlugin.cpp" line="530"/>
         <source>Last run terminated abnormally</source>
         <translation>上次运行异常终止</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="527"/>
+        <location filename="../../internal/CorePlugin.cpp" line="530"/>
         <source>%1 did not exit normally during its last run.
 
 To check for unsaved files, please go to Recovery Files.</source>
@@ -3089,7 +3089,7 @@ To check for unsaved files, please go to Recovery Files.</source>
 要检查未保存的文件，请前往“恢复文件”。</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="576"/>
+        <location filename="../../internal/CorePlugin.cpp" line="579"/>
         <source>Errors occurred while loading some plugins:
 
 %1
@@ -3102,12 +3102,12 @@ Please go to Plugins to see more details.</source>
 请前往“插件”查看详细信息。</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="579"/>
+        <location filename="../../internal/CorePlugin.cpp" line="582"/>
         <source>%1 (%2)</source>
         <translation>%1（%2）</translation>
     </message>
     <message>
-        <location filename="../../internal/CorePlugin.cpp" line="581"/>
+        <location filename="../../internal/CorePlugin.cpp" line="584"/>
         <source>Plugin Error</source>
         <translation>插件错误</translation>
     </message>
@@ -3115,17 +3115,17 @@ Please go to Plugins to see more details.</source>
 <context>
     <name>Core::Internal::CoreProjectLifecycleStrategy</name>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="38"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="46"/>
         <source>Untitled</source>
         <translation>无标题</translation>
     </message>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="42"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="50"/>
         <source>Unnamed track</source>
         <translation>未命名轨道</translation>
     </message>
     <message>
-        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="43"/>
+        <location filename="../../internal/scenariostrategies/CoreProjectLifecycleStrategy.cpp" line="51"/>
         <source>Unnamed clip</source>
         <translation>未命名剪辑</translation>
     </message>
@@ -3218,12 +3218,12 @@ Please go to Plugins to see more details.</source>
         <translation>配置 %1 的通用行为</translation>
     </message>
     <message>
-        <location filename="../../internal/settings/GeneralPage.cpp" line="184"/>
+        <location filename="../../internal/settings/GeneralPage.cpp" line="186"/>
         <source>Restart %1</source>
         <translation>重新启动 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/settings/GeneralPage.cpp" line="184"/>
+        <location filename="../../internal/settings/GeneralPage.cpp" line="186"/>
         <source>Restart %1 to apply language changes?</source>
         <translation>重新启动 %1 以应用语言更改？</translation>
     </message>
@@ -4463,35 +4463,35 @@ Continue?</source>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="152"/>
         <source>Replace Current Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">替换当前工程</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="153"/>
         <source>The current project has unsaved changes. Do you want to discard them and open the selected project?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">当前工程有未保存的更改。是否放弃这些更改并打开所选工程？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="47"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="55"/>
         <source>DiffScope Project Exchange Format (*.dspx)</source>
         <translation>DiffScope 工程交换格式 (*.dspx)</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="47"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="55"/>
         <source>All Files (*)</source>
         <translation>所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="93"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="105"/>
         <source>Open DSPX Inspector</source>
         <translation>打开 DSPX 检查器</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="99"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="111"/>
         <source>Failed to parse file content</source>
         <translation>解析文件内容失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="100"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="112"/>
         <source>%1
 
 You can check for problems in the file with DSPX Inspector.</source>
@@ -4549,13 +4549,13 @@ Do you want to continue opening it?</source>
 是否继续打开？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="135"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="252"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="174"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="297"/>
         <source>Potential document integrity issue</source>
         <translation>潜在的文档完整性问题</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="136"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="175"/>
         <source>The document integrity check failed while saving the file. The file can still be saved, but it may not be parsed correctly when opened again.
 
 Under normal circumstances, this problem should not occur. It may be caused by defects in %1 or some plugins.
@@ -4572,12 +4572,12 @@ Do you want to continue?</source>
 是否继续？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="151"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="190"/>
         <source>File Modified Externally</source>
         <translation>文件在外部修改</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="152"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
         <source>The file has been modified by another program since it was last saved.
 
 Do you want to save as a new file or overwrite it?</source>
@@ -4586,69 +4586,69 @@ Do you want to save as a new file or overwrite it?</source>
 你想另存为新文件还是覆盖现有文件？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="154"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="193"/>
         <source>Save As...</source>
         <translation>另存为...</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="155"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
         <source>Overwrite</source>
         <translation>覆盖</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="184"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="223"/>
         <source>Do you want to save before closing?</source>
         <translation>你想在关闭前保存吗？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="185"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="224"/>
         <source>If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</source>
         <translation>如果你选择不保存，当前工程文件的副本将会被创建，以便在意外误操作时帮助你恢复工作。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="204"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
         <source>Complete recovery failed</source>
         <translation type="unfinished">完整恢复失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="205"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="244"/>
         <source>Complete recovery failed. Partial recovery will be attempted.</source>
         <translation type="unfinished">完整恢复失败。将尝试部分恢复。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="220"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="260"/>
         <source>Failed to open file</source>
         <translation>打开文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="226"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="266"/>
         <source>Failed to Load Project</source>
         <translation type="unfinished">加载工程失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="229"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="270"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
         <source>Failed to save file</source>
         <translation>保存文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="232"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Failed to restore recovery file</source>
         <translation type="unfinished">还原恢复文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="232"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Cannot restore the recovery file.</source>
         <translation type="unfinished">无法还原恢复文件。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
         <source>The project cannot be saved in its current state.</source>
         <translation type="unfinished">当前状态下无法保存工程。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
         <source>Choose a different path for the project copy.</source>
         <translation type="unfinished">请为工程副本选择其他路径。</translation>
     </message>
@@ -4672,14 +4672,15 @@ Do you want to continue opening it?</source>
         <translation type="vanished">未命名</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="287"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="238"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="324"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="279"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="288"/>
         <source>Operation Conflict</source>
         <translation type="unfinished">操作冲突</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="288"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="239"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="325"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="280"/>
         <source>Please wait until the current operation is complete before proceeding.</source>
         <translation type="unfinished">请等待当前操作完成后再继续。</translation>
     </message>
@@ -5256,40 +5257,40 @@ Do you want to continue opening it?</source>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="111"/>
         <source>When creating or opening a project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">创建或打开工程时</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="118"/>
         <source>Ask</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">询问</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="119"/>
         <source>Open in New Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">在新窗口中打开</translation>
     </message>
     <message>
         <location filename="../../qml/settings/GeneralPage.qml" line="120"/>
         <source>Open in Current Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">在当前窗口中打开</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="68"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="70"/>
         <source>Startup</source>
         <translation>启动</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="76"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="78"/>
         <source>When starting %1</source>
         <translation>启动 %1 时</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="80"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="82"/>
         <source>Open the home window</source>
         <translation>打开主窗口</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="93"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="95"/>
         <source>Create a new project</source>
         <translation>创建新工程</translation>
     </message>
@@ -5298,169 +5299,169 @@ Do you want to continue opening it?</source>
         <translation type="vanished">自动打开之前的工程</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="106"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="129"/>
         <source>Close the home window after opening a project</source>
         <translation>打开工程后关闭主窗口</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="119"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="142"/>
         <source>Reopen the home window when the last project window closes</source>
         <translation>关闭最后一个工程窗口时重新打开主窗口</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="134"/>
-        <location filename="../../qml/settings/GeneralPage.qml" line="154"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="157"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="177"/>
         <source>Language</source>
         <translation>语言</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="140"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="163"/>
         <source>Use system language</source>
         <translation>使用系统语言</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="181"/>
-        <location filename="../../qml/settings/GeneralPage.qml" line="213"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="204"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="236"/>
         <source>(Restart required)</source>
         <translation>（需要重启）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="188"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="211"/>
         <source>Notation</source>
         <translation type="unfinished">记谱</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="196"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="219"/>
         <source>Middle C note name</source>
         <translation type="unfinished">中央 C 音名</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="204"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="227"/>
         <source>C3</source>
         <translation type="unfinished">C3</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="205"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="228"/>
         <source>C4</source>
         <translation type="unfinished">C4</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="206"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="229"/>
         <source>C5</source>
         <translation type="unfinished">C5</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="219"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="242"/>
         <source>Notification</source>
         <translation>通知</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="225"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="248"/>
         <source>Play sound alert when a notification bubble is sent</source>
         <translation>发送通知气泡时播放提示音</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="232"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="255"/>
         <source>Timeout for auto hiding notification bubbles</source>
         <translation>通知气泡自动隐藏超时时间</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="242"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="265"/>
         <source>milliseconds</source>
         <translation>毫秒</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="246"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="269"/>
         <source>Reset All &quot;Do Not Show Again&quot;</source>
         <translation>重置所有“不再显示”</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="253"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="276"/>
         <source>Window</source>
         <translation>窗口</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="259"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="282"/>
         <source>Memorize window position and size</source>
         <translation>记住窗口的位置和大小</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="267"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="290"/>
         <source>Find Actions</source>
         <translation>查找操作</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="274"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="297"/>
         <source>Number of &quot;recently used&quot; records</source>
         <translation>“最近使用”记录数量</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="286"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="309"/>
         <source>Clear History</source>
         <translation>清除历史</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="295"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="318"/>
         <source>History cleared</source>
         <translation>历史已清除</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="309"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="332"/>
         <source>Network Proxy</source>
         <translation>网络代理</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="315"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="338"/>
         <source>No proxy</source>
         <translation>无代理</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="321"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="344"/>
         <source>Use system proxy</source>
         <translation>使用系统代理</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="327"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="350"/>
         <source>Manually configure proxy</source>
         <translation>手动配置代理</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="340"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="363"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="348"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="371"/>
         <source>SOCK5</source>
         <translation>SOCK5</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="349"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="372"/>
         <source>HTTP</source>
         <translation>HTTP</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="355"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="378"/>
         <source>Hostname</source>
         <translation>主机名</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="364"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="387"/>
         <source>Port</source>
         <translation>端口</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="376"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="399"/>
         <source>Authentication</source>
         <translation>认证</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="387"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="410"/>
         <source>Username</source>
         <translation>用户名</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/GeneralPage.qml" line="396"/>
+        <location filename="../../qml/settings/GeneralPage.qml" line="419"/>
         <source>Password</source>
         <translation>密码</translation>
     </message>
@@ -6689,7 +6690,7 @@ Do you want to continue opening it?</source>
 <context>
     <name>ProjectActions</name>
     <message>
-        <location filename="../../qml/actions/ProjectActions.qml" line="62"/>
+        <location filename="../../qml/actions/ProjectActions.qml" line="38"/>
         <source>Click to show details</source>
         <translation>单击以显示详情</translation>
     </message>
@@ -6699,27 +6700,27 @@ Do you want to continue opening it?</source>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="16"/>
         <source>Open Project</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">打开工程</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="17"/>
         <source>Where do you want to open the project?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">你想在哪里打开工程？</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="20"/>
         <source>Open in New Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">在新窗口中打开</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="21"/>
         <source>Open in Current Window</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">在当前窗口中打开</translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ProjectOpenDestinationDialog.qml" line="28"/>
         <source>Do not ask again</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">不再询问</translation>
     </message>
 </context>
 <context>
@@ -6792,9 +6793,17 @@ Do you want to continue opening it?</source>
     </message>
 </context>
 <context>
+    <name>QFileDialog</name>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="59"/>
+        <source>Save As</source>
+        <translation type="unfinished">另存为</translation>
+    </message>
+</context>
+<context>
     <name>RecentFileAddOnActions</name>
     <message>
-        <location filename="../../qml/actions/RecentFileAddOnActions.qml" line="48"/>
+        <location filename="../../qml/actions/RecentFileAddOnActions.qml" line="49"/>
         <source>Clear Recent Files</source>
         <translation type="unfinished">清空最近文件</translation>
     </message>
@@ -6855,17 +6864,17 @@ If %1 exits abnormally, automatic recovery files will be displayed here.</source
         <translation>打开</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="176"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="178"/>
         <source>Reveal in %1</source>
         <translation>在 %1 中显示</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="184"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="186"/>
         <source>Remove from &quot;Recovery Files&quot;</source>
         <translation>从“恢复文件”中移除</translation>
     </message>
     <message>
-        <location filename="../../qml/panels/RecentFilesPanel.qml" line="184"/>
+        <location filename="../../qml/panels/RecentFilesPanel.qml" line="186"/>
         <source>Remove from &quot;Recent Files&quot;</source>
         <translation>从“最近文件”中移除</translation>
     </message>

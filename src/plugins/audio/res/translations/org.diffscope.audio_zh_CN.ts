@@ -203,108 +203,108 @@
 <context>
     <name>Audio::AudioExporter</name>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="84"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="85"/>
         <source>Untitled</source>
         <translation type="unfinished">无标题</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="388"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="389"/>
         <source>Invalid audio export configuration.</source>
         <translation type="unfinished">无效的音频导出配置。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="391"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="392"/>
         <source>Cannot open file for writing.</source>
         <translation type="unfinished">无法打开文件进行写入。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="394"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="395"/>
         <source>Audio format is not supported.</source>
         <translation type="unfinished">不支持该音频格式。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="397"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="398"/>
         <source>Cannot start audio exporting.</source>
         <translation type="unfinished">无法开始导出音频。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="400"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="401"/>
         <source>Audio exporting failed.</source>
         <translation type="unfinished">音频导出失败。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="403"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="404"/>
         <source>Cannot rename temporary files to target files.</source>
         <translation type="unfinished">无法将临时文件重命名为目标文件。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="406"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="407"/>
         <source>Audio exporting was cancelled.</source>
         <translation type="unfinished">音频导出已取消。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="409"/>
-        <location filename="../../audioexport/AudioExporter.cpp" line="749"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="410"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="770"/>
         <source>Unknown error.</source>
         <translation type="unfinished">未知错误。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="497"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="498"/>
         <source>No file will be exported. Please check if any source is selected.</source>
         <translation type="unfinished">不会导出任何文件。请检查是否选择了声源。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="500"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="501"/>
         <source>The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</source>
         <translation type="unfinished">待导出的文件中存在重名文件。请检查文件名模板能否为每个声源生成唯一名称。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="503"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="504"/>
         <source>The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</source>
         <translation type="unfinished">待导出的文件与现有文件同名。若继续，现有文件将被覆盖。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="506"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="507"/>
         <source>Unrecognized file name template. Please check the syntax of the file name template.</source>
         <translation type="unfinished">无法识别文件名模板。请检查模板语法。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="509"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="510"/>
         <source>The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</source>
         <translation type="unfinished">当前选择的是有损格式。为避免音质损失，请使用 WAV 或 FLAC 格式。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="544"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="545"/>
         <source>Audio exporting is already running.</source>
         <translation type="unfinished">音频导出已在进行中。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="613"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="633"/>
         <source>Cannot open file for writing: %1</source>
         <translation type="unfinished">无法打开文件进行写入：%1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="623"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="643"/>
         <source>Format not supported: %1</source>
         <translation type="unfinished">不支持的格式：%1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="682"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="689"/>
         <source>Cannot reopen audio after exported</source>
         <translation type="unfinished">导出后无法重新打开音频</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="671"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="695"/>
         <source>Audio export was rejected by a listener.</source>
         <translation type="unfinished">音频导出被监听器拒绝。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="701"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="722"/>
         <source>Internal Error</source>
         <translation type="unfinished">内部错误</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="715"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="736"/>
         <source>Cannot rename temporary files to target files</source>
         <translation type="unfinished">无法将临时文件重命名为目标文件</translation>
     </message>
@@ -352,18 +352,18 @@
 <context>
     <name>Audio::EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="361"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="416"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="363"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="418"/>
         <source>Could not encode the audio.</source>
         <translation type="unfinished">无法编码音频。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="373"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="375"/>
         <source>Could not open the source audio.</source>
         <translation type="unfinished">无法打开源音频。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="379"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="381"/>
         <source>The source audio sample rate is unsupported.</source>
         <translation type="unfinished">不支持源音频的采样率。</translation>
     </message>
@@ -757,42 +757,42 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::EffectsContext</name>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="216"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="236"/>
         <source>Unknown Effect</source>
         <translation type="unfinished">未知效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="227"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="247"/>
         <source>The effect &quot;%1&quot; is not registered.</source>
         <translation type="unfinished">效果器“%1”未注册。</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="253"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="273"/>
         <source>Adding effect</source>
         <translation type="unfinished">添加效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="291"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="311"/>
         <source>Removing effect</source>
         <translation type="unfinished">移除效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="314"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="334"/>
         <source>Enabling effect</source>
         <translation type="unfinished">启用效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="314"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="334"/>
         <source>Disabling effect</source>
         <translation type="unfinished">禁用效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="337"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="357"/>
         <source>Moving effect</source>
         <translation type="unfinished">移动效果器</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="498"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="518"/>
         <source>Editing effect</source>
         <translation type="unfinished">编辑效果器</translation>
     </message>
@@ -1011,26 +1011,26 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::ProjectAudioAddOn</name>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="705"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="711"/>
         <source>Audio clip &quot;%1&quot; has no file specified</source>
         <translation type="unfinished">音频剪辑“%1”未指定文件</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="708"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="714"/>
         <source>The file in audio clip &quot;%1&quot; is not found:
 %2</source>
         <translation type="unfinished">未找到音频剪辑“%1”中的文件：
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="713"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="719"/>
         <source>Failed to load audio file in audio clip &quot;%1&quot;:
 %2</source>
         <translation type="unfinished">加载音频剪辑“%1”中的音频文件失败：
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="718"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="724"/>
         <source>The file in audio clip &quot;%1&quot; has been moved.
 From: %2
 To: %3</source>
@@ -1039,21 +1039,21 @@ To: %3</source>
 新位置：%3</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="727"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="733"/>
         <source>The file in audio clip &quot;%1&quot; has been changed:
 %2</source>
         <translation type="unfinished">音频剪辑“%1”中的文件已更改：
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="724"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="730"/>
         <source>No checksum is recorded for the file in audio clip &quot;%1&quot;.
 %2</source>
         <translation type="unfinished">音频剪辑“%1”中的文件未记录校验和。
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="700"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="706"/>
         <source>Embedded audio is unavailable in audio clip &quot;%1&quot;.</source>
         <translation type="unfinished">音频剪辑“%1”中的嵌入音频不可用。</translation>
     </message>
@@ -1809,7 +1809,7 @@ Estimated size of each file: %3</source>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="64"/>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="123"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="238"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="244"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">在 %1 中显示</translation>
     </message>
@@ -1835,7 +1835,7 @@ Estimated size of each file: %3</source>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="108"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="231"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="237"/>
         <source>Update Path</source>
         <translation type="unfinished">更新路径</translation>
     </message>
@@ -1851,7 +1851,7 @@ Estimated size of each file: %3</source>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="144"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="233"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="239"/>
         <source>Confirm the Change</source>
         <translation type="unfinished">确认更改</translation>
     </message>
@@ -1862,7 +1862,7 @@ Estimated size of each file: %3</source>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="159"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="235"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="241"/>
         <source>Confirm Current File</source>
         <translation type="unfinished">确认当前文件</translation>
     </message>
@@ -2077,17 +2077,18 @@ Estimated size of each file: %3</source>
 <context>
     <name>EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="556"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="558"/>
         <source>Could not store embedded audio.</source>
         <translation type="unfinished">无法存储嵌入音频。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="565"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="567"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
         <source>Could not write embedded audio to the recovery directory.</source>
         <translation type="unfinished">无法将嵌入音频写入恢复目录。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="643"/>
         <source>Could not save embedded audio with key %1.</source>
         <translation type="unfinished">无法保存键为 %1 的嵌入音频。</translation>
     </message>
