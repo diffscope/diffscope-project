@@ -12,7 +12,9 @@ param (
     [string]$ApplicationDisplayName,
 
     [Parameter(Mandatory)]
-    [string]$InstallerFileBase
+    [string]$InstallerFileBase,
+
+    [switch]$PreserveSignature
 )
 
 $BackgroundSrcDir = "src/app/share/dmg"
@@ -101,7 +103,12 @@ try {
 
     Move-Item -Path $AppPath -Destination $AppBundlePath
 
-    & codesign --deep --force --sign - $AppBundlePath | Write-Host
+    if (!$PreserveSignature) {
+        & codesign --deep --force --sign - $AppBundlePath | Write-Host
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Ad hoc signing failed'
+        }
+    }
 
     <# TODO: create-dmg currently places hidden .background file to the right of the visible area, so we have to leave some space for the horizontal scroll bar #>
     & create-dmg `

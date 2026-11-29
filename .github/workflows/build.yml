@@ -24,6 +24,20 @@ on:
         required: false
         type: boolean
         default: true
+      sign_macos:
+        type: boolean
+        default: false
+    secrets:
+      MACOS_APPLICATION_P12_BASE64:
+        required: false
+      MACOS_APPLICATION_P12_PASSWORD:
+        required: false
+      MACOS_NOTARY_KEY:
+        required: false
+      MACOS_NOTARY_KEY_ID:
+        required: false
+      MACOS_NOTARY_ISSUER_ID:
+        required: false
     outputs:
       semver:
         value: ${{ jobs.Prepare.outputs.semver }}
@@ -329,21 +343,55 @@ jobs:
           overwrite: true
           compression-level: 0
 
+      - name: Sign macOS application
+        id: sign_macos_app
+        if: runner.os == 'macOS' && inputs.sign_macos
+        uses: diffscope/catalogs/actions/macos-distribution@main
+        with:
+          operation: sign
+          path: ${{ env.INSTALL_DIR }}/${{ env.APPLICATION_NAME }}.app
+          certificate-base64: ${{ secrets.MACOS_APPLICATION_P12_BASE64 }}
+          certificate-password: ${{ secrets.MACOS_APPLICATION_P12_PASSWORD }}
+          entitlements-map: '{".":"scripts/ci/DiffScope.entitlements"}'
+
       - name: Create DMG installer (macOS)
-        if: runner.os == 'macOS'
+        id: create_macos_dmg
+        if: ${{ !cancelled() && runner.os == 'macOS' && (success() || steps.sign_macos_app.outcome == 'failure') }}
+        env:
+          PRESERVE_APP_SIGNATURE: ${{ steps.sign_macos_app.outcome == 'success' }}
         run: |
           $output = & ./scripts/ci/Create-DMG.ps1 `
             -AppPath (Join-Path $env:INSTALL_DIR "$($env:APPLICATION_NAME).app") `
             -Semver $env:APPLICATION_SEMVER `
             -ApplicationDisplayName $env:APPLICATION_DISPLAY_NAME `
-            -InstallerFileBase $env:INSTALLER_FILE_BASE
+            -InstallerFileBase $env:INSTALLER_FILE_BASE `
+            -PreserveSignature:($env:PRESERVE_APP_SIGNATURE -eq 'true')
           "DMG_PATH=$output" >> $env:GITHUB_ENV
 
+      - name: Sign macOS disk image
+        if: runner.os == 'macOS' && inputs.sign_macos
+        uses: diffscope/catalogs/actions/macos-distribution@main
+        with:
+          operation: sign
+          path: ${{ env.DMG_PATH }}
+          certificate-base64: ${{ secrets.MACOS_APPLICATION_P12_BASE64 }}
+          certificate-password: ${{ secrets.MACOS_APPLICATION_P12_PASSWORD }}
+
+      - name: Notarize macOS disk image
+        if: runner.os == 'macOS' && inputs.sign_macos
+        uses: diffscope/catalogs/actions/macos-distribution@main
+        with:
+          operation: notarize
+          path: ${{ env.DMG_PATH }}
+          notary-key: ${{ secrets.MACOS_NOTARY_KEY }}
+          notary-key-id: ${{ secrets.MACOS_NOTARY_KEY_ID }}
+          notary-issuer-id: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
+
       - name: Upload DMG installer (macOS)
-        if: runner.os == 'macOS'
+        if: ${{ !cancelled() && steps.create_macos_dmg.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.INSTALLER_FILE_BASE }}.dmg
+          name: ${{ job.status == 'failure' && format('{0}_signing_failed.dmg', env.INSTALLER_FILE_BASE) || format('{0}.dmg', env.INSTALLER_FILE_BASE) }}
           path: ${{ env.DMG_PATH }}
           if-no-files-found: error
           overwrite: true
