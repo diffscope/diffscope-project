@@ -11,7 +11,7 @@ SPDX-License-Identifier: GFDL-1.3-or-later
 ![GitHub Release](https://img.shields.io/github/v/release/diffscope/diffscope-project?include_prereleases)
 
 
-A free, professional singing-voice-synthesis editor powered by [DiffSinger](https://github.com/openvpi/DiffSinger)
+A free, professional singing-voice-synthesis editor made for [DiffSinger](https://github.com/openvpi/DiffSinger)
 
 Visit <https://diffscope.org/> for more details.
 

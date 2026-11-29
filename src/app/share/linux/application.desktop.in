@@ -2,7 +2,7 @@
 Type=Application
 Name=@APPLICATION_DISPLAY_NAME@
 GenericName=Singing Voice Editor
-Comment=A free, professional singing-voice-synthesis editor powered by DiffSinger
+Comment=A free, professional singing-voice-synthesis editor made for DiffSinger
 Exec="@_application_executable@" %F
 TryExec=@_application_executable@
 Icon=@_desktop_id@

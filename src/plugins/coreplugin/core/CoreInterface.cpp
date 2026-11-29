@@ -336,7 +336,7 @@ namespace Core {
         QString aboutInfo =
             QApplication::translate(
                 "Application",
-                "<p>A professional singing-voice-synthesis editor powered by DiffSinger</p>"
+                "<p>A free, professional singing-voice-synthesis editor made for DiffSinger</p>"
                 "<p>Version %1</p>"
                 "<p>Copyright \u00a9 %2-%3 %4. All rights reserved.</p>"
                 "<p>Visit <a href=\"%5\">%5</a> for more information.</p>"

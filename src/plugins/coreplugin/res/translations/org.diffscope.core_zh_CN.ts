@@ -227,8 +227,8 @@
     </message>
     <message>
         <location filename="../../core/CoreInterface.cpp" line="311"/>
-        <source>&lt;p&gt;A professional singing-voice-synthesis editor powered by DiffSinger&lt;/p&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;Copyright © %2-%3 %4. All rights reserved.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; for more information.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;基于 DiffSinger 的专业歌声合成编辑器&lt;/p&gt;&lt;p&gt;版本 %1&lt;/p&gt;&lt;p&gt;版权所有 © %2-%3 %4。保留所有权利。&lt;/p&gt;&lt;p&gt;访问 &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; 获取更多信息。&lt;/p&gt;</translation>
+        <source>&lt;p&gt;A free, professional singing-voice-synthesis editor made for DiffSinger&lt;/p&gt;&lt;p&gt;Version %1&lt;/p&gt;&lt;p&gt;Copyright © %2-%3 %4. All rights reserved.&lt;/p&gt;&lt;p&gt;Visit &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; for more information.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;为 DiffSinger 打造的自由且专业的歌声合成编辑器&lt;/p&gt;&lt;p&gt;版本 %1&lt;/p&gt;&lt;p&gt;版权所有 © %2-%3 %4。保留所有权利。&lt;/p&gt;&lt;p&gt;访问 &lt;a href=&quot;%5&quot;&gt;%5&lt;/a&gt; 获取更多信息。&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../../core/CoreInterface.cpp" line="327"/>
