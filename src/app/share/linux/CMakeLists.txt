@@ -3,6 +3,7 @@
 
 set(_desktop_id "org.diffscope.${APPLICATION_NAME}")
 set(_dspx_icon_name "${_desktop_id}-dspx")
+set(_dspk_icon_name "${_desktop_id}-dspk")
 set(_application_executable "$<TARGET_FILE_NAME:${APPLICATION_TARGET}>")
 
 set(_display_name_xml "${APPLICATION_DISPLAY_NAME}")
@@ -28,13 +29,13 @@ if(APPLICATION_INSTALL)
         DESTINATION "${CK_INSTALL_SHARE_DIR}/mime/packages"
     )
 
-    foreach(_icon_type IN ITEMS app dspx)
+    foreach(_icon_type IN ITEMS app dspx dspk)
         if(_icon_type STREQUAL "app")
             set(_icon_context apps)
             set(_icon_name "${_desktop_id}")
         else()
             set(_icon_context mimetypes)
-            set(_icon_name "${_dspx_icon_name}")
+            set(_icon_name "${_${_icon_type}_icon_name}")
         endif()
 
         file(GLOB _icon_files "${CMAKE_CURRENT_SOURCE_DIR}/../../icons/${_icon_type}/*.png")

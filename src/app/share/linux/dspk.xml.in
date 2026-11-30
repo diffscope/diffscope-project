@@ -4,5 +4,7 @@
         <comment>@_display_name_xml@ Package</comment>
         <sub-class-of type="application/zip"/>
         <glob pattern="*.dspk"/>
+        <icon name="@_dspk_icon_name@"/>
+        <generic-icon name="@_dspk_icon_name@"/>
     </mime-type>
 </mime-info>

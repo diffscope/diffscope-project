@@ -18,7 +18,7 @@ if(WIN32 OR APPLE)
         set(_suffix .icns)
     endif()
 
-    foreach(_name IN ITEMS app dspx)
+    foreach(_name IN ITEMS app dspx dspk)
         set(_icon ${CMAKE_CURRENT_BINARY_DIR}/icons/${_name}${_suffix})
         add_icon(${_icon} ${CMAKE_CURRENT_SOURCE_DIR}/icons/${_name})
         list(APPEND _icons ${_icon})
@@ -42,8 +42,10 @@ if(_icons)
 endif()
 
 if(APPLE)
-    set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/icons/dspx.icns PROPERTIES
-        MACOSX_PACKAGE_LOCATION Resources
+    set_source_files_properties(
+        ${CMAKE_CURRENT_BINARY_DIR}/icons/dspx.icns
+        ${CMAKE_CURRENT_BINARY_DIR}/icons/dspk.icns
+        PROPERTIES MACOSX_PACKAGE_LOCATION Resources
     )
 endif()
 

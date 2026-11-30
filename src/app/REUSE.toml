@@ -6,7 +6,7 @@ SPDX-FileCopyrightText = "Team OpenVPI"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
-path = ["icons/app/*.png", "icons/dspx/*.png", "share/dmg/*.png", "splash.png"]
+path = ["icons/app/*.png", "icons/dspx/*.png", "icons/dspk/*.png", "share/dmg/*.png", "splash.png"]
 SPDX-FileCopyrightText = "Team OpenVPI"
 SPDX-License-Identifier = "Apache-2.0 OR CC-BY-4.0"
 
