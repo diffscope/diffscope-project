@@ -167,10 +167,11 @@ namespace Core {
         // Clean up old connections
         d->clearCommandPalette();
 
-        // Set new CommandPalette
+        // Apply the initial filter before reading changes from the palette.
         d->commandPalette = commandPalette;
-        d->connectCommandPalette();
         d->syncToCommandPalette();
+        d->connectCommandPalette();
+        updateFromCommandPalette();
 
         // Listen for windowHandle destroyed signal
         connect(d->windowHandle, &QObject::destroyed, this, &QuickPick::handleWindowHandleDestroyed, Qt::UniqueConnection);

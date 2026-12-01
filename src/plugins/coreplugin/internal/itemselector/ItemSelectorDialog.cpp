@@ -21,10 +21,9 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPointer>
-#include <QQuickItem>
-#include <QQuickWidget>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QShowEvent>
@@ -37,7 +36,8 @@
 #include <QTreeView>
 #include <QVBoxLayout>
 
-#include <CoreApi/runtimeinterface.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKWidgets/widgetactionbinder.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
@@ -330,7 +330,7 @@ namespace Core::Internal {
         Q_SIGNALS:
             void focusPreviousRequested();
             void focusNextRequested();
-            void itemContextMenuRequested(const QModelIndex &index);
+            void itemContextMenuRequested(const QModelIndex &index, const QPoint &globalPosition);
 
         protected:
             void contextMenuEvent(QContextMenuEvent *event) override {
@@ -338,7 +338,10 @@ namespace Core::Internal {
                                        ? currentIndex()
                                        : indexAt(event->pos());
                 if (supportsDocumentContextMenu(index)) {
-                    Q_EMIT itemContextMenuRequested(index);
+                    const auto globalPosition = event->reason() == QContextMenuEvent::Keyboard
+                        ? viewport()->mapToGlobal(visualRect(index).center())
+                        : event->globalPos();
+                    Q_EMIT itemContextMenuRequested(index, globalPosition);
                     event->accept();
                     return;
                 }
@@ -515,16 +518,6 @@ namespace Core::Internal {
         setWindowFlag(Qt::Tool);
         resize(960, 620);
 
-        auto menuLayerWindow = new QQuickWidget(RuntimeInterface::qmlEngine(), this);
-        menuLayerWindow->setInitialProperties({
-            {"windowHandle", QVariant::fromValue(m_windowInterface)}
-        });
-        menuLayerWindow->loadFromModule("DiffScope.Core", "ItemSelectorMenuLayer");
-        if (menuLayerWindow->status() == QQuickWidget::Status::Error || !menuLayerWindow->rootObject()) {
-            qFatal() << menuLayerWindow->errors();
-        }
-        m_menuLayerObject = menuLayerWindow->rootObject();
-
         auto *dialogLayout = new QVBoxLayout(this);
         m_scrollArea = new QScrollArea(this);
         m_scrollArea->setWidgetResizable(true);
@@ -573,11 +566,44 @@ namespace Core::Internal {
 
     void ItemSelectorDialog::popupDocumentContextMenu(
         dspx::SelectionModel::SelectionType selectionType,
-        bool sceneContextMenu) {
-        QMetaObject::invokeMethod(
-            m_menuLayerObject, "popupDocumentContextMenu",
-            Q_ARG(QVariant, selectionType),
-            Q_ARG(QVariant, sceneContextMenu));
+        bool sceneContextMenu, const QPoint &globalPosition) {
+        QString itemType;
+        switch (selectionType) {
+            case dspx::SelectionModel::ST_Clip:
+                itemType = QStringLiteral("clip");
+                break;
+            case dspx::SelectionModel::ST_Label:
+                itemType = QStringLiteral("label");
+                break;
+            case dspx::SelectionModel::ST_Note:
+                itemType = QStringLiteral("note");
+                break;
+            case dspx::SelectionModel::ST_Tempo:
+                itemType = QStringLiteral("tempo");
+                break;
+            case dspx::SelectionModel::ST_KeySignature:
+                itemType = QStringLiteral("keySignature");
+                break;
+            case dspx::SelectionModel::ST_Track:
+                itemType = QStringLiteral("track");
+                break;
+            default:
+                return;
+        }
+        const auto id = QStringLiteral("org.diffscope.core.") + itemType
+            + (sceneContextMenu ? QStringLiteral("SceneContextMenu") : QStringLiteral("ItemContextMenu"));
+        auto *model = m_windowInterface->actionContext()->layoutModel(id);
+        if (!model)
+            return;
+        auto *menu = new QMenu(this);
+        auto *binder = new QAK::WidgetActionBinder(menu);
+        binder->bind(menu, model);
+        if (menu->isEmpty()) {
+            delete menu;
+            return;
+        }
+        connect(menu, &QMenu::aboutToHide, menu, &QObject::deleteLater);
+        menu->popup(globalPosition);
     }
 
     void ItemSelectorDialog::addColumn(ListKind kind, QObject *context,
@@ -698,7 +724,7 @@ namespace Core::Internal {
             }
             selection->select(item, dspx::SelectionModel::SetCurrentItem);
         });
-        QObject::connect(view, &ItemSelectorView::itemContextMenuRequested, this, [this, model](const QModelIndex &index) {
+        QObject::connect(view, &ItemSelectorView::itemContextMenuRequested, this, [this, model](const QModelIndex &index, const QPoint &globalPosition) {
             const auto *entry = model->entryAt(index.row());
             if (!entry) {
                 return;
@@ -712,7 +738,7 @@ namespace Core::Internal {
             if (const auto context = selectionContextForComponent(
                     entry->kind, model->context())) {
                 applySelectionContext(selectionModel(), *context);
-                popupDocumentContextMenu(context->selectionType, true);
+                popupDocumentContextMenu(context->selectionType, true, globalPosition);
                 return;
             }
 
@@ -730,7 +756,7 @@ namespace Core::Internal {
                     | dspx::SelectionModel::Select
                     | dspx::SelectionModel::SetCurrentItem
             );
-            popupDocumentContextMenu(selectionType, false);
+            popupDocumentContextMenu(selectionType, false, globalPosition);
         });
         QObject::connect(model, &QAbstractItemModel::rowsAboutToBeRemoved, this, [this, columnWidget, view](const QModelIndex &, int first, int last) {
             const auto current = view->currentIndex();

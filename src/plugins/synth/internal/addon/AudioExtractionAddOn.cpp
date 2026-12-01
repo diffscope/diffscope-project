@@ -34,7 +34,7 @@
 
 #include <opendspx/track.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeSignature.h>
@@ -189,7 +189,7 @@ namespace Synth::Internal {
         if (!actions)
             qFatal() << component.errorString();
         actions->setParent(this);
-        QMetaObject::invokeMethod(actions, "registerToContext", windowInterface->actionContext());
+        actions->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void AudioExtractionAddOn::extensionsInitialized() {

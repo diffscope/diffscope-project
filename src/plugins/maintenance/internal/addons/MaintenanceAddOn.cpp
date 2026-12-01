@@ -15,6 +15,8 @@
 #include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
 
+#include <QAKCore/actioncontext.h>
+
 #include <SVSCraftGui/DesktopServices.h>
 #include <SVSCraftQuick/MessageBox.h>
 
@@ -49,7 +51,7 @@ namespace Maintenance {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void MaintenanceAddOn::extensionsInitialized() {

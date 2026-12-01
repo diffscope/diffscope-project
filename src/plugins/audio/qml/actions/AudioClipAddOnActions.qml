@@ -25,41 +25,33 @@ ActionCollection {
         && selectionModel.currentItem?.kind === DspxModel.Clip.Audio ? selectionModel.currentItem : null
     readonly property QtObject audioContext: AudioQmlHelper.getAudioClipAudioContext(selectedAudioClip)
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.insert.insertAudioClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => d.addOn.insertAudioClip())
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: d.addOn.insertAudioClip()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.edit.replaceAudioClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
-                     && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Audio
-            onTriggered: Qt.callLater(() => d.addOn.replaceAudioClip(d.windowHandle.projectDocumentContext.document.selectionModel.currentItem))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
+                 && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Audio
+        onTriggered: d.addOn.replaceAudioClip(d.windowHandle.projectDocumentContext.document.selectionModel.currentItem)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.edit.embedAudioClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && Boolean(d.selectedAudioClip) && !d.selectedAudioClip.path.embeddedKey
-                     && Boolean(d.audioContext?.realAudioPath) && d.audioContext.status !== AudioClipAudioContext.FileLoadFailed
-            onTriggered: Qt.callLater(() => d.addOn.embedAudioClip(d.selectedAudioClip))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && Boolean(d.selectedAudioClip) && !d.selectedAudioClip.path.embeddedKey
+                 && Boolean(d.audioContext?.realAudioPath) && d.audioContext.status !== AudioClipAudioContext.FileLoadFailed
+        onTriggered: d.addOn.embedAudioClip(d.selectedAudioClip)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.edit.relinkAudioClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && Boolean(d.selectedAudioClip?.path.embeddedKey)
-                     && d.audioContext?.status === AudioClipAudioContext.Ready
-            onTriggered: Qt.callLater(() => d.addOn.relinkAudioClip(d.selectedAudioClip))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && Boolean(d.selectedAudioClip?.path.embeddedKey)
+                 && d.audioContext?.status === AudioClipAudioContext.Ready
+        onTriggered: d.addOn.relinkAudioClip(d.selectedAudioClip)
     }
 }

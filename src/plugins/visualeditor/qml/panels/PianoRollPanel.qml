@@ -6,6 +6,7 @@ import QtQml.Models
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Templates as T
 
 import QActionKit
 
@@ -123,14 +124,31 @@ QtObject {
         Docking.onActivated: d.scrollAddOn.activeEditingArea = 1
 
         header: ToolBarContainer {
+            id: toolBar
             anchors.fill: parent
 
-            property MenuActionInstantiator instantiator: MenuActionInstantiator {
+            property ActionInstantiator instantiator: ActionInstantiator {
                 actionId: "org.diffscope.visualeditor.pianoRollPanelToolBar"
                 context: d.addOn?.windowHandle.actionContext ?? null
+                menuComponent: ActionMenu {}
                 separatorComponent: ToolBarContainerSeparator {}
                 stretchComponent: ToolBarContainerStretch {}
-                Component.onCompleted: forceUpdateLayouts()
+                onObjectAdded: (index, object) => {
+                    if (object instanceof T.Action)
+                        toolBar.insertAction(index, object)
+                    else if (object instanceof T.Menu)
+                        toolBar.insertMenu(index, object)
+                    else
+                        toolBar.insertItem(index, object)
+                }
+                onObjectRemoved: (index, object) => {
+                    if (object instanceof T.Action)
+                        toolBar.removeAction(object)
+                    else if (object instanceof T.Menu)
+                        toolBar.removeMenu(object)
+                    else
+                        toolBar.removeItem(object)
+                }
             }
         }
         data: [d.addOn?.pianoRollPanelInterface.pianoRollView ?? null]

@@ -7,7 +7,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -31,7 +31,7 @@ namespace Core::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void UndoAddOn::extensionsInitialized() {

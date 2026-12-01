@@ -7,7 +7,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -33,8 +33,10 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.arrangementPanel.additionalTracks.label", o->property("labelTrackComponent").value<QQmlComponent *>());
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.label", o->property("labelTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.arrangementPanel.additionalTracks.label"),
+                                        o->property("labelTrackComponent").value<QQmlComponent *>(), this);
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.label"),
+                                        o->property("labelTrackComponent").value<QQmlComponent *>(), this);
         }
 
         // Tempo Track
@@ -50,8 +52,10 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.arrangementPanel.additionalTracks.tempo", o->property("tempoTrackComponent").value<QQmlComponent *>());
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.tempo", o->property("tempoTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.arrangementPanel.additionalTracks.tempo"),
+                                        o->property("tempoTrackComponent").value<QQmlComponent *>(), this);
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.tempo"),
+                                        o->property("tempoTrackComponent").value<QQmlComponent *>(), this);
         }
 
         // Key Signature Track
@@ -67,8 +71,10 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.arrangementPanel.additionalTracks.keySignature", o->property("keySignatureTrackComponent").value<QQmlComponent *>());
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.keySignature", o->property("keySignatureTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.arrangementPanel.additionalTracks.keySignature"),
+                                        o->property("keySignatureTrackComponent").value<QQmlComponent *>(), this);
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.keySignature"),
+                                        o->property("keySignatureTrackComponent").value<QQmlComponent *>(), this);
         }
 
         {
@@ -82,8 +88,8 @@ namespace VisualEditor::Internal {
             }
             o->setParent(this);
             auto trackComponent = o->property("absoluteTimelineTrackComponent").value<QQmlComponent *>();
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.arrangementPanel.additionalTracks.absoluteTimeline", trackComponent);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.absoluteTimeline", trackComponent);
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.arrangementPanel.additionalTracks.absoluteTimeline"), trackComponent, this);
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.absoluteTimeline"), trackComponent, this);
         }
 
         // Clip Track
@@ -99,7 +105,8 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.clip", o->property("clipTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.clip"),
+                                        o->property("clipTrackComponent").value<QQmlComponent *>(), this);
         }
 
         // Phoneme Track
@@ -115,7 +122,8 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.phoneme", o->property("phonemeTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.phoneme"),
+                                        o->property("phonemeTrackComponent").value<QQmlComponent *>(), this);
         }
 
         // Parameter Track
@@ -131,7 +139,8 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.parameter", o->property("parameterTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.parameter"),
+                                        o->property("parameterTrackComponent").value<QQmlComponent *>(), this);
         }
 
         // Dynamic Mixing Track
@@ -147,9 +156,8 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction(
-                "org.diffscope.visualeditor.pianoRollPanel.additionalTracks.dynamicMixing",
-                o->property("dynamicMixingTrackComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.pianoRollPanel.additionalTracks.dynamicMixing"),
+                                        o->property("dynamicMixingTrackComponent").value<QQmlComponent *>(), this);
         }
     }
 

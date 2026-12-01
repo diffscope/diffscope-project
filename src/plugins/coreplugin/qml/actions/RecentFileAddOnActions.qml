@@ -19,37 +19,40 @@ ActionCollection {
 
     required property RecentFileAddOn addOn
 
-    ActionItem {
+    RuntimeMenu {
+        id: recentFilesMenu
         actionId: "org.diffscope.core.file.openRecentFile"
-        ActionMenu {
-            id: recentFilesMenu
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn.recentFilesModel
-                    delegate: Action {
-                        required property int index
-                        required property var modelData
-                        text: `${index < 9 ? "&" + Qt.locale().toString(index + 1) + ". " : ""}${modelData.name} [${modelData.path}]`
-                        onTriggered: () => {
-                            const path = modelData.path
-                            Qt.callLater(() => d.addOn.openRecentFilePath(path))
-                        }
-                    }
-                }
-                onObjectAdded: (index, object) => {
-                    recentFilesMenu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    recentFilesMenu.removeAction(object)
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.addOn?.recentFilesModel ?? null
+                delegate: RuntimeAction {
+                    required property int index
+                    required property var modelData
+                    property string entryKey
+                    textOverride: `${index < 9 ? "&" + Qt.locale().toString(index + 1) + ". " : ""}${modelData.name} [${modelData.path}]`
+                    onTriggered: d.addOn?.openRecentFilePath(modelData.path)
                 }
             }
-            MenuSeparator {
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++recentFilesMenu.nextEntryKey)
+                recentFilesMenu.insertAction(index, command.entryKey, command)
             }
-            Action {
-                text: qsTr("Clear Recent Files")
-                onTriggered: CoreInterface.recentFileCollection.clearRecentFile()
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    recentFilesMenu.removeEntry(command.entryKey)
             }
         }
-    }
 
+        readonly property RuntimeAction clearAction: RuntimeAction {
+            textOverride: qsTr("Clear Recent Files")
+            onTriggered: CoreInterface.recentFileCollection.clearRecentFile()
+        }
+
+        Component.onCompleted: {
+            insertSeparator(count, "separator")
+            insertAction(count, "clear", clearAction)
+        }
+    }
 }

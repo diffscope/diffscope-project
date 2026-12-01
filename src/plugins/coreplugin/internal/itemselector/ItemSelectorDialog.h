@@ -16,6 +16,7 @@ class QGroupBox;
 class QHideEvent;
 class QHBoxLayout;
 class QModelIndex;
+class QPoint;
 class QScrollArea;
 class QShowEvent;
 class QTreeView;
@@ -65,7 +66,7 @@ namespace Core::Internal {
         dspx::Model *model() const;
         dspx::SelectionModel *selectionModel() const;
         void popupDocumentContextMenu(dspx::SelectionModel::SelectionType selectionType,
-                                      bool sceneContextMenu);
+                                      bool sceneContextMenu, const QPoint &globalPosition);
         void addColumn(ListKind kind, QObject *context, const QString &contextKey = {});
         void addRangeColumn(dspx::SingingClip *clip,
                             ItemSelectorListModel *parameterComponentsModel,
@@ -94,7 +95,6 @@ namespace Core::Internal {
         QList<Column> m_columns;
         bool m_mutatingColumns = false;
         int m_horizontalScrollRestoreGeneration = 0;
-        QObject *m_menuLayerObject = nullptr;
     };
 
 }

@@ -20,174 +20,167 @@ ActionCollection {
     readonly property QtObject session: addOn?.session ?? null
     readonly property bool usable: Boolean(addOn && session && !session.shuttingDown)
 
-    component PanelAction: Action {
-        id: panelAction
+    component PanelAction: RuntimeAction {
         required property var entry
         readonly property DockingPanel panel: entry?.panel ?? null
-        text: entry.text
-        icon.source: entry.iconSource
+        property string entryKey
+        textOverride: entry.text
+        iconOverride: entry.iconColor.valid ? {source: entry.iconSource, color: entry.iconColor} : {source: entry.iconSource}
         checkable: true
         enabled: collection.usable && !collection.session.busy
-
-        readonly property Binding iconColorBinding: Binding {
-            target: panelAction
-            property: "icon.color"
-            value: panelAction.entry.iconColor
-            when: panelAction.entry.iconColor.valid
-        }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.workspace.workspaceLayout"
-
-        Action {
-            enabled: collection.usable
-            onTriggered: Qt.callLater(() => {
-                if (collection.usable)
-                    collection.addOn.showWorkspaceLayoutCommand()
-            })
-        }
+        enabled: collection.usable
+        onTriggered: collection.addOn.showWorkspaceLayoutCommand()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.workspace.defaultLayout"
-
-        Action {
-            enabled: collection.usable
-            onTriggered: collection.addOn.workspaceManager.applyDefaultLayout()
-        }
+        enabled: collection.usable
+        onTriggered: collection.addOn.workspaceManager.applyDefaultLayout()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.workspace.saveLayout"
-
-        Action {
-            enabled: collection.usable && !collection.session.busy
-            onTriggered: {
-                collection.addOn.saveCurrentLayout()
-                Qt.callLater(collection.helper.promptSaveLayout, collection.addOn.workspaceManager.currentLayout, "")
-            }
+        enabled: collection.usable && !collection.session.busy
+        onTriggered: {
+            collection.addOn.saveCurrentLayout()
+            collection.helper.promptSaveLayout(collection.addOn.workspaceManager.currentLayout, "")
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: layouts
         actionId: "org.diffscope.core.workspace.customLayouts"
+        property int nextEntryKey: 0
+        readonly property var customLayouts: collection.addOn?.workspaceManager?.customLayouts ?? []
 
-        ActionMenu {
-            id: layouts
+        readonly property Instantiator entries: Instantiator {
+            model: layouts.customLayouts
+            delegate: RuntimeMenu {
+                id: layoutMenu
+                required property var modelData
+                property string entryKey
+                textOverride: modelData.name
 
-            Instantiator {
-                active: (collection.addOn?.workspaceManager?.customLayouts?.length ?? 0) === 0
-                delegate: MenuItem {
-                    text: qsTr("No Custom Layouts")
-                    enabled: false
+                readonly property RuntimeAction applyAction: RuntimeAction {
+                    textOverride: qsTr("Apply")
+                    onTriggered: collection.addOn.workspaceManager.applyCustomLayout(layoutMenu.modelData)
                 }
-                onObjectAdded: (index, object) => layouts.insertItem(0, object)
-                onObjectRemoved: (index, object) => layouts.removeItem(object)
-            }
-
-            Instantiator {
-                model: collection.addOn?.workspaceManager?.customLayouts ?? []
-                delegate: Menu {
-                    required property var modelData
-                    title: modelData.name
-
-                    MenuItem {
-                        text: qsTr("Apply")
-                        onTriggered: collection.addOn.workspaceManager.applyCustomLayout(modelData)
-                    }
-
-                    MenuItem {
-                        text: qsTr("Rename")
-                        onTriggered: Qt.callLater(collection.helper.promptSaveLayout, modelData, modelData.name)
-                    }
-
-                    MenuItem {
-                        text: qsTr("Delete")
-                        onTriggered: Qt.callLater(collection.helper.promptDeleteLayout, modelData.name)
-                    }
+                readonly property RuntimeAction renameAction: RuntimeAction {
+                    textOverride: qsTr("Rename")
+                    onTriggered: collection.helper.promptSaveLayout(layoutMenu.modelData, layoutMenu.modelData.name)
                 }
-                onObjectAdded: (index, object) => layouts.insertMenu(index, object)
-                onObjectRemoved: (index, object) => layouts.removeMenu(object)
+                readonly property RuntimeAction deleteAction: RuntimeAction {
+                    textOverride: qsTr("Delete")
+                    onTriggered: collection.helper.promptDeleteLayout(layoutMenu.modelData.name)
+                }
+                Component.onCompleted: {
+                    insertAction(0, "apply", applyAction)
+                    insertAction(1, "rename", renameAction)
+                    insertAction(2, "delete", deleteAction)
+                }
             }
+            onObjectAdded: (index, menu) => {
+                menu.entryKey = String(++layouts.nextEntryKey)
+                layouts.insertMenu(index, menu.entryKey, menu)
+            }
+            onObjectRemoved: (index, menu) => {
+                if (menu)
+                    layouts.removeEntry(menu.entryKey)
+            }
+        }
+
+        readonly property Instantiator emptyEntry: Instantiator {
+            model: layouts.customLayouts.length === 0 ? 1 : 0
+            delegate: RuntimeAction {
+                textOverride: qsTr("No Custom Layouts")
+                enabled: false
+            }
+            onObjectAdded: (index, command) => layouts.insertAction(layouts.count, "empty", command)
+            onObjectRemoved: layouts.removeEntry("empty")
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: allPanels
         actionId: "org.diffscope.core.workspace.allPanels"
+        property int nextEntryKey: 0
+        readonly property var panels: collection.addOn?.panelEntries ?? []
 
-        ActionMenu {
-            id: allPanels
-
-            Instantiator {
-                model: allPanelRepeater.count === 0 ? 1 : 0
-                delegate: MenuItem {
-                    text: qsTr("No Panels")
-                    enabled: false
+        readonly property Instantiator entries: Instantiator {
+            model: allPanels.panels
+            delegate: PanelAction {
+                required property var modelData
+                entry: modelData
+                checked: Boolean(panel?.group)
+                onTriggered: trigger => {
+                    if (trigger.requestedChecked)
+                        collection.session.context.show(panel)
+                    else
+                        collection.session.context.remove(panel)
                 }
-                onObjectAdded: (index, object) => allPanels.insertItem(0, object)
-                onObjectRemoved: (index, object) => allPanels.removeItem(object)
             }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++allPanels.nextEntryKey)
+                allPanels.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    allPanels.removeEntry(command.entryKey)
+            }
+        }
 
-            Instantiator {
-                id: allPanelRepeater
-                model: collection.addOn?.panelEntries ?? []
-                delegate: PanelAction {
-                    id: allPanelAction
-                    required property var modelData
-                    entry: modelData
-                    checked: Boolean(panel?.group)
-                    onTriggered: {
-                        const addPanel = checked
-                        checked = Qt.binding(() => Boolean(allPanelAction.panel?.group))
-                        if (addPanel)
-                            collection.session.context.show(panel)
-                        else
-                            collection.session.context.remove(panel)
-                    }
-                }
-                onObjectAdded: (index, object) => allPanels.insertAction(index, object)
-                onObjectRemoved: (index, object) => allPanels.removeAction(object)
+        readonly property Instantiator emptyEntry: Instantiator {
+            model: allPanels.panels.length === 0 ? 1 : 0
+            delegate: RuntimeAction {
+                textOverride: qsTr("No Panels")
+                enabled: false
             }
+            onObjectAdded: (index, command) => allPanels.insertAction(allPanels.count, "empty", command)
+            onObjectRemoved: allPanels.removeEntry("empty")
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: activePanels
         actionId: "org.diffscope.core.workspace.activePanels"
+        property int nextEntryKey: 0
+        readonly property var panels: (collection.addOn?.panelEntries ?? []).filter(entry => entry.panel?.group)
 
-        ActionMenu {
-            id: activePanels
-
-            Instantiator {
-                model: activePanelRepeater.count === 0 ? 1 : 0
-                delegate: MenuItem {
-                    text: qsTr("No Open Panels")
-                    enabled: false
+        readonly property Instantiator entries: Instantiator {
+            model: activePanels.panels
+            delegate: PanelAction {
+                required property var modelData
+                entry: modelData
+                checked: Boolean(panel) && collection.session?.context?.activePanel === panel
+                onTriggered: trigger => {
+                    if (trigger.requestedChecked)
+                        collection.session.context.show(panel)
+                    else if (panel?.group?.canHide(panel))
+                        collection.session.context.hide(panel)
                 }
-                onObjectAdded: (index, object) => activePanels.insertItem(0, object)
-                onObjectRemoved: (index, object) => activePanels.removeItem(object)
             }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++activePanels.nextEntryKey)
+                activePanels.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    activePanels.removeEntry(command.entryKey)
+            }
+        }
 
-            Instantiator {
-                id: activePanelRepeater
-                model: (collection.addOn?.panelEntries ?? []).filter(entry => entry.panel?.group)
-                delegate: PanelAction {
-                    id: activePanelAction
-                    required property var modelData
-                    entry: modelData
-                    checked: Boolean(panel) && collection.session?.context?.activePanel === panel
-                    onTriggered: {
-                        const activatePanel = checked
-                        checked = Qt.binding(() => Boolean(activePanelAction.panel) && collection.session?.context?.activePanel === activePanelAction.panel)
-                        if (activatePanel)
-                            collection.session.context.show(panel)
-                        else if (panel?.group?.canHide(panel))
-                            collection.session.context.hide(panel)
-                    }
-                }
-                onObjectAdded: (index, object) => activePanels.insertAction(index, object)
-                onObjectRemoved: (index, object) => activePanels.removeAction(object)
+        readonly property Instantiator emptyEntry: Instantiator {
+            model: activePanels.panels.length === 0 ? 1 : 0
+            delegate: RuntimeAction {
+                textOverride: qsTr("No Open Panels")
+                enabled: false
             }
+            onObjectAdded: (index, command) => activePanels.insertAction(activePanels.count, "empty", command)
+            onObjectRemoved: activePanels.removeEntry("empty")
         }
     }
 }

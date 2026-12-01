@@ -13,13 +13,11 @@ ActionCollection {
 
     required property DownloadBridgeAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audiobridgeserver.downloadBridge"
 
-        Action {
-            onTriggered: {
-                d.addOn.openDownloadPage()
-            }
+        onTriggered: {
+            d.addOn.openDownloadPage()
         }
     }
 }

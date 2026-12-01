@@ -20,13 +20,11 @@ ActionCollection {
     readonly property ProjectWindowInterface windowHandle: addOn?.windowHandle ?? null
     readonly property QtObject transactionController: windowHandle?.projectDocumentContext.document?.transactionController ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.pitchshifter.edit.shiftPitch"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
-                     && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Audio
-            onTriggered: Qt.callLater(() => d.addOn.shiftPitch(d.windowHandle.projectDocumentContext.document.selectionModel.currentItem))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
+                 && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Audio
+        onTriggered: d.addOn.shiftPitch(d.windowHandle.projectDocumentContext.document.selectionModel.currentItem)
     }
 }

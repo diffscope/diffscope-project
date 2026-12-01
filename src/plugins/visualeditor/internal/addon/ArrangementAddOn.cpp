@@ -8,7 +8,9 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKCore/actionregistry.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -42,7 +44,7 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+            o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
         }
         {
             QQmlComponent component(Core::RuntimeInterface::qmlEngine(), "DiffScope.VisualEditor", "ArrangementPanel", this);
@@ -57,7 +59,8 @@ namespace VisualEditor::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.visualeditor.panel.arrangement", o->property("arrangementPanelComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.visualeditor.panel.arrangement"),
+                                        o->property("arrangementPanelComponent").value<QQmlComponent *>(), this);
         }
     }
 
@@ -77,6 +80,18 @@ namespace VisualEditor::Internal {
     }
     bool ArrangementAddOn::altPressed() const {
         return m_altPressed;
+    }
+
+    QVariant ArrangementAddOn::selectToolIcon() const {
+        if (!m_altPressed || !windowHandle())
+            return {};
+        const auto *windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
+        const auto *actionContext = windowInterface->actionContext();
+        const auto *registry = actionContext->registry();
+        const auto icon = registry->actionIcon(
+            QString(), QStringLiteral("org.diffscope.visualeditor.arrangementPanel.selectTool"),
+            QStringLiteral("cursor_text_rectangle_landscape_dash"));
+        return icon ? QVariant::fromValue(*icon) : QVariant();
     }
 
     bool ArrangementAddOn::eventFilter(QObject *watched, QEvent *event) {

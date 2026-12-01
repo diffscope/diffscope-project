@@ -29,35 +29,27 @@ ActionCollection {
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.dssp.start"
-        Action {
-            enabled: root.server?.canStart ?? false
-            onTriggered: root.server.start()
-        }
+        enabled: root.server?.canStart ?? false
+        onTriggered: root.server.start()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.dssp.stop"
-        Action {
-            enabled: root.server?.canStop ?? false
-            onTriggered: root.server.stop()
-        }
+        enabled: root.server?.canStop ?? false
+        onTriggered: root.server.stop()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.dssp.restart"
-        Action {
-            enabled: root.server?.canRestart ?? false
-            onTriggered: root.server.restart()
-        }
+        enabled: root.server?.canRestart ?? false
+        onTriggered: root.server.restart()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.dssp.settings"
-        Action {
-            onTriggered: Qt.callLater(() => CoreInterface.execSettingsDialog("org.diffscope.synth.DsspServer", root.windowHandle.window))
-        }
+        onTriggered: CoreInterface.execSettingsDialog("org.diffscope.synth.DsspServer", root.windowHandle.window)
     }
 
     ActionItem {
@@ -77,12 +69,14 @@ ActionCollection {
             Accessible.description: qsTr("Show DiffSinger Synthesis Program controls")
             onClicked: serverMenu.popup(statusButton, mirrored ? width - serverMenu.width : 0, -serverMenu.implicitHeight)
 
-            Menu {
+            ActionMenu {
                 id: serverMenu
                 MenuActionInstantiator {
+                    target: serverMenu
                     actionId: "org.diffscope.synth.dssp"
                     context: root.windowHandle.actionContext
-                    Component.onCompleted: forceUpdateLayouts()
+                    menuComponent: ActionMenu {}
+                    separatorComponent: MenuSeparator {}
                 }
             }
         }

@@ -191,6 +191,7 @@ namespace Core::Internal {
             UB_MergeMenuAndTitleBar = 0x02,
             UB_FullPath = 0x04,
             UB_UseLeftSystemButton = 0x08,
+            UB_DisableGlobalMenu = 0x10,
         };
         Q_ENUM(UIBehaviorFlag)
         Q_DECLARE_FLAGS(UIBehavior, UIBehaviorFlag)

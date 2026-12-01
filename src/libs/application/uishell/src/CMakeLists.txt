@@ -26,6 +26,18 @@ qm_configure_target(${PROJECT_NAME}
     PREFIX UISHELL
 )
 
+if(APPLE OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    target_link_libraries(${PROJECT_NAME} PRIVATE QActionKit::Platform)
+endif()
+if(APPLE)
+    target_sources(${PROJECT_NAME} PRIVATE PlatformWindowHelper_macos.mm)
+    target_link_libraries(${PROJECT_NAME} PRIVATE "-framework AppKit")
+endif()
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    qm_find_qt(DBus)
+    target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::DBus)
+endif()
+
 if(QT_KNOWN_POLICY_QTP0001)
     qt_policy(SET QTP0001 NEW)
 endif()

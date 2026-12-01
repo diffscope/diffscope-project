@@ -22,7 +22,8 @@
 #include <CoreApi/filelocker.h>
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <opendspx/model.h>
 
@@ -71,7 +72,7 @@ namespace ImportExportManager::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+            o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
         }
         {
             QQmlComponent component(Core::RuntimeInterface::qmlEngine(), "DiffScope.ImportExportManager", "ImportPanel", this);
@@ -85,7 +86,8 @@ namespace ImportExportManager::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.importexportmanager.panel.import", o->property("importPanelComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.importexportmanager.panel.import"),
+                                    o->property("importPanelComponent").value<QQmlComponent *>(), this);
         }
         if (qobject_cast<Core::ProjectWindowInterface *>(windowInterface)) {
             QQmlComponent component(Core::RuntimeInterface::qmlEngine(), "DiffScope.ImportExportManager", "ProjectImportExportActions");
@@ -99,7 +101,7 @@ namespace ImportExportManager::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+            o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
         }
     }
 

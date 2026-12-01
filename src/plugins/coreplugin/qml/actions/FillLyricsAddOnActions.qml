@@ -17,13 +17,11 @@ ActionCollection {
     required property ProjectWindowInterface windowHandle
     readonly property QtObject transactionController: windowHandle?.projectDocumentContext.document?.transactionController ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.fillLyrics"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
-                     && d.windowHandle.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
-            onTriggered: Qt.callLater(() => d.windowHandle.fillLyricsScenario.fillLyrics(d.windowHandle.window))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
+                 && d.windowHandle.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
+        onTriggered: d.windowHandle.fillLyricsScenario.fillLyrics(d.windowHandle.window)
     }
 }

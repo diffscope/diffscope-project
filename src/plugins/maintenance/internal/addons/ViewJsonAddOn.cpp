@@ -20,6 +20,8 @@
 #include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
 
+#include <QAKCore/actioncontext.h>
+
 #include <opendspx/model.h>
 #include <opendspx/serializer/serializer.h>
 
@@ -52,7 +54,7 @@ namespace Maintenance {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", windowInterface->actionContext());
+        object->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void ViewJsonAddOn::extensionsInitialized() {

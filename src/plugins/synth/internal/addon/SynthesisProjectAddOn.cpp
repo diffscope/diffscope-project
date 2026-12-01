@@ -35,7 +35,7 @@
 #include <CoreApi/runtimeinterface.h>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftGui/DesktopServices.h>
 #include <SVSCraftQuick/MessageBox.h>
@@ -445,7 +445,7 @@ namespace Synth::Internal {
         if (!actionObject)
             qFatal() << actions.errorString();
         actionObject->setParent(this);
-        QMetaObject::invokeMethod(actionObject, "registerToContext", window->actionContext());
+        actionObject->setProperty("context", QVariant::fromValue(window->actionContext()));
 
         auto engine = document->model()->document()->engine();
         m_subscription = engine->subscribe([this](const dini::EngineEvent &event) {

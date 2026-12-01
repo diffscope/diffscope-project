@@ -21,7 +21,7 @@
 #include <CoreApi/runtimeinterface.h>
 #include <CoreApi/windowsystem.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
@@ -162,7 +162,7 @@ namespace Audio::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", window->actionContext());
+        object->setProperty("context", QVariant::fromValue(window->actionContext()));
         window->window()->installEventFilter(this);
     }
 
@@ -260,17 +260,6 @@ namespace Audio::Internal {
             if (auto recorder = window->getFirstObject<MidiRecordingAddOn>(); recorder && recorder != this)
                 Q_EMIT recorder->canRecordChanged();
         }
-    }
-
-    QObject *MidiRecordingAddOn::getRecordAction() const {
-        const auto context = windowHandle()->cast<Core::ProjectWindowInterface>()->actionContext();
-        const auto id = QStringLiteral("org.diffscope.audio.playback.record");
-        const auto component = context->action(id);
-        Q_ASSERT(component);
-        const auto object = component->create(component->creationContext());
-        Q_ASSERT(object);
-        context->attachActionInfo(id, object);
-        return object;
     }
 
     void MidiRecordingAddOn::startRecording() {

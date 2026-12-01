@@ -9,7 +9,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <SVSCraftQuick/DockingContext.h>
 #include <SVSCraftQuick/StatusTextContext.h>
@@ -51,7 +52,7 @@ namespace Core::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.core.panel.notifications", o->property("notificationsPanelComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), "org.diffscope.core.panel.notifications", o->property("notificationsPanelComponent").value<QQmlComponent *>(), this);
         }
         auto updateStatusText = [=, this] {
             if (windowInterface->isEffectivelyClosed()) {

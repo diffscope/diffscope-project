@@ -8,13 +8,15 @@
 #include <QFileInfo>
 #include <QLockFile>
 #include <QLocale>
+#include <QPointer>
 #include <QQmlComponent>
 #include <QStandardItemModel>
 
 #include <CoreApi/recentfilecollection.h>
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <uishell/USDef.h>
 
@@ -53,8 +55,6 @@ namespace Core::Internal {
     };
 
     RecentFileAddOn::RecentFileAddOn(QObject *parent) : WindowInterfaceAddOn(parent), m_recentFilesModel(new RecentFilesModel(this)), m_recoveryFilesModel(new RecentFilesModel(this)) {
-        connect(CoreInterface::recentFileCollection(), &RecentFileCollection::recentFilesChanged, this, &RecentFileAddOn::updateRecentFilesModel);
-        updateRecentFilesModel();
         updateRecoveryFilesModel();
     }
 
@@ -62,6 +62,17 @@ namespace Core::Internal {
 
     void RecentFileAddOn::initialize() {
         auto windowInterface = windowHandle()->cast<ActionWindowInterfaceBase>();
+        const QPointer<QAK::ActionContext> context = windowInterface->actionContext();
+        connect(CoreInterface::recentFileCollection(), &RecentFileCollection::recentFilesChanged, this, [this, context] {
+            if (context) {
+                context->beginUpdate();
+            }
+            updateRecentFilesModel();
+            if (context) {
+                context->endUpdate();
+            }
+        });
+        updateRecentFilesModel();
         {
             QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "RecentFileAddOnActions");
             if (component.isError()) {
@@ -74,7 +85,7 @@ namespace Core::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+            o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
         }
         {
             QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "RecentFilesPanel", this);
@@ -89,7 +100,7 @@ namespace Core::Internal {
                     qFatal() << component.errorString();
                 }
                 o->setParent(this);
-                windowInterface->actionContext()->addAction("org.diffscope.core.panel.recentFiles", o->property("recentFilesPanelComponent").value<QQmlComponent *>());
+                QAK::registerQuickComponent(windowInterface->actionContext(), "org.diffscope.core.panel.recentFiles", o->property("recentFilesPanelComponent").value<QQmlComponent *>(), this);
             }
             {
                 auto o = component.createWithInitialProperties({
@@ -100,7 +111,7 @@ namespace Core::Internal {
                     qFatal() << component.errorString();
                 }
                 o->setParent(this);
-                windowInterface->actionContext()->addAction("org.diffscope.core.panel.recoveryFiles", o->property("recentFilesPanelComponent").value<QQmlComponent *>());
+                QAK::registerQuickComponent(windowInterface->actionContext(), "org.diffscope.core.panel.recoveryFiles", o->property("recentFilesPanelComponent").value<QQmlComponent *>(), this);
             }
         }
         if (auto homeWindowInterface = qobject_cast<HomeWindowInterface *>(windowInterface)) {

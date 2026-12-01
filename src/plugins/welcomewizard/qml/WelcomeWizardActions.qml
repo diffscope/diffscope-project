@@ -18,12 +18,10 @@ ActionCollection {
 
     required property WelcomeWizardAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.welcomewizard.welcomeWizard"
-        Action {
-            onTriggered: () => {
-                Qt.callLater(() => d.addOn.execWelcomeWizard())
-            }
+        onTriggered: () => {
+            d.addOn.execWelcomeWizard()
         }
     }
 

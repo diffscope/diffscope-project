@@ -26,7 +26,7 @@
 #include <CoreApi/filelocker.h>
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/MusicTimeline.h>
 #include <SVSCraftQuick/MessageBox.h>
@@ -126,7 +126,7 @@ namespace Audio::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void AudioClipAddOn::extensionsInitialized() {

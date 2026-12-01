@@ -18,39 +18,28 @@ ActionCollection {
     required property ViewVisibilityAddOn addOn
     readonly property Window window: addOn?.windowHandle.window ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.view.showMenuBar"
-        readonly property Component _actionComponent: Action {
-            checkable: true
-            checked: d.window.menuBar.alwaysVisible
-            enabled: BehaviorPreference.projectWindowTitleBarStyle !== BehaviorPreference.TS_MacOS
-            onTriggered: () => {
-                d.addOn.toggleVisibility(ViewVisibilityAddOn.MenuBar, checked)
-            }
-        }
-        actionComponent: (Qt.platform.os !== "osx" && Qt.platform.os !== "macos") ? _actionComponent : null
+        visible: Qt.platform.os !== "osx" && Qt.platform.os !== "macos"
+        enabled: visible && d.window !== null && !d.window.usingGlobalMenu
+                 && BehaviorPreference.projectWindowTitleBarStyle !== BehaviorPreference.TS_MacOS
+        checkable: true
+        checked: d.window?.menuBar?.alwaysVisible ?? false
+        onTriggered: trigger => d.addOn.toggleVisibility(ViewVisibilityAddOn.MenuBar, trigger.requestedChecked)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.view.showToolBar"
-        Action {
-            checkable: true
-            checked: d.window.toolBar.visible
-            onTriggered: () => {
-                d.addOn.toggleVisibility(ViewVisibilityAddOn.ToolBar, checked)
-            }
-        }
+        checkable: true
+        checked: d.window?.toolBar?.visible ?? false
+        onTriggered: trigger => d.addOn.toggleVisibility(ViewVisibilityAddOn.ToolBar, trigger.requestedChecked)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.view.showStatusBar"
-        Action {
-            checkable: true
-            checked: d.window.statusBar.visible
-            onTriggered: () => {
-                d.addOn.toggleVisibility(ViewVisibilityAddOn.StatusBar, checked)
-            }
-        }
+        checkable: true
+        checked: d.window?.statusBar?.visible ?? false
+        onTriggered: trigger => d.addOn.toggleVisibility(ViewVisibilityAddOn.StatusBar, trigger.requestedChecked)
     }
 
 }

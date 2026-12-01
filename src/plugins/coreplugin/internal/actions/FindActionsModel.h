@@ -6,10 +6,11 @@
 
 #include <QAbstractItemModel>
 #include <QCollator>
+#include <QHash>
 #include <QStringList>
 
 namespace QAK {
-    class QuickActionContext;
+    class ActionContext;
 }
 
 namespace Core {
@@ -23,7 +24,7 @@ namespace Core::Internal {
     class FindActionsModel : public QAbstractItemModel {
         Q_OBJECT
     public:
-        explicit FindActionsModel(QAK::QuickActionContext *actionContext, FindActionsAddOn *parent = nullptr);
+        explicit FindActionsModel(QAK::ActionContext *actionContext, FindActionsAddOn *parent = nullptr);
 
         // QAbstractItemModel interface
         QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override;
@@ -32,22 +33,20 @@ namespace Core::Internal {
         int columnCount(const QModelIndex &parent = QModelIndex()) const override;
         QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
 
-        void setActions(const QStringList &actions);
         void setPriorityActions(const QStringList &priorityActions);
         void refresh();
+        QString submenuFilterText(const QModelIndex &index, const QString &filterText) const;
 
-        void trigger(int index, ActionWindowInterfaceBase *windowInterface);
+        void trigger(const QString &id, ActionWindowInterfaceBase *windowInterface, const QString &filterText);
 
     private:
         void updateActionList();
-        QObject *getActionObject(const QString &id);
 
-        QAK::QuickActionContext *m_actionContext;
-        QStringList m_actions;
+        QAK::ActionContext *m_actionContext;
         QStringList m_priorityActions;
         QList<QPair<QString, int>> m_actionList;
+        QHash<QString, QString> m_menuKeywords;
         QCollator m_collator;
-        QHash<QString, QPointer<QObject>> m_actionObjects;
     };
 
 }

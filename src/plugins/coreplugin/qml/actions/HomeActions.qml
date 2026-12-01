@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import QtQml
+import QtQml.Models
 import QtQuick
 import QtQuick.Controls
 
@@ -19,32 +20,34 @@ ActionCollection {
     required property HomeWindowInterface windowHandle
     property Window window: windowHandle?.window ?? null
 
-    ActionItem {
+    RuntimeMenu {
+        id: menu
         actionId: "org.diffscope.core.home.navigationPanels"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: DelegateModel {
-                    model: window.panelsModel.count
-                    delegate: Action {
-                        required property int index
-                        checkable: true
-                        checked: window.currentNavIndex === index
-                        text: window.panelsModel.get(index).title
-                        onTriggered: () => {
-                            window.currentNavIndex = index
-                            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-                        }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.window?.panelsModel?.count ?? 0
+                delegate: RuntimeAction {
+                    required property int index
+                    property string entryKey
+                    checkable: true
+                    checked: d.window?.currentNavIndex === index
+                    textOverride: d.window?.panelsModel?.get(index)?.title ?? ""
+                    onTriggered: {
+                        if (d.window)
+                            d.window.currentNavIndex = index
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menu.nextEntryKey)
+                menu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menu.removeEntry(command.entryKey)
             }
         }
     }
-
 }

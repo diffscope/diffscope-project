@@ -16,7 +16,7 @@
 #include <extensionsystem/pluginspec.h>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <SVSCraftQuick/MessageBox.h>
 
@@ -176,7 +176,7 @@ namespace Audio::Internal {
         if (component->isError()) {
             qFatal() << component->errorString();
         }
-        Core::CoreInterface::actionContext()->addAction("org.diffscope.audio.welcomeWizard.audioOutput", component);
+        QAK::registerQuickComponent(Core::CoreInterface::actionContext(), QStringLiteral("org.diffscope.audio.welcomeWizard.audioOutput"), component, this);
     }
 
     void AudioPlugin::initializeWindows() {

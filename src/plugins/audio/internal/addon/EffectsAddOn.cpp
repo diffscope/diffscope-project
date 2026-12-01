@@ -17,7 +17,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <dspxmodelORM/AnchorNodeSequence.h>
 #include <dspxmodelORM/AudioDSP.h>
@@ -168,9 +168,8 @@ namespace Audio::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        window->actionContext()->addAction(
-            QStringLiteral("org.diffscope.audio.panel.effects"),
-            object->property("panelComponent").value<QQmlComponent *>());
+        QAK::registerQuickComponent(window->actionContext(), QStringLiteral("org.diffscope.audio.panel.effects"),
+                                    object->property("panelComponent").value<QQmlComponent *>(), this);
     }
 
     void EffectsAddOn::extensionsInitialized() {

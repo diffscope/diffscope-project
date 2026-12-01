@@ -15,7 +15,8 @@
 #include <CoreApi/runtimeinterface.h>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/ActionWindowInterfaceBase.h>
 #include <coreplugin/CoreInterface.h>
@@ -47,7 +48,7 @@ namespace WelcomeWizard {
                     qCWarning(lcWelcomeWizardAddOn) << "Skipping welcome wizard entry" << entry.id() << "of type" << entry.type() << "because it is not an action.";
                     continue;
                 }
-                auto component = actionContext->action(entry.id());
+                auto component = qobject_cast<QQmlComponent *>(actionContext->presentationPayload(entry.id(), QByteArrayLiteral("quick")));
                 if (!component) {
                     qCWarning(lcWelcomeWizardAddOn) << "Skipping welcome wizard action" << entry.id() << "because no component is registered.";
                     continue;
@@ -66,7 +67,7 @@ namespace WelcomeWizard {
                     qCWarning(lcWelcomeWizardAddOn) << "Skipping welcome wizard action" << entry.id() << "because its component is not QQuickItem.";
                     continue;
                 }
-                actionContext->attachActionInfo(entry.id(), item);
+                QAK::attachQuickComponentInfo(actionContext, entry.id(), item);
                 pages.append(item);
                 Q_UNUSED(object.release());
             }
@@ -104,7 +105,7 @@ namespace WelcomeWizard {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void WelcomeWizardAddOn::extensionsInitialized() {

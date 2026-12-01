@@ -25,7 +25,7 @@ namespace DspxProject {
 
 namespace QAK {
     class ActionRegistry;
-    class QuickActionContext;
+    class ActionContext;
 }
 
 namespace SingerCatalog {
@@ -56,9 +56,10 @@ namespace Core {
         Q_OBJECT
         QML_ELEMENT
         QML_SINGLETON
+        Q_MOC_INCLUDE(<QAKCore/actioncontext.h>)
         Q_DECLARE_PRIVATE(CoreInterface)
         Q_PROPERTY(QAK::ActionRegistry *actionRegistry READ actionRegistry CONSTANT)
-        Q_PROPERTY(QAK::QuickActionContext *actionContext READ actionContext CONSTANT)
+        Q_PROPERTY(QAK::ActionContext *actionContext READ actionContext CONSTANT)
         Q_PROPERTY(TrackColorSchema *trackColorSchema READ trackColorSchema CONSTANT)
         Q_PROPERTY(SingerCatalog::DefaultLyricManager *defaultLyricManager READ defaultLyricManager CONSTANT)
         Q_PROPERTY(SingerCatalog::SingerRegistry *singerRegistry READ singerRegistry CONSTANT)
@@ -72,7 +73,7 @@ namespace Core {
         static inline CoreInterface *create(QQmlEngine *, QJSEngine *) { return instance(); }
 
         static QAK::ActionRegistry *actionRegistry();
-        static QAK::QuickActionContext *actionContext();
+        static QAK::ActionContext *actionContext();
 
         static DspxProject::CheckerRegistry *dspxCheckerRegistry();
         static DspxProject::DocumentPersistenceHookRegistry *dspxPersistenceHookRegistry();

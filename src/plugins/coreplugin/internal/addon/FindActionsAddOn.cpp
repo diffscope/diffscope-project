@@ -12,9 +12,10 @@
 #include <CoreApi/runtimeinterface.h>
 #include <CoreApi/windowsystem.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ActionWindowInterfaceBase.h>
+#include <coreplugin/QuickPick.h>
 #include <coreplugin/internal/BehaviorPreference.h>
 #include <coreplugin/internal/FindActionsModel.h>
 
@@ -56,14 +57,9 @@ namespace Core::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
     void FindActionsAddOn::extensionsInitialized() {
-        auto actionContext = windowHandle()->cast<ActionWindowInterfaceBase>()->actionContext();
-        m_model->setActions(actionContext->actions());
-        connect(actionContext, &QAK::QuickActionContext::actionsChanged, this, [=, this] {
-            m_model->setActions(actionContext->actions());
-        });
         loadSettings();
         m_model->setPriorityActions(m_priorityActions);
     }
@@ -78,15 +74,22 @@ namespace Core::Internal {
         }
         m_model->setPriorityActions(m_priorityActions);
         m_model->refresh();
-        int i = windowHandle()->cast<ActionWindowInterfaceBase>()->execQuickPick(m_model, tr("Find actions"));
+        QuickPick quickPick;
+        quickPick.setWindowHandle(windowInterface);
+        quickPick.setModel(m_model);
+        quickPick.setPlaceholderText(tr("Find actions"));
+        quickPick.setCurrentIndex(0);
+        const int i = quickPick.exec();
         if (i == -1) {
             qCInfo(lcFindActionsAddOn) << "Find actions canceled";
             return;
         }
-        auto actionId = m_model->index(i, 0).data().toString();
+        const auto index = m_model->index(i, 0);
+        const auto actionId = index.data().toString();
         qCInfo(lcFindActionsAddOn) << "Triggering action" << actionId;
-        QTimer::singleShot(0, [=, this] {
-            m_model->trigger(i, windowInterface);
+        const auto filterText = m_model->submenuFilterText(index, quickPick.filterText());
+        QTimer::singleShot(0, this, [this, actionId, windowInterface, filterText] {
+            m_model->trigger(actionId, windowInterface, filterText);
         });
         m_priorityActions.removeOne(actionId);
         m_priorityActions.prepend(actionId);

@@ -14,7 +14,7 @@
 #include <extensionsystem/pluginspec.h>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <ScopicFlowCore/Palette.h>
 
@@ -117,6 +117,6 @@ namespace VisualEditor::Internal {
         if (component->isError()) {
             qFatal() << component->errorString();
         }
-        Core::CoreInterface::actionContext()->addAction("org.diffscope.visualeditor.welcomeWizard.moveAndZoom", component);
+        QAK::registerQuickComponent(Core::CoreInterface::actionContext(), QStringLiteral("org.diffscope.visualeditor.welcomeWizard.moveAndZoom"), component, this);
     }
 }

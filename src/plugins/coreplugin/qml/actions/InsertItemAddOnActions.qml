@@ -19,44 +19,34 @@ ActionCollection {
     readonly property QtObject transactionController: windowHandle?.projectDocumentContext.document?.transactionController ?? null
     readonly property DspxProject.InsertItemScenario insertItemScenario: windowHandle?.insertItemScenario ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.insert.addTrack"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-            onTriggered: insertItemScenario.addTrack()
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+        onTriggered: insertItemScenario.addTrack()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.insert.insertTrack"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => insertItemScenario.insertTrack(d.windowHandle.window))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: insertItemScenario.insertTrack(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.insert.insertLabel"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => insertItemScenario.insertLabel(d.windowHandle.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: insertItemScenario.insertLabel(d.windowHandle.window, d.windowHandle.projectTimeline)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.insert.insertSingingClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => insertItemScenario.insertSingingClip(d.windowHandle.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: insertItemScenario.insertSingingClip(d.windowHandle.window, d.windowHandle.projectTimeline)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.insert.insertNote"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.noteSelectionModel.noteSequenceWithSelectedItems)
-            onTriggered: Qt.callLater(() => insertItemScenario.insertNote(d.windowHandle.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.noteSelectionModel.noteSequenceWithSelectedItems)
+        onTriggered: insertItemScenario.insertNote(d.windowHandle.window, d.windowHandle.projectTimeline)
     }
 }

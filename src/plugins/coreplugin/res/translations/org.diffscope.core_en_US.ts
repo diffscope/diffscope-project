@@ -166,43 +166,48 @@
         <translation>Merge menu bar and title bar</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="166"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="168"/>
+        <source>Use Global Menu When Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/AppearancePage.qml" line="182"/>
         <source>Show full path in the title bar of project window</source>
         <translation>Show full path in the title bar of project window</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="180"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="196"/>
         <source>Graphics</source>
         <translation>Graphics</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="187"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="203"/>
         <source>Enable hardware acceleration</source>
         <translation>Enable hardware acceleration</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="200"/>
-        <location filename="../../qml/settings/AppearancePage.qml" line="218"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="216"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="234"/>
         <source>(Restart required)</source>
         <translation>(Restart required)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="205"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="221"/>
         <source>Enable antialiasing</source>
         <translation>Enable antialiasing</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="224"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="240"/>
         <source>Animation</source>
         <translation>Animation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="230"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="246"/>
         <source>Enable animation</source>
         <translation>Enable animation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="238"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="254"/>
         <source>Animation speed ratio</source>
         <translation>Animation speed ratio</translation>
     </message>

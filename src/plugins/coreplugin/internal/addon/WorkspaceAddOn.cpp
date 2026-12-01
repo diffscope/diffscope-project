@@ -16,8 +16,9 @@
 
 #include <CoreApi/runtimeinterface.h>
 
+#include <QAKCore/actioncontext.h>
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 #include <SVSCraftQuick/DockingContext.h>
@@ -77,7 +78,7 @@ namespace Core::Internal {
         }
         object->setParent(this);
         m_actions = object;
-        QMetaObject::invokeMethod(object, "registerToContext", window->actionContext());
+        object->setProperty("context", QVariant::fromValue(window->actionContext()));
 
         const std::pair<const char *, const char *> components[]{
             {"org.diffscope.core.panel.plugins", "PluginsPanel"},
@@ -89,7 +90,7 @@ namespace Core::Internal {
             if (component->isError()) {
                 qFatal() << component->errorString();
             }
-            window->actionContext()->addAction(id, component);
+            QAK::registerQuickComponent(window->actionContext(), id, component, this);
         }
         auto registry = window->workspacePanelRegistry();
         auto history = RuntimeInterface::instance()->getFirstObject<WorkspacePanelHistory>();
@@ -103,7 +104,7 @@ namespace Core::Internal {
         connect(m_session, &WorkspaceSession::panelContentCreated, this, [this, window, registry](const QString &id, QQuickItem *item) {
             const auto component = m_actionPanels.value(id);
             if (component && component == registry->component(id))
-                window->actionContext()->attachActionInfo(id, item);
+                QAK::attachQuickComponentInfo(window->actionContext(), id, item);
         });
         connect(m_session->context(), &SVS::DockingContext::changed, this, [this] {
             if (!m_session->isBusy() && !m_session->isShuttingDown())
@@ -124,7 +125,7 @@ namespace Core::Internal {
         const auto ids = actionRegistry->catalog().children(QStringLiteral("org.diffscope.core.workspacePanelWidgets"));
         for (const auto &id : ids) {
             const auto info = actionRegistry->actionInfo(id);
-            auto component = windowInterface->actionContext()->action(id);
+            auto *component = qobject_cast<QQmlComponent *>(windowInterface->actionContext()->presentationPayload(id, QByteArrayLiteral("quick")));
             if (!info || !component)
                 continue;
             const auto icon = actionRegistry->actionIcon("", id, info->icon()).value_or(QAK::ActionIcon());

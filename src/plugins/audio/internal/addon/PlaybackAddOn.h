@@ -46,8 +46,6 @@ namespace Audio::Internal {
         Q_INVOKABLE void pause();
         Q_INVOKABLE void stop();
         Q_INVOKABLE void togglePlayback();
-        Q_INVOKABLE QObject *getPlayAction() const;
-        Q_INVOKABLE QObject *getPauseAction() const;
 
         bool metronomeEnabled() const;
         void setMetronomeEnabled(bool enabled);

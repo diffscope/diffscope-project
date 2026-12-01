@@ -20,27 +20,21 @@ ActionCollection {
     required property QtObject addOn
     readonly property MixerPanelInterface mixerPanelInterface: addOn?.mixerPanelInterface ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.mixerPanel.pointerTool"
-        Action {
-            checkable: true
-            checked: d.mixerPanelInterface?.tool === MixerPanelInterface.PointerTool
-            onTriggered: () => {
-                d.mixerPanelInterface.tool = MixerPanelInterface.PointerTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.mixerPanelInterface?.tool === MixerPanelInterface.PointerTool
+        onTriggered: () => {
+            d.mixerPanelInterface.tool = MixerPanelInterface.PointerTool
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.mixerPanel.handTool"
-        Action {
-            checkable: true
-            checked: d.mixerPanelInterface?.tool === MixerPanelInterface.HandTool
-            onTriggered: () => {
-                d.mixerPanelInterface.tool = MixerPanelInterface.HandTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.mixerPanelInterface?.tool === MixerPanelInterface.HandTool
+        onTriggered: () => {
+            d.mixerPanelInterface.tool = MixerPanelInterface.HandTool
         }
     }
 }

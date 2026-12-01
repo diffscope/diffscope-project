@@ -9,7 +9,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <dspxproject/ProjectLifecycleScenario.h>
 
@@ -35,7 +35,7 @@ namespace Core::Internal {
                 qFatal() << component.errorString();
             }
             object->setParent(this);
-            QMetaObject::invokeMethod(object, "registerToContext", actionContext);
+            object->setProperty("context", QVariant::fromValue(actionContext));
         };
 
         registerActions("GlobalProjectLifecycleActions", {{"addOn", QVariant::fromValue(this)}});

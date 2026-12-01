@@ -11,56 +11,69 @@ import SVSCraft
 import SVSCraft.UIComponents
 
 import DiffScope.UIShell
+import DiffScope.Core
 import DiffScope.Audio
 
 ActionCollection {
     id: d
 
     required property PlaybackAddOn addOn
+    readonly property ProjectWindowInterface windowHandle: addOn?.windowHandle ?? null
+    property var playCommand: null
+    property var pauseCommand: null
 
-    ActionItem {
+    readonly property ActionInstantiator commandInstantiator: ActionInstantiator {
+        actionId: "org.diffscope.audio.playbackActions"
+        context: d.windowHandle?.actionContext ?? null
+        onObjectAdded: (index, object) => {
+            const id = object.ActionInstantiator.id
+            if (id === "org.diffscope.audio.playback.play")
+                d.playCommand = object
+            else if (id === "org.diffscope.audio.playback.pause")
+                d.pauseCommand = object
+        }
+        onObjectRemoved: (index, object) => {
+            const id = object?.ActionInstantiator.id
+            if (id === "org.diffscope.audio.playback.play")
+                d.playCommand = null
+            else if (id === "org.diffscope.audio.playback.pause")
+                d.pauseCommand = null
+        }
+    }
+
+    RuntimeAction {
         actionId: "org.diffscope.audio.playback.play"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.play())
-        }
+        onTriggered: d.addOn.play()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.playback.pause"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.pause())
-        }
+        onTriggered: d.addOn.pause()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.playback.stop"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.stop())
-        }
+        onTriggered: d.addOn.stop()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.playback.toggle"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.togglePlayback())
-        }
+        onTriggered: d.addOn.togglePlayback()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.playback.metronome"
-        Action {
-            checkable: true
-            checked: d.addOn?.metronomeEnabled ?? false
-            onTriggered: d.addOn.metronomeEnabled = checked
-        }
+        checkable: true
+        checked: d.addOn?.metronomeEnabled ?? false
+        onTriggered: trigger => d.addOn.metronomeEnabled = trigger.requestedChecked
     }
 
     ActionItem {
         actionId: "org.diffscope.audio.playback.playButton"
         ToolButton {
-            action: d.addOn?.getPlayAction() ?? null
+            action: d.playCommand
             display: AbstractButton.IconOnly
-            highlighted: d.addOn?.projectAudioContext.status === ProjectAudioContext.Playing
+            highlighted: d.addOn?.projectAudioContext?.status === ProjectAudioContext.Playing
             ThemedItem.controlType: SVS.CT_Accent
         }
     }
@@ -68,9 +81,9 @@ ActionCollection {
     ActionItem {
         actionId: "org.diffscope.audio.playback.pauseButton"
         ToolButton {
-            action: d.addOn?.getPauseAction() ?? null
+            action: d.pauseCommand
             display: AbstractButton.IconOnly
-            highlighted: d.addOn?.projectAudioContext.paused ?? false
+            highlighted: d.addOn?.projectAudioContext?.paused ?? false
             ThemedItem.controlType: SVS.CT_Warning
         }
     }

@@ -31,8 +31,9 @@
 #include <extensionsystem/pluginmanager.h>
 #include <extensionsystem/pluginspec.h>
 
+#include <QAKCore/actioncontext.h>
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <SVSCraftCore/MusicPitch.h>
 #include <SVSCraftFluentSystemIcons/FluentSystemIcons.h>
@@ -44,6 +45,8 @@
 #include <loadapi/initroutine.h>
 
 #include <notifications/NotificationCenter.h>
+
+#include <uishell/ActionIconProvider.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <dspxproject/Clipboard.h>
@@ -298,7 +301,9 @@ namespace Core::Internal {
         auto actionRegistry = CoreInterface::actionRegistry();
         actionRegistry->addExtension(::corepluginActionExtension());
         for (const auto &iconName : SVS::FluentSystemIcons::getAllIconNames()) {
-            actionRegistry->addIcon({}, iconName, QUrl(QStringLiteral("image://fluent-system-icons/") + iconName));
+            auto icon = UIShell::actionIconFromUrl(QUrl(QStringLiteral("image://fluent-system-icons/") + iconName), RuntimeInterface::qmlEngine());
+            icon.setThemeTint();
+            actionRegistry->addIcon({}, iconName, icon);
         }
     }
 
@@ -478,7 +483,7 @@ namespace Core::Internal {
         if (component->isError()) {
             qFatal() << component->errorString();
         }
-        CoreInterface::actionContext()->addAction("org.diffscope.core.welcomeWizard.colorScheme", component);
+        QAK::registerQuickComponent(CoreInterface::actionContext(), QStringLiteral("org.diffscope.core.welcomeWizard.colorScheme"), component, this);
     }
 
     void CorePlugin::initializePropertyEditors() {

@@ -10,6 +10,8 @@ import QtQuick.Templates as T
 
 import QActionKit
 
+import DiffScope.UIShell as UIShell
+
 import dev.sjimo.ScopicFlow
 import dev.sjimo.ScopicFlow.Views
 
@@ -325,18 +327,22 @@ Item {
     Menu {
         id: noteItemContextMenu
         MenuActionInstantiator {
+            target: noteItemContextMenu
             actionId: "org.diffscope.core.noteItemContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: UIShell.ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
     Menu {
         id: noteSceneContextMenu
         MenuActionInstantiator {
+            target: noteSceneContextMenu
             actionId: "org.diffscope.core.noteSceneContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: UIShell.ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
@@ -620,14 +626,30 @@ Item {
                     ToolBarContainer {
                         id: toolBar
                         anchors.fill: parent
-                        property MenuActionInstantiator instantiator: MenuActionInstantiator {
+                        property ActionInstantiator instantiator: ActionInstantiator {
                             actionId: "org.diffscope.visualeditor.pianoRollPanelTimelineToolBar"
                             context: view.pianoRollPanelInterface?.windowHandle.actionContext ?? null
+                            menuComponent: UIShell.ActionMenu {}
                             separatorComponent: ToolBarContainerSeparator {
                             }
                             stretchComponent: ToolBarContainerStretch {
                             }
-                            Component.onCompleted: forceUpdateLayouts()
+                            onObjectAdded: (index, object) => {
+                                if (object instanceof T.Action)
+                                    toolBar.insertAction(index, object)
+                                else if (object instanceof T.Menu)
+                                    toolBar.insertMenu(index, object)
+                                else
+                                    toolBar.insertItem(index, object)
+                            }
+                            onObjectRemoved: (index, object) => {
+                                if (object instanceof T.Action)
+                                    toolBar.removeAction(object)
+                                else if (object instanceof T.Menu)
+                                    toolBar.removeMenu(object)
+                                else
+                                    toolBar.removeItem(object)
+                            }
                         }
                         toolButtonComponent: ToolButton {
                             display: icon.source.toString().length !== 0 ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon

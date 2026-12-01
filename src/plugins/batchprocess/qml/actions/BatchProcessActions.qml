@@ -19,62 +19,63 @@ ActionCollection {
 
     required property BatchProcessAddOn addOn
 
-    ActionItem {
+    RuntimeMenu {
+        id: batchProcessMenu
         actionId: "org.diffscope.batchprocess.batchProcess"
-        ActionMenu {
-            id: batchProcessMenu
+        property int nextEntryKey: 0
 
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn.actionModel
-                    delegate: DelegateChooser {
-                        role: "separator"
-                        DelegateChoice {
-                            roleValue: true
-                            MenuSeparator {
-                            }
-                        }
-                        DelegateChoice {
-                            roleValue: false
-                            Action {
-                                required property string name
-                                required property string description
-                                required property var scriptAction
-
-                                text: name
-                                DescriptiveAction.statusTip: description
-                                onTriggered: Qt.callLater(() => d.addOn.executeAction(scriptAction))
-                            }
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.addOn?.actionModel ?? null
+                delegate: DelegateChooser {
+                    role: "separator"
+                    DelegateChoice {
+                        roleValue: true
+                        QtObject {
+                            property string entryKey
                         }
                     }
-                }
-                onObjectAdded: (index, object) => {
-                    if (object instanceof Action) {
-                        batchProcessMenu.insertAction(index, object)
-                    } else {
-                        batchProcessMenu.insertItem(index, object)
-                    }
-                }
-                onObjectRemoved: (index, object) => {
-                    if (object instanceof Action) {
-                        batchProcessMenu.removeAction(object)
-                    } else {
-                        batchProcessMenu.removeItem(object)
+                    DelegateChoice {
+                        roleValue: false
+                        RuntimeAction {
+                            required property string name
+                            required property string description
+                            required property var scriptAction
+                            property string entryKey
+
+                            textOverride: name
+                            descriptionOverride: description
+                            onTriggered: d.addOn.executeAction(scriptAction)
+                        }
                     }
                 }
             }
-
-            Action {
-                text: qsTr("Reload Scripts")
-                onTriggered: Qt.callLater(() => d.addOn.reloadScripts())
+            onObjectAdded: (index, object) => {
+                object.entryKey = String(++batchProcessMenu.nextEntryKey)
+                if (object instanceof RuntimeAction) {
+                    batchProcessMenu.insertAction(index, object.entryKey, object)
+                } else {
+                    batchProcessMenu.insertSeparator(index, object.entryKey)
+                }
             }
+            onObjectRemoved: (index, object) => {
+                if (object)
+                    batchProcessMenu.removeEntry(object.entryKey)
+            }
+        }
+
+        readonly property RuntimeAction reloadAction: RuntimeAction {
+            textOverride: qsTr("Reload Scripts")
+            onTriggered: d.addOn.reloadScripts()
+        }
+
+        Component.onCompleted: {
+            insertAction(count, "reloadScripts", reloadAction)
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.batchprocess.reloadScripts"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.reloadScripts())
-        }
+        onTriggered: d.addOn.reloadScripts()
     }
 }

@@ -16,6 +16,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
+#include <QAKCore/actioncontext.h>
+
 #include <SVSCraftQuick/DockingContext.h>
 #include <SVSCraftQuick/DockingPanel.h>
 
@@ -125,7 +127,7 @@ namespace BatchProcess::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", windowInterface->actionContext());
+        object->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void BatchProcessAddOn::extensionsInitialized() {

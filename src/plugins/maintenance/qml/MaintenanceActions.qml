@@ -18,116 +18,88 @@ ActionCollection {
 
     required property MaintenanceAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.generateDiagnosticReport"
-        Action {
-            onTriggered: () => {
-                Qt.callLater(() => d.addOn.generateDiagnosticReport())
-            }
+        onTriggered: () => {
+            d.addOn.generateDiagnosticReport()
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openConfigDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Config)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Config)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openDataDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Data)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Data)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openStateDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.State)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.State)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openCacheDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Cache)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Cache)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openLogsDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Logs)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Logs)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openBuiltinPluginsDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.BuiltinPlugins)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.BuiltinPlugins)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openSystemPluginsDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.SystemPlugins)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.SystemPlugins)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.openUserPluginsDirectory"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.UserPlugins)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.UserPlugins)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.getInvolved.reportIssue"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Issue)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Issue)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.getInvolved.contribute"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Contribute)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Contribute)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.getInvolved.joinTheCommunity"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.Community)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.Community)
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.update.checkForUpdates"
-        Action {
-            onTriggered: () => {
+        onTriggered: () => {
 
-            }
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.update.viewReleaseLog"
-        Action {
-            onTriggered: () => {
-                d.addOn.reveal(MaintenanceAddOn.ReleaseLog)
-            }
+        onTriggered: () => {
+            d.addOn.reveal(MaintenanceAddOn.ReleaseLog)
         }
     }
 

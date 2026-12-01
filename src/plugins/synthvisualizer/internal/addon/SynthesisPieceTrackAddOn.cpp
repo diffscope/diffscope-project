@@ -9,7 +9,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <ScopicFlowCore/RangeIndicatorInteractionController.h>
 
@@ -75,10 +75,9 @@ namespace SynthVisualizer::Internal {
             qCWarning(lcSynthesisPieceTrackAddOn) << "The synthesis piece track component is unavailable";
             return;
         }
-        windowInterface->actionContext()->addAction(
-            QStringLiteral("org.diffscope.synthvisualizer.pianoRollPanel.additionalTracks.synthesisPieces"),
-            trackComponent
-        );
+        QAK::registerQuickComponent(windowInterface->actionContext(),
+                                    QStringLiteral("org.diffscope.synthvisualizer.pianoRollPanel.additionalTracks.synthesisPieces"),
+                                    trackComponent, this);
     }
 
     void SynthesisPieceTrackAddOn::extensionsInitialized() {

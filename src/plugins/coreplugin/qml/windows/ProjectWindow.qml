@@ -22,6 +22,11 @@ ProjectWindow {
 
     required property ProjectWindowInterface windowHandle
     frameless: BehaviorPreference.uiBehavior & BehaviorPreference.UB_Frameless
+    globalMenuModel: Qt.platform.os === "linux" || isMacOS
+                     ? (windowHandle?.actionContext?.layoutModel("org.diffscope.core.mainMenu") ?? null)
+                     : null
+    useGlobalMenuWhenAvailable: titleBarStyle === ProjectWindow.Style_MacOS
+                                || !(BehaviorPreference.uiBehavior & BehaviorPreference.UB_DisableGlobalMenu)
     useSeparatedMenu: !(BehaviorPreference.uiBehavior & BehaviorPreference.UB_MergeMenuAndTitleBar)
     titleBarStyle: isMacOS ? ProjectWindow.Style_MacOS : BehaviorPreference.projectWindowTitleBarStyle
     useLeftSystemButton: Boolean(BehaviorPreference.uiBehavior & BehaviorPreference.UB_UseLeftSystemButton)
@@ -40,7 +45,9 @@ ProjectWindow {
     menusModel: ObjectModel {
         property ActionInstantiator instantiator: ActionInstantiator {
             actionId: "org.diffscope.core.mainMenu"
-            context: projectWindow.windowHandle.actionContext
+            context: projectWindow.localMenuAllowed ? (projectWindow.windowHandle?.actionContext ?? null) : null
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
             onObjectAdded: (index, object) => {
                 projectWindow.menusModel.insert(index, object)
             }
@@ -52,7 +59,9 @@ ProjectWindow {
     menusModelForMainMenu: ObjectModel {
         property ActionInstantiator instantiator: ActionInstantiator {
             actionId: "org.diffscope.core.mainMenu"
-            context: projectWindow.windowHandle.actionContext
+            context: projectWindow.localMenuAllowed ? (projectWindow.windowHandle?.actionContext ?? null) : null
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
             onObjectAdded: (index, object) => {
                 projectWindow.menusModelForMainMenu.insert(index, object)
             }
@@ -67,6 +76,7 @@ ProjectWindow {
         property ActionInstantiator instantiator: ActionInstantiator {
             actionId: model.actionId
             context: projectWindow.windowHandle.actionContext
+            menuComponent: ActionMenu {}
             separatorComponent: ToolBarContainerSeparator {
             }
             stretchComponent: Item {

@@ -18,12 +18,10 @@ ActionCollection {
 
     required property ViewJsonAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.maintenance.diagnosis.viewJson"
-        Action {
-            onTriggered: () => {
-                Qt.callLater(() => d.addOn.generateJsonFileAndOpen())
-            }
+        onTriggered: () => {
+            d.addOn.generateJsonFileAndOpen()
         }
     }
 }

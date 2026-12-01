@@ -8,7 +8,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 #include <coreplugin/internal/ItemSelectorDialog.h>
@@ -35,7 +35,7 @@ namespace Core::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", windowInterface->actionContext());
+        object->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void ItemSelectorAddOn::extensionsInitialized() {

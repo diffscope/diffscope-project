@@ -3,6 +3,7 @@
 
 #include "PlatformWindowHelper_p.h"
 
+#include <QMetaObject>
 #include <QPlatformSurfaceEvent>
 
 #include <qpa/qplatformwindow.h>
@@ -37,6 +38,7 @@ namespace UIShell {
         }
 
         updatePlatformWindow();
+        updateDocumentFilePath();
         Q_EMIT windowChanged();
         Q_EMIT windowTitleChanged();
     }
@@ -65,14 +67,52 @@ namespace UIShell {
         return m_window->title();
     }
 
+    QString PlatformWindowHelper::documentFilePath() const {
+        return m_documentFilePath.value_or(QString());
+    }
+
+    void PlatformWindowHelper::setDocumentFilePath(const QString &filePath) {
+        if (m_documentFilePath == filePath)
+            return;
+        m_documentFilePath = filePath;
+        updateDocumentFilePath();
+        Q_EMIT documentFilePathChanged();
+    }
+
+    bool PlatformWindowHelper::hideDocumentIcon() const {
+        return m_hideDocumentIcon;
+    }
+
+    void PlatformWindowHelper::setHideDocumentIcon(bool hide) {
+        if (m_hideDocumentIcon == hide)
+            return;
+        m_hideDocumentIcon = hide;
+#ifdef Q_OS_MACOS
+        setNativeDocumentIconHidden(hide);
+#endif
+        Q_EMIT hideDocumentIconChanged();
+    }
+
     bool PlatformWindowHelper::eventFilter(QObject *watched, QEvent *event) {
         if (watched == m_window && event->type() == QEvent::PlatformSurface) {
             const auto surfaceEvent = static_cast<QPlatformSurfaceEvent *>(event);
             if (surfaceEvent->surfaceEventType() == QPlatformSurfaceEvent::SurfaceCreated) {
                 updatePlatformWindow();
+#ifdef Q_OS_MACOS
+                updateDocumentFilePath();
+#endif
                 Q_EMIT windowTitleChanged();
             }
         }
+#ifdef Q_OS_MACOS
+        if (watched == m_window && event->type() == QEvent::Show && m_hideDocumentIcon) {
+            // QWindow sends Show before Cocoa makes the window visible.
+            QMetaObject::invokeMethod(this, [this] {
+                if (m_hideDocumentIcon)
+                    updateDocumentFilePath();
+            }, Qt::QueuedConnection);
+        }
+#endif
         return QObject::eventFilter(watched, event);
     }
 
@@ -87,6 +127,17 @@ namespace UIShell {
         // Some platform plugins cache the title only in setWindowTitle().
         platformWindow->setWindowTitle(m_window->title());
         platformWindow->setWindowModified(m_windowModified);
+    }
+
+    void PlatformWindowHelper::updateDocumentFilePath() {
+        if (!m_window)
+            return;
+        if (m_documentFilePath)
+            m_window->setFilePath(*m_documentFilePath);
+#ifdef Q_OS_MACOS
+        if (m_hideDocumentIcon)
+            setNativeDocumentIconHidden(true);
+#endif
     }
 
 }

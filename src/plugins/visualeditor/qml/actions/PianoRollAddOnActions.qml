@@ -21,121 +21,90 @@ ActionCollection {
     required property QtObject addOn
     readonly property PianoRollPanelInterface pianoRollPanelInterface: addOn?.pianoRollPanelInterface ?? null
 
-    component ToolAction: Action {
+    component ToolAction: RuntimeAction {
         required property int tool
 
         checkable: true
         checked: d.pianoRollPanelInterface?.tool === tool
         onTriggered: () => {
             d.pianoRollPanelInterface.tool = tool
-            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", d.pianoRollPanelInterface?.tool === tool))
         }
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pointerTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PointerTool
-        }
+        tool: PianoRollPanelInterface.PointerTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pencilTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PencilTool
-        }
+        tool: PianoRollPanelInterface.PencilTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.scissorTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.ScissorTool
-        }
+        tool: PianoRollPanelInterface.ScissorTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.selectTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.SelectTool
-            icon.source: d.addOn?.altPressed ? "image://fluent-system-icons/cursor_text_rectangle_landscape_dash" : "image://fluent-system-icons/rectangle_landscape_dash"
-        }
+        tool: PianoRollPanelInterface.SelectTool
+        iconOverride: d.addOn?.selectToolIcon ?? null
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.handTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.HandTool
-        }
+        tool: PianoRollPanelInterface.HandTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchPencilTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchPencilTool
-        }
+        tool: PianoRollPanelInterface.PitchPencilTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchLineTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchLineTool
-        }
+        tool: PianoRollPanelInterface.PitchLineTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchFixingTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchBrushTool
-        }
+        tool: PianoRollPanelInterface.PitchBrushTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchTransformTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchTransformTool
-        }
+        tool: PianoRollPanelInterface.PitchTransformTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchEraserTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchEraserTool
-        }
+        tool: PianoRollPanelInterface.PitchEraserTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchRangeSelectTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchRangeSelectTool
-        }
+        tool: PianoRollPanelInterface.PitchRangeSelectTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchPointerTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchPointerTool
-        }
+        tool: PianoRollPanelInterface.PitchPointerTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchPenTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchPenTool
-        }
+        tool: PianoRollPanelInterface.PitchPenTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchConvertTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchConvertTool
-        }
+        tool: PianoRollPanelInterface.PitchConvertTool
     }
 
-    ActionItem {
+    ToolAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.pitchAnchorSelectTool"
-        ToolAction {
-            tool: PianoRollPanelInterface.PitchAnchorSelectTool
-        }
+        tool: PianoRollPanelInterface.PitchAnchorSelectTool
     }
 
     ActionItem {
@@ -146,73 +115,77 @@ ActionCollection {
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: menuDuration
         actionId: "org.diffscope.visualeditor.pianoRollPanel.snapDuration"
-        ActionMenu {
-            id: menuDuration
-            Instantiator {
-                model: DelegateModel {
-                    model: [
-                        { text: qsTr("Auto"), data: PositionAlignmentManipulator.Auto },
-                        { text: qsTr("None"), data: PositionAlignmentManipulator.Unset },
-                        { text: qsTr("Whole note"), data: PositionAlignmentManipulator.Note1st },
-                        { text: qsTr("Half note"), data: PositionAlignmentManipulator.Note2nd },
-                        { text: qsTr("Quarter note"), data: PositionAlignmentManipulator.Note4th },
-                        { text: qsTr("8th note"), data: PositionAlignmentManipulator.Note8th },
-                        { text: qsTr("16th note"), data: PositionAlignmentManipulator.Note16th },
-                        { text: qsTr("32nd note"), data: PositionAlignmentManipulator.Note32nd },
-                        { text: qsTr("64th note"), data: PositionAlignmentManipulator.Note64th },
-                        { text: qsTr("128th note"), data: PositionAlignmentManipulator.Note128th },
-                    ]
-                    delegate: Action {
-                        required property var modelData
-                        text: modelData.text
-                        checkable: true
-                        checked: d.pianoRollPanelInterface?.positionAlignmentManipulator.duration === modelData.data
-                        onTriggered: () => {
-                            d.pianoRollPanelInterface.positionAlignmentManipulator.duration = modelData.data
-                            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-                        }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: [
+                    { text: qsTr("Auto"), data: PositionAlignmentManipulator.Auto },
+                    { text: qsTr("None"), data: PositionAlignmentManipulator.Unset },
+                    { text: qsTr("Whole note"), data: PositionAlignmentManipulator.Note1st },
+                    { text: qsTr("Half note"), data: PositionAlignmentManipulator.Note2nd },
+                    { text: qsTr("Quarter note"), data: PositionAlignmentManipulator.Note4th },
+                    { text: qsTr("8th note"), data: PositionAlignmentManipulator.Note8th },
+                    { text: qsTr("16th note"), data: PositionAlignmentManipulator.Note16th },
+                    { text: qsTr("32nd note"), data: PositionAlignmentManipulator.Note32nd },
+                    { text: qsTr("64th note"), data: PositionAlignmentManipulator.Note64th },
+                    { text: qsTr("128th note"), data: PositionAlignmentManipulator.Note128th },
+                ]
+                delegate: RuntimeAction {
+                    required property var modelData
+                    property string entryKey
+                    textOverride: modelData.text
+                    checkable: true
+                    checked: d.pianoRollPanelInterface?.positionAlignmentManipulator.duration === modelData.data
+                    onTriggered: () => {
+                        d.pianoRollPanelInterface.positionAlignmentManipulator.duration = modelData.data
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menuDuration.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menuDuration.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menuDuration.nextEntryKey)
+                menuDuration.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menuDuration.removeEntry(command.entryKey)
             }
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: menuTuplet
         actionId: "org.diffscope.visualeditor.pianoRollPanel.snapTuplet"
-        ActionMenu {
-            id: menuTuplet
-            Instantiator {
-                model: DelegateModel {
-                    model: [
-                        { text: qsTr("None"), data: PositionAlignmentManipulator.None },
-                        { text: qsTr("Triplet"), data: PositionAlignmentManipulator.Triplet },
-                        { text: qsTr("Quintuplet"), data: PositionAlignmentManipulator.Quintuplet },
-                    ]
-                    delegate: Action {
-                        required property var modelData
-                        text: modelData.text
-                        checkable: true
-                        checked: d.pianoRollPanelInterface?.positionAlignmentManipulator.tuplet === modelData.data
-                        onTriggered: () => {
-                            d.pianoRollPanelInterface.positionAlignmentManipulator.tuplet = modelData.data
-                            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-                        }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: [
+                    { text: qsTr("None"), data: PositionAlignmentManipulator.None },
+                    { text: qsTr("Triplet"), data: PositionAlignmentManipulator.Triplet },
+                    { text: qsTr("Quintuplet"), data: PositionAlignmentManipulator.Quintuplet },
+                ]
+                delegate: RuntimeAction {
+                    required property var modelData
+                    property string entryKey
+                    textOverride: modelData.text
+                    checkable: true
+                    checked: d.pianoRollPanelInterface?.positionAlignmentManipulator.tuplet === modelData.data
+                    onTriggered: () => {
+                        d.pianoRollPanelInterface.positionAlignmentManipulator.tuplet = modelData.data
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menuTuplet.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menuTuplet.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menuTuplet.nextEntryKey)
+                menuTuplet.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menuTuplet.removeEntry(command.entryKey)
             }
         }
     }
@@ -252,119 +225,111 @@ ActionCollection {
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.editPreviousTrack"
-        Action {
-            enabled: d.addOn?.canEditPreviousTrack ?? false
-            onTriggered: d.addOn.editAdjacentTrack(false)
-        }
+        enabled: d.addOn?.canEditPreviousTrack ?? false
+        onTriggered: d.addOn.editAdjacentTrack(false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.editNextTrack"
-        Action {
-            enabled: d.addOn?.canEditNextTrack ?? false
-            onTriggered: d.addOn.editAdjacentTrack(true)
-        }
+        enabled: d.addOn?.canEditNextTrack ?? false
+        onTriggered: d.addOn.editAdjacentTrack(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.editPreviousClip"
-        Action {
-            enabled: d.addOn?.canEditPreviousClip ?? false
-            onTriggered: d.addOn.editAdjacentClip(false)
-        }
+        enabled: d.addOn?.canEditPreviousClip ?? false
+        onTriggered: d.addOn.editAdjacentClip(false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.editNextClip"
-        Action {
-            enabled: d.addOn?.canEditNextClip ?? false
-            onTriggered: d.addOn.editAdjacentClip(true)
-        }
+        enabled: d.addOn?.canEditNextClip ?? false
+        onTriggered: d.addOn.editAdjacentClip(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.highlightScale"
-        Action {
-            checkable: true
-            checked: d.pianoRollPanelInterface?.scaleHighlightEnabled ?? false
-            onTriggered: d.pianoRollPanelInterface.scaleHighlightEnabled = checked
-        }
+        checkable: true
+        checked: d.pianoRollPanelInterface?.scaleHighlightEnabled ?? false
+        onTriggered: trigger => d.pianoRollPanelInterface.scaleHighlightEnabled = trigger.requestedChecked
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.autoPageScrolling"
-        Action {
-            checkable: true
-            checked: d.pianoRollPanelInterface?.autoPageScrollingManipulator.enabled ?? false
-            onTriggered: d.pianoRollPanelInterface.autoPageScrollingManipulator.enabled = checked
-        }
+        checkable: true
+        checked: d.pianoRollPanelInterface?.autoPageScrollingManipulator.enabled ?? false
+        onTriggered: trigger => d.pianoRollPanelInterface.autoPageScrollingManipulator.enabled = trigger.requestedChecked
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.pianoRollPanel.showTrackSelector"
-        Action {
-            checkable: true
-            checked: d.addOn?.trackSelectorVisible ?? false
-            onTriggered: d.addOn.trackSelectorVisible = checked
-        }
+        checkable: true
+        checked: d.addOn?.trackSelectorVisible ?? false
+        onTriggered: trigger => d.addOn.trackSelectorVisible = trigger.requestedChecked
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: menu
         actionId: "org.diffscope.visualeditor.pianoRollPanel.additionalTracks"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: d.addOn?.additionalTrackLoader.components ?? null
-                delegate: Action {
-                    required property string modelData
-                    text: d.addOn.additionalTrackLoader.componentName(modelData)
-                    checkable: true
-                    checked: d.addOn.additionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
-                    onTriggered: () => {
-                        if (checked) {
-                            d.addOn.additionalTrackLoader.loadItem(modelData)
-                        } else {
-                            d.addOn.additionalTrackLoader.removeItem(modelData)
-                        }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: d.addOn?.additionalTrackLoader.components ?? null
+            delegate: RuntimeAction {
+                required property string modelData
+                property string entryKey
+                textOverride: d.addOn.additionalTrackLoader.componentName(modelData)
+                checkable: true
+                checked: d.addOn.additionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
+                onTriggered: trigger => {
+                    if (trigger.requestedChecked) {
+                        d.addOn.additionalTrackLoader.loadItem(modelData)
+                    } else {
+                        d.addOn.additionalTrackLoader.removeItem(modelData)
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menu.nextEntryKey)
+                menu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menu.removeEntry(command.entryKey)
             }
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: bottomMenu
         actionId: "org.diffscope.visualeditor.pianoRollPanel.bottomAdditionalTracks"
-        ActionMenu {
-            id: bottomMenu
-            Instantiator {
-                model: d.addOn?.bottomAdditionalTrackLoader.components ?? null
-                delegate: Action {
-                    required property string modelData
-                    text: d.addOn.bottomAdditionalTrackLoader.componentName(modelData)
-                    checkable: true
-                    checked: d.addOn.bottomAdditionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
-                    onTriggered: () => {
-                        if (checked) {
-                            d.addOn.bottomAdditionalTrackLoader.loadItem(modelData)
-                        } else {
-                            d.addOn.bottomAdditionalTrackLoader.removeItem(modelData)
-                        }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: d.addOn?.bottomAdditionalTrackLoader.components ?? null
+            delegate: RuntimeAction {
+                required property string modelData
+                property string entryKey
+                textOverride: d.addOn.bottomAdditionalTrackLoader.componentName(modelData)
+                checkable: true
+                checked: d.addOn.bottomAdditionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
+                onTriggered: trigger => {
+                    if (trigger.requestedChecked) {
+                        d.addOn.bottomAdditionalTrackLoader.loadItem(modelData)
+                    } else {
+                        d.addOn.bottomAdditionalTrackLoader.removeItem(modelData)
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    bottomMenu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    bottomMenu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++bottomMenu.nextEntryKey)
+                bottomMenu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    bottomMenu.removeEntry(command.entryKey)
             }
         }
     }

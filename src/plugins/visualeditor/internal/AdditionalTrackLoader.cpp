@@ -16,7 +16,8 @@
 #include <QUrl>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
@@ -135,7 +136,7 @@ namespace VisualEditor::Internal {
         auto windowInterface = m_contextObject->property("windowHandle").value<Core::ProjectWindowInterface *>();
         if (!windowInterface)
             return nullptr;
-        auto component = windowInterface->actionContext()->action(id);
+        auto component = qobject_cast<QQmlComponent *>(windowInterface->actionContext()->presentationPayload(id, QByteArrayLiteral("quick")));
         if (!component || !component->isReady()) {
             if (reportErrors)
                 qCWarning(lcAdditionalTrackLoader) << "Component" << id << "not found";
@@ -150,7 +151,7 @@ namespace VisualEditor::Internal {
                 qCWarning(lcAdditionalTrackLoader) << "Failed to create component" << id << component->errorString();
             return nullptr;
         }
-        windowInterface->actionContext()->attachActionInfo(id, object.get());
+        QAK::attachQuickComponentInfo(windowInterface->actionContext(), id, object.get());
         if (!qobject_cast<QQuickItem *>(object.get())) {
             if (reportErrors)
                 qCWarning(lcAdditionalTrackLoader) << "Component" << id << "is not a QuickItem";

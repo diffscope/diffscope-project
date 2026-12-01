@@ -7,7 +7,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ActionWindowInterfaceBase.h>
 
@@ -35,7 +35,7 @@ namespace Synth::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", windowInterface->actionContext());
+        object->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void PackageManagerAddOn::extensionsInitialized() {

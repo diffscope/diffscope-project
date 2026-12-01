@@ -4,30 +4,26 @@
 #include "FindActionsModel.h"
 
 #include <algorithm>
-#include <ranges>
+#include <optional>
 
+#include <QHash>
 #include <QKeySequence>
-#include <QLoggingCategory>
-#include <QPointer>
-#include <QSettings>
+#include <QWindow>
 
-#include <QtQuickTemplates2/private/qquickaction_p.h>
-#include <QtQuickTemplates2/private/qquickmenu_p.h>
-
+#include <QAKCore/actioncontext.h>
+#include <QAKCore/actionextension.h>
 #include <QAKCore/actionregistry.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 
-#include <coreplugin/CoreInterface.h>
-#include <coreplugin/internal/ActionHelper.h>
-#include <coreplugin/internal/FindActionsAddOn.h>
 #include <coreplugin/ActionWindowInterfaceBase.h>
+#include <coreplugin/CoreInterface.h>
+#include <coreplugin/internal/CommandPaletteSearch.h>
+#include <coreplugin/internal/FindActionsAddOn.h>
 
 namespace Core::Internal {
 
-    Q_STATIC_LOGGING_CATEGORY(lcFindActionsModel, "diffscope.core.findactionsmodel")
-
-    FindActionsModel::FindActionsModel(QAK::QuickActionContext *actionContext, FindActionsAddOn *parent)
+    FindActionsModel::FindActionsModel(QAK::ActionContext *actionContext, FindActionsAddOn *parent)
         : QAbstractItemModel(parent), m_actionContext(actionContext) {
         m_collator.setNumericMode(true);
         m_collator.setCaseSensitivity(Qt::CaseInsensitive);
@@ -57,38 +53,6 @@ namespace Core::Internal {
         return 1;
     }
 
-    QString getActionText(const QString &id) {
-        auto actionInfo = CoreInterface::actionRegistry()->actionInfo(id);
-        return actionInfo ? actionInfo->text().toString() : QString();
-    }
-
-    QString getActionCategory(const QString &id) {
-        auto actionInfo = CoreInterface::actionRegistry()->actionInfo(id);
-        return actionInfo ? actionInfo->category().toString() : QString();
-    }
-
-    QString getActionDescription(const QString &id) {
-        auto actionInfo = CoreInterface::actionRegistry()->actionInfo(id);
-        return actionInfo ? actionInfo->description().toString() : QString();
-    }
-
-    QStringList getShortcutsAsStringList(const QString &id) {
-        auto actionInfo = CoreInterface::actionRegistry()->actionInfo(id);
-        if (!actionInfo) {
-            return QStringList();
-        }
-
-        const auto shortcuts = CoreInterface::actionRegistry()->actionShortcuts(id);
-        QStringList result;
-        result.reserve(shortcuts.size());
-
-        for (const QKeySequence &shortcut : shortcuts) {
-            result.append(shortcut.toString(QKeySequence::NativeText));
-        }
-
-        return result;
-    }
-
     enum ActionInternalFlag {
         None,
         Checkable,
@@ -107,13 +71,14 @@ namespace Core::Internal {
             case Qt::DisplayRole:
                 return actionId;
             case SVS::SVSCraft::CP_TitleRole: {
-                auto text = ActionHelper::removeMnemonic(getActionText(actionId));
+                const auto presentation = m_actionContext->presentation(actionId);
+                auto text = QAK::ActionText{presentation.text, std::nullopt}.withoutMnemonic();
                 if (flag == Checkable) {
                     text = tr("Toggle \"%1\"").arg(text);
                 } else if (flag == Menu) {
                     text = tr("Open Menu \"%1\"...").arg(text);
                 }
-                auto category = getActionCategory(actionId);
+                const auto &category = presentation.category;
                 if (category.isEmpty())
                     return text;
                 return tr("%1: %2").arg(category, text);
@@ -123,13 +88,17 @@ namespace Core::Internal {
                 return QString();
 
             case SVS::SVSCraft::CP_KeywordRole:
-                return actionId;
+                return flag == Menu ? m_menuKeywords.value(actionId) : actionId;
 
             case SVS::SVSCraft::CP_DescriptionRole:
-                return getActionDescription(actionId);
+                return m_actionContext->presentation(actionId).description;
 
-            case SVS::SVSCraft::CP_KeySequenceRole:
-                return getShortcutsAsStringList(actionId);
+            case SVS::SVSCraft::CP_KeySequenceRole: {
+                QStringList shortcuts;
+                for (const auto &shortcut : m_actionContext->presentation(actionId).shortcuts)
+                    shortcuts.append(shortcut.toString(QKeySequence::NativeText));
+                return shortcuts;
+            }
 
             case SVS::SVSCraft::CP_TagRole:
                 return m_priorityActions.contains(actionId) ? tr("recently used") : "";
@@ -155,11 +124,6 @@ namespace Core::Internal {
         return true;
     }
 
-    void FindActionsModel::setActions(const QStringList &actions) {
-        auto v = actions | std::views::filter(includeActionPredicate);
-        m_actions = QStringList(v.begin(), v.end());
-    }
-
     void FindActionsModel::setPriorityActions(const QStringList &priorityActions) {
         m_priorityActions = priorityActions;
     }
@@ -168,12 +132,24 @@ namespace Core::Internal {
         updateActionList();
     }
 
-    void FindActionsModel::trigger(int index, ActionWindowInterfaceBase *windowInterface) {
-        const auto &[actionId, flag] = m_actionList.at(index);
-        if (flag == Menu) {
-            windowInterface->execQuickPick(static_cast<QQuickMenu *>(getActionObject(actionId)));
-        } else {
-            windowInterface->triggerAction(actionId, windowInterface->window()->property("contentItem").value<QObject *>());
+    QString FindActionsModel::submenuFilterText(const QModelIndex &index, const QString &filterText) const {
+        if (filterText.isEmpty() || !index.isValid() || index.row() >= m_actionList.size()) {
+            return {};
+        }
+        const auto &[actionId, flag] = m_actionList.at(index.row());
+        if (flag != Menu) {
+            return {};
+        }
+        return filterTextForSubmenu(index, m_actionContext->presentation(actionId), actionId, filterText);
+    }
+
+    void FindActionsModel::trigger(const QString &id, ActionWindowInterfaceBase *windowInterface, const QString &filterText) {
+        if (auto *menu = m_actionContext->menu(id)) {
+            if (menu->isEnabled() && menu->isVisible())
+                windowInterface->execMenuQuickPick(m_actionContext->menuModel(id), filterText);
+        } else if (auto *action = m_actionContext->action(id); action && action->isVisible()) {
+            if (auto *window = windowInterface->window())
+                windowInterface->triggerAction(id, window->property("contentItem").value<QObject *>());
         }
     }
 
@@ -181,62 +157,42 @@ namespace Core::Internal {
         beginResetModel();
 
         m_actionList.clear();
+        m_menuKeywords.clear();
 
-        // Add remaining actions, excluding those already in priority list
         QStringList remainingActions;
-        for (const QString &actionId : m_actions) {
-            if (!m_priorityActions.contains(actionId)) {
-                remainingActions.append(actionId);
+        QHash<QString, int> flags;
+        const auto add = [&](const QString &id, int flag) {
+            if (!includeActionPredicate(id))
+                return;
+            flags.insert(id, flag);
+            if (flag == Menu) {
+                auto *submenu = m_actionContext->menuModel(id);
+                m_menuKeywords.insert(id, commandPaletteKeywords(m_actionContext->presentation(id), id, submenu));
             }
-        }
-
-        // Sort remaining actions using local collator
-        std::sort(remainingActions.begin(), remainingActions.end(), [this](const QString &a, const QString &b) { return m_collator.compare(a, b) < 0; });
-
-        auto getActionFlagPair = [this](const QString &id) -> QPair<QString, int> {
-            // TODO avoid creating action object on each time updating action list
-            auto actionObject = getActionObject(id);
-            if (auto action = qobject_cast<QQuickAction *>(actionObject)) {
-                if (!action->isEnabled()) {
-                    return {};
-                }
-                return {id, action->isCheckable() ? Checkable : None};
-            }
-            if (auto menu = qobject_cast<QQuickMenu *>(actionObject)) {
-                if (!menu->isEnabled()) {
-                    return {};
-                }
-                return {id, Menu};
-            }
-            qCWarning(lcFindActionsModel) << "Action" << id << "is neither an action or a menu. Please declare `componentType` in the action manifest.";
-            return {};
+            if (!m_priorityActions.contains(id))
+                remainingActions.append(id);
         };
-
-        auto pipeline = std::views::transform(getActionFlagPair) | std::views::filter([](const auto &p) { return !p.first.isEmpty(); });
-        for (const auto &item : m_priorityActions | pipeline) {
-            m_actionList.append(item);
+        for (auto *action : m_actionContext->registeredActions()) {
+            if (action->isEnabled() && action->isVisible())
+                add(action->actionId(), action->isCheckable() ? Checkable : None);
         }
-        if (!m_priorityActions.isEmpty()) {
+        for (auto *menu : m_actionContext->registeredMenus()) {
+            if (menu->isEnabled() && menu->isVisible())
+                add(menu->actionId(), Menu);
+        }
+        for (const auto &id : m_priorityActions) {
+            const auto flag = flags.constFind(id);
+            if (flag != flags.cend())
+                m_actionList.append({id, flag.value()});
+        }
+        if (!m_actionList.isEmpty() && !remainingActions.isEmpty())
             m_actionList.append({{}, Separator});
-        }
-        for (const auto &item : remainingActions | pipeline) {
-            m_actionList.append(item);
-        }
+        std::sort(remainingActions.begin(), remainingActions.end(), [this](const QString &a, const QString &b) {
+            return m_collator.compare(a, b) < 0;
+        });
+        for (const auto &id : remainingActions)
+            m_actionList.append({id, flags.value(id)});
 
         endResetModel();
     }
-    QObject *FindActionsModel::getActionObject(const QString &id) {
-        if (m_actionObjects.value(id)) {
-            return m_actionObjects.value(id);
-        } else {
-            auto obj = ActionHelper::createActionObject(m_actionContext, id, false);
-            if (!obj)
-                return nullptr;
-            auto window = static_cast<FindActionsAddOn *>(QObject::parent())->windowHandle()->window();
-            obj->setParent(window);
-            m_actionObjects.insert(id, obj);
-            return m_actionObjects.value(id);
-        }
-    }
-
 }

@@ -10,7 +10,7 @@ import QtQuick.Layouts
 import QActionKit
 
 import SVSCraft
-import SVSCraft.UIComponents
+import SVSCraft.UIComponents as SVSControls
 
 import dev.sjimo.ScopicFlow
 import dev.sjimo.ScopicFlow.Views
@@ -95,18 +95,22 @@ QtObject {
         Menu {
             id: tempoItemContextMenu
             MenuActionInstantiator {
+                target: tempoItemContextMenu
                 actionId: "org.diffscope.core.tempoItemContextMenu"
                 context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
+                menuComponent: ActionMenu {}
+                separatorComponent: SVSControls.MenuSeparator {}
             }
         }
 
         Menu {
             id: tempoSceneContextMenu
             MenuActionInstantiator {
+                target: tempoSceneContextMenu
                 actionId: "org.diffscope.core.tempoSceneContextMenu"
                 context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
+                menuComponent: ActionMenu {}
+                separatorComponent: SVSControls.MenuSeparator {}
             }
         }
 

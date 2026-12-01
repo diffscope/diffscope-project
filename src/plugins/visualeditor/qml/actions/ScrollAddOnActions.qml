@@ -132,174 +132,134 @@ ActionCollection {
         )
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollUp"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.handleWheel(0, 1, false, false)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.handleWheel(0, 1, false, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollDown"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.handleWheel(0, -1, false, false)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.handleWheel(0, -1, false, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollLeft"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.handleWheel(1, 0, false, false)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.handleWheel(1, 0, false, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollRight"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.handleWheel(-1, 0, false, false)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.handleWheel(-1, 0, false, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollUpPage"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.handleWheel(0, 1, false, true)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.handleWheel(0, 1, false, true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollDownPage"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.handleWheel(0, -1, false, true)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.handleWheel(0, -1, false, true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollLeftPage"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.handleWheel(1, 0, false, true)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.handleWheel(1, 0, false, true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollRightPage"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.handleWheel(-1, 0, false, true)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.handleWheel(-1, 0, false, true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToTop"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.verticalManipulator.moveToStart(true)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.verticalManipulator.moveToStart(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToBottom"
-        Action {
-            enabled: Boolean(d.verticalManipulator)
-            onTriggered: d.verticalManipulator.moveToEnd(true)
-        }
+        enabled: Boolean(d.verticalManipulator)
+        onTriggered: d.verticalManipulator.moveToEnd(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToLeftmost"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.horizontalManipulator.moveToStart(true)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.horizontalManipulator.moveToStart(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToRightmost"
-        Action {
-            enabled: Boolean(d.horizontalManipulator)
-            onTriggered: d.horizontalManipulator.moveToEnd(true)
-        }
+        enabled: Boolean(d.horizontalManipulator)
+        onTriggered: d.horizontalManipulator.moveToEnd(true)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToPlaybackPosition"
-        Action {
-            enabled: d.addOn?.activeEditingArea !== 2
-            onTriggered: () => {
-                let playbackPosition = d.addOn.windowHandle.projectTimeline.position
-                d.horizontalManipulator.ensureVisible(playbackPosition, 0, d.horizontalManipulator.target.width / 2, d.horizontalManipulator.target.width / 2, true)
-            }
+        enabled: d.addOn?.activeEditingArea !== 2
+        onTriggered: () => {
+            let playbackPosition = d.addOn.windowHandle.projectTimeline.position
+            d.horizontalManipulator.ensureVisible(playbackPosition, 0, d.horizontalManipulator.target.width / 2, d.horizontalManipulator.target.width / 2, true)
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.scrollToCurrentItem"
-        Action {
-            // TODO
-        }
+        // TODO
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.verticalZoomIn"
-        Action {
-            enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
-            onTriggered: d.handleWheel(0, 1, true, false)
-        }
+        enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
+        onTriggered: d.handleWheel(0, 1, true, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.verticalZoomOut"
-        Action {
-            enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
-            onTriggered: d.handleWheel(0, -1, true, false)
-        }
+        enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
+        onTriggered: d.handleWheel(0, -1, true, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.horizontalZoomIn"
-        Action {
-            enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
-            onTriggered: d.handleWheel(1, 0, true, false)
-        }
+        enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
+        onTriggered: d.handleWheel(1, 0, true, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.horizontalZoomOut"
-        Action {
-            enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
-            onTriggered: d.handleWheel(-1, 0, true, false)
-        }
+        enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
+        onTriggered: d.handleWheel(-1, 0, true, false)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.resetVerticalScale"
-        Action {
-            enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
-            onTriggered: () => {
-                if (d.addOn.activeEditingArea === 1) {
-                    clavierManipulator.zoomViewBy(24 / d.pianoRollPanelInterface.clavierViewModel.pixelDensity, d.pianoRollPanelInterface.pianoRollView.centerEditArea.height / 2, true)
-                }
+        enabled: Boolean(d.verticalManipulator && d.verticalManipulator.zoomViewBy)
+        onTriggered: () => {
+            if (d.addOn.activeEditingArea === 1) {
+                clavierManipulator.zoomViewBy(24 / d.pianoRollPanelInterface.clavierViewModel.pixelDensity, d.pianoRollPanelInterface.pianoRollView.centerEditArea.height / 2, true)
             }
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.view.resetHorizontalScale"
-        Action {
-            enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
-            onTriggered: () => {
-                if (d.addOn.activeEditingArea === 0) {
-                    arrangementPanelTimeManipulator.zoomViewBy(0.04 / d.arrangementPanelInterface.timeLayoutViewModel.pixelDensity, d.arrangementPanelInterface.arrangementView.centerEditArea.width / 2, true)
-                } else if (d.addOn.activeEditingArea === 1) {
-                    pianoRollPanelTimeManipulator.zoomViewBy(0.2 / d.pianoRollPanelInterface.timeLayoutViewModel.pixelDensity, d.pianoRollPanelInterface.pianoRollView.centerEditArea.width / 2, true)
-                }
+        enabled: Boolean(d.horizontalManipulator && d.horizontalManipulator.zoomViewBy)
+        onTriggered: () => {
+            if (d.addOn.activeEditingArea === 0) {
+                arrangementPanelTimeManipulator.zoomViewBy(0.04 / d.arrangementPanelInterface.timeLayoutViewModel.pixelDensity, d.arrangementPanelInterface.arrangementView.centerEditArea.width / 2, true)
+            } else if (d.addOn.activeEditingArea === 1) {
+                pianoRollPanelTimeManipulator.zoomViewBy(0.2 / d.pianoRollPanelInterface.timeLayoutViewModel.pixelDensity, d.pianoRollPanelInterface.pianoRollView.centerEditArea.width / 2, true)
             }
         }
     }

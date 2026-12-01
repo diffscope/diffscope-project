@@ -11,7 +11,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
@@ -57,7 +57,7 @@ namespace Audio::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
 
         m_context = ProjectAudioContext::of(windowInterface);
         Q_ASSERT(m_context);
@@ -209,23 +209,6 @@ namespace Audio::Internal {
         if (auto effectsAddOn = EffectsAddOn::of(windowHandle()->cast<Core::ProjectWindowInterface>()))
             effectsAddOn->refreshAllEffects();
         m_context->transport()->setPosition(tickToSample(m_projectTimeline->position()));
-    }
-
-    static QObject *createActionObject(QAK::QuickActionContext *actionContext, const QString &id) {
-        auto component = actionContext->action(id);
-        Q_ASSERT(component);
-        auto object = component->create(component->creationContext());
-        Q_ASSERT(object);
-        actionContext->attachActionInfo(id, object);
-        return object;
-    }
-
-    QObject *PlaybackAddOn::getPlayAction() const {
-        return createActionObject(windowHandle()->cast<Core::ProjectWindowInterface>()->actionContext(), "org.diffscope.audio.playback.play");
-    }
-
-    QObject *PlaybackAddOn::getPauseAction() const {
-        return createActionObject(windowHandle()->cast<Core::ProjectWindowInterface>()->actionContext(), "org.diffscope.audio.playback.pause");
     }
 
     bool PlaybackAddOn::metronomeEnabled() const {

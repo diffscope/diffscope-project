@@ -9,7 +9,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -45,9 +45,8 @@ namespace Synth::Internal {
         if (!object)
             qFatal() << component.errorString();
         object->setParent(this);
-        windowInterface->actionContext()->addAction(
-            QStringLiteral("org.diffscope.synth.panel.services"),
-            object->property("panelComponent").value<QQmlComponent *>());
+        QAK::registerQuickComponent(windowInterface->actionContext(), QStringLiteral("org.diffscope.synth.panel.services"),
+                                    object->property("panelComponent").value<QQmlComponent *>(), this);
     }
 
     void SynthesisServicePanelAddOn::extensionsInitialized() {

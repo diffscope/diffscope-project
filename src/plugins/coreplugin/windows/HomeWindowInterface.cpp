@@ -7,12 +7,11 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <notifications/NotificationModel.h>
 
 #include <coreplugin/CoreInterface.h>
-#include <coreplugin/internal/ActionHelper.h>
 
 namespace Core {
 
@@ -40,7 +39,7 @@ namespace Core {
                     qFatal() << component.errorString();
                 }
                 o->setParent(q);
-                QMetaObject::invokeMethod(o, "registerToContext", actionContext);
+                o->setProperty("context", QVariant::fromValue(actionContext));
             }
             {
                 QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "HomeActions");
@@ -54,7 +53,7 @@ namespace Core {
                     qFatal() << component.errorString();
                 }
                 o->setParent(q);
-                QMetaObject::invokeMethod(o, "registerToContext", actionContext);
+                o->setProperty("context", QVariant::fromValue(actionContext));
             }
         }
     };

@@ -14,7 +14,7 @@
 #include <extensionsystem/pluginspec.h>
 
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/FileOpenDispatcher.h>
@@ -96,11 +96,11 @@ namespace Synth::Internal {
         auto component = new QQmlComponent(Core::RuntimeInterface::qmlEngine(), QStringLiteral("DiffScope.Synth"), QStringLiteral("SynthesisEnvironmentWelcomeWizardPage"), this);
         if (component->isError())
             qFatal() << component->errorString();
-        Core::CoreInterface::actionContext()->addAction(QStringLiteral("org.diffscope.synth.welcomeWizard.synthesisEnvironment"), component);
+        QAK::registerQuickComponent(Core::CoreInterface::actionContext(), QStringLiteral("org.diffscope.synth.welcomeWizard.synthesisEnvironment"), component, this);
         auto packageManagerComponent = new QQmlComponent(Core::RuntimeInterface::qmlEngine(), QStringLiteral("DiffScope.Synth"), QStringLiteral("PackageManagerWelcomeWizardPage"), this);
         if (packageManagerComponent->isError())
             qFatal() << packageManagerComponent->errorString();
-        Core::CoreInterface::actionContext()->addAction(QStringLiteral("org.diffscope.synth.welcomeWizard.packageManager"), packageManagerComponent);
+        QAK::registerQuickComponent(Core::CoreInterface::actionContext(), QStringLiteral("org.diffscope.synth.welcomeWizard.packageManager"), packageManagerComponent, this);
     }
 
     void SynthPlugin::initializeControlPanels() {

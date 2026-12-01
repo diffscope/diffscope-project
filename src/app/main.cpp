@@ -218,6 +218,11 @@ int main(int argc, char *argv[]) {
     // Frameless window requires it
     QGuiApplication::setAttribute(Qt::AA_DontCreateNativeWidgetSiblings);
 
+#if defined(Q_OS_MACOS) || defined(Q_OS_LINUX)
+    // Qt caches the first Linux registrar check in the native menu bar factory.
+    QGuiApplication::setAttribute(Qt::AA_DontUseNativeMenuBar);
+#endif
+
     QApplication a(argc, argv);
     a.setApplicationName(QStringLiteral(APPLICATION_NAME));
     a.setApplicationDisplayName(QStringLiteral(APPLICATION_DISPLAY_NAME));

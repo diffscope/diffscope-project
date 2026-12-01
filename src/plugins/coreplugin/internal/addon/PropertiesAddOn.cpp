@@ -8,7 +8,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <dspxmodelORM/SingingClip.h>
 #include <dspxmodelSelectionModel/FreeParameterSelectionModel.h>
@@ -58,7 +59,7 @@ namespace Core::Internal {
                 qFatal() << component.errorString();
             }
             o->setParent(this);
-            windowInterface->actionContext()->addAction("org.diffscope.core.panel.properties", o->property("propertiesPanelComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(windowInterface->actionContext(), "org.diffscope.core.panel.properties", o->property("propertiesPanelComponent").value<QQmlComponent *>(), this);
         }
     }
     void PropertiesAddOn::extensionsInitialized() {

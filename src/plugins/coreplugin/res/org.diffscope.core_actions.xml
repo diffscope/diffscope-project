@@ -29,12 +29,12 @@ SPDX-License-Identifier: Apache-2.0
         <action id="org.diffscope.core.file.save&amp;As^" category="File" shortcut="Ctrl+Shift+S" description="Save under a new name and continue editing the new file." />
         <action id="org.diffscope.core.file.saveCopyAs^" category="File" shortcut="Ctrl+Alt+Shift+S" description="Save a separate copy while continuing to edit the current file." />
 
-        <action id="org.diffscope.core.se&amp;ttings^" category="Preferences" icon="settings" shortcut="Ctrl+,"/>
-        <action id="org.diffscope.core.pl&amp;ugins^" description="View plugin details and choose which plugins are enabled." category="Preferences" icon="puzzle_piece" shortcut=""/>
+        <action id="org.diffscope.core.se&amp;ttings^" category="Preferences" icon="settings" shortcut="Ctrl+," menuRole="preferences"/>
+        <action id="org.diffscope.core.pl&amp;ugins^" description="View plugin details and choose which plugins are enabled." category="Preferences" icon="puzzle_piece" shortcut="" menuRole="applicationSpecific"/>
 
         <action id="org.diffscope.core.show&amp;HomeWindow" category="Window" icon="home" shortcut="Ctrl+Shift+H" />
 
-        <action id="org.diffscope.core.e&amp;xit" category="Application" />
+        <action id="org.diffscope.core.e&amp;xit" category="Application" menuRole="quit" />
 
         <action id="org.diffscope.core.home.recentFiles" category="Home" catalog="org.diffscope.core.homeMenu" icon="history"/>
         <action id="org.diffscope.core.home.recoveryFiles" category="Home" catalog="org.diffscope.core.homeMenu" icon="document_sync" />
@@ -112,8 +112,8 @@ SPDX-License-Identifier: Apache-2.0
         <action id="org.diffscope.core.documentations" text="&amp;Help" category="Help" icon="question_circle" shortcut="F1" />
         <action id="org.diffscope.core.notificationList" text="&amp;Notification List..." description="View global notifications." category="Help" icon="alert" />
         <action id="org.diffscope.core.&amp;findActions^" category="Help" description="Find a command by name and run it." icon="search" shortcut="Ctrl+Shift+P" />
-        <action id="org.diffscope.core.aboutApp" text="&amp;About ${APP_NAME}" category="Help"/>
-        <action id="org.diffscope.core.about&amp;Qt" category="Help"/>
+        <action id="org.diffscope.core.aboutApp" text="&amp;About ${APP_NAME}" category="Help" menuRole="about"/>
+        <action id="org.diffscope.core.about&amp;Qt" category="Help" menuRole="aboutQt"/>
         <action id="org.diffscope.core.runDspxInspector" text="Run DSPX Inspector" category="Help" description="Check a DSPX file for format and data errors." />
 
         <menu id="org.diffscope.core.mainMenu" topLevel="true" />

@@ -22,6 +22,11 @@ HomeWindow {
     required property HomeWindowInterface windowHandle
     required property NotificationModel notifications
     frameless: BehaviorPreference.uiBehavior & BehaviorPreference.UB_Frameless
+    globalMenuModel: Qt.platform.os === "linux" || isMacOS
+                     ? (windowHandle?.actionContext?.layoutModel("org.diffscope.core.homeMenu") ?? null)
+                     : null
+    useGlobalMenuWhenAvailable: BehaviorPreference.projectWindowTitleBarStyle === BehaviorPreference.TS_MacOS
+                                || !(BehaviorPreference.uiBehavior & BehaviorPreference.UB_DisableGlobalMenu)
     readonly property color lightBannerColor: "#dadada"
     readonly property color darkBannerColor: "#252525"
     banner: {
@@ -123,6 +128,8 @@ HomeWindow {
         property ActionInstantiator instantiator: ActionInstantiator {
             actionId: "org.diffscope.core.homeTool"
             context: homeWindow.windowHandle.actionContext
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
             onObjectAdded: (index, object) => {
                 homeWindow.toolActionsModel.insert(index, object)
             }
@@ -134,7 +141,9 @@ HomeWindow {
     menusModel: ObjectModel {
         property ActionInstantiator instantiator: ActionInstantiator {
             actionId: "org.diffscope.core.homeMenu"
-            context: homeWindow.windowHandle.actionContext
+            context: homeWindow.usingGlobalMenu ? null : (homeWindow.windowHandle?.actionContext ?? null)
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
             onObjectAdded: (index, object) => {
                 homeWindow.menusModel.insert(index, object)
             }

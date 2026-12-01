@@ -63,110 +63,86 @@ ActionCollection {
         transactionController.commitTransaction(transactionId, transactionName)
     }
 
-    component EditAction: Action {
+    component EditAction: RuntimeAction {
         required property int flag
         enabled: d.windowHandle.mainEditActionsHandlerRegistry.enabledActions & flag
         onTriggered: d.windowHandle.mainEditActionsHandlerRegistry.triggerEditAction(flag)
     }
 
-    component MoveAction: Action {
+    component MoveAction: RuntimeAction {
         required property int direction
         enabled: d.windowHandle.mainEditActionsHandlerRegistry.enabledMoveDirections & direction
         onTriggered: d.windowHandle.mainEditActionsHandlerRegistry.move(direction, 0)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.cut"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
-            onTriggered: d.windowHandle.clipboardEditScenario.cut(d.windowHandle.projectTimeline.position)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
+        onTriggered: d.windowHandle.clipboardEditScenario.cut(d.windowHandle.projectTimeline.position)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.copy"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.anyItemsSelected ?? false
-            onTriggered: d.windowHandle.clipboardEditScenario.copy(d.windowHandle.projectTimeline.position)
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.anyItemsSelected ?? false
+        onTriggered: d.windowHandle.clipboardEditScenario.copy(d.windowHandle.projectTimeline.position)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.paste"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.clipboardEditScenario.pasteAvailable
-            onTriggered: Qt.callLater(() => d.windowHandle.clipboardEditScenario.paste(d.windowHandle.projectTimeline.position, DspxProject.Document.CurrentPosition, d.windowHandle.window))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.clipboardEditScenario.pasteAvailable
+        onTriggered: d.windowHandle.clipboardEditScenario.paste(d.windowHandle.projectTimeline.position, DspxProject.Document.CurrentPosition, d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.delete"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
-            onTriggered: d.windowHandle.clipboardEditScenario.deleteSelection()
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected
+        onTriggered: d.windowHandle.clipboardEditScenario.deleteSelection()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.selectAll"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
-            onTriggered: d.windowHandle.projectDocumentContext.document.selectAll()
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
+        onTriggered: d.windowHandle.projectDocumentContext.document.selectAll()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.deselect"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.anyItemsSelected ?? false
-            onTriggered: d.windowHandle.projectDocumentContext.document.deselectAll()
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.anyItemsSelected ?? false
+        onTriggered: d.windowHandle.projectDocumentContext.document.deselectAll()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.selectCurrent"
-        Action {
-            enabled: Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem)
-            onTriggered: d.addOn.selectCurrent()
-        }
+        enabled: Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem)
+        onTriggered: d.addOn.selectCurrent()
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.multipleSelectCurrent"
-        Action {
-            enabled: Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem)
-            onTriggered: d.addOn.multipleSelectCurrent()
-        }
+        enabled: Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem)
+        onTriggered: d.addOn.multipleSelectCurrent()
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftCursorUp"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
-            onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Up)
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
+        onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Up)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftCursorDown"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
-            onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Down)
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
+        onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Down)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftCursorLeft"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
-            onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Left)
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
+        onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Left)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftCursorRight"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
-            onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Right)
-        }
+        enabled: d.windowHandle?.projectDocumentContext.document.editScopeFocused ?? false
+        onTriggered: d.addOn.shiftCursor(EditActionsAddOn.ShiftCursorDirection_Right)
     }
     readonly property TrackPropertyMapper trackPropertyMapper: TrackPropertyMapper {
         id: trackPropertyMapper
@@ -176,91 +152,78 @@ ActionCollection {
         id: clipPropertyMapper
         selectionModel: d.windowHandle?.projectDocumentContext.document.selectionModel ?? null
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.mute"
-        Action {
-            enabled: {
-                if (!d.transactionController?.canBeginTransaction || !d.windowHandle?.projectDocumentContext.document.anyItemsSelected)
-                    return false
-                let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
-                return selectionType === DspxSelectionModel.SelectionModel.ST_Clip || selectionType === DspxSelectionModel.SelectionModel.ST_Track
-            }
-            checkable: true
-            checked: {
-                let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
-                if (selectionType === DspxSelectionModel.SelectionModel.ST_Track) {
-                    return Boolean(trackPropertyMapper.mute)
-                } else {
-                    return Boolean(clipPropertyMapper.mute)
-                }
+        enabled: {
+            if (!d.transactionController?.canBeginTransaction || !d.windowHandle?.projectDocumentContext.document.anyItemsSelected)
                 return false
+            let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
+            return selectionType === DspxSelectionModel.SelectionModel.ST_Clip || selectionType === DspxSelectionModel.SelectionModel.ST_Track
+        }
+        checkable: true
+        checked: {
+            let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
+            if (selectionType === DspxSelectionModel.SelectionModel.ST_Track) {
+                return Boolean(trackPropertyMapper.mute)
+            } else {
+                return Boolean(clipPropertyMapper.mute)
             }
-            onTriggered: () => {
-                let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
-                if (selectionType === DspxSelectionModel.SelectionModel.ST_Track) {
-                    d.setPropertyInTransaction(trackPropertyMapper, "mute", checked, qsTr("Toggling mute"))
-                } else {
-                    d.setPropertyInTransaction(clipPropertyMapper, "mute", checked, qsTr("Toggling mute"))
-                }
+            return false
+        }
+        onTriggered: trigger => {
+            let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
+            if (selectionType === DspxSelectionModel.SelectionModel.ST_Track) {
+                d.setPropertyInTransaction(trackPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute"))
+            } else {
+                d.setPropertyInTransaction(clipPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute"))
             }
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.solo"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Track
-            checkable: true
-            checked: Boolean(trackPropertyMapper.solo)
-            onTriggered: () => {
-                d.setPropertyInTransaction(trackPropertyMapper, "solo", checked, qsTr("Toggling solo"))
-            }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Track
+        checkable: true
+        checked: Boolean(trackPropertyMapper.solo)
+        onTriggered: trigger => {
+            d.setPropertyInTransaction(trackPropertyMapper, "solo", trigger.requestedChecked, qsTr("Toggling solo"))
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.selectAllClipsOnCurrentTrack"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Track
-            onTriggered: () => {
-                let track = d.windowHandle.projectDocumentContext.document.selectionModel.currentItem;
-                d.windowHandle.projectDocumentContext.document.selectionModel.select(null, DspxSelectionModel.SelectionModel.ClearPreviousSelection)
-                for (let clip of track.clips.iterable) {
-                    d.windowHandle.projectDocumentContext.document.selectionModel.select(clip, DspxSelectionModel.SelectionModel.Select)
-                }
+        enabled: Boolean(d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem)
+                 && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Track
+        onTriggered: () => {
+            let track = d.windowHandle.projectDocumentContext.document.selectionModel.currentItem;
+            d.windowHandle.projectDocumentContext.document.selectionModel.select(null, DspxSelectionModel.SelectionModel.ClearPreviousSelection)
+            for (let clip of track.clips.iterable) {
+                d.windowHandle.projectDocumentContext.document.selectionModel.select(clip, DspxSelectionModel.SelectionModel.Select)
             }
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftUpByASemitone"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
-            onTriggered: d.addOn.shiftNotes(1)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
+        onTriggered: d.addOn.shiftNotes(1)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftDownByASemitone"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
-            onTriggered: d.addOn.shiftNotes(-1)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
+        onTriggered: d.addOn.shiftNotes(-1)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftUpByAnOctave"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
-            onTriggered: d.addOn.shiftNotes(12)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
+        onTriggered: d.addOn.shiftNotes(12)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.shiftDownByAnOctave"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
-            onTriggered: d.addOn.shiftNotes(-12)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note
+        onTriggered: d.addOn.shiftNotes(-12)
     }
     ActionItem {
         actionId: "org.diffscope.core.selectionIndicator"
@@ -331,51 +294,43 @@ ActionCollection {
             }
         }
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.split"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && (d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip || d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note)
-            onTriggered: d.windowHandle.editItemsScenario.splitItems(d.windowHandle.projectTimeline.position)
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && (d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip || d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Note)
+        onTriggered: d.windowHandle.editItemsScenario.splitItems(d.windowHandle.projectTimeline.position)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.bounceToClip"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                     && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip && d.windowHandle?.projectDocumentContext.document.selectionModel.clipSelectionModel.selectedSingingClipCount
-            onTriggered: Qt.callLater(() => d.windowHandle.editItemsScenario.bounceToClip(d.windowHandle.window))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                 && d.windowHandle?.projectDocumentContext.document.anyItemsSelected && d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip && d.windowHandle?.projectDocumentContext.document.selectionModel.clipSelectionModel.selectedSingingClipCount
+        onTriggered: d.windowHandle.editItemsScenario.bounceToClip(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.editCurrentClip"
-        Action {
-            enabled: d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Singing
-            onTriggered: () => {
-                let selectionModel = d.windowHandle.projectDocumentContext.document.selectionModel
-                let clip = selectionModel.currentItem
-                if (clip.notes !== selectionModel.noteSelectionModel.noteSequenceWithSelectedItems) {
-                    selectionModel.select(null, DspxSelectionModel.SelectionModel.Select, DspxSelectionModel.SelectionModel.ST_Note, clip.notes)
-                }
+        enabled: d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip && d.windowHandle?.projectDocumentContext.document.selectionModel.currentItem?.kind === DspxModel.Clip.Singing
+        onTriggered: () => {
+            let selectionModel = d.windowHandle.projectDocumentContext.document.selectionModel
+            let clip = selectionModel.currentItem
+            if (clip.notes !== selectionModel.noteSelectionModel.noteSequenceWithSelectedItems) {
+                selectionModel.select(null, DspxSelectionModel.SelectionModel.Select, DspxSelectionModel.SelectionModel.ST_Note, clip.notes)
             }
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.editSingers"
-        Action {
-            enabled: {
-                if (!d.transactionController?.canBeginTransaction)
-                    return false
-                const selectionModel = d.windowHandle?.projectDocumentContext.document.selectionModel
-                if (!selectionModel || selectionModel.selectionType !== DspxSelectionModel.SelectionModel.ST_Clip)
-                    return false
-                const clipSelectionModel = selectionModel.clipSelectionModel
-                return clipSelectionModel.selectedCount > 0
-                       && clipSelectionModel.selectedSingingClipCount === clipSelectionModel.selectedCount
-            }
-            onTriggered: Qt.callLater(() => d.editSelectedSingers())
+        enabled: {
+            if (!d.transactionController?.canBeginTransaction)
+                return false
+            const selectionModel = d.windowHandle?.projectDocumentContext.document.selectionModel
+            if (!selectionModel || selectionModel.selectionType !== DspxSelectionModel.SelectionModel.ST_Clip)
+                return false
+            const clipSelectionModel = selectionModel.clipSelectionModel
+            return clipSelectionModel.selectedCount > 0
+                   && clipSelectionModel.selectedSingingClipCount === clipSelectionModel.selectedCount
         }
+        onTriggered: d.editSelectedSingers()
     }
 }

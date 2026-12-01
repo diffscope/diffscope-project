@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import QActionKit
 
 import SVSCraft
+import SVSCraft.UIComponents as SVSControls
 
 import dev.sjimo.ScopicFlow
 import dev.sjimo.ScopicFlow.Views
@@ -45,9 +46,11 @@ QtObject {
             id: clipItemContextMenu
 
             MenuActionInstantiator {
+                target: clipItemContextMenu
                 actionId: "org.diffscope.core.clipItemContextMenu"
                 context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
+                menuComponent: ActionMenu {}
+                separatorComponent: SVSControls.MenuSeparator {}
             }
         }
 

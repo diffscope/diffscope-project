@@ -3,27 +3,27 @@
 
 #include "ActionWindowInterfaceBase.h"
 
+#include <optional>
+
 #include <QAbstractItemModel>
 #include <QJSValue>
-#include <QQmlComponent>
+#include <QPointer>
 #include <QQmlEngine>
 #include <QStandardItemModel>
 #include <QWidget>
+#include <QWindow>
 
-#include <QtQuickTemplates2/private/qquickaction_p.h>
-#include <QtQuickTemplates2/private/qquickmenu_p.h>
-
-#include <CoreApi/runtimeinterface.h>
-
-#include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKCore/actionextension.h>
+#include <QAKCore/actionmenumodel.h>
+#include <QAKCore/triggercontext.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 
 #include <coreplugin/CoreInterface.h>
-#include <coreplugin/internal/ActionHelper.h>
 #include <coreplugin/QuickInput.h>
 #include <coreplugin/QuickPick.h>
+#include <coreplugin/internal/CommandPaletteSearch.h>
 
 namespace Core {
 
@@ -31,38 +31,17 @@ namespace Core {
         Q_DECLARE_PUBLIC(ActionWindowInterfaceBase)
     public:
         ActionWindowInterfaceBase *q_ptr;
-        QAK::QuickActionContext *actionContext;
+        QAK::ActionContext *actionContext;
 
         void init() {
             Q_Q(ActionWindowInterfaceBase);
-            actionContext = new QAK::QuickActionContext(q);
-            initActionContext();
-            CoreInterface::actionRegistry()->addContext(actionContext);
-        }
-
-        void initActionContext() {
-            Q_Q(ActionWindowInterfaceBase);
-            auto menuComponent = new QQmlComponent(RuntimeInterface::qmlEngine(), "DiffScope.UIShell", "ActionMenu", q);
-            if (menuComponent->isError()) {
-                qFatal() << menuComponent->errorString();
-            }
-            actionContext->setMenuComponent(menuComponent);
-
-            auto separatorComponent = new QQmlComponent(RuntimeInterface::qmlEngine(), "SVSCraft.UIComponents", "MenuSeparator", q);
-            if (separatorComponent->isError()) {
-                qFatal() << separatorComponent->errorString();
-            }
-            actionContext->setSeparatorComponent(separatorComponent);
-
-            auto stretchComponent = new QQmlComponent(RuntimeInterface::qmlEngine(), "SVSCraft.UIComponents", "MenuSeparator", q);
-            if (stretchComponent->isError()) {
-                qFatal() << stretchComponent->errorString();
-            }
-            actionContext->setStretchComponent(stretchComponent);
+            actionContext = new QAK::ActionContext(CoreInterface::actionRegistry(), q);
+            actionContext->beginUpdate();
+            QObject::connect(q, &WindowInterface::windowChanged, actionContext, &QAK::ActionContext::setShortcutHost);
         }
     };
 
-    QAK::QuickActionContext *ActionWindowInterfaceBase::actionContext() const {
+    QAK::ActionContext *ActionWindowInterfaceBase::actionContext() const {
         Q_D(const ActionWindowInterfaceBase);
         return d->actionContext;
     }
@@ -73,7 +52,7 @@ namespace Core {
 
     bool ActionWindowInterfaceBase::triggerAction(const QString &id, QObject *source) {
         Q_D(ActionWindowInterfaceBase);
-        return Internal::ActionHelper::triggerAction(d->actionContext, id, source);
+        return d->actionContext->trigger(id, QAK::TriggerContext(QAK::TriggerContext::Origin::Application, source));
     }
 
     int ActionWindowInterfaceBase::execQuickPick(QAbstractItemModel *model, const QString &placeholderText, int defaultIndex, const QString &initialFilterText) {
@@ -86,37 +65,48 @@ namespace Core {
         return quickPick.exec();
     }
 
-    void ActionWindowInterfaceBase::execQuickPick(QQuickMenu *menu) {
+    void ActionWindowInterfaceBase::execMenuQuickPick(QAK::ActionMenuModel *menu) {
+        execMenuQuickPick(menu, {});
+    }
+
+    void ActionWindowInterfaceBase::execMenuQuickPick(QAK::ActionMenuModel *menu, const QString &initialFilterText) {
+        if (!menu || !window())
+            return;
+        const QPointer<QAK::ActionMenuModel> menuGuard(menu);
         QStandardItemModel model;
-        for (int i = 0; i < menu->count(); i++) {
-            if (auto action = menu->actionAt(i)) {
-                if (!action->isEnabled())
-                    continue;
-                auto item = new QStandardItem;
-                auto text = Internal::ActionHelper::removeMnemonic(action->text());
-                item->setData(action->isCheckable() ? tr("Toggle \"%1\"").arg(text) : text, SVS::SVSCraft::CP_TitleRole);
-                item->setData(QVariant::fromValue(action), Qt::DisplayRole);
-                model.appendRow(item);
-            } else if (auto subMenu = menu->menuAt(i)) {
-                if (!subMenu->isEnabled())
-                    continue;
-                auto item = new QStandardItem;
-                item->setData(Internal::ActionHelper::removeMnemonic(tr("Open Menu \"%1\"...").arg(subMenu->title())), SVS::SVSCraft::CP_TitleRole);
-                item->setData(QVariant::fromValue(subMenu), Qt::DisplayRole);
-                model.appendRow(item);
-            }
+        QList<QAK::ActionMenuModel::Entry> choices;
+        for (int row = 0; row < menu->rowCount(); ++row) {
+            const auto entry = menu->entryAt(row);
+            if (!Internal::isSelectableMenuEntry(entry))
+                continue;
+            auto text = QAK::ActionText{entry.presentation.shortText, std::nullopt}.withoutMnemonic();
+            if (entry.submenu)
+                text = tr("Open Menu \"%1\"...").arg(text);
+            else if (entry.checkable)
+                text = tr("Toggle \"%1\"").arg(text);
+            auto *item = new QStandardItem;
+            item->setData(text, SVS::SVSCraft::CP_TitleRole);
+            item->setData(Internal::commandPaletteKeywords(entry.presentation, entry.actionId, entry.submenu), SVS::SVSCraft::CP_KeywordRole);
+            model.appendRow(item);
+            choices.append(entry);
         }
-        int index = execQuickPick(&model, Internal::ActionHelper::removeMnemonic(menu->title()));
-        if (index >= 0) {
-            if (auto action = model.item(index)->data(Qt::DisplayRole).value<QQuickAction *>()) {
-                if (!action->isEnabled())
-                    return;
-                return action->trigger(window()->property("contentItem").value<QObject *>());
-            }
-            if (auto subMenu = model.item(index)->data(Qt::DisplayRole).value<QQuickMenu *>()) {
-                if (!subMenu->isEnabled())
-                    return;
-                return execQuickPick(subMenu);
+        const auto title = QAK::ActionText{menu->presentation().shortText, std::nullopt}.withoutMnemonic();
+        QuickPick quickPick;
+        quickPick.setWindowHandle(this);
+        quickPick.setModel(&model);
+        quickPick.setPlaceholderText(title);
+        quickPick.setFilterText(initialFilterText);
+        const int index = quickPick.exec();
+        if (index < 0 || index >= choices.size() || !menuGuard)
+            return;
+        const auto &entry = choices.at(index);
+        if (entry.submenu) {
+            const auto filterText = Internal::filterTextForSubmenu(model.index(index, 0), entry.presentation, entry.actionId, quickPick.filterText());
+            execMenuQuickPick(entry.submenu, filterText);
+        } else if (entry.action) {
+            if (auto *actionWindow = window()) {
+                auto *source = actionWindow->property("contentItem").value<QObject *>();
+                menuGuard->trigger(entry.positionKey, entry.action, QAK::TriggerContext(QAK::TriggerContext::Origin::Application, source));
             }
         }
     }
@@ -183,6 +173,7 @@ namespace Core {
         Q_D(ActionWindowInterfaceBase);
         if (nextState == Initialized) {
             d->actionContext->updateElement(QAK::AE_Layouts);
+            d->actionContext->endUpdate();
         }
     }
 

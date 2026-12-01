@@ -10,4 +10,11 @@ import SVSCraft.UIComponents
 
 Menu {
     DescriptiveAction.statusTip: ActionInstantiator.description
+
+    delegate: MenuItem {
+        DescriptiveText.statusTip: subMenu?.DescriptiveAction.statusTip
+                                   ?? (action?.ActionInstantiator.runtimeAction
+                                       ? action.ActionInstantiator.description
+                                       : action?.DescriptiveAction.statusTip ?? "")
+    }
 }

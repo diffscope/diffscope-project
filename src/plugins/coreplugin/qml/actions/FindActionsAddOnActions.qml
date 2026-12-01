@@ -14,15 +14,9 @@ ActionCollection {
 
     required property QtObject addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.findActions"
-        Action {
-            onTriggered: () => {
-                Qt.callLater(() => {
-                    d.addOn.findActions()
-                })
-            }
-        }
+        onTriggered: d.addOn.findActions()
     }
 
 }

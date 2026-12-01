@@ -9,7 +9,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <SVSCraftQuick/DockingContext.h>
 
@@ -40,8 +41,7 @@ namespace Core::Internal {
             if (!object)
                 qFatal() << component.errorString();
             object->setParent(this);
-            window->actionContext()->addAction("org.diffscope.core.panel.problems",
-                                               object->property("panelComponent").value<QQmlComponent *>());
+            QAK::registerQuickComponent(window->actionContext(), "org.diffscope.core.panel.problems", object->property("panelComponent").value<QQmlComponent *>(), this);
         }
         {
             QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "ProblemsAddOnActions");
@@ -51,7 +51,7 @@ namespace Core::Internal {
             if (!object)
                 qFatal() << component.errorString();
             object->setParent(this);
-            QMetaObject::invokeMethod(object, "registerToContext", window->actionContext());
+            object->setProperty("context", QVariant::fromValue(window->actionContext()));
         }
     }
 

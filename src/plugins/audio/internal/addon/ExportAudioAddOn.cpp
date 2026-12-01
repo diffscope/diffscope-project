@@ -30,7 +30,7 @@
 #include <TalcsFormat/AbstractAudioFormatIO.h>
 #include <TalcsFormat/FormatManager.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <dspxmodelORM/Clip.h>
 #include <dspxmodelORM/ClipSequence.h>
@@ -154,7 +154,7 @@ namespace Audio::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void ExportAudioAddOn::extensionsInitialized() {

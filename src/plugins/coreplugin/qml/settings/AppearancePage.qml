@@ -163,6 +163,22 @@ ScrollView {
                         }
                     }
                     CheckBox {
+                        Layout.leftMargin: 22
+                        visible: Qt.platform.os === "linux"
+                        text: qsTr("Use Global Menu When Available")
+                        TextMatcherItem on text { matcher: page.matcher }
+                        enabled: page.projectWindowTitleBarStyle !== BehaviorPreference.TS_MacOS
+                        checked: page.projectWindowTitleBarStyle === BehaviorPreference.TS_MacOS
+                                 || !(page.uiBehavior & BehaviorPreference.UB_DisableGlobalMenu)
+                        onClicked: {
+                            if (checked) {
+                                page.uiBehavior &= ~BehaviorPreference.UB_DisableGlobalMenu
+                            } else {
+                                page.uiBehavior |= BehaviorPreference.UB_DisableGlobalMenu
+                            }
+                        }
+                    }
+                    CheckBox {
                         text: qsTr("Show full path in the title bar of project window")
                         TextMatcherItem on text { matcher: page.matcher }
                         checked: page.uiBehavior & BehaviorPreference.UB_FullPath

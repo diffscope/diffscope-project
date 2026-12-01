@@ -74,7 +74,6 @@ namespace Audio::Internal {
         };
         Q_ENUM(Decision)
 
-        Q_INVOKABLE QObject *getRecordAction() const;
         Q_INVOKABLE void startRecording();
         void pauseRecording();
         void stopRecording();

@@ -22,32 +22,24 @@ ActionCollection {
     readonly property bool audioClipSelected: selection?.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
                                                && selection?.currentItem?.kind === DspxModel.Clip.Audio
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.extract.notes"
-        Action {
-            enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
-            onTriggered: Qt.callLater(() => d.addOn.extractNotes(d.selection.currentItem))
-        }
+        enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
+        onTriggered: d.addOn.extractNotes(d.selection.currentItem)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.extract.tempo"
-        Action {
-            enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
-            onTriggered: Qt.callLater(() => d.addOn.extractTempo(d.selection.currentItem))
-        }
+        enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
+        onTriggered: d.addOn.extractTempo(d.selection.currentItem)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.extract.pitch"
-        Action {
-            enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
-            onTriggered: Qt.callLater(() => d.addOn.extractPitch(d.selection.currentItem))
-        }
+        enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
+        onTriggered: d.addOn.extractPitch(d.selection.currentItem)
     }
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.extract.separation"
-        Action {
-            enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
-            onTriggered: Qt.callLater(() => d.addOn.separateAudio(d.selection.currentItem))
-        }
+        enabled: d.transactionController?.canAcquireReadLock === true && d.audioClipSelected
+        onTriggered: d.addOn.separateAudio(d.selection.currentItem)
     }
 }

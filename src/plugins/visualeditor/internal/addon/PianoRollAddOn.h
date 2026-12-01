@@ -5,6 +5,7 @@
 #define DIFFSCOPE_VISUAL_EDITOR_PIANOROLLADDON_H
 
 #include <QPointer>
+#include <QVariant>
 
 #include <CoreApi/windowinterface.h>
 
@@ -29,6 +30,7 @@ namespace VisualEditor::Internal {
         Q_PROPERTY(AdditionalTrackLoader *additionalTrackLoader READ additionalTrackLoader CONSTANT)
         Q_PROPERTY(AdditionalTrackLoader *bottomAdditionalTrackLoader READ bottomAdditionalTrackLoader CONSTANT)
         Q_PROPERTY(bool altPressed READ altPressed NOTIFY altPressedChanged)
+        Q_PROPERTY(QVariant selectToolIcon READ selectToolIcon NOTIFY altPressedChanged)
         Q_PROPERTY(bool trackSelectorVisible READ isTrackSelectorVisible WRITE setTrackSelectorVisible NOTIFY trackSelectorVisibleChanged)
         Q_PROPERTY(bool canEditPreviousTrack READ canEditPreviousTrack NOTIFY trackNavigationChanged)
         Q_PROPERTY(bool canEditNextTrack READ canEditNextTrack NOTIFY trackNavigationChanged)
@@ -63,6 +65,8 @@ namespace VisualEditor::Internal {
         bool eventFilter(QObject *watched, QEvent *event) override;
 
         bool altPressed() const;
+
+        QVariant selectToolIcon() const;
 
         bool isTrackSelectorVisible() const;
         void setTrackSelectorVisible(bool visible);

@@ -13,27 +13,21 @@ ActionCollection {
 
     required property ProjectWindowInterface windowHandle
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.save"
-        Action {
-            enabled: d.windowHandle.projectDocumentContext.fileLocker && d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => CoreInterface.projectLifecycleScenario.saveProject(d.windowHandle.projectDocumentContext, d.windowHandle.window))
-        }
+        enabled: d.windowHandle.projectDocumentContext.fileLocker && d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
+        onTriggered: CoreInterface.projectLifecycleScenario.saveProject(d.windowHandle.projectDocumentContext, d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.saveAs"
-        Action {
-            enabled: d.windowHandle.projectDocumentContext.fileLocker && d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => CoreInterface.projectLifecycleScenario.saveProjectAs(d.windowHandle.projectDocumentContext, "", d.windowHandle.window))
-        }
+        enabled: d.windowHandle.projectDocumentContext.fileLocker && d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
+        onTriggered: CoreInterface.projectLifecycleScenario.saveProjectAs(d.windowHandle.projectDocumentContext, "", d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.saveCopyAs"
-        Action {
-            enabled: d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => CoreInterface.projectLifecycleScenario.saveProjectCopy(d.windowHandle.projectDocumentContext, "", d.windowHandle.window))
-        }
+        enabled: d.windowHandle.projectDocumentContext.document.transactionController.canAcquireReadLock
+        onTriggered: CoreInterface.projectLifecycleScenario.saveProjectCopy(d.windowHandle.projectDocumentContext, "", d.windowHandle.window)
     }
 }

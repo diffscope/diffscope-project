@@ -7,11 +7,14 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.impl
+import QtQuick.Templates as T
 
 import SVSCraft
 import SVSCraft.UIComponents
 
 import QActionKit
+
+import DiffScope.UIShell
 
 import dev.sjimo.ScopicFlow
 import dev.sjimo.ScopicFlow.Views
@@ -147,18 +150,22 @@ Item {
     Menu {
         id: trackItemContextMenu
         MenuActionInstantiator {
+            target: trackItemContextMenu
             actionId: "org.diffscope.core.trackItemContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
     Menu {
         id: trackSceneContextMenu
         MenuActionInstantiator {
+            target: trackSceneContextMenu
             actionId: "org.diffscope.core.trackSceneContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
@@ -181,18 +188,22 @@ Item {
     Menu {
         id: clipItemContextMenu
         MenuActionInstantiator {
+            target: clipItemContextMenu
             actionId: "org.diffscope.core.clipItemContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
     Menu {
         id: clipSceneContextMenu
         MenuActionInstantiator {
+            target: clipSceneContextMenu
             actionId: "org.diffscope.core.clipSceneContextMenu"
             context: view.addOn?.windowHandle.actionContext ?? null
-            Component.onCompleted: forceUpdateLayouts()
+            menuComponent: ActionMenu {}
+            separatorComponent: MenuSeparator {}
         }
     }
 
@@ -229,14 +240,30 @@ Item {
                     ToolBarContainer {
                         id: toolBar
                         anchors.fill: parent
-                        property MenuActionInstantiator instantiator: MenuActionInstantiator {
+                        property ActionInstantiator instantiator: ActionInstantiator {
                             actionId: "org.diffscope.visualeditor.arrangementPanelTimelineToolBar"
                             context: view.arrangementPanelInterface?.windowHandle.actionContext ?? null
+                            menuComponent: ActionMenu {}
                             separatorComponent: ToolBarContainerSeparator {
                             }
                             stretchComponent: ToolBarContainerStretch {
                             }
-                            Component.onCompleted: forceUpdateLayouts()
+                            onObjectAdded: (index, object) => {
+                                if (object instanceof T.Action)
+                                    toolBar.insertAction(index, object)
+                                else if (object instanceof T.Menu)
+                                    toolBar.insertMenu(index, object)
+                                else
+                                    toolBar.insertItem(index, object)
+                            }
+                            onObjectRemoved: (index, object) => {
+                                if (object instanceof T.Action)
+                                    toolBar.removeAction(object)
+                                else if (object instanceof T.Menu)
+                                    toolBar.removeMenu(object)
+                                else
+                                    toolBar.removeItem(object)
+                            }
                         }
                         toolButtonComponent: ToolButton {
                             display: icon.source.toString().length !== 0 ? AbstractButton.IconOnly : AbstractButton.TextBesideIcon

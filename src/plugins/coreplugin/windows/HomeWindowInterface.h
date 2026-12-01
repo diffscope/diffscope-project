@@ -9,10 +9,6 @@
 #include <coreplugin/ActionWindowInterfaceBase.h>
 #include <coreplugin/coreglobal.h>
 
-namespace QAK {
-    class QuickActionContext;
-}
-
 namespace Core {
 
     class HomeWindowInterfacePrivate;
@@ -21,7 +17,6 @@ namespace Core {
         Q_OBJECT
         QML_ELEMENT
         QML_UNCREATABLE("")
-        Q_PROPERTY(QAK::QuickActionContext *actionContext READ actionContext CONSTANT)
         Q_DECLARE_PRIVATE(HomeWindowInterface)
     public:
         static HomeWindowInterface *instance();

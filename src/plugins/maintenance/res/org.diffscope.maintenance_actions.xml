@@ -34,7 +34,7 @@ SPDX-License-Identifier: Apache-2.0
         <action id="org.diffscope.maintenance.getInvolved.reportIssue" category="Get Involved" description="Open the issue tracker for bug reports, feature requests, or support." />
         <action id="org.diffscope.maintenance.getInvolved.contribute" category="Get Involved" text="Contribute to ${APP_NAME}" description="Open the guide to contributing to DiffScope." />
         <action id="org.diffscope.maintenance.getInvolved.joinTheCommunity" category="Get Involved" />
-        <action id="org.diffscope.maintenance.update.checkForUpdates" category="Update" />
+        <action id="org.diffscope.maintenance.update.checkForUpdates" category="Update" menuRole="applicationSpecific" />
         <action id="org.diffscope.maintenance.update.viewReleaseLog" category="Update" />
 
         <menu id="org.diffscope.maintenance.diagnosis" />

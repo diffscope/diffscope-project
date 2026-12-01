@@ -7,6 +7,9 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.impl
+import QtQuick.Templates as T
+
+import QActionKit
 
 import SVSCraft
 import SVSCraft.UIComponents
@@ -25,9 +28,12 @@ Window {
     property bool frameless: true
     property url icon: ""
     property string documentName: ""
+    property alias documentFilePath: platformWindowHelper.documentFilePath
     property bool windowModified: false
     property ObjectModel menusModel: null
     property ObjectModel menusModelForMainMenu: null
+    property var globalMenuModel: null
+    property bool useGlobalMenuWhenAvailable: true
     property ObjectModel leftToolButtonsModel: null
     property ObjectModel middleToolButtonsModel: null
     property ObjectModel rightToolButtonsModel: null
@@ -44,6 +50,9 @@ Window {
     property int titleBarStyle: ProjectWindow.Style_MacOS
 
     readonly property bool isMacOS: Qt.platform.os === "osx" || Qt.platform.os === "macos"
+    readonly property bool usingGlobalMenu: isMacOS && globalMenuModel !== null || platformMenuBar.usingGlobalMenu
+    readonly property bool localMenuAllowed: !usingGlobalMenu
+                                             && (Qt.platform.os !== "linux" || titleBarStyle !== ProjectWindow.Style_MacOS)
     readonly property MenuBar menuBar: menuBar
     readonly property Item toolBar: toolBar
     readonly property Item statusBar: statusBar
@@ -90,6 +99,11 @@ Window {
         setupFrameless()
     }
 
+    onLocalMenuAllowedChanged: {
+        if (!localMenuAllowed)
+            mainMenu?.close()
+    }
+
     WindowAgent {
         id: windowAgent
         property bool framelessSetup: false
@@ -99,6 +113,14 @@ Window {
         id: platformWindowHelper
         window: window
         windowModified: window.windowModified
+        hideDocumentIcon: window.isMacOS && windowAgent.framelessSetup && window.visibility !== Window.FullScreen
+    }
+
+    PlatformMenuBar {
+        id: platformMenuBar
+        window: window
+        model: window.globalMenuModel
+        enabled: window.useGlobalMenuWhenAvailable
     }
 
     Component {
@@ -134,25 +156,27 @@ Window {
     MenuBar {
         id: menuBar
         property bool alwaysVisible: true
-        parent: window.isMacOS ? window.contentItem : !windowAgent.framelessSetup || window.useSeparatedMenu ? separatedMenuParent : window.titleBarStyle === ProjectWindow.Style_MacOS ? window.contentItem : titleBarMenuParent
+        parent: window.isMacOS || window.usingGlobalMenu ? window.contentItem : !windowAgent.framelessSetup || window.useSeparatedMenu ? separatedMenuParent : window.titleBarStyle === ProjectWindow.Style_MacOS ? window.contentItem : titleBarMenuParent
         padding: 0
         leftPadding: 4
         topPadding: !windowAgent.framelessSetup || window.useSeparatedMenu ? 0 : (titleBar.height - 24) / 2
         bottomPadding: !windowAgent.framelessSetup || window.useSeparatedMenu ? 0 : (titleBar.height - 24) / 2
-        visible: window.isMacOS || alwaysVisible && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && (window.titleBarStyle !== ProjectWindow.Style_Simple || window.useSeparatedMenu))
+        visible: window.localMenuAllowed && (window.isMacOS || alwaysVisible
+                 && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && (window.titleBarStyle !== ProjectWindow.Style_Simple || window.useSeparatedMenu)))
         background: Item {
         }
         Instantiator {
+            active: window.localMenuAllowed
             model: window.menusModel
             onObjectAdded: (index, object) => {
-                if (object instanceof Menu) {
+                if (object instanceof T.Menu) {
                     menuBar.insertMenu(index, object)
                 } else {
                     throw new TypeError("Unsupported menu type")
                 }
             }
             onObjectRemoved: (index, object) => {
-                if (object instanceof Menu) {
+                if (object instanceof T.Menu) {
                     menuBar.removeMenu(object)
                 } else {
                     throw new TypeError("Unsupported menu type")
@@ -212,7 +236,7 @@ Window {
                 }
                 RowLayout {
                     id: titleBarMenuParent
-                    visible: window.titleBarStyle === ProjectWindow.Style_Windows && !window.useSeparatedMenu && menuBar.height !== 0
+                    visible: window.localMenuAllowed && window.titleBarStyle === ProjectWindow.Style_Windows && !window.useSeparatedMenu && menuBar.height !== 0
                 }
                 Item {
                     id: titleBarSpacer
@@ -271,20 +295,21 @@ Window {
                     id: mainMenuButton
                     icon.source: "image://fluent-system-icons/more_horizontal"
                     flat: false
-                    visible: window.titleBarStyle === ProjectWindow.Style_Simple && !window.useSeparatedMenu
+                    visible: window.localMenuAllowed && window.titleBarStyle === ProjectWindow.Style_Simple && !window.useSeparatedMenu
                     text: qsTr("&Main Menu")
                     display: AbstractButton.IconOnly
                     action: MenuAction {
                         menu: Menu {
                             id: mainMenu
                             Instantiator {
+                                active: window.localMenuAllowed
                                 model: window.menusModelForMainMenu
                                 onObjectAdded: (index, object) => {
                                     if (object instanceof Item) {
                                         mainMenu.insertItem(index, object)
-                                    } else if (object instanceof Action) {
+                                    } else if (object instanceof T.Action) {
                                         mainMenu.insertAction(index, object)
-                                    } else if (object instanceof Menu) {
+                                    } else if (object instanceof T.Menu) {
                                         mainMenu.insertMenu(index, object)
                                     } else {
                                         mainMenu.insertItem(index, dummyItem.createObject(this))
@@ -293,9 +318,9 @@ Window {
                                 onObjectRemoved: (index, object) => {
                                     if (object instanceof Item) {
                                         mainMenu.removeItem(object)
-                                    } else if (object instanceof Action) {
+                                    } else if (object instanceof T.Action) {
                                         mainMenu.removeAction(object)
-                                    } else if (object instanceof Menu) {
+                                    } else if (object instanceof T.Menu) {
                                         mainMenu.removeMenu(object)
                                     } else {
                                         mainMenu.removeItem(target.itemAt(index))
@@ -329,13 +354,15 @@ Window {
             }
         }
         PaneSeparator {
-            visible: !window.isMacOS && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && ((separatedMenuParent.visible && menuBar.visible) || toolBar.visible))
+            visible: !window.isMacOS && (window.localMenuAllowed || window.titleBarStyle === ProjectWindow.Style_Simple)
+                     && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && ((separatedMenuParent.visible && menuBar.visible) || toolBar.visible))
         }
         Rectangle {
             id: separatedMenuParent
             Layout.fillWidth: true
             color: Theme.backgroundPrimaryColor
-            visible: !window.isMacOS && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && window.useSeparatedMenu && menuBar.height !== 0)
+            visible: !window.isMacOS && window.localMenuAllowed
+                     && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && window.useSeparatedMenu && menuBar.height !== 0)
             Layout.preferredHeight: menuBar.visible ? 24 : 0
             // FIXME remove spacing when visual invisible
         }
@@ -350,9 +377,11 @@ Window {
                 onObjectAdded: (index, object) => {
                     if (object instanceof Item) {
                         target.insertItem(index, object)
-                    } else if (object instanceof Action) {
+                    } else if (object instanceof T.Action) {
+                        if (object.ActionInstantiator.runtimeAction)
+                            object.DescriptiveAction.statusTip = Qt.binding(() => object.ActionInstantiator.description)
                         target.insertAction(index, object)
-                    } else if (object instanceof Menu) {
+                    } else if (object instanceof T.Menu) {
                         target.insertMenu(index, object)
                     } else {
                         target.insertItem(index, dummyItem.createObject(this))
@@ -361,9 +390,9 @@ Window {
                 onObjectRemoved: (index, object) => {
                     if (object instanceof Item) {
                         target.removeItem(object)
-                    } else if (object instanceof Action) {
+                    } else if (object instanceof T.Action) {
                         target.removeAction(object)
-                    } else if (object instanceof Menu) {
+                    } else if (object instanceof T.Menu) {
                         target.removeMenu(object)
                     } else {
                         target.removeItem(target.itemAt(index))

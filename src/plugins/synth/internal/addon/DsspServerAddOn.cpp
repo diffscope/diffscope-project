@@ -8,7 +8,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ActionWindowInterfaceBase.h>
 
@@ -36,7 +36,7 @@ namespace Synth::Internal {
         if (!actions)
             qFatal() << component.errorString();
         actions->setParent(this);
-        QMetaObject::invokeMethod(actions, "registerToContext", window->actionContext());
+        actions->setProperty("context", QVariant::fromValue(window->actionContext()));
     }
 
     void DsspServerAddOn::extensionsInitialized() {

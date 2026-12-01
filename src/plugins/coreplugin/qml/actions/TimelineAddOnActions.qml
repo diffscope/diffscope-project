@@ -7,6 +7,8 @@ import QtQuick.Controls
 
 import QActionKit
 
+import SVSCraft.UIComponents as SVSControls
+
 import DiffScope.UIShell
 import DiffScope.Core
 import DiffScope.DspxProject as DspxProject
@@ -60,12 +62,14 @@ ActionCollection {
                     d.addOn.execQuickJump(text)
                 }
             }
-            Menu {
+            ActionMenu {
                 id: digitalClockContextMenu
                 MenuActionInstantiator {
+                    target: digitalClockContextMenu
                     actionId: "org.diffscope.core.timeline"
                     context: d.windowHandle?.actionContext ?? null
-                    Component.onCompleted: forceUpdateLayouts()
+                    menuComponent: ActionMenu {}
+                    separatorComponent: SVSControls.MenuSeparator {}
                 }
             }
             TapHandler {
@@ -152,144 +156,105 @@ ActionCollection {
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeIndicator.showMusicTime"
-        Action {
-            checkable: true
-            checked: d.projectTimeline?.timecodeFormat !== DspxProject.ProjectTimeline.AbsoluteTime
-            onTriggered: {
-                if (d.projectTimeline && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.MusicTime) {
-                    d.projectTimeline.timecodeFormat = checked ? DspxProject.ProjectTimeline.MusicAndAbsoluteTime : DspxProject.ProjectTimeline.AbsoluteTime
-                }
-                checked = Qt.binding(() => d.projectTimeline?.timecodeFormat !== DspxProject.ProjectTimeline.AbsoluteTime)
+        checkable: true
+        checked: d.projectTimeline?.timecodeFormat !== DspxProject.ProjectTimeline.AbsoluteTime
+        onTriggered: trigger => {
+            if (d.projectTimeline && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.MusicTime) {
+                d.projectTimeline.timecodeFormat = trigger.requestedChecked ? DspxProject.ProjectTimeline.MusicAndAbsoluteTime : DspxProject.ProjectTimeline.AbsoluteTime
             }
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeIndicator.showAbsoluteTime"
-        Action {
-            checkable: true
-            checked: d.projectTimeline !== null && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.MusicTime
-            onTriggered: {
-                if (d.projectTimeline && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.AbsoluteTime) {
-                    d.projectTimeline.timecodeFormat = checked ? DspxProject.ProjectTimeline.MusicAndAbsoluteTime : DspxProject.ProjectTimeline.MusicTime
-                }
-                checked = Qt.binding(() => d.projectTimeline !== null && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.MusicTime)
+        checkable: true
+        checked: d.projectTimeline !== null && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.MusicTime
+        onTriggered: trigger => {
+            if (d.projectTimeline && d.projectTimeline.timecodeFormat !== DspxProject.ProjectTimeline.AbsoluteTime) {
+                d.projectTimeline.timecodeFormat = trigger.requestedChecked ? DspxProject.ProjectTimeline.MusicAndAbsoluteTime : DspxProject.ProjectTimeline.MusicTime
             }
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goTo"
-        Action {
-
-        }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.quickJump"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.execQuickJump())
-        }
+        onTriggered: d.addOn.execQuickJump()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToStart"
-        Action {
-            onTriggered: d.addOn.goToStart()
-        }
+        onTriggered: d.addOn.goToStart()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToPreviousMeasure"
-        Action {
-            onTriggered: d.addOn.goToPreviousMeasure()
-        }
+        onTriggered: d.addOn.goToPreviousMeasure()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToPreviousBeat"
-        Action {
-            onTriggered: d.addOn.goToPreviousBeat()
-        }
+        onTriggered: d.addOn.goToPreviousBeat()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToPreviousTick"
-        Action {
-            onTriggered: d.addOn.goToPreviousTick()
-        }
+        onTriggered: d.addOn.goToPreviousTick()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToEnd"
-        Action {
-            onTriggered: d.addOn.goToEnd()
-        }
+        onTriggered: d.addOn.goToEnd()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToNextMeasure"
-        Action {
-            onTriggered: d.addOn.goToNextMeasure()
-        }
+        onTriggered: d.addOn.goToNextMeasure()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToNextBeat"
-        Action {
-            onTriggered: d.addOn.goToNextBeat()
-        }
+        onTriggered: d.addOn.goToNextBeat()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.goToNextTick"
-        Action {
-            onTriggered: d.addOn.goToNextTick()
-        }
+        onTriggered: d.addOn.goToNextTick()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.resetProjectTimeRange"
-        Action {
-            onTriggered: d.addOn.resetProjectTimeRange()
-        }
+        onTriggered: d.addOn.resetProjectTimeRange()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.editTempo"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => editTempoTimeSignatureScenario.editTempo(d.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: editTempoTimeSignatureScenario.editTempo(d.window, d.windowHandle.projectTimeline)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.editTimeSignature"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => editTempoTimeSignatureScenario.editTimeSignature(d.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: editTempoTimeSignatureScenario.editTimeSignature(d.window, d.windowHandle.projectTimeline)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.editLoop"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-            onTriggered: Qt.callLater(() => editLoopScenario.editLoop(d.window, d.windowHandle.projectTimeline))
-        }
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: editLoopScenario.editLoop(d.window, d.windowHandle.projectTimeline)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.enableLoop"
-        Action {
-            enabled: d.transactionController?.canBeginTransaction === true
-            checkable: true
-            checked: d.addOn.loopEnabled
-            onTriggered: d.addOn.loopEnabled = checked
-        }
+        enabled: d.transactionController?.canBeginTransaction === true
+        checkable: true
+        checked: d.addOn?.loopEnabled ?? false
+        onTriggered: trigger => d.addOn.loopEnabled = trigger.requestedChecked
     }
-
-
 }

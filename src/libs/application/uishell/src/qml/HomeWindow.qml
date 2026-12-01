@@ -7,6 +7,9 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.impl
+import QtQuick.Templates as T
+
+import QActionKit
 
 import SVSCraft
 import SVSCraft.UIComponents
@@ -27,11 +30,14 @@ Window {
     property var navigationActionsModel: null
     property var toolActionsModel: null
     property var menusModel: null
+    property var globalMenuModel: null
+    property bool useGlobalMenuWhenAvailable: true
     property var bubbleNotificationsModel: null
     property bool notificationEnablesAnimation: false
     property int currentNavIndex: 0
 
     readonly property bool isMacOS: Qt.platform.os === "osx" || Qt.platform.os === "macos"
+    readonly property bool usingGlobalMenu: isMacOS && globalMenuModel !== null || platformMenuBar.usingGlobalMenu
 
     readonly property CommandPalette commandPalette: commandPalettePopup
     readonly property InputPalette inputPalette: inputPalettePopup
@@ -133,6 +139,13 @@ Window {
         property bool framelessSetup: false
     }
 
+    PlatformMenuBar {
+        id: platformMenuBar
+        window: window
+        model: window.globalMenuModel
+        enabled: window.useGlobalMenuWhenAvailable
+    }
+
     Item {
         id: titleBarArea
         width: window.width
@@ -144,7 +157,7 @@ Window {
             id: menuBarBackground
             width: parent.width
             height: menuBar.height
-            visible: menuBar.height !== 0
+            visible: !window.usingGlobalMenu && menuBar.height !== 0
             anchors.top: parent.top
             anchors.topMargin: menuBar.anchors.topMargin
             color: Theme.backgroundQuaternaryColor
@@ -152,6 +165,7 @@ Window {
         MenuBar {
             id: menuBar
             parent: window.isMacOS ? window.contentItem : !windowAgent.framelessSetup ? menuBarArea : titleBarArea
+            visible: !window.usingGlobalMenu
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.topMargin: activeFocus || menus.some(menu => menu.visible) || children.some(item => item.activeFocus) ? 0 : -height
@@ -168,16 +182,17 @@ Window {
             }
             Component.onCompleted: Qt.callLater(() => topMarginBehavior.enabled = true)
             Instantiator {
+                active: !window.usingGlobalMenu
                 model: window.menusModel
                 onObjectAdded: (index, object) => {
-                    if (object instanceof Menu) {
+                    if (object instanceof T.Menu) {
                         menuBar.insertMenu(index, object)
                     } else {
                         throw new TypeError("Unsupported menu type")
                     }
                 }
                 onObjectRemoved: (index, object) => {
-                    if (object instanceof Menu) {
+                    if (object instanceof T.Menu) {
                         menuBar.removeMenu(object)
                     } else {
                         throw new TypeError("Unsupported menu type")
@@ -209,7 +224,7 @@ Window {
 
     Item {
         id: menuBarArea
-        visible: !window.isMacOS && !windowAgent.framelessSetup
+        visible: !window.isMacOS && !window.usingGlobalMenu && !windowAgent.framelessSetup
         width: parent.width
         height: menuBar.y + menuBar.height
         Rectangle {
@@ -314,18 +329,20 @@ Window {
                 component NavContainerInstantiator: Instantiator {
                     required property ToolBarContainer target
                     onObjectAdded: (index, object) => {
-                        if (object instanceof Action) {
+                        if (object instanceof T.Action) {
+                            if (object.ActionInstantiator.runtimeAction)
+                                object.DescriptiveAction.statusTip = Qt.binding(() => object.ActionInstantiator.description)
                             target.insertAction(index, object)
-                        } else if (object instanceof Menu) {
+                        } else if (object instanceof T.Menu) {
                             target.insertMenu(index, object)
                         } else {
                             target.insertItem(index, target.toolButtonComponent.createObject(target, {visible: false}))
                         }
                     }
                     onObjectRemoved: (index, object) => {
-                        if (object instanceof Action) {
+                        if (object instanceof T.Action) {
                             target.removeAction(object)
-                        } else if (object instanceof Menu) {
+                        } else if (object instanceof T.Menu) {
                             target.removeMenu(object)
                         } else {
                             target.removeItem(target.itemAt(index))

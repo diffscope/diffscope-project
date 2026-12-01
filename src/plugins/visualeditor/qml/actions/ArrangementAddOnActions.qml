@@ -20,64 +20,49 @@ ActionCollection {
     required property QtObject addOn
     readonly property ArrangementPanelInterface arrangementPanelInterface: addOn?.arrangementPanelInterface ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.arrangementPanel.pointerTool"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.PointerTool
-            onTriggered: () => {
-                d.arrangementPanelInterface.tool = ArrangementPanelInterface.PointerTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.PointerTool
+        onTriggered: () => {
+            d.arrangementPanelInterface.tool = ArrangementPanelInterface.PointerTool
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.arrangementPanel.pencilTool"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.PencilTool
-            onTriggered: () => {
-                d.arrangementPanelInterface.tool = ArrangementPanelInterface.PencilTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.PencilTool
+        onTriggered: () => {
+            d.arrangementPanelInterface.tool = ArrangementPanelInterface.PencilTool
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.arrangementPanel.scissorTool"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.ScissorTool
-            onTriggered: () => {
-                d.arrangementPanelInterface.tool = ArrangementPanelInterface.ScissorTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.ScissorTool
+        onTriggered: () => {
+            d.arrangementPanelInterface.tool = ArrangementPanelInterface.ScissorTool
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.arrangementPanel.selectTool"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.SelectTool
-            icon.source: d.addOn?.altPressed ? "image://fluent-system-icons/cursor_text_rectangle_landscape_dash" : "image://fluent-system-icons/rectangle_landscape_dash"
-            onTriggered: () => {
-                d.arrangementPanelInterface.tool = ArrangementPanelInterface.SelectTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.SelectTool
+        iconOverride: d.addOn?.selectToolIcon ?? null
+        onTriggered: () => {
+            d.arrangementPanelInterface.tool = ArrangementPanelInterface.SelectTool
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.visualeditor.arrangementPanel.handTool"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.HandTool
-            onTriggered: () => {
-                d.arrangementPanelInterface.tool = ArrangementPanelInterface.HandTool
-                Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-            }
+        checkable: true
+        checked: d.arrangementPanelInterface?.tool === ArrangementPanelInterface.HandTool
+        onTriggered: () => {
+            d.arrangementPanelInterface.tool = ArrangementPanelInterface.HandTool
         }
     }
 
@@ -89,111 +74,116 @@ ActionCollection {
         }
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: snapDurationMenu
         actionId: "org.diffscope.visualeditor.arrangementPanel.snapDuration"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: DelegateModel {
-                    model: [
-                        { text: qsTr("Auto"), data: PositionAlignmentManipulator.Auto },
-                        { text: qsTr("None"), data: PositionAlignmentManipulator.Unset },
-                        { text: qsTr("Whole note"), data: PositionAlignmentManipulator.Note1st },
-                        { text: qsTr("Half note"), data: PositionAlignmentManipulator.Note2nd },
-                        { text: qsTr("Quarter note"), data: PositionAlignmentManipulator.Note4th },
-                        { text: qsTr("8th note"), data: PositionAlignmentManipulator.Note8th },
-                        { text: qsTr("16th note"), data: PositionAlignmentManipulator.Note16th },
-                        { text: qsTr("32nd note"), data: PositionAlignmentManipulator.Note32nd },
-                        { text: qsTr("64th note"), data: PositionAlignmentManipulator.Note64th },
-                        { text: qsTr("128th note"), data: PositionAlignmentManipulator.Note128th },
-                    ]
-                    delegate: Action {
-                        required property var modelData
-                        text: modelData.text
-                        checkable: true
-                        checked: d.arrangementPanelInterface?.positionAlignmentManipulator.duration === modelData.data
-                        onTriggered: () => {
-                            d.arrangementPanelInterface.positionAlignmentManipulator.duration = modelData.data
-                            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-                        }
-                    }
-                }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
-            }
-        }
-    }
+        property int nextEntryKey: 0
 
-    ActionItem {
-        actionId: "org.diffscope.visualeditor.arrangementPanel.snapTuplet"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: DelegateModel {
-                    model: [
-                        { text: qsTr("None"), data: PositionAlignmentManipulator.None },
-                        { text: qsTr("Triplet"), data: PositionAlignmentManipulator.Triplet },
-                        { text: qsTr("Quintuplet"), data: PositionAlignmentManipulator.Quintuplet },
-                    ]
-                    delegate: Action {
-                        required property var modelData
-                        text: modelData.text
-                        checkable: true
-                        checked: d.arrangementPanelInterface?.positionAlignmentManipulator.tuplet === modelData.data
-                        onTriggered: () => {
-                            d.arrangementPanelInterface.positionAlignmentManipulator.tuplet = modelData.data
-                            Qt.callLater(() => GlobalHelper.setProperty(this, "checked", true))
-                        }
-                    }
-                }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
-            }
-        }
-    }
-
-    ActionItem {
-        actionId: "org.diffscope.visualeditor.arrangementPanel.autoPageScrolling"
-        Action {
-            checkable: true
-            checked: d.arrangementPanelInterface?.autoPageScrollingManipulator.enabled ?? false
-            onTriggered: d.arrangementPanelInterface.autoPageScrollingManipulator.enabled = checked
-        }
-    }
-
-    ActionItem {
-        actionId: "org.diffscope.visualeditor.arrangementPanel.additionalTracks"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: d.addOn?.additionalTrackLoader.components ?? null
-                delegate: Action {
-                    required property string modelData
-                    text: d.addOn.additionalTrackLoader.componentName(modelData)
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: [
+                    { text: qsTr("Auto"), data: PositionAlignmentManipulator.Auto },
+                    { text: qsTr("None"), data: PositionAlignmentManipulator.Unset },
+                    { text: qsTr("Whole note"), data: PositionAlignmentManipulator.Note1st },
+                    { text: qsTr("Half note"), data: PositionAlignmentManipulator.Note2nd },
+                    { text: qsTr("Quarter note"), data: PositionAlignmentManipulator.Note4th },
+                    { text: qsTr("8th note"), data: PositionAlignmentManipulator.Note8th },
+                    { text: qsTr("16th note"), data: PositionAlignmentManipulator.Note16th },
+                    { text: qsTr("32nd note"), data: PositionAlignmentManipulator.Note32nd },
+                    { text: qsTr("64th note"), data: PositionAlignmentManipulator.Note64th },
+                    { text: qsTr("128th note"), data: PositionAlignmentManipulator.Note128th },
+                ]
+                delegate: RuntimeAction {
+                    required property var modelData
+                    property string entryKey
+                    textOverride: modelData.text
                     checkable: true
-                    checked: d.addOn.additionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
+                    checked: d.arrangementPanelInterface?.positionAlignmentManipulator.duration === modelData.data
                     onTriggered: () => {
-                        if (checked) {
-                            d.addOn.additionalTrackLoader.loadItem(modelData)
-                        } else {
-                            d.addOn.additionalTrackLoader.removeItem(modelData)
-                        }
+                        d.arrangementPanelInterface.positionAlignmentManipulator.duration = modelData.data
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++snapDurationMenu.nextEntryKey)
+                snapDurationMenu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    snapDurationMenu.removeEntry(command.entryKey)
+            }
+        }
+    }
+
+    RuntimeMenu {
+        id: menuTuplet
+        actionId: "org.diffscope.visualeditor.arrangementPanel.snapTuplet"
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: [
+                    { text: qsTr("None"), data: PositionAlignmentManipulator.None },
+                    { text: qsTr("Triplet"), data: PositionAlignmentManipulator.Triplet },
+                    { text: qsTr("Quintuplet"), data: PositionAlignmentManipulator.Quintuplet },
+                ]
+                delegate: RuntimeAction {
+                    required property var modelData
+                    property string entryKey
+                    textOverride: modelData.text
+                    checkable: true
+                    checked: d.arrangementPanelInterface?.positionAlignmentManipulator.tuplet === modelData.data
+                    onTriggered: () => {
+                        d.arrangementPanelInterface.positionAlignmentManipulator.tuplet = modelData.data
+                    }
                 }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menuTuplet.nextEntryKey)
+                menuTuplet.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menuTuplet.removeEntry(command.entryKey)
+            }
+        }
+    }
+
+    RuntimeAction {
+        actionId: "org.diffscope.visualeditor.arrangementPanel.autoPageScrolling"
+        checkable: true
+        checked: d.arrangementPanelInterface?.autoPageScrollingManipulator.enabled ?? false
+        onTriggered: trigger => d.arrangementPanelInterface.autoPageScrollingManipulator.enabled = trigger.requestedChecked
+    }
+
+    RuntimeMenu {
+        id: additionalTracksMenu
+        actionId: "org.diffscope.visualeditor.arrangementPanel.additionalTracks"
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: d.addOn?.additionalTrackLoader.components ?? null
+            delegate: RuntimeAction {
+                required property string modelData
+                property string entryKey
+                textOverride: d.addOn.additionalTrackLoader.componentName(modelData)
+                checkable: true
+                checked: d.addOn.additionalTrackLoader.loadedComponents.indexOf(modelData) >= 0
+                onTriggered: trigger => {
+                    if (trigger.requestedChecked) {
+                        d.addOn.additionalTrackLoader.loadItem(modelData)
+                    } else {
+                        d.addOn.additionalTrackLoader.removeItem(modelData)
+                    }
                 }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++additionalTracksMenu.nextEntryKey)
+                additionalTracksMenu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    additionalTracksMenu.removeEntry(command.entryKey)
             }
         }
     }

@@ -21,6 +21,12 @@ QtObject {
     id: d
     required property QtObject addOn
 
+    component ContextMenuInstantiator: MenuActionInstantiator {
+        context: d.addOn?.windowHandle.actionContext ?? null
+        menuComponent: ActionMenu {}
+        separatorComponent: MenuSeparator {}
+    }
+
     readonly property Component propertiesPanelComponent: ActionDockingPane {
         preferredSize: Qt.size(424, 640)
 
@@ -81,44 +87,39 @@ QtObject {
                 propertyMapperKey: "dynamicMixingAnchorPropertyMapper"
             }
         }
-        Menu {
+        ActionMenu {
             id: clipItemContextMenu
-            MenuActionInstantiator {
+            ContextMenuInstantiator {
+                target: clipItemContextMenu
                 actionId: "org.diffscope.core.clipItemContextMenu"
-                context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
             }
         }
-        Menu {
+        ActionMenu {
             id: labelItemContextMenu
-            MenuActionInstantiator {
+            ContextMenuInstantiator {
+                target: labelItemContextMenu
                 actionId: "org.diffscope.core.labelItemContextMenu"
-                context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
             }
         }
-        Menu {
+        ActionMenu {
             id: tempoItemContextMenu
-            MenuActionInstantiator {
+            ContextMenuInstantiator {
+                target: tempoItemContextMenu
                 actionId: "org.diffscope.core.tempoItemContextMenu"
-                context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
             }
         }
-        Menu {
+        ActionMenu {
             id: trackItemContextMenu
-            MenuActionInstantiator {
+            ContextMenuInstantiator {
+                target: trackItemContextMenu
                 actionId: "org.diffscope.core.trackItemContextMenu"
-                context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
             }
         }
-        Menu {
+        ActionMenu {
             id: noteItemContextMenu
-            MenuActionInstantiator {
+            ContextMenuInstantiator {
+                target: noteItemContextMenu
                 actionId: "org.diffscope.core.noteItemContextMenu"
-                context: d.addOn?.windowHandle.actionContext ?? null
-                Component.onCompleted: forceUpdateLayouts()
             }
         }
         menu: {

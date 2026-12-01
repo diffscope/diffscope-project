@@ -32,8 +32,8 @@
 
 #include <extensionsystem/pluginmanager.h>
 
+#include <QAKCore/actioncontext.h>
 #include <QAKCore/actionregistry.h>
-#include <QAKQuick/quickactioncontext.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 #include <SVSCraftQuick/Theme.h>
@@ -69,7 +69,7 @@ namespace Core {
 
         QQmlEngine *qmlEngine;
         QAK::ActionRegistry *actionRegistry;
-        QAK::QuickActionContext *actionContext = nullptr;
+        QAK::ActionContext *actionContext = nullptr;
         DspxProject::CheckerRegistry *dspxCheckerRegistry;
         DspxProject::DocumentPersistenceHookRegistry *dspxPersistenceHookRegistry = nullptr;
         TrackColorSchema *trackColorSchema;
@@ -86,8 +86,7 @@ namespace Core {
             Q_Q(CoreInterface);
             qmlEngine = new QQmlEngine(q);
             actionRegistry = new QAK::ActionRegistry(q);
-            actionContext = new QAK::QuickActionContext(q);
-            actionRegistry->addContext(actionContext);
+            actionContext = new QAK::ActionContext(actionRegistry, q);
             dspxCheckerRegistry = new DspxProject::CheckerRegistry(q);
             dspxPersistenceHookRegistry = new DspxProject::DocumentPersistenceHookRegistry(q);
             trackColorSchema = new TrackColorSchema(q);
@@ -136,7 +135,7 @@ namespace Core {
         return instance()->d_func()->actionRegistry;
     }
 
-    QAK::QuickActionContext *CoreInterface::actionContext() {
+    QAK::ActionContext *CoreInterface::actionContext() {
         Q_ASSERT(instance());
         return instance()->d_func()->actionContext;
     }

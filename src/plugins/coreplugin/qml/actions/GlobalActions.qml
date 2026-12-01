@@ -17,100 +17,64 @@ import DiffScope.Core
 
 ActionCollection {
     id: d
-    
+
     required property ActionWindowInterfaceBase windowHandle
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.documentations"
-        Action {
-            onTriggered: () => {
+        onTriggered: () => {
 
-            }
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.settings"
-        Action {
-            onTriggered: (o) => {
-                let w = d.windowHandle.window
-                Qt.callLater(() => CoreInterface.execSettingsDialog("", w))
-            }
-        }
+        onTriggered: CoreInterface.execSettingsDialog("", d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.plugins"
-        Action {
-            onTriggered: (o) => {
-                let w = d.windowHandle.window
-                Qt.callLater(() => CoreInterface.execPluginsDialog(w))
-            }
-        }
+        onTriggered: CoreInterface.execPluginsDialog(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.notificationList"
-        Action {
-            onTriggered: () => {
-                let w = d.windowHandle.window
-                Qt.callLater(() => CoreInterface.execNotificationListDialog(w))
-            }
-        }
+        onTriggered: CoreInterface.execNotificationListDialog(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.showHomeWindow"
-        Action {
-            onTriggered: () => {
-                CoreInterface.showHome()
-            }
+        onTriggered: () => {
+            CoreInterface.showHome()
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.exit"
-        Action {
-            onTriggered: () => {
-                RuntimeInterface.exitApplicationGracefully()
-            }
+        onTriggered: () => {
+            RuntimeInterface.exitApplicationGracefully()
         }
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.aboutApp"
-        Action {
-            onTriggered: (o) => {
-                let w = d.windowHandle.window
-                Qt.callLater(() => CoreInterface.execAboutAppDialog(w))
-            }
-        }
+        onTriggered: CoreInterface.execAboutAppDialog(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.aboutQt"
-        Action {
-            onTriggered: (o) => {
-                let w = d.windowHandle.window
-                Qt.callLater(() => CoreInterface.execAboutQtDialog(w))
-            }
-        }
+        onTriggered: CoreInterface.execAboutQtDialog(d.windowHandle.window)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.runDspxInspector"
-        Action {
-            readonly property Component inspectorComponent: DspxInspectorDialog {
-            }
-            onTriggered: (o) => {
-                let w = o.Window.window
-                Qt.callLater(() => {
-                    let inspector = inspectorComponent.createObject()
-                    inspector.pos = Qt.point(w.x + 0.5 * (w.width - inspector.width), w.y + 0.5 * (w.height - inspector.height))
-                    inspector.exec()
-                })
-            }
+        readonly property Component inspectorComponent: DspxInspectorDialog {
+        }
+        onTriggered: {
+            const w = d.windowHandle.window
+            const inspector = inspectorComponent.createObject()
+            inspector.pos = Qt.point(w.x + 0.5 * (w.width - inspector.width), w.y + 0.5 * (w.height - inspector.height))
+            inspector.exec()
         }
     }
-
 }

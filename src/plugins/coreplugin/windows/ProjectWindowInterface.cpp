@@ -19,7 +19,7 @@
 #include <CoreApi/filelocker.h>
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
@@ -147,7 +147,7 @@ namespace Core {
                 qFatal() << component.errorString();
             }
             o->setParent(q);
-            QMetaObject::invokeMethod(o, "registerToContext", actionContext);
+            o->setProperty("context", QVariant::fromValue(actionContext));
         }
         {
             QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "ProjectActions");
@@ -161,7 +161,7 @@ namespace Core {
                 qFatal() << component.errorString();
             }
             o->setParent(q);
-            QMetaObject::invokeMethod(o, "registerToContext", actionContext);
+            o->setProperty("context", QVariant::fromValue(actionContext));
         }
     }
 
@@ -358,7 +358,7 @@ namespace Core {
         } else {
             path = d->projectDocumentContext->defaultDocumentName();
         }
-        win->setFilePath(path);
+        win->setProperty("documentFilePath", path);
         return win;
     }
 
@@ -367,7 +367,7 @@ namespace Core {
         if (auto *window = q->window()) {
             const auto *locker = projectDocumentContext->fileLocker();
             const auto path = locker ? locker->path() : QString();
-            window->setFilePath(path.isEmpty() ? projectDocumentContext->defaultDocumentName() : path);
+            window->setProperty("documentFilePath", path.isEmpty() ? projectDocumentContext->defaultDocumentName() : path);
         }
     }
 

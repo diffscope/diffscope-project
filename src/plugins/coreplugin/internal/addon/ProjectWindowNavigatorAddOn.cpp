@@ -7,10 +7,13 @@
 #include <ranges>
 
 #include <QLoggingCategory>
+#include <QPointer>
 #include <QQmlComponent>
 
 #include <CoreApi/runtimeinterface.h>
 #include <CoreApi/windowsystem.h>
+
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 
@@ -39,7 +42,7 @@ namespace Core::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void ProjectWindowNavigatorAddOn::extensionsInitialized() {
@@ -95,6 +98,8 @@ namespace Core::Internal {
     }
 
     void ProjectWindowNavigatorAddOn::updateProjectWindows() {
+        const QPointer<QAK::ActionContext> context = windowHandle()->cast<ActionWindowInterfaceBase>()->actionContext();
+        context->beginUpdate();
         m_projectWindows.clear();
         auto windows = CoreInterface::windowSystem()->windows();
         std::ranges::transform(
@@ -103,6 +108,9 @@ namespace Core::Internal {
             [](auto w) { return qobject_cast<ProjectWindowInterface *>(w); }
         );
         Q_EMIT projectWindowsChanged();
+        if (context) {
+            context->endUpdate();
+        }
     }
 
 }

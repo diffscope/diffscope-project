@@ -9,7 +9,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -31,7 +31,7 @@ namespace AudioBridge::Internal {
             qFatal() << component.errorString();
         }
         actions->setParent(this);
-        QMetaObject::invokeMethod(actions, "registerToContext", projectWindow->actionContext());
+        actions->setProperty("context", QVariant::fromValue(projectWindow->actionContext()));
     }
 
     void BridgeStatusAddOn::extensionsInitialized() {

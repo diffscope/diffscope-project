@@ -5,8 +5,6 @@
 
 #include <QQmlComponent>
 
-#include <QAKQuick/quickactioncontext.h>
-
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/HomeWindowInterface.h>
 

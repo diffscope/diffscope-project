@@ -13,24 +13,18 @@ ActionCollection {
 
     required property ProjectLifecycleAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.new"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.newProject())
-        }
+        onTriggered: d.addOn.newProject()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.newFromTemplate"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.newProjectFromTemplate())
-        }
+        onTriggered: d.addOn.newProjectFromTemplate()
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.file.open"
-        Action {
-            onTriggered: Qt.callLater(() => d.addOn.openProject())
-        }
+        onTriggered: d.addOn.openProject()
     }
 }

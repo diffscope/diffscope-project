@@ -21,23 +21,21 @@ ActionCollection {
 
     required property QtObject addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.resynthesize"
-        Action {
-            enabled: {
-                let document = root.addOn?.windowHandle?.projectDocumentContext?.document
-                if (!document?.anyItemsSelected || !document.transactionController.canAcquireReadLock)
-                    return false
-                let selectionModel = document.selectionModel
-                let selectionType = selectionModel.selectionType
-                if (selectionType === DspxSelectionModel.SelectionModel.ST_Clip)
-                    return selectionModel.clipSelectionModel.selectedCount > 0
-                           && selectionModel.clipSelectionModel.selectedAudioClipCount === 0
-                return selectionType === DspxSelectionModel.SelectionModel.ST_Note
-                       && selectionModel.noteSelectionModel.selectedCount > 0
-            }
-            onTriggered: Qt.callLater(() => root.addOn.resynthesizeSelectedItems())
+        enabled: {
+            let document = root.addOn?.windowHandle?.projectDocumentContext?.document
+            if (!document?.anyItemsSelected || !document.transactionController.canAcquireReadLock)
+                return false
+            let selectionModel = document.selectionModel
+            let selectionType = selectionModel.selectionType
+            if (selectionType === DspxSelectionModel.SelectionModel.ST_Clip)
+                return selectionModel.clipSelectionModel.selectedCount > 0
+                       && selectionModel.clipSelectionModel.selectedAudioClipCount === 0
+            return selectionType === DspxSelectionModel.SelectionModel.ST_Note
+                   && selectionModel.noteSelectionModel.selectedCount > 0
         }
+        onTriggered: root.addOn.resynthesizeSelectedItems()
     }
 
     ActionItem {

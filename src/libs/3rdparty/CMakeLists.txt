@@ -29,6 +29,9 @@ add_subdirectory(svscraft)
 
 add_subdirectory(scopicflow)
 
+if(NOT WIN32)
+    set(QACTIONKIT_BUILD_PLATFORM ON)
+endif()
 add_subdirectory(qactionkit)
 set(QAK_AEC_EXECUTABLE "$<TARGET_FILE:qak_aec>" PARENT_SCOPE)
 set(QAK_AEC_EXECUTABLE "$<TARGET_FILE:qak_aec>")

@@ -13,10 +13,8 @@ ActionCollection {
 
     required property QtObject addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.edit.itemSelector"
-        Action {
-            onTriggered: Qt.callLater(() => root.addOn.showItemSelector())
-        }
+        onTriggered: root.addOn.showItemSelector()
     }
 }

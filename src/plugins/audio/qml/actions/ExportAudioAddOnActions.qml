@@ -18,11 +18,9 @@ ActionCollection {
     readonly property ProjectWindowInterface windowHandle: addOn?.windowHandle ?? null
     readonly property QtObject transactionController: windowHandle?.projectDocumentContext.document?.transactionController ?? null
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.audio.export.exportAudio"
-        Action {
-            enabled: d.transactionController?.canAcquireReadLock === true
-            onTriggered: Qt.callLater(() => d.addOn.exportAudio())
-        }
+        enabled: d.transactionController?.canAcquireReadLock === true
+        onTriggered: d.addOn.exportAudio()
     }
 }

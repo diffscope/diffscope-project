@@ -15,12 +15,10 @@ ActionCollection {
 
     required property PackageManagerAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.synth.packageManager"
-        Action {
-            onTriggered: () => {
-                Qt.callLater(() => d.addOn.openPackageManager())
-            }
+        onTriggered: () => {
+            d.addOn.openPackageManager()
         }
     }
 }

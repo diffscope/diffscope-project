@@ -18,50 +18,56 @@ ActionCollection {
     required property QtObject addOn
     readonly property QtObject transactionController: addOn?.windowHandle?.projectDocumentContext?.document?.transactionController ?? null
 
-    ActionItem {
+    RuntimeMenu {
+        id: menu
         actionId: "org.diffscope.importexportmanager.file.export"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn?.exportConverters ?? []
-                    delegate: Action {
-                        required property QtObject modelData
-                        text: modelData.name
-                        DescriptiveAction.statusTip: modelData.description
-                        onTriggered: Qt.callLater(() => d.addOn.execExport(modelData))
-                    }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.addOn?.exportConverters ?? []
+                delegate: RuntimeAction {
+                    required property QtObject modelData
+                    property string entryKey
+                    textOverride: modelData.name
+                    descriptionOverride: modelData.description
+                    onTriggered: d.addOn.execExport(modelData)
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menu.nextEntryKey)
+                menu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menu.removeEntry(command.entryKey)
             }
         }
     }
-    ActionItem {
+    RuntimeMenu {
+        id: importTracksMenu
         actionId: "org.diffscope.importexportmanager.project.importAsTracks"
-        ActionMenu {
-            id: importTracksMenu
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn?.importConverters ?? []
-                    delegate: Action {
-                        required property QtObject modelData
-                        text: modelData?.name ?? ""
-                        DescriptiveAction.statusTip: modelData?.description ?? ""
-                        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
-                        onTriggered: Qt.callLater(() => d.addOn.execImportTracks(modelData))
-                    }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.addOn?.importConverters ?? []
+                delegate: RuntimeAction {
+                    required property QtObject modelData
+                    property string entryKey
+                    textOverride: modelData?.name ?? ""
+                    descriptionOverride: modelData?.description ?? ""
+                    enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+                    onTriggered: d.addOn.execImportTracks(modelData)
                 }
-                onObjectAdded: (index, object) => {
-                    importTracksMenu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    importTracksMenu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++importTracksMenu.nextEntryKey)
+                importTracksMenu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    importTracksMenu.removeEntry(command.entryKey)
             }
         }
     }

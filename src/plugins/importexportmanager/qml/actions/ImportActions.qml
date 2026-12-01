@@ -17,26 +17,29 @@ ActionCollection {
 
     required property QtObject addOn
 
-    ActionItem {
+    RuntimeMenu {
+        id: menu
         actionId: "org.diffscope.importexportmanager.file.import"
-        ActionMenu {
-            id: menu
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn?.importConverters ?? []
-                    delegate: Action {
-                        required property QtObject modelData
-                        text: modelData?.name ?? ""
-                        DescriptiveAction.statusTip: modelData?.description ?? ""
-                        onTriggered: Qt.callLater(() => d.addOn.execImport(modelData))
-                    }
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.addOn?.importConverters ?? []
+                delegate: RuntimeAction {
+                    required property QtObject modelData
+                    property string entryKey
+                    textOverride: modelData?.name ?? ""
+                    descriptionOverride: modelData?.description ?? ""
+                    onTriggered: d.addOn.execImport(modelData)
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menu.nextEntryKey)
+                menu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menu.removeEntry(command.entryKey)
             }
         }
     }

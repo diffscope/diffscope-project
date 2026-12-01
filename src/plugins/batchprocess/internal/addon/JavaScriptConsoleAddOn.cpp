@@ -9,6 +9,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
+#include <QAKCore/actioncontext.h>
+
 #include <coreplugin/ActionWindowInterfaceBase.h>
 
 #include <batchprocess/JavaScriptConsoleInterface.h>
@@ -53,7 +55,7 @@ namespace BatchProcess::Internal {
             qFatal() << component.errorString();
         }
         object->setParent(this);
-        QMetaObject::invokeMethod(object, "registerToContext", windowInterface->actionContext());
+        object->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
     }
 
     void JavaScriptConsoleAddOn::extensionsInitialized() {

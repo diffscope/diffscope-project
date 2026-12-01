@@ -12,7 +12,7 @@
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <QAKQuick/quickactioncontext.h>
+#include <QAKCore/actioncontext.h>
 
 #include <SVSCraftCore/LongTime.h>
 #include <SVSCraftCore/MusicTime.h>
@@ -89,7 +89,7 @@ namespace Core::Internal {
             qFatal() << component.errorString();
         }
         o->setParent(this);
-        QMetaObject::invokeMethod(o, "registerToContext", windowInterface->actionContext());
+        o->setProperty("context", QVariant::fromValue(windowInterface->actionContext()));
         m_keySignatureAtSpecifiedPositionHelper->setPosition(projectTimeline->position());
         m_keySignatureAtSpecifiedPositionHelper->setKeySignatureSequence(windowInterface->projectDocumentContext()->document()->model()->keySignatures());
         connect(projectTimeline, &ProjectTimeline::positionChanged, this, [this](int position) {

@@ -17,51 +17,50 @@ import DiffScope.Core
 ActionCollection {
     id: d
     required property QtObject addOn
+    readonly property var projectWindows: addOn?.projectWindows ?? []
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.window.nextProjectWindow"
-        Action {
-            enabled: d.addOn.projectWindows.length !== 0
-            onTriggered: d.addOn.navigateToWindow(1)
-        }
+        enabled: d.projectWindows.length !== 0
+        onTriggered: d.addOn?.navigateToWindow(1)
     }
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.core.window.previousProjectWindow"
-        Action {
-            enabled: d.addOn.projectWindows.length !== 0
-            onTriggered: d.addOn.navigateToWindow(-1)
-        }
+        enabled: d.projectWindows.length !== 0
+        onTriggered: d.addOn?.navigateToWindow(-1)
     }
 
-    ActionItem {
+    RuntimeMenu {
+        id: menu
         actionId: "org.diffscope.core.window.projectWindows"
-        ActionMenu {
-            id: menu
-            enabled: d.addOn.projectWindows.length !== 0
-            Instantiator {
-                model: DelegateModel {
-                    model: d.addOn.projectWindows
-                    delegate: Action {
-                        required property int index
-                        required property ProjectWindowInterface modelData
-                        text: (index < 9 ? `&${Qt.locale().toString(index + 1)}. ` : "") + modelData.window.documentName
-                        checkable: true
-                        checked: d.addOn.windowHandle === modelData
-                        onTriggered: () => {
-                            d.addOn.raiseWindow(modelData)
-                            checked = d.addOn.windowHandle === modelData
-                        }
+        enabled: d.projectWindows.length !== 0
+        property int nextEntryKey: 0
+
+        readonly property Instantiator entries: Instantiator {
+            model: DelegateModel {
+                model: d.projectWindows
+                delegate: RuntimeAction {
+                    required property int index
+                    required property ProjectWindowInterface modelData
+                    property string entryKey
+                    textOverride: (index < 9 ? `&${Qt.locale().toString(index + 1)}. ` : "") + (modelData?.window?.documentName ?? "")
+                    checkable: true
+                    checked: d.addOn?.windowHandle === modelData
+                    onTriggered: {
+                        if (modelData?.window)
+                            d.addOn?.raiseWindow(modelData)
                     }
                 }
-                onObjectAdded: (index, object) => {
-                    menu.insertAction(index, object)
-                }
-                onObjectRemoved: (index, object) => {
-                    menu.removeAction(object)
-                }
+            }
+            onObjectAdded: (index, command) => {
+                command.entryKey = String(++menu.nextEntryKey)
+                menu.insertAction(index, command.entryKey, command)
+            }
+            onObjectRemoved: (index, command) => {
+                if (command)
+                    menu.removeEntry(command.entryKey)
             }
         }
     }
-
 }

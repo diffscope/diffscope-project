@@ -166,43 +166,48 @@
         <translation>合并菜单栏和标题栏</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="166"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="168"/>
+        <source>Use Global Menu When Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/AppearancePage.qml" line="182"/>
         <source>Show full path in the title bar of project window</source>
         <translation>在工程窗口标题栏显示完整路径</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="180"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="196"/>
         <source>Graphics</source>
         <translation>图形</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="187"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="203"/>
         <source>Enable hardware acceleration</source>
         <translation>启用硬件加速</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="200"/>
-        <location filename="../../qml/settings/AppearancePage.qml" line="218"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="216"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="234"/>
         <source>(Restart required)</source>
         <translation>（需要重启）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="205"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="221"/>
         <source>Enable antialiasing</source>
         <translation>启用抗锯齿</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="224"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="240"/>
         <source>Animation</source>
         <translation>动画</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="230"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="246"/>
         <source>Enable animation</source>
         <translation>启用动画</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/AppearancePage.qml" line="238"/>
+        <location filename="../../qml/settings/AppearancePage.qml" line="254"/>
         <source>Animation speed ratio</source>
         <translation>动画速度比例</translation>
     </message>

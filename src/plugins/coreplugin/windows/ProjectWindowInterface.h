@@ -26,10 +26,6 @@ namespace DspxProject {
     class ProjectTimeline;
 }
 
-namespace QAK {
-    class QuickActionContext;
-}
-
 namespace Notifications {
     class NotificationMessage;
     class NotificationModel;

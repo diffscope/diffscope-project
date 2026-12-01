@@ -14,10 +14,8 @@ ActionCollection {
 
     required property JavaScriptConsoleAddOn addOn
 
-    ActionItem {
+    RuntimeAction {
         actionId: "org.diffscope.batchprocess.openJavaScriptDebugConsole"
-        Action {
-            onTriggered: Qt.callLater(() => root.addOn.showConsole())
-        }
+        onTriggered: root.addOn.showConsole()
     }
 }
