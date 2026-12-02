@@ -17,7 +17,7 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="248"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="256"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -25,22 +25,22 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="240"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="248"/>
         <source>Main Status Bar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="241"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="249"/>
         <source>Managed by DiffScope Bridge</source>
         <translation>由 DiffScope Bridge 管理</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="242"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="250"/>
         <source>Download DiffScope Bridge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="243"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiobridgeserver/res/qak_org.diffscope.audiobridgeserver_actions.cpp" line="251"/>
         <source>Help Actions</source>
         <translation type="unfinished"></translation>
     </message>

@@ -4,45 +4,45 @@
 <context>
     <name>AppInstall::DownloadCatalog</name>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="64"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="82"/>
         <source>Retrieving the download catalog timed out.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="76"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="94"/>
         <source>Stable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="76"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="94"/>
         <source>Beta</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="76"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="94"/>
         <source>Nightly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="181"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="222"/>
         <source>The download catalog URL is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="197"/>
-        <location filename="../../src/DownloadCatalog.cpp" line="208"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="239"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="255"/>
         <source>The download catalog could not be retrieved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="232"/>
-        <location filename="../../src/DownloadCatalog.cpp" line="242"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="283"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="293"/>
         <source>The download catalog is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/DownloadCatalog.cpp" line="256"/>
-        <location filename="../../src/DownloadCatalog.cpp" line="274"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="307"/>
+        <location filename="../../src/DownloadCatalog.cpp" line="325"/>
         <source>The release manifest is invalid.</source>
         <translation type="unfinished"></translation>
     </message>

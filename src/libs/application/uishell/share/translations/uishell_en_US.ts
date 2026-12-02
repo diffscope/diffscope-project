@@ -76,7 +76,7 @@
 <context>
     <name>HomeWindow</name>
     <message>
-        <location filename="../../src/qml/HomeWindow.qml" line="107"/>
+        <location filename="../../src/qml/HomeWindow.qml" line="113"/>
         <source>Empty</source>
         <translation>Empty</translation>
     </message>
@@ -635,12 +635,12 @@ If %1 crashes, automatic recovery files will be displayed here.</translation>
 <context>
     <name>ProjectWindow</name>
     <message>
-        <location filename="../../src/qml/ProjectWindow.qml" line="119"/>
+        <location filename="../../src/qml/ProjectWindow.qml" line="141"/>
         <source>Empty</source>
         <translation>Empty</translation>
     </message>
     <message>
-        <location filename="../../src/qml/ProjectWindow.qml" line="275"/>
+        <location filename="../../src/qml/ProjectWindow.qml" line="299"/>
         <source>&amp;Main Menu</source>
         <translation type="unfinished">&amp;Main Menu</translation>
     </message>

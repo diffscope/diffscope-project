@@ -17,7 +17,7 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="153"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="157"/>
         <source>Edit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -25,7 +25,7 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="156"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="160"/>
         <source>Change the duration and pitch of the current audio clip.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -33,12 +33,12 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="147"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="151"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="148"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/pitchshifter/res/qak_org.diffscope.pitchshifter_actions.cpp" line="152"/>
         <source>Stretch and Shift Pitch...</source>
         <translation type="unfinished"></translation>
     </message>

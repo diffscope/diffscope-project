@@ -24,17 +24,17 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="873"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="913"/>
         <source>Diagnosis</source>
         <translation>诊断</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="874"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="914"/>
         <source>Get Involved</source>
         <translation>参与</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="875"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="915"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
@@ -50,22 +50,22 @@
         <translation type="vanished">报告缺陷，请求新特性，或者寻求支持</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="878"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="918"/>
         <source>Save diagnostic information to a file for troubleshooting.</source>
         <translation type="unfinished">将诊断信息保存到文件以排查故障。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="879"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="919"/>
         <source>Open a snapshot of the current project as JSON in the default app.</source>
         <translation type="unfinished">在默认应用程序中以 JSON 格式打开当前工程的快照。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="880"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="920"/>
         <source>Open the issue tracker for bug reports, feature requests, or support.</source>
         <translation type="unfinished">打开问题跟踪页面以报告错误、提出功能请求或获取支持。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="881"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="921"/>
         <source>Open the guide to contributing to DiffScope.</source>
         <translation type="unfinished">打开 DiffScope 贡献指南。</translation>
     </message>
@@ -73,37 +73,37 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="849"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="889"/>
         <source>Main Menu</source>
         <translation type="unfinished">主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="850"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="890"/>
         <source>Generate Diagnostic Report...</source>
         <translation>生成诊断报告...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="851"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="891"/>
         <source>Open Config Directory</source>
         <translation type="unfinished">打开配置目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="853"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="893"/>
         <source>Open State Directory</source>
         <translation type="unfinished">打开状态目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="854"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="894"/>
         <source>Open Cache Directory</source>
         <translation type="unfinished">打开缓存目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="855"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="895"/>
         <source>Open Logs Directory</source>
         <translation>打开日志目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="852"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="892"/>
         <source>Open Data Directory</source>
         <translation>打开数据目录</translation>
     </message>
@@ -112,57 +112,57 @@
         <translation type="vanished">打开插件目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="856"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="896"/>
         <source>Open Built-in Plugins Directory</source>
         <translation type="unfinished">打开内置插件目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="857"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="897"/>
         <source>Open System Plugins Directory</source>
         <translation type="unfinished">打开系统插件目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="858"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="898"/>
         <source>Open User Plugins Directory</source>
         <translation type="unfinished">打开用户插件目录</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="859"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="899"/>
         <source>View JSON Code of Project</source>
         <translation>查看工程 JSON 代码</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="860"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="900"/>
         <source>Report Issue</source>
         <translation>报告问题</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="861"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="901"/>
         <source>Contribute to DiffScope</source>
         <translation>贡献 DiffScope</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="862"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="902"/>
         <source>Join the Community</source>
         <translation>加入社区</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="863"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="903"/>
         <source>Check for Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="864"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="904"/>
         <source>View Release Log</source>
         <translation>查看发布日志</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="865"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="905"/>
         <source>Diagnosis</source>
         <translation>诊断</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="866"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="906"/>
         <source>Open Directory Actions</source>
         <translation>打开目录操作</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation type="vanished">诊断操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="867"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="907"/>
         <source>Get Involved Actions</source>
         <translation>参与操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="868"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="908"/>
         <source>Update Actions</source>
         <translation>更新操作</translation>
     </message>
@@ -187,42 +187,42 @@
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="125"/>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="146"/>
         <source>Update Check Failed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">检查更新失败</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="125"/>
         <source>The installed version could not be determined.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">无法确定已安装的版本。</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="172"/>
         <source>No Updates Available</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">没有可用更新</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="173"/>
         <source>No newer version of %1 was found.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">未找到 %1 的更新版本。</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="191"/>
         <source>Update Available</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">有可用更新</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="193"/>
         <source>%1 %2 is available.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">%1 %2 已可用。</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="195"/>
         <source>Download</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">下载</translation>
     </message>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="197"/>
         <source>Skip This Version</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">跳过此版本</translation>
     </message>
 </context>
 <context>
@@ -232,12 +232,12 @@
         <translation type="vanished">重要提示</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="115"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="117"/>
         <source>Disclaimer</source>
         <translation>免责声明</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="116"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="118"/>
         <source>&lt;p&gt;The diagnostic report may contain &lt;b&gt;sensitive information&lt;/b&gt; (e.g., usernames, hostnames, network addresses, personalized configurations).&lt;/p&gt;
 &lt;p&gt;If you do not wish to make such information public, please &lt;b&gt;do not&lt;/b&gt; share this report on public platforms like GitHub Issues or online chat rooms.&lt;/p&gt;
 &lt;p&gt;You may follow the feedback guidelines to send the report privately via email to the DiffScope development team.&lt;/p&gt;
@@ -250,17 +250,17 @@
 </translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="124"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="126"/>
         <source>Save Diagnostic Report</source>
         <translation>保存诊断报告</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="134"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="136"/>
         <source>Error</source>
         <translation>错误</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="135"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="137"/>
         <source>Failed to open the file for writing:
 
 %1</source>
@@ -269,12 +269,12 @@
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="168"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="170"/>
         <source>Diagnostic Report Generated</source>
         <translation>诊断报告已生成</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="169"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="171"/>
         <source>The identifier of report is:</source>
         <translation>报告标识符为：</translation>
     </message>
@@ -295,12 +295,12 @@
 <context>
     <name>Maintenance::ViewJsonAddOn</name>
     <message>
-        <location filename="../../internal/addons/ViewJsonAddOn.cpp" line="115"/>
+        <location filename="../../internal/addons/ViewJsonAddOn.cpp" line="117"/>
         <source>Failed to create JSON file</source>
         <translation>创建 JSON 文件失败</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/ViewJsonAddOn.cpp" line="116"/>
+        <location filename="../../internal/addons/ViewJsonAddOn.cpp" line="118"/>
         <source>Could not create temporary JSON file:
 
 %1</source>
@@ -339,12 +339,12 @@
     <message>
         <location filename="../../qml/UpdatePage.qml" line="63"/>
         <source>Nightly</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Nightly 版</translation>
     </message>
     <message>
         <location filename="../../qml/UpdatePage.qml" line="76"/>
         <source>Clear Skipped Version</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">清除已跳过的版本</translation>
     </message>
 </context>
 </TS>

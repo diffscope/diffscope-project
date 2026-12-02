@@ -24,27 +24,27 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1142"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
         <source>Playback</source>
         <translation type="unfinished">Playback</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1143"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
         <source>Insert</source>
         <translation type="unfinished">Insert</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1144"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
         <source>Edit</source>
         <translation type="unfinished">Edit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1145"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
         <source>Export</source>
         <translation type="unfinished">Export</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1146"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
         <source>Panel</source>
         <translation type="unfinished">Panel</translation>
     </message>
@@ -52,37 +52,37 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1150"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
         <source>Start playback, or pause or stop it according to playback settings.</source>
         <translation type="unfinished">Start playback, or pause or stop it according to playback settings.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1151"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
         <source>Choose an audio file and its position in the project.</source>
         <translation type="unfinished">Choose an audio file and its position in the project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1152"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
         <source>Choose a different audio file for the current audio clip.</source>
         <translation type="unfinished">Choose a different audio file for the current audio clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1155"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
         <source>Render the project mix or separate tracks to audio files.</source>
         <translation type="unfinished">Render the project mix or separate tracks to audio files.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1149"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
         <source>Record MIDI notes into the current singing clip.</source>
         <translation type="unfinished">Record MIDI notes into the current singing clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1153"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
         <source>Store the source audio in the project.</source>
         <translation type="unfinished">Store the source audio in the project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1154"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
         <source>Extract embedded audio to a file and link the clip to it.</source>
         <translation type="unfinished">Extract embedded audio to a file and link the clip to it.</translation>
     </message>
@@ -90,112 +90,112 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1115"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
         <source>Main Menu</source>
         <translation>Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1117"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
         <source>&amp;Play</source>
         <translation type="unfinished">&amp;Play</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1118"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
         <source>P&amp;ause</source>
         <translation type="unfinished">P&amp;ause</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1119"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
         <source>&amp;Stop</source>
         <translation type="unfinished">&amp;Stop</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1121"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
         <source>Toggle Playback</source>
         <translation type="unfinished">Toggle Playback</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1122"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
         <source>&amp;Metronome</source>
         <translation type="unfinished">&amp;Metronome</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1123"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
         <source>Play Button</source>
         <translation type="unfinished">Play Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1124"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
         <source>Pause Button</source>
         <translation type="unfinished">Pause Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1125"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
         <source>Record Button</source>
         <translation type="unfinished">Record Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1126"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
         <source>Insert Audio Clip...</source>
         <translation type="unfinished">Insert Audio Clip...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1127"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
         <source>Replace Audio Clip...</source>
         <translation type="unfinished">Replace Audio Clip...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1130"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
         <source>Export Audio...</source>
         <translation type="unfinished">Export Audio...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1131"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
         <source>Effects (Experimental)</source>
         <translation type="unfinished">Effects (Experimental)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1132"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
         <source>Export Audio Actions</source>
         <translation type="unfinished">Export Audio Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1133"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
         <source>Playback Actions</source>
         <translation type="unfinished">Playback Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1134"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
         <source>Metronome Actions</source>
         <translation type="unfinished">Metronome Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1135"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
         <source>Embedded Audio Actions</source>
         <translation type="unfinished">Embedded Audio Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1136"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
         <source>Audio Processing Actions</source>
         <translation type="unfinished">Audio Processing Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1137"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">Workspace Panel Widgets</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1120"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
         <source>Record</source>
         <translation type="unfinished">Record</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1128"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
         <source>Embed Audio...</source>
         <translation type="unfinished">Embed Audio...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1129"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
         <source>Relink to File...</source>
         <translation type="unfinished">Relink to File...</translation>
     </message>
@@ -712,44 +712,44 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::EffectsAddOn</name>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="248"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
         <source>Track: %1</source>
         <translation type="unfinished">Track: %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="248"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
         <source>Track</source>
         <translation type="unfinished">Track</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="272"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="271"/>
         <source>Another audio reading filter is already attached to this track. Effects cannot process audio on this track.</source>
         <translation type="unfinished">Another audio reading filter is already attached to this track. Effects cannot process audio on this track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="273"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="272"/>
         <source>Another audio reading filter is already attached to the master track. Effects cannot process master audio.</source>
         <translation type="unfinished">Another audio reading filter is already attached to the master track. Effects cannot process master audio.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="333"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="332"/>
         <source>Applying effect preset</source>
         <translation type="unfinished">Applying effect preset</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="390"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="402"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="389"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="401"/>
         <source>Effects are unavailable for the master track.</source>
         <translation type="unfinished">Effects are unavailable for the master track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="426"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="524"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="425"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="523"/>
         <source>Effects are unavailable for this track.</source>
         <translation type="unfinished">Effects are unavailable for this track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="514"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="513"/>
         <source>Effects cannot be edited for multiple tracks.</source>
         <translation type="unfinished">Effects cannot be edited for multiple tracks.</translation>
     </message>
@@ -990,7 +990,7 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::MidiRecordingAddOn</name>
     <message>
-        <location filename="../../internal/addon/MidiRecordingAddOn.cpp" line="724"/>
+        <location filename="../../internal/addon/MidiRecordingAddOn.cpp" line="713"/>
         <source>Recording MIDI</source>
         <translation type="unfinished">Recording MIDI</translation>
     </message>
@@ -1761,7 +1761,7 @@ Estimated size of each file: %3</numerusform>
     <name>AudioOutputWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/AudioOutputWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1116"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
         <source>Audio Output</source>
         <translation>Audio Output</translation>
     </message>

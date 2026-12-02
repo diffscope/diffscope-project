@@ -17,12 +17,12 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="302"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="312"/>
         <source>Batchprocess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="313"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -30,12 +30,12 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="316"/>
         <source>Choose a batch processing task to run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="317"/>
         <source>Refresh the batch processing menu with scripts from disk.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -43,27 +43,27 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="293"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="294"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="304"/>
         <source>&amp;Batch Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="295"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="305"/>
         <source>&amp;Reload Scripts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="296"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
         <source>JavaScript Debug &amp;Console...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="297"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
         <source>Java Script Debug Console Actions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1151,17 +1151,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="197"/>
+        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="199"/>
         <source>The QML root object must be a ScriptPanel.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="202"/>
+        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="204"/>
         <source>The ScriptPanel does not provide a panel component.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="232"/>
+        <location filename="../../internal/addon/BatchProcessAddOn.cpp" line="234"/>
         <source>The panel could not be registered in the workspace.</source>
         <translation type="unfinished"></translation>
     </message>

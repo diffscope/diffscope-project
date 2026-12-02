@@ -24,27 +24,27 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1142"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
         <source>Playback</source>
         <translation type="unfinished">播放</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1143"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
         <source>Insert</source>
         <translation type="unfinished">插入</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1144"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
         <source>Edit</source>
         <translation type="unfinished">编辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1145"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
         <source>Export</source>
         <translation type="unfinished">导出</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1146"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
         <source>Panel</source>
         <translation type="unfinished">面板</translation>
     </message>
@@ -52,37 +52,37 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1150"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
         <source>Start playback, or pause or stop it according to playback settings.</source>
         <translation type="unfinished">开始播放，或根据播放设置暂停或停止播放。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1151"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
         <source>Choose an audio file and its position in the project.</source>
         <translation type="unfinished">选择音频文件及其在工程中的位置。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1152"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
         <source>Choose a different audio file for the current audio clip.</source>
         <translation type="unfinished">为当前音频剪辑选择其他音频文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1155"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
         <source>Render the project mix or separate tracks to audio files.</source>
         <translation type="unfinished">将工程混音或各个轨道渲染为音频文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1149"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
         <source>Record MIDI notes into the current singing clip.</source>
         <translation type="unfinished">将 MIDI 音符录制到当前歌声剪辑中。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1153"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
         <source>Store the source audio in the project.</source>
         <translation type="unfinished">将源音频存储在工程中。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1154"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
         <source>Extract embedded audio to a file and link the clip to it.</source>
         <translation type="unfinished">将嵌入音频提取到文件，并将剪辑链接到该文件。</translation>
     </message>
@@ -90,112 +90,112 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1115"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
         <source>Main Menu</source>
         <translation>主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1117"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
         <source>&amp;Play</source>
         <translation type="unfinished">播放(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1118"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
         <source>P&amp;ause</source>
         <translation type="unfinished">暂停(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1119"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
         <source>&amp;Stop</source>
         <translation type="unfinished">停止(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1121"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
         <source>Toggle Playback</source>
         <translation type="unfinished">切换播放状态</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1122"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
         <source>&amp;Metronome</source>
         <translation type="unfinished">节拍器(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1123"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
         <source>Play Button</source>
         <translation type="unfinished">播放按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1124"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
         <source>Pause Button</source>
         <translation type="unfinished">暂停按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1125"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
         <source>Record Button</source>
         <translation type="unfinished">录制按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1126"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
         <source>Insert Audio Clip...</source>
         <translation type="unfinished">插入音频剪辑...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1127"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
         <source>Replace Audio Clip...</source>
         <translation type="unfinished">替换音频剪辑...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1130"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
         <source>Export Audio...</source>
         <translation type="unfinished">导出音频...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1131"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
         <source>Effects (Experimental)</source>
         <translation type="unfinished">效果器（实验性）</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1132"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
         <source>Export Audio Actions</source>
         <translation type="unfinished">音频导出操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1133"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
         <source>Playback Actions</source>
         <translation type="unfinished">播放操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1134"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
         <source>Metronome Actions</source>
         <translation type="unfinished">节拍器操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1135"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
         <source>Embedded Audio Actions</source>
         <translation type="unfinished">嵌入音频操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1136"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
         <source>Audio Processing Actions</source>
         <translation type="unfinished">音频处理操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1137"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">工作区面板小部件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1120"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
         <source>Record</source>
         <translation type="unfinished">录制</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1128"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
         <source>Embed Audio...</source>
         <translation type="unfinished">嵌入音频...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1129"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
         <source>Relink to File...</source>
         <translation type="unfinished">重新链接到文件...</translation>
     </message>
@@ -712,44 +712,44 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::EffectsAddOn</name>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="248"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
         <source>Track: %1</source>
         <translation type="unfinished">轨道：%1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="248"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
         <source>Track</source>
         <translation type="unfinished">轨道</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="272"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="271"/>
         <source>Another audio reading filter is already attached to this track. Effects cannot process audio on this track.</source>
         <translation type="unfinished">此轨道已附加另一个音频读取过滤器。效果器无法处理此轨道上的音频。</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="273"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="272"/>
         <source>Another audio reading filter is already attached to the master track. Effects cannot process master audio.</source>
         <translation type="unfinished">主音轨已附加另一个音频读取过滤器。效果器无法处理主音轨音频。</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="333"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="332"/>
         <source>Applying effect preset</source>
         <translation type="unfinished">应用效果器预设</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="390"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="402"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="389"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="401"/>
         <source>Effects are unavailable for the master track.</source>
         <translation type="unfinished">主音轨不可使用效果器。</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="426"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="524"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="425"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="523"/>
         <source>Effects are unavailable for this track.</source>
         <translation type="unfinished">此轨道不可使用效果器。</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="514"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="513"/>
         <source>Effects cannot be edited for multiple tracks.</source>
         <translation type="unfinished">无法编辑多个轨道的效果器。</translation>
     </message>
@@ -990,7 +990,7 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::MidiRecordingAddOn</name>
     <message>
-        <location filename="../../internal/addon/MidiRecordingAddOn.cpp" line="724"/>
+        <location filename="../../internal/addon/MidiRecordingAddOn.cpp" line="713"/>
         <source>Recording MIDI</source>
         <translation type="unfinished">录制 MIDI</translation>
     </message>
@@ -1754,7 +1754,7 @@ Estimated size of each file: %3</source>
     <name>AudioOutputWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/AudioOutputWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1116"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
         <source>Audio Output</source>
         <translation>音频输出</translation>
     </message>

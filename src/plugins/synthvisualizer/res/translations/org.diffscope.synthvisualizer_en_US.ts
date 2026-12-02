@@ -24,7 +24,7 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="176"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="182"/>
         <source>Additional Tracks</source>
         <translation type="unfinished">Additional Tracks</translation>
     </message>
@@ -32,17 +32,17 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="169"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="175"/>
         <source>Main Menu</source>
         <translation type="unfinished">Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="170"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="176"/>
         <source>Synthesis Pieces</source>
         <translation type="unfinished">Synthesis Pieces</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="171"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="177"/>
         <source>Additional Track Widgets</source>
         <translation type="unfinished">Additional Track Widgets</translation>
     </message>

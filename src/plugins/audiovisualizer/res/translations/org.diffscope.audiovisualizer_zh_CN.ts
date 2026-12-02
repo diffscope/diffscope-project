@@ -24,7 +24,7 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiovisualizer/res/qak_org.diffscope.audiovisualizer_actions.cpp" line="92"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audiovisualizer/res/qak_org.diffscope.audiovisualizer_actions.cpp" line="94"/>
         <source>Main Menu</source>
         <translation type="unfinished">主菜单</translation>
     </message>
