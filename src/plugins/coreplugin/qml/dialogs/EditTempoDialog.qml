@@ -26,6 +26,14 @@ Dialog {
     title: qsTr("Edit Tempo")
 
     onAboutToShow: tempoSpinBox.forceActiveFocus()
+    onAboutToHide: tapTempoDetector.reset()
+
+    TapTempoDetector {
+        id: tapTempoDetector
+        minimumBpm: dialog.minTempoBpm
+        maximumBpm: dialog.maxTempoBpm
+        onTempoDetected: bpm => dialog.tempo = bpm
+    }
 
     GridLayout {
         anchors.fill: parent
@@ -45,7 +53,7 @@ Dialog {
             stepSize: 1.0
             value: dialog.tempo
             onValueModified: () => {
-                tapDetectButton.resetSession()
+                tapTempoDetector.reset()
                 dialog.tempo = value
             }
         }
@@ -53,57 +61,14 @@ Dialog {
 
         }
         Button {
-            id: tapDetectButton
             text: qsTr("Tap to Detect Tempo")
             DescriptiveText.toolTip: qsTr("Press the button to the rhythm to detect the tempo. Right-click to cancel.")
-
-            property int tapCount: 0
-            property double sessionStartMs: 0
-            property double lastTapMs: 0
-            readonly property double sessionTimeoutMs: 2 * (60000 / dialog.minTempoBpm)
-
-            highlighted: tapCount > 0
-
-            Timer {
-                id: sessionResetTimer
-                interval: tapDetectButton.sessionTimeoutMs
-                repeat: false
-                onTriggered: tapDetectButton.resetSession()
-            }
-
-            function resetSession() {
-                tapDetectButton.tapCount = 0
-                tapDetectButton.sessionStartMs = 0
-                tapDetectButton.lastTapMs = 0
-                sessionResetTimer.stop()
-            }
-
-            onPressed: {
-                const now = Date.now()
-                if (tapDetectButton.lastTapMs > 0 && (now - tapDetectButton.lastTapMs) > tapDetectButton.sessionTimeoutMs) {
-                    tapDetectButton.resetSession()
-                }
-
-                if (tapDetectButton.tapCount === 0) {
-                    tapDetectButton.sessionStartMs = now
-                    tapDetectButton.tapCount = 1
-                } else {
-                    tapDetectButton.tapCount += 1
-                    const totalDuration = now - tapDetectButton.sessionStartMs
-                    if (totalDuration > 0 && tapDetectButton.tapCount >= 2) {
-                        let bpm = (tapDetectButton.tapCount - 1) * 60000 / totalDuration
-                        bpm = Math.min(dialog.maxTempoBpm, Math.max(dialog.minTempoBpm, bpm))
-                        dialog.tempo = bpm
-                    }
-                }
-
-                tapDetectButton.lastTapMs = now
-                sessionResetTimer.restart()
-            }
+            highlighted: tapTempoDetector.active
+            onPressed: tapTempoDetector.tap()
 
             TapHandler {
                 acceptedButtons: Qt.RightButton
-                onSingleTapped: tapDetectButton.resetSession()
+                onSingleTapped: tapTempoDetector.reset()
             }
         }
         Label {
