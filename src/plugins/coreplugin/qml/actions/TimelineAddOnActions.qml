@@ -267,6 +267,12 @@ ActionCollection {
     }
 
     RuntimeAction {
+        actionId: "org.diffscope.core.timeline.editKeySignature"
+        enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
+        onTriggered: editKeySignatureScenario.editKeySignature(d.window, d.windowHandle.projectTimeline)
+    }
+
+    RuntimeAction {
         actionId: "org.diffscope.core.timeline.editLoop"
         enabled: d.transactionController?.canBeginTransaction === true && d.transactionController.canAcquireReadLock
         onTriggered: editLoopScenario.editLoop(d.window, d.windowHandle.projectTimeline)

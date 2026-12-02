@@ -84,6 +84,7 @@ SPDX-License-Identifier: Apache-2.0
         <action id="org.diffscope.core.timeline.&amp;resetProjectTimeRange" category="Timeline" description="Fit the timeline range to project content and the loop range." shortcut="Ctrl+Alt+R" />
         <action id="org.diffscope.core.timeline.editTempo^" category="Timeline" icon="metronome" description="Edit the tempo at the playhead." />
         <action id="org.diffscope.core.timeline.editTimeSignature^" category="Timeline" description="Edit the time signature at the playhead." />
+        <action id="org.diffscope.core.timeline.editKeySignature^" category="Timeline" description="Edit the key signature at the playhead." />
         <action id="org.diffscope.core.timeline.editLoop^" category="Timeline" icon="arrow_repeat_all" description="Set the start and end of the playback loop." />
         <action id="org.diffscope.core.timeline.enableLoop" category="Timeline" icon="arrow_repeat_all" />
 
@@ -301,6 +302,7 @@ SPDX-License-Identifier: Apache-2.0
                 <group id="org.diffscope.core.timelineEditActions">
                     <action id="org.diffscope.core.timeline.editTempo" />
                     <action id="org.diffscope.core.timeline.editTimeSignature" />
+                    <action id="org.diffscope.core.timeline.editKeySignature" />
                     <action id="org.diffscope.core.timeline.editLoop" />
                 </group>
             </menu>
