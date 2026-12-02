@@ -76,6 +76,7 @@ namespace Core {
         const QPointer<QAK::ActionMenuModel> menuGuard(menu);
         QStandardItemModel model;
         QList<QAK::ActionMenuModel::Entry> choices;
+        int initialIndex = -1;
         for (int row = 0; row < menu->rowCount(); ++row) {
             const auto entry = menu->entryAt(row);
             if (!Internal::isSelectableMenuEntry(entry))
@@ -87,7 +88,10 @@ namespace Core {
             item->setData(entry.checkable, SVS::SVSCraft::CP_CheckableRole);
             item->setData(entry.checked, SVS::SVSCraft::CP_CheckedRole);
             item->setData(!entry.submenu.isNull(), SVS::SVSCraft::CP_ExpandableRole);
-            item->setData(Internal::commandPaletteKeywords(entry.presentation, entry.actionId, entry.submenu), SVS::SVSCraft::CP_KeywordRole);
+            const auto keywords = Internal::commandPaletteKeywords(entry.presentation, entry.actionId, entry.submenu);
+            item->setData(keywords, SVS::SVSCraft::CP_KeywordRole);
+            if (initialIndex < 0 && keywords.contains(initialFilterText, Qt::CaseInsensitive))
+                initialIndex = model.rowCount();
             model.appendRow(item);
             choices.append(entry);
         }
@@ -97,6 +101,7 @@ namespace Core {
         quickPick.setModel(&model);
         quickPick.setPlaceholderText(title);
         quickPick.setFilterText(initialFilterText);
+        quickPick.setCurrentIndex(initialIndex);
         const int index = quickPick.exec();
         if (index < 0 || index >= choices.size() || !menuGuard)
             return;
