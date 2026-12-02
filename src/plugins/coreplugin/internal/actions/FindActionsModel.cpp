@@ -16,6 +16,7 @@
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 
+#include <uishell/ActionIconProvider.h>
 #include <coreplugin/ActionWindowInterfaceBase.h>
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/internal/CommandPaletteSearch.h>
@@ -60,6 +61,11 @@ namespace Core::Internal {
         Menu,
     };
 
+    static bool isActionChecked(const QAK::ActionContext *context, const QString &id) {
+        const auto *action = context->action(id);
+        return action && action->isChecked();
+    }
+
     QVariant FindActionsModel::data(const QModelIndex &index, int role) const {
         if (!index.isValid() || index.row() >= m_actionList.size()) {
             return QVariant();
@@ -70,22 +76,24 @@ namespace Core::Internal {
         switch (role) {
             case Qt::DisplayRole:
                 return actionId;
-            case SVS::SVSCraft::CP_TitleRole: {
-                const auto presentation = m_actionContext->presentation(actionId);
-                auto text = QAK::ActionText{presentation.text, std::nullopt}.withoutMnemonic();
-                if (flag == Checkable) {
-                    text = tr("Toggle \"%1\"").arg(text);
-                } else if (flag == Menu) {
-                    text = tr("Open Menu \"%1\"...").arg(text);
-                }
-                const auto &category = presentation.category;
-                if (category.isEmpty())
-                    return text;
-                return tr("%1: %2").arg(category, text);
-            }
+            case SVS::SVSCraft::CP_TitleRole:
+                return QAK::ActionText{m_actionContext->presentation(actionId).text, std::nullopt}.withoutMnemonic();
 
-            case SVS::SVSCraft::CP_SubtitleRole:
-                return QString();
+            case SVS::SVSCraft::CP_DetailRole:
+                return m_actionContext->presentation(actionId).category;
+
+            case SVS::SVSCraft::CP_IconRole:
+                return UIShell::actionIconProperties(m_actionContext->presentation(actionId).icon,
+                                                    flag == Checkable && isActionChecked(m_actionContext, actionId));
+
+            case SVS::SVSCraft::CP_CheckableRole:
+                return flag == Checkable;
+
+            case SVS::SVSCraft::CP_CheckedRole:
+                return flag == Checkable && isActionChecked(m_actionContext, actionId);
+
+            case SVS::SVSCraft::CP_ExpandableRole:
+                return flag == Menu;
 
             case SVS::SVSCraft::CP_KeywordRole:
                 return flag == Menu ? m_menuKeywords.value(actionId) : actionId;

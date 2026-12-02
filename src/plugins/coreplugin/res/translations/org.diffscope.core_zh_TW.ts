@@ -2284,19 +2284,6 @@
     </message>
 </context>
 <context>
-    <name>Core::ActionWindowInterfaceBase</name>
-    <message>
-        <location filename="../../windows/ActionWindowInterfaceBase.cpp" line="97"/>
-        <source>Toggle &quot;%1&quot;</source>
-        <translation type="unfinished">Toggle &quot;%1&quot;</translation>
-    </message>
-    <message>
-        <location filename="../../windows/ActionWindowInterfaceBase.cpp" line="104"/>
-        <source>Open Menu &quot;%1&quot;...</source>
-        <translation type="unfinished">Open Menu &quot;%1&quot;...</translation>
-    </message>
-</context>
-<context>
     <name>Core::CoreInterface</name>
     <message>
         <location filename="../../core/CoreInterface.cpp" line="391"/>
@@ -3124,21 +3111,6 @@ Please go to Plugins to see more details.</source>
     <name>Core::Internal::FindActionsModel</name>
     <message>
         <location filename="../../internal/actions/FindActionsModel.cpp" line="112"/>
-        <source>Toggle &quot;%1&quot;</source>
-        <translation type="unfinished">Toggle &quot;%1&quot;</translation>
-    </message>
-    <message>
-        <location filename="../../internal/actions/FindActionsModel.cpp" line="114"/>
-        <source>Open Menu &quot;%1&quot;...</source>
-        <translation type="unfinished">Open Menu &quot;%1&quot;...</translation>
-    </message>
-    <message>
-        <location filename="../../internal/actions/FindActionsModel.cpp" line="119"/>
-        <source>%1: %2</source>
-        <translation type="unfinished">%1: %2</translation>
-    </message>
-    <message>
-        <location filename="../../internal/actions/FindActionsModel.cpp" line="135"/>
         <source>recently used</source>
         <translation type="unfinished">recently used</translation>
     </message>

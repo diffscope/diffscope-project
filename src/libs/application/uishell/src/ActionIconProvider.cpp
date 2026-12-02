@@ -3,9 +3,16 @@
 
 #include "ActionIconProvider.h"
 
+#include <QBuffer>
+#include <QByteArray>
+#include <QColor>
+#include <QGuiApplication>
+#include <QImage>
 #include <QPointer>
 #include <QQmlEngine>
 #include <QQuickImageProvider>
+#include <QSize>
+#include <QUrl>
 
 namespace UIShell {
 
@@ -37,6 +44,32 @@ namespace UIShell {
             return image;
         });
         return icon;
+    }
+
+    QVariantMap actionIconProperties(const QAK::ActionIcon &icon, bool checked) {
+        if (icon.isNull())
+            return {};
+        const auto mode = icon.tintMode();
+        auto source = icon.url(true, checked);
+        QColor color;
+        if (source.isEmpty() || mode == QAK::ActionIcon::MaskAlpha) {
+            QByteArray bytes;
+            QBuffer buffer(&bytes);
+            buffer.open(QIODevice::WriteOnly);
+            if (!icon.image(QSize(16, 16), qGuiApp->devicePixelRatio(), true, checked).save(&buffer, "PNG"))
+                return {};
+            source = QUrl(QStringLiteral("data:image/png;base64,") + QString::fromLatin1(bytes.toBase64()));
+            if (mode != QAK::ActionIcon::Automatic && mode != QAK::ActionIcon::ThemeAlpha)
+                color = Qt::transparent;
+        } else if (mode == QAK::ActionIcon::SourceAlpha) {
+            color = icon.tintColor();
+        } else if (mode == QAK::ActionIcon::Original) {
+            color = Qt::transparent;
+        }
+        QVariantMap properties{{QStringLiteral("source"), source}};
+        if (color.isValid())
+            properties.insert(QStringLiteral("color"), color);
+        return properties;
     }
 
 }

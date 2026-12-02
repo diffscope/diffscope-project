@@ -20,6 +20,7 @@
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
 
+#include <uishell/ActionIconProvider.h>
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/QuickInput.h>
 #include <coreplugin/QuickPick.h>
@@ -79,13 +80,13 @@ namespace Core {
             const auto entry = menu->entryAt(row);
             if (!Internal::isSelectableMenuEntry(entry))
                 continue;
-            auto text = QAK::ActionText{entry.presentation.shortText, std::nullopt}.withoutMnemonic();
-            if (entry.submenu)
-                text = tr("Open Menu \"%1\"...").arg(text);
-            else if (entry.checkable)
-                text = tr("Toggle \"%1\"").arg(text);
             auto *item = new QStandardItem;
-            item->setData(text, SVS::SVSCraft::CP_TitleRole);
+            item->setData(QAK::ActionText{entry.presentation.shortText, std::nullopt}.withoutMnemonic(), SVS::SVSCraft::CP_TitleRole);
+            item->setData(entry.presentation.category, SVS::SVSCraft::CP_DetailRole);
+            item->setData(UIShell::actionIconProperties(entry.presentation.icon, entry.checked), SVS::SVSCraft::CP_IconRole);
+            item->setData(entry.checkable, SVS::SVSCraft::CP_CheckableRole);
+            item->setData(entry.checked, SVS::SVSCraft::CP_CheckedRole);
+            item->setData(!entry.submenu.isNull(), SVS::SVSCraft::CP_ExpandableRole);
             item->setData(Internal::commandPaletteKeywords(entry.presentation, entry.actionId, entry.submenu), SVS::SVSCraft::CP_KeywordRole);
             model.appendRow(item);
             choices.append(entry);

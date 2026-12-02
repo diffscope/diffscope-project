@@ -21,6 +21,7 @@ namespace Core::Internal {
                                const QString &actionId, const QAK::ActionMenuModel *submenu) {
         keywords.append(actionId);
         keywords.append(presentation.keywords);
+        keywords.append(presentation.category);
         keywords.append(QAK::ActionText{presentation.shortText, std::nullopt}.withoutMnemonic());
         if (presentation.text != presentation.shortText) {
             keywords.append(QAK::ActionText{presentation.text, std::nullopt}.withoutMnemonic());
