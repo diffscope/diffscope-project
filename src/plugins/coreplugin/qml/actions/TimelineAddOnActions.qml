@@ -179,7 +179,29 @@ ActionCollection {
     }
 
     RuntimeAction {
+        id: goToAction
         actionId: "org.diffscope.core.timeline.goTo"
+        enabled: d.window !== null && d.projectTimeline !== null
+
+        property GoToDialog dialog: null
+        readonly property Component dialogComponent: GoToDialog {
+            id: popup
+            onClosed: {
+                goToAction.dialog = null
+                popup.destroy()
+            }
+        }
+
+        onTriggered: {
+            if (dialog)
+                return
+            dialog = dialogComponent.createObject(goToAction, {
+                hostWindow: d.window,
+                projectTimeline: d.projectTimeline,
+                originPosition: d.projectTimeline.position
+            }) as GoToDialog
+            dialog?.open()
+        }
     }
 
     RuntimeAction {

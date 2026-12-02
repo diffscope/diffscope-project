@@ -5333,6 +5333,89 @@ Do you want to save as a new file or overwrite it?</translation>
     </message>
 </context>
 <context>
+    <name>GoToDialog</name>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="46"/>
+        <source>Go To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="99"/>
+        <source>%1 · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="131"/>
+        <source>Jump method</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="139"/>
+        <source>Music Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="140"/>
+        <source>Absolute Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="141"/>
+        <source>Relative Music Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="142"/>
+        <source>Relative Duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="152"/>
+        <source>Starting position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="162"/>
+        <source>Direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="169"/>
+        <source>Forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="175"/>
+        <source>Backward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="183"/>
+        <source>Offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="183"/>
+        <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="219"/>
+        <source>Target position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="232"/>
+        <source>The offset extends before the project start. The target has been adjusted to the start.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/GoToDialog.qml" line="241"/>
+        <source>Jump</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>InsertLabelDialog</name>
     <message>
         <location filename="../../qml/dialogs/InsertLabelDialog.qml" line="22"/>
