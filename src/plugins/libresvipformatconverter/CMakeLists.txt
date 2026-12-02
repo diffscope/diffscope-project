@@ -35,7 +35,6 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         appinstall
         coreplugin
         notifications
-        singercatalog
         importexportmanager
         opendspx::model
         opendspx::serializer
