@@ -16,13 +16,8 @@ ScrollView {
     id: page
 
     required property QtObject pageHandle
-    property bool started: false
     property bool autoCheckForUpdates: false
-    property int updateOption: ApplicationUpdateChecker.UO_Stable
-
-    // Mark dirty when properties change
-    onAutoCheckForUpdatesChanged: if (started) pageHandle.markDirty()
-    onUpdateOptionChanged: if (started) pageHandle.markDirty()
+    property int updateChannel: ApplicationUpdateChecker.Stable
 
     anchors.fill: parent
     contentWidth: availableWidth
@@ -48,22 +43,40 @@ ScrollView {
                         text: qsTr("Check for updates on startup")
                         TextMatcherItem on text { matcher: page.matcher }
                         checked: page.autoCheckForUpdates
-                        onClicked: page.autoCheckForUpdates = checked
+                        onClicked: {
+                            page.autoCheckForUpdates = checked
+                            page.pageHandle.markDirty()
+                        }
                     }
 
                     RowLayout {
                         Label {
-                            text: qsTr("Type of update to check for")
+                            id: channelLabel
+                            text: qsTr("Channel")
                             TextMatcherItem on text { matcher: page.matcher }
                         }
                         ComboBox {
+                            Accessible.name: channelLabel.text
                             model: [
                                 qsTr("Stable"),
                                 qsTr("Beta"),
+                                qsTr("Nightly"),
                             ]
-                            currentIndex: page.updateOption
-                            onActivated: (index) => page.updateOption = index
+                            currentIndex: page.updateChannel
+                            onActivated: (index) => {
+                                if (page.updateChannel === index)
+                                    return
+                                page.updateChannel = index
+                                page.pageHandle.markDirty()
+                            }
                         }
+                    }
+
+                    Button {
+                        text: qsTr("Clear Skipped Version")
+                        TextMatcherItem on text { matcher: page.matcher }
+                        enabled: ApplicationUpdateChecker.hasSkippedVersion
+                        onClicked: ApplicationUpdateChecker.clearSkippedVersion()
                     }
                 }
             }

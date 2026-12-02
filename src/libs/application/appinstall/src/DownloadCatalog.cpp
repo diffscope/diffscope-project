@@ -4,6 +4,7 @@
 #include "DownloadCatalog_p.h"
 
 #include <cmath>
+#include <utility>
 
 #include <QCoreApplication>
 #include <QJsonArray>
@@ -54,6 +55,23 @@ namespace AppInstall {
 #endif
         }
 
+    }
+
+    void queryLatestCatalogVersions(const QUrl &catalogUrl, const QList<CatalogChannel> &channels, QObject *context, CatalogVersionsHandler finished) {
+        Q_ASSERT(context);
+        Q_ASSERT(!channels.isEmpty());
+        auto url = catalogUrl;
+        if (!url.path().endsWith(u'/'))
+            url.setPath(url.path() + u'/');
+        auto *catalog = new DownloadCatalog(url, {}, context);
+        QObject::connect(catalog, &DownloadCatalog::changed, context, [catalog, finished = std::move(finished)] {
+            if (catalog->busy())
+                return;
+            catalog->deleteLater();
+            const auto error = catalog->errorMessage();
+            finished(error.isEmpty() ? catalog->latestIndexedVersions() : CatalogVersions{}, error);
+        });
+        QTimer::singleShot(0, catalog, [catalog, channels] { catalog->startIndexQuery(channels); });
     }
 
     DownloadCatalog::DownloadCatalog(const QUrl &catalogUrl, const QString &variant, QObject *parent) : QObject(parent), m_catalogUrl(catalogUrl), m_variant(variant), m_session(QUrl{}, &m_data) {
@@ -125,6 +143,16 @@ namespace AppInstall {
         return result;
     }
 
+    CatalogVersions DownloadCatalog::latestIndexedVersions() const {
+        CatalogVersions result;
+        for (const auto channel : m_channels) {
+            const auto &releases = m_releases.at(static_cast<int>(channel));
+            if (!releases.isEmpty())
+                result.insert(channel, releases.first().version);
+        }
+        return result;
+    }
+
     void DownloadCatalog::setChannelIndex(int index) {
         if (m_busy || index < 0 || index >= 3 || index == m_channelIndex || m_releases.at(index).isEmpty())
             return;
@@ -141,15 +169,28 @@ namespace AppInstall {
     }
 
     void DownloadCatalog::start() {
+        loadIndexes({CatalogChannel::Stable, CatalogChannel::Beta, CatalogChannel::Nightly}, false);
+    }
+
+    void DownloadCatalog::startIndexQuery(const QList<CatalogChannel> &channels) {
+        loadIndexes(channels, true);
+    }
+
+    void DownloadCatalog::loadIndexes(const QList<CatalogChannel> &channels, bool indexOnly) {
         if (m_busy)
             return;
+        m_channels = channels;
+        m_indexOnly = indexOnly;
         m_initialized = false;
         m_catalogFound = false;
         m_releases = {};
         m_artifacts.clear();
         m_channelIndex = 0;
         m_versionIndex = 0;
-        request(m_catalogUrl.resolved(QUrl(QStringLiteral("index.json"))), Request::Index);
+        if (channels.contains(CatalogChannel::Stable) || channels.contains(CatalogChannel::Beta))
+            request(m_catalogUrl.resolved(QUrl(QStringLiteral("index.json"))), Request::Index);
+        else
+            request(m_catalogUrl.resolved(QUrl(QStringLiteral("nightly.json"))), Request::Nightly);
     }
 
     void DownloadCatalog::cancel() {
@@ -192,24 +233,34 @@ namespace AppInstall {
             return;
         m_active = false;
         m_timeout.stop();
-        const bool optionalMissing = m_notFound && (m_request == Request::Index || m_request == Request::Nightly);
+        const bool isIndex = m_request == Request::Index || m_request == Request::Nightly;
+        const bool optionalMissing = m_notFound && isIndex;
         if (!optionalMissing && (!m_errorMessage.isEmpty() || m_session.status() != SVS::DownloadSession::Status::Completed)) {
             fail(m_errorMessage.isEmpty() ? tr("The download catalog could not be retrieved.") : m_errorMessage);
             return;
         }
-        if (m_request == Request::Index || m_request == Request::Nightly)
+        if (isIndex) {
             m_catalogFound |= !optionalMissing;
-        if (m_request == Request::Index) {
-            if (!optionalMissing && (!readIndex(0) || !readIndex(1)))
+            if (!optionalMissing) {
+                for (const auto channel : m_channels) {
+                    if ((channel == CatalogChannel::Nightly) == (m_request == Request::Nightly) && !readIndex(static_cast<int>(channel)))
+                        return;
+                }
+            }
+            if (m_request == Request::Index && m_channels.contains(CatalogChannel::Nightly)) {
+                request(m_catalogUrl.resolved(QUrl(QStringLiteral("nightly.json"))), Request::Nightly);
                 return;
-            request(m_catalogUrl.resolved(QUrl(QStringLiteral("nightly.json"))), Request::Nightly);
-        } else if (m_request == Request::Nightly) {
+            }
             if (!m_catalogFound) {
                 fail(m_errorMessage.isEmpty() ? tr("The download catalog could not be retrieved.") : m_errorMessage);
                 return;
             }
-            if (!optionalMissing && !readIndex(2))
+            if (m_indexOnly) {
+                m_busy = false;
+                m_errorMessage.clear();
+                Q_EMIT changed();
                 return;
+            }
             m_preferredIndex = 0;
             findPreferredChannel();
         } else if (m_request == Request::Preferred) {

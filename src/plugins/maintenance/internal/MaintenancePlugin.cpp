@@ -52,6 +52,7 @@ namespace Maintenance {
     void MaintenancePlugin::extensionsInitialized() {
     }
     bool MaintenancePlugin::delayedInitialize() {
+        ApplicationUpdateChecker::instance()->checkForUpdates(ApplicationUpdateChecker::CheckMode::Automatic);
         return IPlugin::delayedInitialize();
     }
 }

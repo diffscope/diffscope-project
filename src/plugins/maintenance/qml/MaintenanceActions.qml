@@ -93,7 +93,7 @@ ActionCollection {
     RuntimeAction {
         actionId: "org.diffscope.maintenance.update.checkForUpdates"
         onTriggered: () => {
-
+            ApplicationUpdateChecker.checkForUpdates()
         }
     }
     RuntimeAction {

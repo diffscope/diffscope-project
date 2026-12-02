@@ -182,6 +182,50 @@
     </message>
 </context>
 <context>
+    <name>Maintenance::ApplicationUpdateChecker</name>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="125"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="146"/>
+        <source>Update Check Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="125"/>
+        <source>The installed version could not be determined.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="172"/>
+        <source>No Updates Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="173"/>
+        <source>No newer version of %1 was found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="191"/>
+        <source>Update Available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="193"/>
+        <source>%1 %2 is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="195"/>
+        <source>Download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="197"/>
+        <source>Skip This Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Maintenance::MaintenanceAddOn</name>
     <message>
         <source>Important Notice</source>
@@ -268,19 +312,19 @@
 <context>
     <name>UpdatePage</name>
     <message>
-        <location filename="../../qml/UpdatePage.qml" line="40"/>
+        <location filename="../../qml/UpdatePage.qml" line="35"/>
         <source>Update Settings</source>
         <translation>Update Settings</translation>
     </message>
     <message>
-        <location filename="../../qml/UpdatePage.qml" line="48"/>
+        <location filename="../../qml/UpdatePage.qml" line="43"/>
         <source>Check for updates on startup</source>
         <translation>Check for updates on startup</translation>
     </message>
     <message>
-        <location filename="../../qml/UpdatePage.qml" line="56"/>
-        <source>Type of update to check for</source>
-        <translation>Type of update to check for</translation>
+        <location filename="../../qml/UpdatePage.qml" line="55"/>
+        <source>Channel</source>
+        <translation>Channel</translation>
     </message>
     <message>
         <location filename="../../qml/UpdatePage.qml" line="61"/>
@@ -291,6 +335,16 @@
         <location filename="../../qml/UpdatePage.qml" line="62"/>
         <source>Beta</source>
         <translation>Beta</translation>
+    </message>
+    <message>
+        <location filename="../../qml/UpdatePage.qml" line="63"/>
+        <source>Nightly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/UpdatePage.qml" line="76"/>
+        <source>Clear Skipped Version</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

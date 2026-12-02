@@ -4,88 +4,67 @@
 #ifndef DIFFSCOPE_MAINTENANCE_APPLICATIONUPDATECHECKER_H
 #define DIFFSCOPE_MAINTENANCE_APPLICATIONUPDATECHECKER_H
 
-#include <qqmlintegration.h>
-
-#include <QNetworkAccessManager>
-#include <QNetworkReply>
 #include <QObject>
-#include <QUrl>
+#include <QPointer>
+#include <qqmlintegration.h>
 
 #include <SVSCraftCore/Semver.h>
 
-class QQmlEngine;
 class QJSEngine;
+class QQmlEngine;
+
+namespace Notifications {
+    class NotificationMessage;
+}
 
 namespace Maintenance {
-
-    class ApplicationUpdateCheckerPrivate;
 
     class ApplicationUpdateChecker : public QObject {
         Q_OBJECT
         QML_ELEMENT
         QML_SINGLETON
-        Q_DECLARE_PRIVATE(ApplicationUpdateChecker)
-
-        Q_PROPERTY(bool autoCheckForUpdates READ autoCheckForUpdates WRITE setAutoCheckForUpdates NOTIFY autoCheckForUpdatesChanged)
-        Q_PROPERTY(Maintenance::ApplicationUpdateChecker::UpdateOption updateOption READ updateOption WRITE setUpdateOption NOTIFY updateOptionChanged)
+        Q_PROPERTY(bool hasSkippedVersion READ hasSkippedVersion NOTIFY hasSkippedVersionChanged)
 
     public:
-        struct ReleaseInfo {
-            SVS::Semver version;
-            bool isPreRelease;
-            QString description;
-            QUrl downloadLink;
-            QUrl detailsLink;
-        };
-
-        enum UpdateOption {
-            UO_Stable,
-            UO_Beta,
-        };
-        Q_ENUM(UpdateOption)
+        enum UpdateChannel { Stable, Beta, Nightly };
+        Q_ENUM(UpdateChannel)
 
         static ApplicationUpdateChecker *instance();
+        static ApplicationUpdateChecker *create(QQmlEngine *, QJSEngine *);
 
-        static inline ApplicationUpdateChecker *create(QQmlEngine *, QJSEngine *) {
-            return instance();
-        }
+        Q_INVOKABLE void checkForUpdates();
+        Q_INVOKABLE void clearSkippedVersion();
 
-        Q_INVOKABLE static void checkForUpdate(bool silent = false);
-
-        static void ignoreVersion(const SVS::Semver &version);
-
-        static bool autoCheckForUpdates();
-        static void setAutoCheckForUpdates(bool autoCheckForUpdates);
-
-        static UpdateOption updateOption();
-        static void setUpdateOption(UpdateOption updateOption);
-
-        void load();
-        void save() const;
+        bool hasSkippedVersion() const;
+        bool autoCheckForUpdates() const;
+        void setAutoCheckForUpdates(bool enabled);
+        UpdateChannel updateChannel() const;
+        void setUpdateChannel(UpdateChannel channel);
 
     Q_SIGNALS:
-        void alreadyUpToDate();
-        void showNewVersionRequested(const ReleaseInfo &releaseInfo, bool silent);
-        void failed(const QString &reason, bool silent);
+        void hasSkippedVersionChanged();
         void autoCheckForUpdatesChanged();
-        void updateOptionChanged();
 
     private:
-        explicit ApplicationUpdateChecker(QObject *parent = nullptr);
+        enum class CheckMode { Idle, Automatic, Manual };
+
+        explicit ApplicationUpdateChecker(QObject *parent);
         ~ApplicationUpdateChecker() override;
 
-        void getUpdateFeed(const QString &channel, bool silent);
-        bool parseUpdateFeed(const QByteArray &data, ReleaseInfo &releaseInfo, QString &errorMessage);
-        void handleNewVersion(const ReleaseInfo &releaseInfo, bool silent);
-
-        QString getCurrentChannel() const;
-        void saveSettings() const;
-        void loadSettings();
+        void checkForUpdates(CheckMode mode);
+        void handleLatestVersion(const SVS::Semver &version, CheckMode mode);
+        void showUpdateNotification(const SVS::Semver &version, CheckMode mode);
+        void setIgnoredVersion(const SVS::Semver &version);
 
         friend class MaintenancePlugin;
-        QScopedPointer<ApplicationUpdateCheckerPrivate> d_ptr;
+        const SVS::Semver m_currentVersion;
+        SVS::Semver m_ignoredVersion;
+        QPointer<Notifications::NotificationMessage> m_updateNotification;
+        CheckMode m_checkMode{CheckMode::Idle};
+        UpdateChannel m_updateChannel{Stable};
+        bool m_autoCheckForUpdates{true};
     };
 
 }
 
-#endif //DIFFSCOPE_MAINTENANCE_APPLICATIONUPDATECHECKER_H
+#endif // DIFFSCOPE_MAINTENANCE_APPLICATIONUPDATECHECKER_H

@@ -2,41 +2,86 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "ApplicationUpdateChecker.h"
-#include "ApplicationUpdateChecker_p.h"
 
-#include <QApplication>
-#include <QJsonDocument>
-#include <QJsonObject>
+#include <compare>
+#include <utility>
+
+#include <QCoreApplication>
+#include <QDesktopServices>
+#include <QLoggingCategory>
+#include <QQmlEngine>
 #include <QSettings>
-#include <QTimer>
+#include <QStringList>
+#include <QUrl>
 
 #include <CoreApi/runtimeinterface.h>
+#include <SVSCraftCore/SVSCraftNamespace.h>
 
-#include <maintenance/internal/MaintenancePlugin.h>
+#include <appinstall/ReleaseCatalog.h>
+#include <coreplugin/CoreInterface.h>
+#include <notifications/NotificationMessage.h>
 
 namespace Maintenance {
 
-    static ApplicationUpdateChecker *m_instance = nullptr;
-    static const QString DEFAULT_FEED_BASE_URL = "https://releases.diffscope.org/feed/latest/";
+    Q_STATIC_LOGGING_CATEGORY(lcApplicationUpdateChecker, "diffscope.maintenance.applicationupdatechecker")
 
-    void ApplicationUpdateCheckerPrivate::init() {
-        Q_Q(ApplicationUpdateChecker);
-        networkManager = new QNetworkAccessManager(q);
-        feedBaseUrl = DEFAULT_FEED_BASE_URL;
-        q->loadSettings();
+    namespace {
+        ApplicationUpdateChecker *m_instance = nullptr;
+        const QString applicationName = QStringLiteral("DiffScope");
+        const QString settingsGroup = QStringLiteral("org.diffscope.maintenance.update/");
+        const QUrl catalogUrl(QStringLiteral("https://catalogs.diffscope.org/v1/diffscope/"));
+
+        ApplicationUpdateChecker::UpdateChannel defaultChannel(const SVS::Semver &version) {
+            const auto preRelease = version.preRelease();
+            if (preRelease.contains(QStringLiteral("nightly")))
+                return ApplicationUpdateChecker::Nightly;
+            if (preRelease.contains(QStringLiteral("beta")))
+                return ApplicationUpdateChecker::Beta;
+            return ApplicationUpdateChecker::Stable;
+        }
+
+        QList<AppInstall::CatalogChannel> catalogChannels(ApplicationUpdateChecker::UpdateChannel channel) {
+            using AppInstall::CatalogChannel;
+            switch (channel) {
+                case ApplicationUpdateChecker::Stable:
+                    return {CatalogChannel::Stable};
+                case ApplicationUpdateChecker::Beta:
+                    return {CatalogChannel::Stable, CatalogChannel::Beta};
+                case ApplicationUpdateChecker::Nightly:
+                    return {CatalogChannel::Nightly};
+            }
+            Q_UNREACHABLE();
+        }
+
+        std::partial_ordering compareVersions(const SVS::Semver &left, const SVS::Semver &right) {
+            const auto leftPreRelease = left.preRelease();
+            const auto rightPreRelease = right.preRelease();
+            // Nightly catalogs order builds by date and sequence before the base version.
+            if (leftPreRelease.startsWith(QStringLiteral("nightly")) && rightPreRelease.startsWith(QStringLiteral("nightly"))) {
+                const auto order = SVS::Semver(0, 0, 0, leftPreRelease) <=> SVS::Semver(0, 0, 0, rightPreRelease);
+                if (order != 0)
+                    return order;
+            }
+            return left <=> right;
+        }
     }
 
     ApplicationUpdateChecker::ApplicationUpdateChecker(QObject *parent)
-        : QObject(parent), d_ptr(new ApplicationUpdateCheckerPrivate) {
+        : QObject(parent), m_currentVersion(QCoreApplication::applicationVersion()) {
         Q_ASSERT(!m_instance);
         m_instance = this;
-        Q_D(ApplicationUpdateChecker);
-        d->q_ptr = this;
-        d->init();
+
+        const auto *settings = Core::RuntimeInterface::settings();
+        const auto fallback = defaultChannel(m_currentVersion);
+        bool validChannel = false;
+        const auto savedChannel = settings->value(settingsGroup + QStringLiteral("updateChannel"), static_cast<int>(fallback)).toInt(&validChannel);
+        m_updateChannel = validChannel && savedChannel >= Stable && savedChannel <= Nightly ? static_cast<UpdateChannel>(savedChannel) : fallback;
+        m_autoCheckForUpdates = settings->value(settingsGroup + QStringLiteral("autoCheckForUpdates"), true).toBool();
+        m_ignoredVersion = SVS::Semver(Core::RuntimeInterface::state()->value(settingsGroup + QStringLiteral("ignoredVersion")).toString());
+        qCDebug(lcApplicationUpdateChecker) << "Update settings loaded." << "channel" << m_updateChannel << "automatic" << m_autoCheckForUpdates << "ignoredVersion" << m_ignoredVersion.toString();
     }
 
     ApplicationUpdateChecker::~ApplicationUpdateChecker() {
-        save();
         m_instance = nullptr;
     }
 
@@ -44,191 +89,172 @@ namespace Maintenance {
         return m_instance;
     }
 
-    void ApplicationUpdateChecker::checkForUpdate(bool silent) {
-        Q_ASSERT(m_instance);
-        QString channel = m_instance->getCurrentChannel();
-        m_instance->getUpdateFeed(channel, silent);
+    ApplicationUpdateChecker *ApplicationUpdateChecker::create(QQmlEngine *, QJSEngine *) {
+        auto *checker = instance();
+        QQmlEngine::setObjectOwnership(checker, QQmlEngine::CppOwnership);
+        return checker;
     }
 
-    void ApplicationUpdateChecker::getUpdateFeed(const QString &channel, bool silent) {
-        Q_D(ApplicationUpdateChecker);
-        QString url = d->feedBaseUrl + channel;
-        auto request = QNetworkRequest(QUrl(url));
-        request.setHeader(QNetworkRequest::UserAgentHeader, "diffscope/1.0");
+    void ApplicationUpdateChecker::checkForUpdates() {
+        checkForUpdates(CheckMode::Manual);
+    }
 
-        auto reply = d->networkManager->get(request);
-        connect(reply, &QNetworkReply::finished, this, [this, reply, silent]() {
-            reply->deleteLater();
+    void ApplicationUpdateChecker::clearSkippedVersion() {
+        if (hasSkippedVersion())
+            setIgnoredVersion({});
+    }
 
-            if (reply->error() != QNetworkReply::NoError) {
-                Q_EMIT failed(reply->errorString(), silent);
+    bool ApplicationUpdateChecker::hasSkippedVersion() const {
+        return m_ignoredVersion.isValid();
+    }
+
+    void ApplicationUpdateChecker::checkForUpdates(CheckMode mode) {
+        if (mode == CheckMode::Automatic && !m_autoCheckForUpdates) {
+            qCInfo(lcApplicationUpdateChecker) << "Automatic update check skipped because it is disabled.";
+            return;
+        }
+        if (m_checkMode != CheckMode::Idle) {
+            if (mode == CheckMode::Manual && m_checkMode == CheckMode::Automatic) {
+                qCInfo(lcApplicationUpdateChecker) << "The pending automatic update check will provide a manual result.";
+                m_checkMode = mode;
+            }
+            return;
+        }
+        if (!m_currentVersion.isValid()) {
+            qCWarning(lcApplicationUpdateChecker) << "The installed version could not be determined.";
+            Core::CoreInterface::sendNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), tr("The installed version could not be determined."), Core::CoreInterface::AutoHide);
+            return;
+        }
+
+        m_checkMode = mode;
+        const auto channel = m_updateChannel;
+        qCInfo(lcApplicationUpdateChecker) << (mode == CheckMode::Automatic ? "Automatic update check started." : "Manual update check started.")
+                                           << "channel" << channel << "installedVersion" << m_currentVersion.toString();
+        AppInstall::queryLatestCatalogVersions(catalogUrl, catalogChannels(channel), this, [this, channel](const AppInstall::CatalogVersions &versions, const QString &error) {
+            const auto completedMode = std::exchange(m_checkMode, CheckMode::Idle);
+            if (completedMode == CheckMode::Automatic && !m_autoCheckForUpdates) {
+                qCInfo(lcApplicationUpdateChecker) << "The automatic update check result was discarded because automatic checks were disabled.";
                 return;
             }
-
-            QByteArray data = reply->readAll();
-            ReleaseInfo releaseInfo;
-            QString errorMessage;
-            if (parseUpdateFeed(data, releaseInfo, errorMessage)) {
-                handleNewVersion(releaseInfo, silent);
-            } else {
-                Q_EMIT failed(errorMessage, silent);
+            if (channel != m_updateChannel) {
+                qCInfo(lcApplicationUpdateChecker) << "Restarting the update check because the channel changed." << "previousChannel" << channel << "channel" << m_updateChannel;
+                checkForUpdates(completedMode);
+                return;
             }
+            if (!error.isEmpty()) {
+                qCWarning(lcApplicationUpdateChecker) << "Release catalog query failed." << "channel" << channel << "error" << error;
+                Core::CoreInterface::sendNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), error, Core::CoreInterface::AutoHide);
+                return;
+            }
+            using AppInstall::CatalogChannel;
+            qCDebug(lcApplicationUpdateChecker) << "Release versions retrieved."
+                                               << "stableVersion" << versions.value(CatalogChannel::Stable)
+                                               << "betaVersion" << versions.value(CatalogChannel::Beta)
+                                               << "nightlyVersion" << versions.value(CatalogChannel::Nightly);
+            SVS::Semver latestVersion;
+            for (const auto &value : versions) {
+                const SVS::Semver version(value);
+                if (!latestVersion.isValid() || compareVersions(version, latestVersion) > 0)
+                    latestVersion = version;
+            }
+            handleLatestVersion(latestVersion, completedMode);
         });
     }
 
-    bool ApplicationUpdateChecker::parseUpdateFeed(const QByteArray &data, ReleaseInfo &releaseInfo, QString &errorMessage) {
-        Q_D(ApplicationUpdateChecker);
-        QJsonParseError parseError;
-        QJsonDocument doc = QJsonDocument::fromJson(data, &parseError);
+    void ApplicationUpdateChecker::handleLatestVersion(const SVS::Semver &version, CheckMode mode) {
+        if (version.isValid() && m_ignoredVersion.isValid() && compareVersions(version, m_ignoredVersion) > 0)
+            setIgnoredVersion({});
 
-        if (parseError.error != QJsonParseError::NoError) {
-            errorMessage = "Parse error";
-            return false;
-        }
-
-        if (!doc.isObject()) {
-            errorMessage = "Parse error";
-            return false;
-        }
-
-        QJsonObject root = doc.object();
-        QJsonObject releaseInfoObj = root.value("releaseInfo").toObject();
-
-        if (releaseInfoObj.isEmpty()) {
-            errorMessage = "Parse error";
-            return false;
-        }
-
-        releaseInfo.version = SVS::Semver(releaseInfoObj.value("version").toString());
-        releaseInfo.isPreRelease = releaseInfoObj.value("preRelease").toBool();
-        releaseInfo.description = releaseInfoObj.value("description").toString();
-        releaseInfo.downloadLink = QUrl(releaseInfoObj.value("downloadLink").toString());
-        releaseInfo.detailsLink = QUrl(releaseInfoObj.value("detailsLink").toString());
-
-        if (!releaseInfo.version.isValid()) {
-            errorMessage = "Parse error";
-            return false;
-        }
-
-        // Update feed URL if provided
-        QString newFeedUrl = root.value("feedUrl").toString();
-        if (!newFeedUrl.isEmpty() && newFeedUrl != d->feedBaseUrl) {
-            d->feedBaseUrl = newFeedUrl;
-            saveSettings();
-        }
-
-        return true;
-    }
-
-    void ApplicationUpdateChecker::handleNewVersion(const ReleaseInfo &releaseInfo, bool silent) {
-        Q_D(ApplicationUpdateChecker);
-        auto appVersion = QApplication::applicationVersion();
-        if (releaseInfo.version <= SVS::Semver(appVersion)) {
-            Q_EMIT alreadyUpToDate();
-            return; // This version is already up to date
-        }
-        // Check if this version should be ignored
-        if (silent && d->ignoredVersion.isValid() && releaseInfo.version <= d->ignoredVersion) {
-            return; // Ignore this version
-        }
-
-        // Clear ignored version if it's invalid or older than the new release
-        if (d->ignoredVersion.isValid() && releaseInfo.version > d->ignoredVersion) {
-            d->ignoredVersion = SVS::Semver(); // Reset to invalid version
-            saveSettings();
-        }
-
-        Q_EMIT showNewVersionRequested(releaseInfo, silent);
-    }
-
-    void ApplicationUpdateChecker::ignoreVersion(const SVS::Semver &version) {
-        Q_ASSERT(m_instance);
-        m_instance->d_func()->ignoredVersion = version;
-        m_instance->saveSettings();
-    }
-
-    QString ApplicationUpdateChecker::getCurrentChannel() const {
-        Q_D(const ApplicationUpdateChecker);
-        if (d->updateOption == UO_Beta) {
-            return "beta";
-        }
-        return "stable";
-    }
-
-    bool ApplicationUpdateChecker::autoCheckForUpdates() {
-        Q_ASSERT(m_instance);
-        return m_instance->d_func()->autoCheckForUpdates;
-    }
-
-    void ApplicationUpdateChecker::setAutoCheckForUpdates(bool autoCheckForUpdates) {
-        Q_ASSERT(m_instance);
-        auto d = m_instance->d_func();
-        if (d->autoCheckForUpdates == autoCheckForUpdates)
+        const bool updateAvailable = compareVersions(version, m_currentVersion) > 0;
+        if (!updateAvailable) {
+            qCInfo(lcApplicationUpdateChecker) << "No update is available." << "latestVersion" << version.toString();
+            if (mode == CheckMode::Manual) {
+                Core::CoreInterface::sendNotification(SVS::SVSCraft::Information, tr("No Updates Available"),
+                                                      tr("No newer version of %1 was found.").arg(applicationName), Core::CoreInterface::AutoHide);
+            }
             return;
-        d->autoCheckForUpdates = autoCheckForUpdates;
-        Q_EMIT m_instance->autoCheckForUpdatesChanged();
-    }
-
-    ApplicationUpdateChecker::UpdateOption ApplicationUpdateChecker::updateOption() {
-        Q_ASSERT(m_instance);
-        return m_instance->d_func()->updateOption;
-    }
-
-    void ApplicationUpdateChecker::setUpdateOption(UpdateOption updateOption) {
-        Q_ASSERT(m_instance);
-        auto d = m_instance->d_func();
-        if (d->updateOption == updateOption)
+        }
+        if (mode == CheckMode::Automatic && version == m_ignoredVersion) {
+            qCInfo(lcApplicationUpdateChecker) << "The update reminder was suppressed for a skipped version." << "version" << version.toString();
             return;
-        d->updateOption = updateOption;
-        Q_EMIT m_instance->updateOptionChanged();
-    }
-
-    void ApplicationUpdateChecker::load() {
-        loadSettings();
-    }
-
-    void ApplicationUpdateChecker::save() const {
-        saveSettings();
-    }
-
-    void ApplicationUpdateChecker::saveSettings() const {
-        Q_D(const ApplicationUpdateChecker);
-        auto settings = Core::RuntimeInterface::settings();
-        settings->beginGroup(QStringLiteral("org.diffscope.maintenance.update"));
-        settings->setValue(QStringLiteral("feedBaseUrl"), d->feedBaseUrl);
-        settings->setValue(QStringLiteral("autoCheckForUpdates"), d->autoCheckForUpdates);
-        settings->setValue(QStringLiteral("updateOption"), static_cast<int>(d->updateOption));
-        settings->endGroup();
-
-        auto state = Core::RuntimeInterface::state();
-        state->beginGroup(QStringLiteral("org.diffscope.maintenance.update"));
-        if (d->ignoredVersion.isValid()) {
-            state->setValue(QStringLiteral("ignoredVersion"), d->ignoredVersion.toString());
-        } else {
-            state->remove(QStringLiteral("ignoredVersion"));
         }
-        state->endGroup();
+        qCInfo(lcApplicationUpdateChecker) << "An update is available." << "version" << version.toString();
+        showUpdateNotification(version, mode);
     }
 
-    void ApplicationUpdateChecker::loadSettings() {
-        Q_D(ApplicationUpdateChecker);
-        auto settings = Core::RuntimeInterface::settings();
-        settings->beginGroup(QStringLiteral("org.diffscope.maintenance.update"));
-        d->feedBaseUrl = settings->value(QStringLiteral("feedBaseUrl"), DEFAULT_FEED_BASE_URL).toString();
-        d->autoCheckForUpdates = settings->value(QStringLiteral("autoCheckForUpdates"), true).toBool();
-        d->updateOption = settings->value(QStringLiteral("updateOption"), UO_Stable).value<UpdateOption>();
-        settings->endGroup();
-
-        auto state = Core::RuntimeInterface::state();
-        state->beginGroup(QStringLiteral("org.diffscope.maintenance.update"));
-        QString ignoredVersionStr = state->value(QStringLiteral("ignoredVersion"), "").toString();
-        state->endGroup();
-        if (!ignoredVersionStr.isEmpty()) {
-            d->ignoredVersion = SVS::Semver(ignoredVersionStr);
+    void ApplicationUpdateChecker::showUpdateNotification(const SVS::Semver &version, CheckMode mode) {
+        if (m_updateNotification)
+            m_updateNotification->close();
+        auto *message = new Notifications::NotificationMessage(this);
+        m_updateNotification = message;
+        message->setIcon(SVS::SVSCraft::Success);
+        message->setTitle(tr("Update Available"));
+        const auto versionText = version.toString();
+        message->setText(tr("%1 %2 is available.").arg(applicationName, versionText));
+        const bool automatic = mode == CheckMode::Automatic;
+        QStringList buttons{tr("Download")};
+        if (automatic) {
+            buttons.append(tr("Skip This Version"));
+            message->setAllowDoNotShowAgain(true);
+            connect(message, &Notifications::NotificationMessage::doNotShowAgainRequested, this, [this, message] {
+                setAutoCheckForUpdates(false);
+                message->close();
+            });
         }
+        message->setButtons(buttons);
+        connect(message, &Notifications::NotificationMessage::buttonClicked, this, [this, message, version, versionText, automatic](int index) {
+            if (index == 0) {
+                qCInfo(lcApplicationUpdateChecker) << "Opening the release download page." << "version" << versionText;
+                if (!QDesktopServices::openUrl(QUrl(QStringLiteral("https://diffscope.org/downloads/#diffscope/") + versionText)))
+                    qCWarning(lcApplicationUpdateChecker) << "The release download page could not be opened." << "version" << versionText;
+            } else if (index == 1 && automatic) {
+                setIgnoredVersion(version);
+            }
+            message->close();
+        });
+        connect(message, &Notifications::NotificationMessage::closed, message, &QObject::deleteLater);
+        Core::CoreInterface::sendNotification(message);
+    }
 
+    bool ApplicationUpdateChecker::autoCheckForUpdates() const {
+        return m_autoCheckForUpdates;
+    }
+
+    void ApplicationUpdateChecker::setAutoCheckForUpdates(bool enabled) {
+        if (m_autoCheckForUpdates == enabled)
+            return;
+        m_autoCheckForUpdates = enabled;
+        Core::RuntimeInterface::settings()->setValue(settingsGroup + QStringLiteral("autoCheckForUpdates"), enabled);
+        qCInfo(lcApplicationUpdateChecker) << "Automatic update check setting changed." << "enabled" << enabled;
         Q_EMIT autoCheckForUpdatesChanged();
-        Q_EMIT updateOptionChanged();
+    }
+
+    ApplicationUpdateChecker::UpdateChannel ApplicationUpdateChecker::updateChannel() const {
+        return m_updateChannel;
+    }
+
+    void ApplicationUpdateChecker::setUpdateChannel(UpdateChannel channel) {
+        if (m_updateChannel == channel)
+            return;
+        m_updateChannel = channel;
+        Core::RuntimeInterface::settings()->setValue(settingsGroup + QStringLiteral("updateChannel"), static_cast<int>(channel));
+        qCInfo(lcApplicationUpdateChecker) << "Update channel changed." << "channel" << channel;
+    }
+
+    void ApplicationUpdateChecker::setIgnoredVersion(const SVS::Semver &version) {
+        const bool hadSkippedVersion = hasSkippedVersion();
+        auto *state = Core::RuntimeInterface::state();
+        const auto key = settingsGroup + QStringLiteral("ignoredVersion");
+        if (version.isValid()) {
+            state->setValue(key, version.toString());
+            qCInfo(lcApplicationUpdateChecker) << "Automatic update reminders were disabled for this version." << "version" << version.toString();
+        } else {
+            state->remove(key);
+            qCInfo(lcApplicationUpdateChecker) << "The skipped version record was cleared." << "version" << m_ignoredVersion.toString();
+        }
+        m_ignoredVersion = version;
+        if (hadSkippedVersion != hasSkippedVersion())
+            Q_EMIT hasSkippedVersionChanged();
     }
 
 }

@@ -6,7 +6,7 @@
 #include <QApplication>
 #include <QLoggingCategory>
 #include <QQmlComponent>
-#include <QQuickItem>
+#include <QVariant>
 
 #include <CoreApi/runtimeinterface.h>
 
@@ -19,6 +19,11 @@ namespace Maintenance {
     UpdatePage::UpdatePage(QObject *parent) : Core::ISettingPage("org.diffscope.maintenance.Update", parent) {
         setTitle(tr("Update"));
         setDescription(tr("Configure update settings for %1").arg(QApplication::applicationDisplayName()));
+        auto *checker = ApplicationUpdateChecker::instance();
+        connect(checker, &ApplicationUpdateChecker::autoCheckForUpdatesChanged, this, [this, checker] {
+            if (m_widget)
+                m_widget->setProperty("autoCheckForUpdates", checker->autoCheckForUpdates());
+        });
     }
 
     UpdatePage::~UpdatePage() {
@@ -53,38 +58,18 @@ namespace Maintenance {
     void UpdatePage::beginSetting() {
         qCInfo(lcUpdatePage) << "Beginning setting";
         widget();
-
-        // Load current settings from ApplicationUpdateChecker singleton and set to widget properties
-        m_widget->setProperty("autoCheckForUpdates", ApplicationUpdateChecker::instance()->property("autoCheckForUpdates"));
-        qCDebug(lcUpdatePage) << "autoCheckForUpdates" << m_widget->property("autoCheckForUpdates");
-
-        m_widget->setProperty("updateOption", ApplicationUpdateChecker::instance()->property("updateOption"));
-        qCDebug(lcUpdatePage) << "updateOption" << m_widget->property("updateOption");
-
-        // Mark the widget as started to enable dirty tracking
-        m_widget->setProperty("started", true);
+        const auto *checker = ApplicationUpdateChecker::instance();
+        m_widget->setProperty("autoCheckForUpdates", checker->autoCheckForUpdates());
+        m_widget->setProperty("updateChannel", static_cast<int>(checker->updateChannel()));
         Core::ISettingPage::beginSetting();
     }
 
     bool UpdatePage::accept() {
         qCInfo(lcUpdatePage) << "Accepting";
-
-        // Save widget property values back to ApplicationUpdateChecker singleton
-        qCDebug(lcUpdatePage) << "autoCheckForUpdates" << m_widget->property("autoCheckForUpdates");
-        ApplicationUpdateChecker::instance()->setProperty("autoCheckForUpdates", m_widget->property("autoCheckForUpdates"));
-
-        qCDebug(lcUpdatePage) << "updateOption" << m_widget->property("updateOption");
-        ApplicationUpdateChecker::instance()->setProperty("updateOption", m_widget->property("updateOption"));
-
-        // Persist settings to storage
-        ApplicationUpdateChecker::instance()->save();
+        auto *checker = ApplicationUpdateChecker::instance();
+        checker->setAutoCheckForUpdates(m_widget->property("autoCheckForUpdates").toBool());
+        checker->setUpdateChannel(static_cast<ApplicationUpdateChecker::UpdateChannel>(m_widget->property("updateChannel").toInt()));
         return Core::ISettingPage::accept();
-    }
-
-    void UpdatePage::endSetting() {
-        qCInfo(lcUpdatePage) << "Ending setting";
-        m_widget->setProperty("started", false);
-        Core::ISettingPage::endSetting();
     }
 
     bool UpdatePage::widgetMatches(const QString &word) {

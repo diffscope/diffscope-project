@@ -17,6 +17,8 @@
 
 #include <SVSCraftNetwork/DownloadSession.h>
 
+#include <appinstall/ReleaseCatalog.h>
+
 namespace AppInstall {
 
     struct DownloadArtifact {
@@ -54,6 +56,8 @@ namespace AppInstall {
         QUrl releaseNotes() const;
         DownloadArtifact artifact() const;
         QVariantMap latestVersions() const;
+        CatalogVersions latestIndexedVersions() const;
+        void startIndexQuery(const QList<CatalogChannel> &channels);
         void start();
         void cancel();
         Q_INVOKABLE void retry();
@@ -68,6 +72,7 @@ namespace AppInstall {
         };
         enum class Request { Index, Nightly, Preferred, Selection };
 
+        void loadIndexes(const QList<CatalogChannel> &channels, bool indexOnly);
         void request(const QUrl &url, Request kind);
         void completeRequest();
         bool readIndex(int channel);
@@ -85,6 +90,7 @@ namespace AppInstall {
         std::array<QList<Release>, 3> m_releases;
         QHash<QString, DownloadArtifact> m_artifacts;
         QString m_errorMessage;
+        QList<CatalogChannel> m_channels;
         Request m_request{Request::Index};
         int m_channelIndex{};
         int m_versionIndex{};
@@ -94,6 +100,7 @@ namespace AppInstall {
         bool m_notFound{};
         bool m_initialized{};
         bool m_catalogFound{};
+        bool m_indexOnly{};
     };
 
 }
