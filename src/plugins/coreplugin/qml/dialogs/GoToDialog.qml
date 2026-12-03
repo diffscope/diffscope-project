@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: Apache-2.0
 
+pragma ValueTypeBehavior: Addressable
+
 import QtQml
 import QtQuick
 import QtQuick.Controls
