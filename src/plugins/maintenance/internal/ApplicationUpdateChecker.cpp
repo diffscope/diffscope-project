@@ -121,8 +121,10 @@ namespace Maintenance {
         }
         if (!m_currentVersion.isValid()) {
             qCWarning(lcApplicationUpdateChecker) << "The installed version could not be determined.";
-            auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), tr("The installed version could not be determined."));
-            Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
+            if (mode == CheckMode::Manual) {
+                auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), tr("The installed version could not be determined."));
+                Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
+            }
             return;
         }
 
@@ -143,8 +145,10 @@ namespace Maintenance {
             }
             if (!error.isEmpty()) {
                 qCWarning(lcApplicationUpdateChecker) << "Release catalog query failed." << "channel" << channel << "error" << error;
-                auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), error);
-                Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
+                if (completedMode == CheckMode::Manual) {
+                    auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), error);
+                    Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
+                }
                 return;
             }
             using AppInstall::CatalogChannel;
