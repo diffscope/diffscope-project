@@ -15,7 +15,6 @@
 #include <QUrl>
 
 #include <CoreApi/runtimeinterface.h>
-#include <SVSCraftCore/SVSCraftNamespace.h>
 
 #include <appinstall/ReleaseCatalog.h>
 #include <coreplugin/CoreInterface.h>
@@ -122,7 +121,8 @@ namespace Maintenance {
         }
         if (!m_currentVersion.isValid()) {
             qCWarning(lcApplicationUpdateChecker) << "The installed version could not be determined.";
-            Core::CoreInterface::sendNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), tr("The installed version could not be determined."), Core::CoreInterface::AutoHide);
+            auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), tr("The installed version could not be determined."));
+            Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
             return;
         }
 
@@ -143,7 +143,8 @@ namespace Maintenance {
             }
             if (!error.isEmpty()) {
                 qCWarning(lcApplicationUpdateChecker) << "Release catalog query failed." << "channel" << channel << "error" << error;
-                Core::CoreInterface::sendNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), error, Core::CoreInterface::AutoHide);
+                auto *message = createResultNotification(SVS::SVSCraft::Warning, tr("Update Check Failed"), error);
+                Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
                 return;
             }
             using AppInstall::CatalogChannel;
@@ -169,8 +170,8 @@ namespace Maintenance {
         if (!updateAvailable) {
             qCInfo(lcApplicationUpdateChecker) << "No update is available." << "latestVersion" << version.toString();
             if (mode == CheckMode::Manual) {
-                Core::CoreInterface::sendNotification(SVS::SVSCraft::Information, tr("No Updates Available"),
-                                                      tr("No newer version of %1 was found.").arg(applicationName), Core::CoreInterface::AutoHide);
+                auto *message = createResultNotification(SVS::SVSCraft::Information, tr("No Updates Available"), tr("No newer version of %1 was found.").arg(applicationName));
+                Core::CoreInterface::sendNotification(message, Core::CoreInterface::AutoHide);
             }
             return;
         }
@@ -182,15 +183,25 @@ namespace Maintenance {
         showUpdateNotification(version, mode);
     }
 
-    void ApplicationUpdateChecker::showUpdateNotification(const SVS::Semver &version, CheckMode mode) {
-        if (m_updateNotification)
-            m_updateNotification->close();
+    Notifications::NotificationMessage *ApplicationUpdateChecker::createResultNotification(SVS::SVSCraft::MessageBoxIcon icon, const QString &title, const QString &text) {
+        if (m_resultNotification)
+            m_resultNotification->close();
         auto *message = new Notifications::NotificationMessage(this);
-        m_updateNotification = message;
-        message->setIcon(SVS::SVSCraft::Success);
-        message->setTitle(tr("Update Available"));
+        m_resultNotification = message;
+        message->setIcon(icon);
+        message->setTitle(title);
+        message->setText(text);
+        connect(message, &Notifications::NotificationMessage::closed, this, [this, message] {
+            if (m_resultNotification == message)
+                m_resultNotification = nullptr;
+            message->deleteLater();
+        });
+        return message;
+    }
+
+    void ApplicationUpdateChecker::showUpdateNotification(const SVS::Semver &version, CheckMode mode) {
         const auto versionText = version.toString();
-        message->setText(tr("%1 %2 is available.").arg(applicationName, versionText));
+        auto *message = createResultNotification(SVS::SVSCraft::Success, tr("Update Available"), tr("%1 %2 is available.").arg(applicationName, versionText));
         const bool automatic = mode == CheckMode::Automatic;
         QStringList buttons{tr("Download")};
         if (automatic) {
@@ -212,7 +223,6 @@ namespace Maintenance {
             }
             message->close();
         });
-        connect(message, &Notifications::NotificationMessage::closed, message, &QObject::deleteLater);
         Core::CoreInterface::sendNotification(message);
     }
 

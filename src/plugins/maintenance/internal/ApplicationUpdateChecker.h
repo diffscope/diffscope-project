@@ -9,6 +9,7 @@
 #include <qqmlintegration.h>
 
 #include <SVSCraftCore/Semver.h>
+#include <SVSCraftCore/SVSCraftNamespace.h>
 
 class QJSEngine;
 class QQmlEngine;
@@ -53,13 +54,14 @@ namespace Maintenance {
 
         void checkForUpdates(CheckMode mode);
         void handleLatestVersion(const SVS::Semver &version, CheckMode mode);
+        Notifications::NotificationMessage *createResultNotification(SVS::SVSCraft::MessageBoxIcon icon, const QString &title, const QString &text);
         void showUpdateNotification(const SVS::Semver &version, CheckMode mode);
         void setIgnoredVersion(const SVS::Semver &version);
 
         friend class MaintenancePlugin;
         const SVS::Semver m_currentVersion;
         SVS::Semver m_ignoredVersion;
-        QPointer<Notifications::NotificationMessage> m_updateNotification;
+        QPointer<Notifications::NotificationMessage> m_resultNotification;
         CheckMode m_checkMode{CheckMode::Idle};
         UpdateChannel m_updateChannel{Stable};
         bool m_autoCheckForUpdates{true};
