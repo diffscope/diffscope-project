@@ -156,13 +156,18 @@ Window {
     MenuBar {
         id: menuBar
         property bool alwaysVisible: true
-        parent: window.isMacOS || window.usingGlobalMenu ? window.contentItem : !windowAgent.framelessSetup || window.useSeparatedMenu ? separatedMenuParent : window.titleBarStyle === ProjectWindow.Style_MacOS ? window.contentItem : titleBarMenuParent
+        readonly property bool inSeparateRow: !window.isMacOS && (!windowAgent.framelessSetup
+                                               || window.useSeparatedMenu && window.titleBarStyle !== ProjectWindow.Style_MacOS)
+        readonly property bool inTitleBar: !window.isMacOS && windowAgent.framelessSetup && !window.useSeparatedMenu
+                                           && window.titleBarStyle === ProjectWindow.Style_Windows
+        readonly property bool showLocalMenuBar: window.localMenuAllowed && alwaysVisible && count > 0
+                                                 && (inSeparateRow || inTitleBar)
+        parent: inSeparateRow ? separatedMenuParent : inTitleBar ? titleBarMenuParent : window.contentItem
         padding: 0
         leftPadding: 4
-        topPadding: !windowAgent.framelessSetup || window.useSeparatedMenu ? 0 : (titleBar.height - 24) / 2
-        bottomPadding: !windowAgent.framelessSetup || window.useSeparatedMenu ? 0 : (titleBar.height - 24) / 2
-        visible: window.localMenuAllowed && (window.isMacOS || alwaysVisible
-                 && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && (window.titleBarStyle !== ProjectWindow.Style_Simple || window.useSeparatedMenu)))
+        topPadding: inTitleBar ? (titleBar.height - 24) / 2 : 0
+        bottomPadding: topPadding
+        visible: showLocalMenuBar || window.isMacOS && window.localMenuAllowed
         background: Item {
         }
         Instantiator {
@@ -196,16 +201,7 @@ Window {
             id: titleBar
             Accessible.role: Accessible.TitleBar
             Layout.fillWidth: true
-            height: {
-                switch (window.titleBarStyle) {
-                    case ProjectWindow.Style_Windows:
-                        return 32
-                    case ProjectWindow.Style_MacOS:
-                        return 28
-                    case ProjectWindow.Style_Simple:
-                        return 32
-                }
-            }
+            implicitHeight: window.titleBarStyle === ProjectWindow.Style_MacOS ? 28 : 32
             color: Theme.backgroundPrimaryColor
             visible: windowAgent.framelessSetup && (!window.isMacOS || window.visibility !== Window.FullScreen)
             Item {
@@ -236,7 +232,7 @@ Window {
                 }
                 RowLayout {
                     id: titleBarMenuParent
-                    visible: window.localMenuAllowed && window.titleBarStyle === ProjectWindow.Style_Windows && !window.useSeparatedMenu && menuBar.height !== 0
+                    visible: menuBar.inTitleBar && menuBar.showLocalMenuBar
                 }
                 Item {
                     id: titleBarSpacer
@@ -247,7 +243,7 @@ Window {
             }
             RowLayout {
                 id: titleTextGroup
-                readonly property bool menuBarMergedInTitleBar: !window.isMacOS && !window.useSeparatedMenu && menuBar.visible
+                readonly property bool menuBarMergedInTitleBar: titleBarMenuParent.visible
                 visible: windowAgent.framelessSetup
                 height: parent.height
                 spacing: 4
@@ -354,20 +350,18 @@ Window {
             }
         }
         PaneSeparator {
-            visible: !window.isMacOS && (window.localMenuAllowed || window.titleBarStyle === ProjectWindow.Style_Simple)
-                     && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && ((separatedMenuParent.visible && menuBar.visible) || toolBar.visible))
+            visible: separatedMenuParent.visible
+                     || (!window.isMacOS && window.titleBarStyle !== ProjectWindow.Style_MacOS && toolBar.visible)
         }
         Rectangle {
             id: separatedMenuParent
             Layout.fillWidth: true
             color: Theme.backgroundPrimaryColor
-            visible: !window.isMacOS && window.localMenuAllowed
-                     && (!windowAgent.framelessSetup || window.titleBarStyle !== ProjectWindow.Style_MacOS && window.useSeparatedMenu && menuBar.height !== 0)
-            Layout.preferredHeight: menuBar.visible ? 24 : 0
-            // FIXME remove spacing when visual invisible
+            visible: menuBar.inSeparateRow && menuBar.showLocalMenuBar
+            implicitHeight: 24
         }
         PaneSeparator {
-            visible: separatedMenuParent.visible && menuBar.visible && toolBar.visible
+            visible: separatedMenuParent.visible && toolBar.visible
         }
         ToolBar {
             id: toolBar
@@ -432,7 +426,7 @@ Window {
             }
         }
         PaneSeparator {
-
+            visible: titleBar.visible || separatedMenuParent.visible || toolBar.visible
         }
         Rectangle {
             id: workspaceArea
