@@ -91,7 +91,7 @@ ck_add_shared_files(
 
 file(GLOB _icon_images icons/*)
 
-qt_add_resources(${PROJECT_NAME} icons
+qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_icons
     PREFIX /diffscope/icons
     BASE icons
     FILES ${_icon_images}

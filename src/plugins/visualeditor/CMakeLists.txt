@@ -54,7 +54,7 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
 
 file(GLOB _res_icons res/icons/*)
 
-qt_add_resources(${PROJECT_NAME} icons
+qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_icons
     PREFIX /diffscope/visualeditor/icons
     BASE res/icons
     FILES ${_res_icons}
