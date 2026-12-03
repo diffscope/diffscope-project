@@ -17,8 +17,8 @@ namespace Synth::Internal::TaskCodec {
     QJsonObject parameterToJson(const SynthesisParameter &parameter);
     QJsonObject scoreCommonToJson(const SynthesisScore &score);
     QJsonObject requestToJson(const SynthesisTaskRequest &request);
-    QJsonObject resultToJson(const SynthesisTaskResult &result);
-    bool resultFromJson(const QJsonObject &object, SynthesisTaskResult *result);
+    QByteArray encodeResult(const SynthesisTaskResult &result);
+    bool decodeResult(const QByteArray &bytes, SynthesisTaskResult *result);
     QByteArray digest(const QJsonObject &object);
 
     Api::V1::MultiSingerContext multiContext(const SynthesisContext &context);

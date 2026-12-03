@@ -34,6 +34,8 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         Quick
         QuickDialogs2
         Widgets
+    QT_LINKS_PRIVATE
+        Sql
     QT_INCLUDE_PRIVATE
         Core
     LINKS

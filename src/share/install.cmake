@@ -10,8 +10,6 @@ qm_find_qt(Core)
 
 # QT_PLUGINS deploys the plugins of every Qt module in the deployment. The OpenSSL backend requires
 # OpenSSL, which the deployment does not include. The QML debugging plugins serve development only.
-# Qt SQL is in the deployment only as a dependency of Qt Quick Local Storage, which DiffScope does
-# not use, therefore the SQL drivers are excluded with the module.
 set(_qt_plugins_exclude
     generic/qinsighttracker
     tls/qopensslbackend
@@ -93,6 +91,7 @@ if(_vcpkg_lib_dir)
 endif()
 
 qm_deploy_directory(.
+    PLUGINS sqldrivers/qsqlite
     QT_PLUGINS
     QT_PLUGINS_EXCLUDE ${_qt_plugins_exclude}
     QT_PLUGINS_EXCLUDE_MODULES ${_qt_plugins_exclude_modules}

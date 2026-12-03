@@ -7,7 +7,6 @@
 #include <bit>
 #include <cmath>
 #include <cstdint>
-#include <cstdio>
 #include <limits>
 #include <memory>
 #include <vector>
@@ -22,12 +21,12 @@
 #include <QIODevice>
 #include <QTemporaryFile>
 
+#include <audio/private/audiofilecodec_p.h>
+
 namespace Audio::Internal {
 
     using Compression = EmbeddedAudio::Compression;
     using SampleType = EmbeddedAudio::SampleType;
-    using WavPack = std::unique_ptr<WavpackContext, decltype(&WavpackCloseFile)>;
-    using SoundFile = std::unique_ptr<SNDFILE, decltype(&sf_close)>;
 
     static QByteArray waveHeader(const EmbeddedAudio::StreamFormat &format, int bits, bool floating, quint64 dataSize) {
         const bool extensible = bits >= 24 || format.channelCount > 2;
@@ -68,22 +67,6 @@ namespace Audio::Internal {
             *out++ = static_cast<char>((storage >> (byte * 8)) & 0xffu);
         }
     }
-
-    static SF_VIRTUAL_IO soundFileIO = {
-        .get_filelen = [](void *file) -> sf_count_t { return static_cast<QFileDevice *>(file)->size(); },
-        .seek = [](sf_count_t offset, int origin, void *file) -> sf_count_t {
-            auto *device = static_cast<QFileDevice *>(file);
-            const auto base = origin == SEEK_CUR ? device->pos() : origin == SEEK_END ? device->size() : 0;
-            return offset >= -base && offset <= std::numeric_limits<qint64>::max() - base && device->seek(base + offset) ? device->pos() : -1;
-        },
-        .read = [](void *data, sf_count_t size, void *file) -> sf_count_t {
-            return std::max<qint64>(0, static_cast<QFileDevice *>(file)->read(static_cast<char *>(data), size));
-        },
-        .write = [](const void *data, sf_count_t size, void *file) -> sf_count_t {
-            return std::max<qint64>(0, static_cast<QFileDevice *>(file)->write(static_cast<const char *>(data), size));
-        },
-        .tell = [](void *file) -> sf_count_t { return static_cast<QFileDevice *>(file)->pos(); },
-    };
 
     EmbeddedAudioFile::EmbeddedAudioFile(QTemporaryFile &file, Compression compression) : path(file.fileName()), compression(compression) {
         file.setAutoRemove(false);
@@ -156,18 +139,8 @@ namespace Audio::Internal {
         WavPack wavPack(nullptr, WavpackCloseFile);
         SoundFile vorbis(nullptr, sf_close);
         if (lossless) {
-            wavPack.reset(WavpackOpenFileOutput([](void *file, void *data, int32_t size) {
-                return int(static_cast<QFileDevice *>(file)->write(static_cast<const char *>(data), size) == size);
-            }, &output, nullptr));
-            WavpackConfig config{};
-            config.bits_per_sample = bits;
-            config.bytes_per_sample = bytes;
-            config.float_norm_exp = floating ? 127 : 0;
-            config.num_channels = channels;
-            config.sample_rate = format.sampleRate;
-            config.channel_mask = channels == 1 ? 4 : channels == 2 ? 3 : 0;
-            if (!wavPack || !WavpackSetConfiguration64(wavPack.get(), &config, format.frameCount, nullptr)
-                || !WavpackAddWrapper(wavPack.get(), header.data(), header.size()) || !WavpackPackInit(wavPack.get())) {
+            wavPack = openWavPack(output, bits, floating, channels, format.sampleRate, format.frameCount, header);
+            if (!wavPack) {
                 return {};
             }
         } else {
@@ -178,7 +151,7 @@ namespace Audio::Internal {
             if (!sf_format_check(&info)) {
                 return {};
             }
-            vorbis.reset(sf_open_virtual(&soundFileIO, SFM_WRITE, &info, &output));
+            vorbis = openSoundFile(output, SFM_WRITE, info);
             double quality = 1.0;
             if (!vorbis || sf_command(vorbis.get(), SFC_SET_VBR_ENCODING_QUALITY, &quality, sizeof(quality)) != SF_TRUE) {
                 return {};

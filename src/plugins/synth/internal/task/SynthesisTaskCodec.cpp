@@ -11,7 +11,6 @@
 
 #include <QCborValue>
 #include <QJsonArray>
-#include <QJsonDocument>
 
 namespace Synth::Internal::TaskCodec {
 
@@ -174,7 +173,7 @@ namespace Synth::Internal::TaskCodec {
         };
     }
 
-    QJsonObject resultToJson(const SynthesisTaskResult &result) {
+    QByteArray encodeResult(const SynthesisTaskResult &result) {
         QJsonArray pronunciations;
         for (const auto &item : result.pronunciations) {
             QJsonArray candidates;
@@ -198,18 +197,26 @@ namespace Synth::Internal::TaskCodec {
         for (auto it = result.parameters.cbegin(); it != result.parameters.cend(); ++it) {
             parameters.insert(it.key(), parameterToJson(it.value()));
         }
-        return {
-            {QStringLiteral("pronunciations"), pronunciations},
-            {QStringLiteral("phonemes"), phonemeNotes},
-            {QStringLiteral("parameters"), parameters},
-            {QStringLiteral("audioFilePath"), result.audioFilePath},
-        };
+        QJsonObject object;
+        if (!pronunciations.isEmpty()) {
+            object.insert(QStringLiteral("pronunciations"), pronunciations);
+        }
+        if (!phonemeNotes.isEmpty()) {
+            object.insert(QStringLiteral("phonemes"), phonemeNotes);
+        }
+        if (!parameters.isEmpty()) {
+            object.insert(QStringLiteral("parameters"), parameters);
+        }
+        return QCborValue::fromJsonValue(object).toCbor(QCborValue::UseFloat16 | QCborValue::UseIntegers);
     }
 
-    bool resultFromJson(const QJsonObject &object, SynthesisTaskResult *result) {
-        if (!result) {
+    bool decodeResult(const QByteArray &bytes, SynthesisTaskResult *result) {
+        QCborParserError error;
+        const auto value = QCborValue::fromCbor(bytes, &error);
+        if (error.error != QCborError::NoError || !value.isMap()) {
             return false;
         }
+        const auto object = value.toJsonValue().toObject();
         SynthesisTaskResult parsed;
         for (const auto &value : object.value(QStringLiteral("pronunciations")).toArray()) {
             const auto item = value.toObject();
@@ -238,7 +245,6 @@ namespace Synth::Internal::TaskCodec {
                 return false;
             parsed.parameters.insert(it.key(), *parameter);
         }
-        parsed.audioFilePath = object.value(QStringLiteral("audioFilePath")).toString();
         *result = std::move(parsed);
         return true;
     }
@@ -246,7 +252,7 @@ namespace Synth::Internal::TaskCodec {
     QByteArray digest(const QJsonObject &object) {
         const auto data = QCborValue::fromJsonValue(object).toCbor();
         const auto result = XXH3_128bits(data.data(), data.size());
-        return QByteArray(reinterpret_cast<const char *>(&result), sizeof(result)).toBase64(QByteArray::Base64UrlEncoding);
+        return QByteArray(reinterpret_cast<const char *>(&result), sizeof(result));
     }
 
     Api::V1::MultiSingerContext multiContext(const SynthesisContext &context) {

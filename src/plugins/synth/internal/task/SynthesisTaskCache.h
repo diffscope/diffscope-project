@@ -6,43 +6,50 @@
 
 #include <QByteArray>
 #include <QList>
+#include <QSqlDatabase>
 #include <QString>
 #include <QTemporaryDir>
 
 #include <synth/SynthesisModel.h>
+
+class QSqlQuery;
 
 namespace Synth::Internal {
 
     class SynthesisTaskCache {
     public:
         SynthesisTaskCache();
+        ~SynthesisTaskCache();
 
         void reload();
 
         bool read(SynthesisTaskType type, const QByteArray &key, SynthesisTaskResult *result) const;
-        bool write(SynthesisTaskType type, const QByteArray &key, const SynthesisTaskResult &result);
-        QString audioPath(SynthesisTaskType type, const QByteArray &key, const QString &suffix, bool persistent) const;
-        bool writeBytes(const QString &path, const QByteArray &bytes) const;
+        void write(SynthesisTaskType type, const QByteArray &key, const SynthesisTaskResult &result);
+        QString storeAudio(const QByteArray &key, const QByteArray &bytes, const QString &suffix, bool persistent);
 
         qint64 size() const;
         qint64 size(SynthesisTaskType type) const;
         void clear();
         void clear(const QList<SynthesisTaskType> &types);
-        void trim() const;
 
         qint64 maximumDownloadBytes() const;
         int environmentTagTtlSeconds() const;
 
     private:
-        QString typeDirectory(SynthesisTaskType type) const;
-        QString entryPath(SynthesisTaskType type, const QByteArray &key) const;
+        void openIndex();
+        void reconcileAudioFiles() const;
+        bool updateEntry(SynthesisTaskType type, const QByteArray &key, const QByteArray &payload, qint64 bytes) const;
+        void trim(qint64 incomingBytes = 0);
+        void evict(QSqlQuery &selection, qint64 bytesToRemove = -1);
+        QString audioPath(const QByteArray &key) const;
 
         QString m_root;
+        QSqlDatabase m_database;
         qint64 m_maximumBytes{};
         int m_expiryDays{};
         qint64 m_maximumDownloadBytes{};
         int m_environmentTagTtlSeconds{};
-        mutable QTemporaryDir m_temporaryDir;
+        QTemporaryDir m_temporaryDir;
     };
 
 }

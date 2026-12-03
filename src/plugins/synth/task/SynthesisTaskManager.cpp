@@ -10,6 +10,7 @@
 #include <ranges>
 #include <utility>
 
+#include <QBuffer>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -22,6 +23,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QPromise>
 #include <QSaveFile>
 #include <QSettings>
 #include <QSslConfiguration>
@@ -29,10 +31,12 @@
 #include <QTimer>
 #include <QUrl>
 #include <QVariantMap>
+#include <QtConcurrentRun>
 
 #include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
 
+#include <audio/audiofilecodec.h>
 #include <synth/ServiceTypes.h>
 #include <synth/SynthInterface.h>
 #include <synth/SynthesisTask.h>
@@ -174,7 +178,7 @@ namespace Synth {
     }
 
     QByteArray SynthesisTaskManagerPrivate::taskCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const {
-        return typeName(request.type).toLatin1() + '-' + digest(cacheEnvelope(service, request, environmentTag));
+        return digest(cacheEnvelope(service, request, environmentTag));
     }
 
     QByteArray SynthesisTaskManagerPrivate::parameterCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag, const QString &target, const QMap<QString, SynthesisParameter> &parameters, const QSet<QString> &unavailableParameters) const {
@@ -199,7 +203,7 @@ namespace Synth {
         requestJson.insert(QStringLiteral("score"), score);
         requestJson.insert(QStringLiteral("type"), QStringLiteral("parameter-node"));
         envelope.insert(QStringLiteral("request"), requestJson);
-        return typeName(SynthesisTaskType::Parameter).toLatin1() + '-' + digest(envelope);
+        return digest(envelope);
     }
 
     void SynthesisTaskManagerPrivate::setService(SynthesisTask *task, const ServiceInstanceConfiguration &service) {
@@ -942,14 +946,54 @@ namespace Synth {
             fail(task, Synth::SynthesisTaskManager::tr("The synthesized audio response is empty or exceeds the configured size limit"));
             return;
         }
-        const auto path = cache.audioPath(task->type(), key, suffix, task->options().writeCache);
-        if (!cache.writeBytes(path, bytes)) {
-            fail(task, Synth::SynthesisTaskManager::tr("Could not store synthesized audio locally"));
+        const auto store = [this, key](SynthesisTask *task, const QByteArray &data, const QString &fileSuffix, bool persistent) {
+            SynthesisTaskResult result;
+            result.audioFilePath = cache.storeAudio(key, data, fileSuffix, persistent);
+            if (result.audioFilePath.isEmpty()) {
+                fail(task, Synth::SynthesisTaskManager::tr("Could not store synthesized audio locally"));
+                return;
+            }
+            complete(task, std::move(result));
+        };
+        if (!task->options().writeCache) {
+            store(task, bytes, suffix, false);
             return;
         }
-        SynthesisTaskResult result;
-        result.audioFilePath = path;
-        maybeWriteAndComplete(task, key, std::move(result));
+        if (bytes.startsWith("wvpk")) {
+            store(task, bytes, QStringLiteral(".wv"), true);
+            return;
+        }
+
+        auto watcher = new QFutureWatcher<QByteArray>(q_ptr);
+        auto future = QtConcurrent::run([bytes](QPromise<QByteArray> &promise) {
+            QBuffer input;
+            input.setData(bytes);
+            input.open(QIODevice::ReadOnly);
+            QBuffer output;
+            output.open(QIODevice::WriteOnly);
+            const bool encoded = Audio::encodeWavPack(input, output, [&promise] { return promise.isCanceled(); });
+            promise.addResult(encoded ? std::move(output.buffer()) : QByteArray());
+        });
+        cancelFunctions.insert(task, [future]() mutable { future.cancel(); });
+        QObject::connect(watcher, &QFutureWatcherBase::finished, q_ptr, [this, watcher, task = QPointer<SynthesisTask>(task), resources = SynthesisTaskPrivate::retainResources(task), store, bytes, suffix] {
+            Q_UNUSED(resources);
+            watcher->deleteLater();
+            if (!task || !task->isActive()) {
+                return;
+            }
+            cancelFunctions.remove(task);
+            if (watcher->future().isCanceled()) {
+                finishCanceled(task);
+                return;
+            }
+            const auto encoded = watcher->result();
+            if (encoded.isEmpty()) {
+                store(task.data(), bytes, suffix, false);
+            } else {
+                store(task.data(), encoded, QStringLiteral(".wv"), true);
+            }
+        });
+        watcher->setFuture(future);
     }
 
     void SynthesisTaskManagerPrivate::materializeAudio(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QByteArray &key, const QString &location) {
