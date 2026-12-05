@@ -109,54 +109,63 @@ PropertyEditorGroupBox {
             label: qsTr("Value")
             columnItem: DoubleSpinBox {
                 id: valueSpinBox
+                readonly property var parameterInfo: parameterInfoProvider.exists ? parameterInfoProvider.info : null
                 readonly property var normalizedValue: parameterInfoProvider.valueFromDspx(
                     groupBox.propertyMapper?.value)
-                readonly property var displayValue: {
-                    const info = parameterInfoProvider.info
-                    if (!parameterInfoProvider.exists || info === undefined || info === null)
-                        return undefined
-                    return parameterInfoProvider.displayValue(normalizedValue)
-                }
-                readonly property var mappedBottomDisplayValue: parameterInfoProvider.displayValue(0.0)
-                readonly property var mappedTopDisplayValue: parameterInfoProvider.displayValue(1.0)
-                readonly property double bottomDisplayValue: Number.isFinite(mappedBottomDisplayValue)
-                    ? mappedBottomDisplayValue : (mappedBottomDisplayValue < 0 ? -999.0 : 999.0)
-                readonly property double topDisplayValue: Number.isFinite(mappedTopDisplayValue)
-                    ? mappedTopDisplayValue : (mappedTopDisplayValue < 0 ? -999.0 : 999.0)
+                readonly property var displayValue: normalizedValue === undefined || normalizedValue === null
+                    ? undefined : parameterInfo?.invokeToDisplayValue(normalizedValue)
+                readonly property double normalizedModelStep: parameterInfoProvider.valueFromDspx(1)
+                readonly property var zeroEndpoint: spinBoxEndpoint(0.0, normalizedModelStep)
+                readonly property var oneEndpoint: spinBoxEndpoint(1.0, 1.0 - normalizedModelStep)
+                readonly property double modelValue: displayValue === undefined
+                    ? from : Math.max(from, Math.min(to, displayValue))
 
                 enabled: parameterInfoProvider.exists
                 decimals: 3
-                from: Math.min(bottomDisplayValue, topDisplayValue)
-                to: Math.max(bottomDisplayValue, topDisplayValue)
-                readonly property real modelValue: {
-                    if (displayValue === undefined || displayValue === null)
-                        return 0
-                    const lowerBound = Math.min(from, to)
-                    const upperBound = Math.max(from, to)
-                    return Math.max(lowerBound, Math.min(upperBound, displayValue))
-                }
+                from: Math.min(zeroEndpoint.bound, oneEndpoint.bound)
+                to: Math.max(zeroEndpoint.bound, oneEndpoint.bound)
                 value: modelValue
                 stepSize: 0.001
-                contentItem.visible: displayValue !== undefined && displayValue !== null
+                contentItem.visible: displayValue !== undefined
+
+                function spinBoxEndpoint(normalizedEndpoint: double, adjacentNormalizedValue: double): var {
+                    const info = parameterInfo
+                    const display = info?.invokeToDisplayValue(normalizedEndpoint) ?? 0.0
+                    if (Number.isFinite(display))
+                        return { display: display, bound: display }
+                    const adjacentDisplay = info.invokeToDisplayValue(adjacentNormalizedValue)
+                    const bound = (Math.round(adjacentDisplay / stepSize) + Math.sign(display)) * stepSize
+                    return { display: display, bound: bound }
+                }
+
+                function displayValueFromSpinBox(value: double): double {
+                    if (!Number.isFinite(zeroEndpoint.display) && Math.abs(value - zeroEndpoint.bound) < stepSize / 2.0)
+                        return zeroEndpoint.display
+                    if (!Number.isFinite(oneEndpoint.display) && Math.abs(value - oneEndpoint.bound) < stepSize / 2.0)
+                        return oneEndpoint.display
+                    return value
+                }
+
                 textFromValue: function(value, decimals, locale) {
-                    if (normalizedValue === 0.0 && !Number.isFinite(mappedBottomDisplayValue)
-                            && Math.abs(value - from) < stepSize / 2.0) {
+                    const mappedValue = displayValueFromSpinBox(value)
+                    if (mappedValue === -Infinity)
                         return "−∞"
-                    }
-                    return Number(value).toLocaleString(locale, "f", decimals)
+                    if (mappedValue === Infinity)
+                        return "∞"
+                    return Number(mappedValue).toLocaleString(locale, "f", decimals)
                 }
                 valueFromText: function(text, locale) {
                     const valueText = String(text).trim()
                     if (valueText === "−∞" || valueText === "-∞")
-                        return from
+                        return displayValueFromSpinBox(from) === -Infinity ? from : value
+                    if (valueText === "∞")
+                        return displayValueFromSpinBox(to) === Infinity ? to : value
                     const parsed = Number.fromLocaleString(locale, valueText)
                     return isNaN(parsed) ? 0 : parsed
                 }
 
                 onValueModified: {
-                    const normalized = !Number.isFinite(mappedBottomDisplayValue)
-                            && Math.abs(value - from) < stepSize / 2.0
-                        ? 0.0 : parameterInfoProvider.valueFromDisplay(value)
+                    const normalized = parameterInfoProvider.valueFromDisplay(displayValueFromSpinBox(value))
                     if (normalized === undefined || normalized === null)
                         return
                     const continuous = spinBoxHelper.editing
