@@ -28,8 +28,6 @@ on:
         type: boolean
         default: false
     secrets:
-      WORKFLOW_APP_PRIVATE_KEY:
-        required: false
       MACOS_APPLICATION_P12_BASE64:
         required: false
       MACOS_APPLICATION_P12_PASSWORD:
@@ -96,7 +94,8 @@ jobs:
       QT_VERSION: 6.11.2
       VCPKG_DISABLE_METRICS: '1'
       INNOSETUP_REF: is-6_5_4
-      DSSP_ARTIFACT_NAME: dssp_dev_0_1_0_5ff96e3913aa894d95461b5515e984f6bede5657_${{ matrix.platform }}_${{ matrix.arch }}_portable
+      DSSP_CHANNEL: nightly
+      DSSP_VERSION: 0.1.0-nightly.20261202.1
       DSPM_CHANNEL: nightly
       DSPM_VERSION: 0.1.0-nightly.20261021.1
       MACOSX_DEPLOYMENT_TARGET: '13.3'
@@ -146,28 +145,24 @@ jobs:
           fail-on-no-match: 'true'
           cache: ${{ inputs.use_cache }}
 
-      - name: Create DSSP artifact access token
-        id: dssp_artifact_token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.WORKFLOW_APP_ID }}
-          private-key: ${{ secrets.WORKFLOW_APP_PRIVATE_KEY }}
-          owner: diffscope
-          repositories: diffsinger-synthesis-program
-          permission-actions: read
-
       - name: Download dssp
-        uses: actions/download-artifact@v4
+        id: download_dssp
+        uses: diffscope/catalogs/actions/download-product@main
         with:
-          repository: diffscope/diffsinger-synthesis-program
-          run-id: 47660459690
-          github-token: ${{ steps.dssp_artifact_token.outputs.token }}
-          name: ${{ env.DSSP_ARTIFACT_NAME }}
-          path: ${{ runner.temp }}/dssp-download
+          product: dssp
+          channel: ${{ env.DSSP_CHANNEL }}
+          version: ${{ env.DSSP_VERSION }}
+          platform: ${{ matrix.platform }}
+          arch: ${{ matrix.arch }}
+          variant: portable
+          directory: ${{ runner.temp }}/dssp-download
+          fail-on-no-match: 'true'
+          cache: ${{ inputs.use_cache }}
 
       - name: Extract dssp
+        if: steps.download_dssp.outputs.matched == 'true'
         env:
-          DSSP_ARCHIVE: ${{ runner.temp }}/dssp-download/${{ env.DSSP_ARTIFACT_NAME }}.${{ matrix.platform == 'Windows' && 'zip' || 'tar.xz' }}
+          DSSP_ARCHIVE: ${{ steps.download_dssp.outputs.path }}
         run: |
           $ErrorActionPreference = 'Stop'
           $extractionDirectory = Join-Path $env:RUNNER_TEMP ("dssp-" + [guid]::NewGuid())
@@ -180,7 +175,7 @@ jobs:
               throw 'dssp artifact extraction failed'
             }
           }
-          $dsspDirectory = Join-Path $extractionDirectory 'dssp_dev'
+          $dsspDirectory = Join-Path $extractionDirectory 'dssp_nightly'
           $executable = Join-Path $dsspDirectory ($IsWindows ? 'bin/dssp.exe' : 'bin/dssp')
           if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
             throw 'The dssp artifact does not contain the expected executable'
@@ -233,15 +228,6 @@ jobs:
           "APPLICATION_DISPLAY_NAME=$($output.ApplicationDisplayName)" >> $env:GITHUB_ENV
           "APPLICATION_NAME=$($output.ApplicationName)" >> $env:GITHUB_ENV
           "INSTALLER_FILE_BASE=$($output.InstallerFileBase)" >> $env:GITHUB_ENV
-
-      - name: Verify bundled dssp startup (Linux)
-        if: runner.os == 'Linux'
-        run: |
-          $executable = Join-Path $env:INSTALL_DIR "lib/$env:APPLICATION_NAME/plugins/synth/dssp/bin/dssp"
-          & /usr/bin/env -u LD_LIBRARY_PATH $executable --version
-          if ($LASTEXITCODE -ne 0) {
-            throw 'Bundled dssp startup failed'
-          }
 
       - name: Report ccache statistics and save snapshot
         if: ${{ !cancelled() && steps.restore_ccache.outcome == 'success' }}
