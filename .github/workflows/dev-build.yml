@@ -44,6 +44,7 @@ jobs:
       use_ccache: ${{ github.event_name != 'workflow_dispatch' || inputs.use_ccache }}
       sign_macos: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_macos }}
     secrets:
+      WORKFLOW_APP_PRIVATE_KEY: ${{ secrets.WORKFLOW_APP_PRIVATE_KEY }}
       MACOS_APPLICATION_P12_BASE64: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_macos && secrets.MACOS_APPLICATION_P12_BASE64 || '' }}
       MACOS_APPLICATION_P12_PASSWORD: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_macos && secrets.MACOS_APPLICATION_P12_PASSWORD || '' }}
       MACOS_NOTARY_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.sign_macos && secrets.MACOS_NOTARY_KEY || '' }}
