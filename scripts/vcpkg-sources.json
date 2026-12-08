@@ -10,7 +10,7 @@
         },
         {
             "repository": "../../stdware/vcpkg-overlay.git",
-            "ref": "0543232119aa0c5d799e034e979077276732e868"
+            "ref": "6f4d42b3b21f3d8c54e30a5fd6be80af41b216d3"
         }
     ],
     "tasks": {
