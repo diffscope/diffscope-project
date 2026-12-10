@@ -178,6 +178,7 @@ Item {
                                 activeFocusOnTab: true
                                 color: Theme.foregroundPrimaryColor
                                 selectionColor: Theme.accentColor
+                                selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                                 font: Theme.font
                                 Accessible.role: Accessible.StaticText
                                 Accessible.name: text

@@ -208,9 +208,10 @@ Item {
                 Text {
                     text: itemDelegate.text
                     font: itemDelegate.font
-                    color: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                           itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                           Theme.foregroundPrimaryColor
+                    readonly property color baseColor: Theme.foregroundColor(SVS.FL_Primary, itemDelegate.hasAccentBackground)
+                    color: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(baseColor) :
+                           itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :
+                           baseColor
                     Behavior on color {
                         ColorAnimation {
                             duration: Theme.colorAnimationDuration
@@ -222,9 +223,10 @@ Item {
                     text: qsTr("Built-in")
                     visible: itemDelegate.model.data.internal && !itemDelegate.model.data.unsaved
                     font: itemDelegate.font
-                    color: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundSecondaryColor) :
-                           itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundSecondaryColor) :
-                           Theme.foregroundSecondaryColor
+                    readonly property color baseColor: Theme.foregroundColor(SVS.FL_Secondary, itemDelegate.hasAccentBackground)
+                    color: itemDelegate.down ? Theme.foregroundPressedColorChange.apply(baseColor) :
+                           itemDelegate.hovered ? Theme.foregroundHoveredColorChange.apply(baseColor) :
+                           baseColor
                     Behavior on color {
                         ColorAnimation {
                             duration: Theme.colorAnimationDuration
@@ -364,6 +366,14 @@ Item {
         ListElement {
             name: "foregroundSecondaryColor"
             text: qsTr("Secondary foreground color")
+        }
+        ListElement {
+            name: "foregroundOnAccentPrimaryColor"
+            text: qsTr("Primary foreground color on accent backgrounds")
+        }
+        ListElement {
+            name: "foregroundOnAccentSecondaryColor"
+            text: qsTr("Secondary foreground color on accent backgrounds")
         }
         ListElement {
             name: "linkColor"

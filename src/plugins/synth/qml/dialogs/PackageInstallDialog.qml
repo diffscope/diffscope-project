@@ -117,6 +117,9 @@ Window {
                         ThemedItem.controlType: highlighted ? SVS.CT_Accent : SVS.CT_Normal
                         Accessible.name: model.filePath + "\n" + model.packageLabel
                         Accessible.description: statusText
+                        readonly property color statusColor: hasAccentBackground ? Theme.foregroundOnAccentSecondaryColor :
+                                                            error ? Theme.errorColor :
+                                                            warning ? Theme.warningColor : Theme.foregroundSecondaryColor
                         background: ButtonRectangle {
                             control: packageDelegate
                             checked: packageDelegate.highlighted
@@ -131,6 +134,7 @@ Window {
                                 Label {
                                     Layout.fillWidth: true
                                     text: packageDelegate.model.filePath
+                                    ThemedItem.foregroundLevel: packageDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                                     textFormat: Text.PlainText
                                     font.weight: Font.DemiBold
                                     elide: Text.ElideMiddle
@@ -140,7 +144,7 @@ Window {
                                     text: packageDelegate.model.packageLabel
                                     textFormat: Text.PlainText
                                     elide: Text.ElideRight
-                                    ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                    ThemedItem.foregroundLevel: packageDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
                                 }
                             }
 
@@ -150,11 +154,11 @@ Window {
                                 IconLabel {
                                     visible: packageDelegate.model.status !== PackageInstallModel.Checking
                                     icon.source: "image://fluent-system-icons/" + (packageDelegate.error ? "dismiss_circle" : packageDelegate.warning ? "warning" : "subtract_circle")
-                                    icon.color: packageDelegate.error ? Theme.errorColor : packageDelegate.warning ? Theme.warningColor : Theme.foregroundSecondaryColor
+                                    icon.color: packageDelegate.statusColor
                                 }
                                 Label {
                                     text: packageDelegate.statusText
-                                    color: packageDelegate.error ? Theme.errorColor : packageDelegate.warning ? Theme.warningColor : Theme.foregroundSecondaryColor
+                                    color: packageDelegate.statusColor
                                 }
                             }
                         }

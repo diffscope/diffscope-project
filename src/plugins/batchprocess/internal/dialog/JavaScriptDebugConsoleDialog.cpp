@@ -277,6 +277,7 @@ namespace BatchProcess::Internal {
                 painter->save();
                 const auto theme = SVS::Theme::defaultTheme();
                 const auto level = static_cast<JavaScriptConsoleInterface::Level>(index.data(JavaScriptConsoleInterface::LevelRole).toInt());
+                const bool onAccent = hasAccentBackground(level);
 
                 if (level == JavaScriptConsoleInterface::Info) {
                     painter->fillRect(option.rect, theme->backgroundPrimaryColor());
@@ -299,11 +300,11 @@ namespace BatchProcess::Internal {
                         break;
                     case JavaScriptConsoleInterface::Warning:
                         iconName = QStringLiteral("warning");
-                        iconColor = theme->warningColor();
+                        iconColor = theme->foregroundOnAccentPrimaryColor();
                         break;
                     case JavaScriptConsoleInterface::Error:
                         iconName = QStringLiteral("error_circle");
-                        iconColor = theme->errorColor();
+                        iconColor = theme->foregroundOnAccentPrimaryColor();
                         break;
                     default:
                         break;
@@ -328,7 +329,8 @@ namespace BatchProcess::Internal {
                         font.setUnderline(true);
                     }
                     painter->setFont(font);
-                    painter->setPen(fileUrl.isLocalFile() ? theme->linkColor() : theme->foregroundSecondaryColor());
+                    painter->setPen(onAccent ? theme->foregroundOnAccentSecondaryColor() :
+                                    fileUrl.isLocalFile() ? theme->linkColor() : theme->foregroundSecondaryColor());
                     painter->drawText(linkRect, Qt::AlignRight | Qt::AlignTop, fileInformation(index));
                 }
                 painter->setPen(theme->borderColor());
@@ -376,6 +378,10 @@ namespace BatchProcess::Internal {
             }
 
         private:
+            static bool hasAccentBackground(JavaScriptConsoleInterface::Level level) {
+                return level == JavaScriptConsoleInterface::Warning || level == JavaScriptConsoleInterface::Error;
+            }
+
             QRect fileLinkRect(const QStyleOptionViewItem &option, const QModelIndex &index) const {
                 const auto information = fileInformation(index);
                 if (information.isEmpty()) {
@@ -395,9 +401,17 @@ namespace BatchProcess::Internal {
 
             std::unique_ptr<QTextDocument> createDocument(const QStyleOptionViewItem &option, const QModelIndex &index, int width) const {
                 const auto theme = SVS::Theme::defaultTheme();
-                const auto primaryColor = theme->foregroundPrimaryColor().name(QColor::HexRgb);
-                const auto secondaryColor = theme->foregroundSecondaryColor().name(QColor::HexRgb);
-                const auto linkColor = theme->linkColor().name(QColor::HexRgb);
+                const auto level = static_cast<JavaScriptConsoleInterface::Level>(index.data(JavaScriptConsoleInterface::LevelRole).toInt());
+                const bool onAccent = hasAccentBackground(level);
+                const auto colorName = [onAccent](const QColor &color) {
+                    if (!onAccent) {
+                        return color.name(QColor::HexRgb);
+                    }
+                    return QStringLiteral("rgba(%1, %2, %3, %4)").arg(color.red()).arg(color.green()).arg(color.blue()).arg(color.alphaF());
+                };
+                const auto primaryColor = colorName(onAccent ? theme->foregroundOnAccentPrimaryColor() : theme->foregroundPrimaryColor());
+                const auto secondaryColor = colorName(onAccent ? theme->foregroundOnAccentSecondaryColor() : theme->foregroundSecondaryColor());
+                const auto linkColor = onAccent ? primaryColor : theme->linkColor().name(QColor::HexRgb);
 
                 auto html = QStringLiteral("<span style=\"white-space:pre-wrap\"><span style=\"color:%1\">%2</span>")
                                 .arg(primaryColor, escapedText(index.data(JavaScriptConsoleInterface::TextRole).toString()));
@@ -687,6 +701,8 @@ namespace BatchProcess::Internal {
         connect(theme, &SVS::Theme::borderColorChanged, this, updateTheme);
         connect(theme, &SVS::Theme::foregroundPrimaryColorChanged, this, updateTheme);
         connect(theme, &SVS::Theme::foregroundSecondaryColorChanged, this, updateTheme);
+        connect(theme, &SVS::Theme::foregroundOnAccentPrimaryColorChanged, this, updateTheme);
+        connect(theme, &SVS::Theme::foregroundOnAccentSecondaryColorChanged, this, updateTheme);
         connect(theme, &SVS::Theme::accentColorChanged, this, updateTheme);
         connect(theme, &SVS::Theme::warningColorChanged, this, updateTheme);
         connect(theme, &SVS::Theme::errorColorChanged, this, updateTheme);

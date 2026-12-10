@@ -93,6 +93,7 @@ Item {
         Accessible.role: Accessible.StaticText
         Accessible.name: text
         selectionColor: Theme.accentColor
+        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
     }
     component InfoCard: Frame {
         id: card

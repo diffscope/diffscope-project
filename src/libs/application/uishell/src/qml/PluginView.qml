@@ -150,7 +150,7 @@ Item {
             }
             font.pixelSize: 11
             contentItem: Text {
-                color: Theme.foregroundPrimaryColor
+                color: Theme.foregroundOnAccentPrimaryColor
                 font: restartButton.font
                 horizontalAlignment: Text.AlignHCenter
                 text: restartButton.text
@@ -167,6 +167,7 @@ Item {
         Accessible.role: Accessible.StaticText
         Accessible.name: text
         selectionColor: Theme.accentColor
+        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
     }
     component InfoCard: Frame {
         id: card

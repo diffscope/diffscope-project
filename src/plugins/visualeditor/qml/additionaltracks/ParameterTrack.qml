@@ -121,11 +121,12 @@ QtObject {
                                 ? "image://fluent-system-icons/warning"
                                 : ""
                             sourceSize: Qt.size(14, 14)
-                            color: Theme.foregroundPrimaryColor
+                            color: Theme.foregroundColor(SVS.FL_Primary, delegateItem.hasAccentBackground)
                         }
                         Label {
                             Layout.fillWidth: true
                             text: delegateItem.displayName
+                            ThemedItem.foregroundLevel: delegateItem.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                             font: delegateItem.font
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter

@@ -47,6 +47,8 @@ namespace Core::Internal {
             {"paneSeparatorColor", QVariant::fromValue(QColor::fromRgb(0x343538))},
             {"foregroundPrimaryColor", QVariant::fromValue(QColor::fromRgb(0xdadada))},
             {"foregroundSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0dadada))},
+            {"foregroundOnAccentPrimaryColor", QVariant::fromValue(QColor::fromRgb(0xfcfcfc))},
+            {"foregroundOnAccentSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0fcfcfc))},
             {"linkColor", QVariant::fromValue(QColor::fromRgb(0x5566ff))},
             {"navigationColor", QVariant::fromValue(QColor::fromRgb(0xffffff))},
             {"shadowColor", QVariant::fromValue(QColor::fromRgb(0x101113))},
@@ -120,6 +122,8 @@ namespace Core::Internal {
             {"paneSeparatorColor", QVariant::fromValue(QColor::fromRgb(0xcdced3))},
             {"foregroundPrimaryColor", QVariant::fromValue(QColor::fromRgb(0x050608))},
             {"foregroundSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0050608))},
+            {"foregroundOnAccentPrimaryColor", QVariant::fromValue(QColor::fromRgb(0x050608))},
+            {"foregroundOnAccentSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0050608))},
             {"linkColor", QVariant::fromValue(QColor::fromRgb(0x5566ff))},
             {"navigationColor", QVariant::fromValue(QColor::fromRgb(0x050608))},
             {"shadowColor", QVariant::fromValue(QColor::fromRgb(0x202226))},
@@ -193,6 +197,8 @@ namespace Core::Internal {
             {"paneSeparatorColor", QVariant::fromValue(QColor::fromRgb(0x7f7f7f))},
             {"foregroundPrimaryColor", QVariant::fromValue(QColor::fromRgb(0xffffff))},
             {"foregroundSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0ffffff))},
+            {"foregroundOnAccentPrimaryColor", QVariant::fromValue(QColor::fromRgb(0xffffff))},
+            {"foregroundOnAccentSecondaryColor", QVariant::fromValue(QColor::fromRgba(0xa0ffffff))},
             {"linkColor", QVariant::fromValue(QColor::fromRgb(0x5566ff))},
             {"navigationColor", QVariant::fromValue(QColor::fromRgb(0xcc00aa))},
             {"shadowColor", QVariant::fromValue(QColor::fromRgb(0x101113))},
@@ -517,6 +523,8 @@ namespace Core::Internal {
         theme->setProperty("paneSeparatorColor", m_unsavedPreset.value("paneSeparatorColor"));
         theme->setProperty("foregroundPrimaryColor", m_unsavedPreset.value("foregroundPrimaryColor"));
         theme->setProperty("foregroundSecondaryColor", m_unsavedPreset.value("foregroundSecondaryColor"));
+        theme->setProperty("foregroundOnAccentPrimaryColor", m_unsavedPreset.value("foregroundOnAccentPrimaryColor"));
+        theme->setProperty("foregroundOnAccentSecondaryColor", m_unsavedPreset.value("foregroundOnAccentSecondaryColor"));
         theme->setProperty("linkColor", m_unsavedPreset.value("linkColor"));
         theme->setProperty("navigationColor", m_unsavedPreset.value("navigationColor"));
         theme->setProperty("shadowColor", m_unsavedPreset.value("shadowColor"));

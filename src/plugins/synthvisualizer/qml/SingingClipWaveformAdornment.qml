@@ -27,7 +27,7 @@ Loader {
         startTick: adornment.clipViewModel?.position ?? 0
         pixelDensity: adornment.clipViewModel?.length > 0 ? adornment.width / adornment.clipViewModel.length : 0
         viewport: adornment.viewport
-        foregroundColor: Theme.foregroundPrimaryColor
+        foregroundColor: Theme.foregroundOnAccentPrimaryColor
         normalizeAmplitude: false
         waveformOpacity: 0.5
     }

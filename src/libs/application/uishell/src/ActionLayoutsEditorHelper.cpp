@@ -50,16 +50,19 @@ namespace UIShell {
         return ret;
     }
 
-    QString ActionLayoutsEditorHelper::highlightString(const QString &s, const QString &t, const QColor &c) {
+    QString ActionLayoutsEditorHelper::highlightString(const QString &s, const QString &t, const QColor &backgroundColor, const QColor &foregroundColor) {
         if (t.isEmpty()) {
             return s.toHtmlEscaped();
         }
         QString result;
         qsizetype pos = 0;
+        const auto span = QStringLiteral("<span style='background-color: rgba(%1, %2, %3, %4); color: rgba(%5, %6, %7, %8);'>")
+                              .arg(backgroundColor.red()).arg(backgroundColor.green()).arg(backgroundColor.blue()).arg(backgroundColor.alphaF())
+                              .arg(foregroundColor.red()).arg(foregroundColor.green()).arg(foregroundColor.blue()).arg(foregroundColor.alphaF());
         auto matchPos = s.indexOf(t, pos, Qt::CaseInsensitive);
         while (matchPos != -1) {
             result += s.mid(pos, matchPos - pos).toHtmlEscaped();
-            result += QStringLiteral("<span style='background-color: rgba(%1, %2, %3, %4);'>").arg(c.red()).arg(c.green()).arg(c.blue()).arg(c.alphaF());
+            result += span;
             result += s.mid(matchPos, t.length()).toHtmlEscaped();
             result += QStringLiteral("</span>");
             pos = matchPos + t.length();

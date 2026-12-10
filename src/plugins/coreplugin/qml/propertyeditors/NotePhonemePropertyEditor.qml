@@ -165,6 +165,7 @@ PropertyEditorGroupBox {
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
                             selectionColor: Theme.accentColor
+                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.start.toLocaleString()
@@ -174,6 +175,7 @@ PropertyEditorGroupBox {
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
                             selectionColor: Theme.accentColor
+                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.language
@@ -183,6 +185,7 @@ PropertyEditorGroupBox {
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
                             selectionColor: Theme.accentColor
+                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.onset ? qsTr("Yes") : qsTr("No")
@@ -192,6 +195,7 @@ PropertyEditorGroupBox {
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
                             selectionColor: Theme.accentColor
+                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                         }
                     }
                     delegate: editor.readOnly ? readonlyComponent : editableComponent

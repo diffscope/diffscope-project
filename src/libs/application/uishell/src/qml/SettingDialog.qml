@@ -80,6 +80,12 @@ Window {
         leftPadding: !mirrored ? leftMargin + __contentIndent : width - leftMargin - __contentIndent - implicitContentWidth
 
         highlighted: control.selected || control.current
+
+        readonly property color baseForegroundColor: control.highlighted ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+        readonly property color foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseForegroundColor) :
+                                                 control.down ? Theme.foregroundPressedColorChange.apply(baseForegroundColor) :
+                                                 control.hovered ? Theme.foregroundHoveredColorChange.apply(baseForegroundColor) :
+                                                 baseForegroundColor
                    || ((control.treeView.selectionBehavior === TableView.SelectRows
                    || control.treeView.selectionBehavior === TableView.SelectionDisabled)
                    && control.row === control.treeView.currentRow)
@@ -107,10 +113,7 @@ Window {
                 sourceSize.width: 12
                 sourceSize.height: 12
                 source: "image://fluent-system-icons/chevron_right?size=12"
-                color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                       control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                       control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                       Theme.foregroundPrimaryColor
+                color: control.foregroundColor
                 transform: [
                     Rotation {
                         origin.x: arrow.width / 2
@@ -151,10 +154,7 @@ Window {
             text: control.text
             font: control.font
             elide: Text.ElideRight
-            color: !control.enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                   control.highlighted ? Theme.foregroundPrimaryColor : Theme.foregroundPrimaryColor
+            color: control.foregroundColor
             visible: !control.editing
 
         }

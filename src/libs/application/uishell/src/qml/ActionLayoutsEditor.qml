@@ -132,7 +132,7 @@ ActionTreeView {
             }
             Text {
                 id: label
-                text: helper.highlightString(control.text, treeView.filterText, Theme.highlightColor)
+                text: helper.highlightString(control.text, treeView.filterText, Theme.highlightColor, Theme.foregroundOnAccentPrimaryColor)
                 font: control.font
                 color: control.primaryTextColor
                 textFormat: Text.RichText

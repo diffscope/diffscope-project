@@ -1901,7 +1901,17 @@
         <translation type="unfinished">Secondary foreground color</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="370"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="372"/>
+        <source>Primary foreground color on accent backgrounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="376"/>
+        <source>Secondary foreground color on accent backgrounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="380"/>
         <source>Link color</source>
         <translation type="unfinished">Link color</translation>
     </message>

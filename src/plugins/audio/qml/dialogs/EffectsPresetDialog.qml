@@ -102,6 +102,7 @@ Dialog {
                         }
                         contentItem: Label {
                             text: presetDelegate.modelData
+                            ThemedItem.foregroundLevel: presetDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                             elide: Text.ElideRight
                         }
                         onClicked: presetList.currentIndex = index

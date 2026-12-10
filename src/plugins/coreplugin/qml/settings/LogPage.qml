@@ -195,6 +195,7 @@ ScrollView {
                         Accessible.role: Accessible.StaticText
                         Accessible.name: text
                         selectionColor: Theme.accentColor
+                        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
                     }
                     Button {
                         text: qsTr("Open in %1").arg(DesktopServices.fileManagerName)

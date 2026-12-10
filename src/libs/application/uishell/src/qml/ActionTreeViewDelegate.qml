@@ -16,14 +16,18 @@ T.TreeViewDelegate {
     required property var model
     readonly property var modelIndex: actionTreeView.index(row, 0)
     readonly property real contentIndent: !isTreeNode ? 0 : depth * indentation + (indicator ? indicator.width + spacing : 0)
-    readonly property color primaryTextColor: !enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundPrimaryColor) :
-                                             down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundPrimaryColor) :
-                                             hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundPrimaryColor) :
-                                             Theme.foregroundPrimaryColor
-    readonly property color secondaryTextColor: !enabled ? Theme.foregroundDisabledColorChange.apply(Theme.foregroundSecondaryColor) :
-                                               down ? Theme.foregroundPressedColorChange.apply(Theme.foregroundSecondaryColor) :
-                                               hovered ? Theme.foregroundHoveredColorChange.apply(Theme.foregroundSecondaryColor) :
-                                               Theme.foregroundSecondaryColor
+    readonly property color primaryTextColor: effectiveTextColor(highlighted ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor)
+    readonly property color secondaryTextColor: effectiveTextColor(highlighted ? Theme.foregroundOnAccentSecondaryColor : Theme.foregroundSecondaryColor)
+
+    function effectiveTextColor(baseColor: color): color {
+        if (!enabled)
+            return Theme.foregroundDisabledColorChange.apply(baseColor)
+        if (down)
+            return Theme.foregroundPressedColorChange.apply(baseColor)
+        if (hovered)
+            return Theme.foregroundHoveredColorChange.apply(baseColor)
+        return baseColor
+    }
 
     implicitWidth: leftPadding + implicitContentWidth + rightPadding
     implicitHeight: 24

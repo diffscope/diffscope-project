@@ -123,7 +123,7 @@ Item {
         width: Math.min(implicitWidth, Math.max(0, d.width - 16))
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 4
-        color: Theme.foregroundPrimaryColor
+        color: Theme.foregroundOnAccentPrimaryColor
         elide: Text.ElideRight
         font: Theme.font
         text: singerDropArea.containsDrag ? qsTr("Drop to set singer") : d.singerName

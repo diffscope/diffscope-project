@@ -108,7 +108,7 @@ UIShell.ActionTreeView {
                 visible: tree.showShortcuts && text.length > 0
                 text: model.shortcut
                 font: control.font
-                textColor: control.primaryTextColor
+                textColor: control.effectiveTextColor(Theme.foregroundPrimaryColor)
                 Layout.alignment: Qt.AlignVCenter
                 Layout.maximumWidth: tree.width / 2
             }

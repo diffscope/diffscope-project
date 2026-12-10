@@ -32,6 +32,6 @@ Loader {
         projectWindowInterface: thumbnailLoader.ViewLayer.windowHandle
         viewportOffset: thumbnailLoader.visibleClipRect.x * ticksPerPixel
         viewportLength: thumbnailLoader.visibleClipRect.width * ticksPerPixel
-        color: Theme.foregroundPrimaryColor
+        color: Theme.foregroundOnAccentPrimaryColor
     }
 }

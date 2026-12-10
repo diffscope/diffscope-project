@@ -119,6 +119,7 @@ Item {
                                         text: serviceDelegate.model.name.length > 0
                                               ? serviceDelegate.model.name
                                               : qsTr("Unnamed service")
+                                        ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                                         font.weight: Font.DemiBold
                                         elide: Text.ElideRight
                                     }
@@ -126,13 +127,13 @@ Item {
                                         Layout.fillWidth: true
                                         text: serviceDelegate.model.baseUrl
                                         elide: Text.ElideMiddle
-                                        ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                        ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
                                     }
                                 }
                                 Label {
                                     visible: !serviceDelegate.model.enabled
                                     text: qsTr("Disabled")
-                                    ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                    ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
                                 }
                             }
                             onClicked: serviceList.currentIndex = index

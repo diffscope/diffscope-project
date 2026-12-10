@@ -7,7 +7,6 @@ import QtQuick.Layouts
 
 import QActionKit
 
-import SVSCraft.Extras
 import SVSCraft.UIComponents
 
 import DiffScope.AudioBridgeServer
@@ -25,9 +24,7 @@ ActionCollection {
         Control {
             id: indicator
 
-            readonly property color foregroundColor: ColorUtils.selectHighestContrastColor(Theme.accentColor, [
-                Theme.foregroundPrimaryColor, Theme.backgroundPrimaryColor, Theme.navigationColor
-            ])
+            readonly property color foregroundColor: Theme.foregroundOnAccentPrimaryColor
 
             visible: root.windowHandle?.managed ?? false
             Layout.topMargin: 2

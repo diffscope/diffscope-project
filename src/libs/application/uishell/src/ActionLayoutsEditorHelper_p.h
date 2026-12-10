@@ -40,7 +40,7 @@ namespace UIShell {
         Q_ENUM(ActionType)
 
         Q_INVOKABLE QJSValue getActionDisplayInfo(const QString &id, const QAK::ActionLayoutEntry &entry) const;
-        Q_INVOKABLE static QString highlightString(const QString &s, const QString &t, const QColor &c);
+        Q_INVOKABLE static QString highlightString(const QString &s, const QString &t, const QColor &backgroundColor, const QColor &foregroundColor);
 
     Q_SIGNALS:
         void actionRegistryChanged();

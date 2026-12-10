@@ -94,6 +94,7 @@ ScrollView {
                                     Label {
                                         Layout.fillWidth: true
                                         text: installationDelegate.modelData.name
+                                        ThemedItem.foregroundLevel: installationDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
                                         textFormat: Text.PlainText
                                         elide: Text.ElideRight
                                     }
@@ -102,7 +103,7 @@ ScrollView {
                                         visible: text.length > 0
                                         text: installationDelegate.modelData.path
                                         textFormat: Text.PlainText
-                                        color: Theme.foregroundSecondaryColor
+                                        color: Theme.foregroundColor(SVS.FL_Secondary, installationDelegate.hasAccentBackground)
                                         font.pixelSize: 11
                                         elide: Text.ElideMiddle
                                     }

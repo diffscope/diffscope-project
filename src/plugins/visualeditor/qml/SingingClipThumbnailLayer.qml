@@ -25,7 +25,7 @@ Item {
         clip: true
         NoteThumbnail {
             id: noteThumbnail
-            color: Theme.foregroundPrimaryColor
+            color: Theme.foregroundOnAccentPrimaryColor
             noteSequenceViewModel: d.clipViewModel?.associatedNoteSequence ?? null
             x: (-d.clipViewModel?.clipStart ?? 0) * horizontalFactor
             y: -0.5 * (127 - maxKey + 128 - minKey) + 0.5 * noteThumbnailViewport.height
@@ -70,8 +70,9 @@ Item {
             }
         }
         Rectangle {
-            color: Qt.rgba(Theme.foregroundPrimaryColor.r, Theme.foregroundPrimaryColor.g, Theme.foregroundPrimaryColor.b, 0.25 * Theme.foregroundPrimaryColor.a)
-            border.color: Theme.foregroundPrimaryColor
+            readonly property color baseColor: Theme.foregroundOnAccentPrimaryColor
+            color: Qt.rgba(baseColor.r, baseColor.g, baseColor.b, 0.25 * baseColor.a)
+            border.color: baseColor
             anchors.fill: parent
         }
     }
