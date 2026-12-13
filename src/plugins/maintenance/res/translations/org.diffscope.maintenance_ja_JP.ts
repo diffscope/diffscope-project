@@ -228,16 +228,26 @@
 <context>
     <name>Maintenance::MaintenanceAddOn</name>
     <message>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="136"/>
+        <source>Create System Plugins Directory?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="137"/>
+        <source>Try creating the system plugins directory with administrator privileges?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Important Notice</source>
         <translation type="obsolete">Important Notice</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="117"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="219"/>
         <source>Disclaimer</source>
         <translation type="unfinished">Disclaimer</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="118"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="220"/>
         <source>&lt;p&gt;The diagnostic report may contain &lt;b&gt;sensitive information&lt;/b&gt; (e.g., usernames, hostnames, network addresses, personalized configurations).&lt;/p&gt;
 &lt;p&gt;If you do not wish to make such information public, please &lt;b&gt;do not&lt;/b&gt; share this report on public platforms like GitHub Issues or online chat rooms.&lt;/p&gt;
 &lt;p&gt;You may follow the feedback guidelines to send the report privately via email to the DiffScope development team.&lt;/p&gt;
@@ -250,17 +260,17 @@
 </translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="126"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="228"/>
         <source>Save Diagnostic Report</source>
         <translation type="unfinished">Save Diagnostic Report</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="136"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="238"/>
         <source>Error</source>
         <translation type="unfinished">Error</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="137"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="239"/>
         <source>Failed to open the file for writing:
 
 %1</source>
@@ -269,12 +279,12 @@
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="170"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="272"/>
         <source>Diagnostic Report Generated</source>
         <translation type="unfinished">Diagnostic Report Generated</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="171"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="273"/>
         <source>The identifier of report is:</source>
         <translation type="unfinished">The identifier of report is:</translation>
     </message>

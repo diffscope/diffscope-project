@@ -7,10 +7,23 @@
 
 #include <QApplication>
 #include <QDesktopServices>
+#include <QDir>
 #include <QFileDialog>
 #include <QLoggingCategory>
+#include <QPointer>
 #include <QQmlComponent>
 #include <QQuickItem>
+#include <QWindow>
+
+#ifdef Q_OS_WIN
+#  include <QByteArray>
+#  include <QWinEventNotifier>
+#  include <qt_windows.h>
+#  include <shellapi.h>
+#  undef MessageBox
+#elif defined(Q_OS_MACOS) || defined(Q_OS_LINUX)
+#  include <QProcess>
+#endif
 
 #include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
@@ -66,7 +79,7 @@ namespace Maintenance {
     static const QUrl COMMUNITY_URL("https://diffscope.org/community");
     static const QUrl RELEASE_LOG_URL("https://github.com/diffscope/diffscope-project/releases/tag/v" APPLICATION_SEMVER);
 
-    void MaintenanceAddOn::reveal(RevealFlag flag) {
+    void MaintenanceAddOn::reveal(RevealFlag flag) const {
         qCInfo(lcMaintenanceAddOn) << "Reveal" << flag;
         switch (flag) {
             case Config:
@@ -88,7 +101,7 @@ namespace Maintenance {
                 SVS::DesktopServices::reveal(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::BuiltinPlugins));
                 break;
             case SystemPlugins:
-                SVS::DesktopServices::reveal(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::SystemPlugins));
+                revealSystemPluginsDirectory();
                 break;
             case UserPlugins:
                 SVS::DesktopServices::reveal(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::UserPlugins));
@@ -106,6 +119,96 @@ namespace Maintenance {
                 QDesktopServices::openUrl(RELEASE_LOG_URL);
                 break;
         }
+    }
+
+    void MaintenanceAddOn::revealSystemPluginsDirectory() const {
+        const auto path = Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::SystemPlugins);
+        if (!QDir::isAbsolutePath(path)) {
+            return;
+        }
+        if (QDir(path).exists() || QDir().mkpath(path)) {
+            SVS::DesktopServices::reveal(path);
+            return;
+        }
+
+        const QPointer<QWindow> window(windowHandle()->window());
+        if (SVS::MessageBox::question(
+                Core::RuntimeInterface::qmlEngine(), window,
+                tr("Create System Plugins Directory?"),
+                tr("Try creating the system plugins directory with administrator privileges?"),
+                SVS::SVSCraft::Yes | SVS::SVSCraft::No, SVS::SVSCraft::No
+            ) != SVS::SVSCraft::Yes) {
+            return;
+        }
+
+        [[maybe_unused]] const auto revealDirectory = [path] {
+            if (QDir(path).exists()) {
+                SVS::DesktopServices::reveal(path);
+            }
+        };
+
+#ifdef Q_OS_WIN
+        wchar_t systemDirectory[MAX_PATH];
+        const auto length = ::GetSystemDirectoryW(systemDirectory, MAX_PATH);
+        if (length == 0 || length >= MAX_PATH) {
+            return;
+        }
+        const auto executable = QString::fromWCharArray(systemDirectory, length)
+                                    + QStringLiteral("\\WindowsPowerShell\\v1.0\\powershell.exe");
+        const auto arguments = QStringLiteral(
+            "-NoProfile -NonInteractive -Command "
+            "\"[void][IO.Directory]::CreateDirectory([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('%1')))\""
+        ).arg(QString::fromLatin1(path.toUtf8().toBase64()));
+        SHELLEXECUTEINFOW invocation{};
+        invocation.cbSize = sizeof(invocation);
+        invocation.fMask = SEE_MASK_NOCLOSEPROCESS | SEE_MASK_FLAG_NO_UI;
+        invocation.hwnd = window ? reinterpret_cast<HWND>(window->winId()) : nullptr;
+        invocation.lpVerb = L"runas";
+        invocation.lpFile = reinterpret_cast<LPCWSTR>(executable.utf16());
+        invocation.lpParameters = reinterpret_cast<LPCWSTR>(arguments.utf16());
+        invocation.lpDirectory = systemDirectory;
+        invocation.nShow = SW_HIDE;
+        if (!::ShellExecuteExW(&invocation) || !invocation.hProcess) {
+            return;
+        }
+        auto *notifier = new QWinEventNotifier(invocation.hProcess, qApp);
+        connect(notifier, &QObject::destroyed, [handle = invocation.hProcess] { ::CloseHandle(handle); });
+        connect(notifier, &QWinEventNotifier::activated, notifier, [notifier, revealDirectory] {
+            notifier->setEnabled(false);
+            notifier->deleteLater();
+            revealDirectory();
+        });
+#elif defined(Q_OS_MACOS) || defined(Q_OS_LINUX)
+        auto *process = new QProcess(qApp);
+        connect(process, &QProcess::finished, process, [process, revealDirectory] {
+            process->deleteLater();
+            revealDirectory();
+        });
+        connect(process, &QProcess::errorOccurred, process, [process](QProcess::ProcessError error) {
+            if (error == QProcess::FailedToStart) {
+                process->deleteLater();
+            }
+        });
+#  ifdef Q_OS_MACOS
+        process->start(QStringLiteral("/usr/bin/osascript"), {
+            QStringLiteral("-e"),
+            QStringLiteral(
+                "on run argv\n"
+                "    do shell script (\"/bin/mkdir -p -- \" & quoted form of (item 1 of argv)) with administrator privileges\n"
+                "end run"
+            ),
+            path,
+        });
+#  else
+        process->start(QStringLiteral("/usr/bin/pkexec"), {
+            QStringLiteral("--disable-internal-agent"),
+            QStringLiteral("/bin/mkdir"),
+            QStringLiteral("-p"),
+            QStringLiteral("--"),
+            path,
+        });
+#  endif
+#endif
     }
 
     void MaintenanceAddOn::generateDiagnosticReport() const {

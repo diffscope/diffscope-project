@@ -4,6 +4,7 @@
 ;   APPLICATION_NAME (internal name)
 ;   APPLICATION_DISPLAY_NAME (display name)
 ;   APPLICATION_SEMVER
+;   APPLICATION_ORG_NAME
 ;   APPLICATION_VENDOR_NAME
 ;   APPLICATION_URL
 ;   APPLICATION_SUPPORT_URL
@@ -18,6 +19,7 @@
 #define MyAppName "@APPLICATION_NAME@"
 #define MyAppDisplayName "@APPLICATION_DISPLAY_NAME@"
 #define MyAppVersion "@APPLICATION_SEMVER@"
+#define MyAppOrgName "@APPLICATION_ORG_NAME@"
 #define MyAppPublisher "@APPLICATION_VENDOR_NAME@"
 #define MyAppURL "@APPLICATION_URL@"
 #define MyAppSupportURL "@APPLICATION_SUPPORT_URL@"
@@ -44,7 +46,7 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppSupportURL}
 AppCopyright={#MyAppCopyright}
-DefaultDirName={autopf}\OpenVPI\{#MyAppName}
+DefaultDirName={autopf}\{#MyAppOrgName}\{#MyAppName}
 ChangesAssociations=yes
 DisableProgramGroupPage=yes
 ; Uncomment the following line to run in non administrative install mode (install for current user only.)
@@ -94,6 +96,9 @@ Name: "custom"; Description: "{code:CustomInstallationMessage}"; Flags: iscustom
 
 [Components]
 Name: "program"; Description: "{#MyAppDisplayName}"; Types: full compact custom; Flags: fixed
+
+[Dirs]
+Name: "{commoncf64}\{#MyAppOrgName}\{#MyAppName}\plugins"; Check: IsAdminInstallMode
 
 [Files]
 Source: "{#MyAppInstalledDir}\*"; DestDir: "{app}"; Components: program; Flags: ignoreversion recursesubdirs createallsubdirs

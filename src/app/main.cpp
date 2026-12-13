@@ -48,6 +48,24 @@ static QSettings::Format getJsonSettingsFormat() {
     return format;
 }
 
+static void createApplicationDirectories() {
+    constexpr ApplicationInfo::ApplicationLocation locations[] = {
+        ApplicationInfo::Config,
+        ApplicationInfo::Data,
+        ApplicationInfo::State,
+        ApplicationInfo::Cache,
+        ApplicationInfo::Logs,
+        ApplicationInfo::UserPlugins,
+        ApplicationInfo::SystemPlugins,
+    };
+    for (const auto location : locations) {
+        const auto path = ApplicationInfo::applicationLocation(location);
+        if (QDir::isAbsolutePath(path)) {
+            QDir().mkpath(path);
+        }
+    }
+}
+
 static QQmlEngine *engine{};
 
 static constexpr char kNoWarningLastInitialization[] = "--no-warning-last-initialization";
@@ -59,7 +77,6 @@ public:
         userStatePath = ApplicationInfo::applicationLocation(ApplicationInfo::State);
         systemSettingsPath =
             ApplicationInfo::applicationLocation(ApplicationInfo::BuiltinResources);
-        QDir().mkpath(userStatePath);
         Logger::setLogsLocation(QDir(ApplicationInfo::applicationLocation(ApplicationInfo::Logs)).filePath(QStringLiteral("diffscope")));
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, userSettingsPath);
         QSettings::setPath(QSettings::IniFormat, QSettings::SystemScope, systemSettingsPath);
@@ -229,6 +246,8 @@ int main(int argc, char *argv[]) {
     a.setApplicationVersion(QStringLiteral(APPLICATION_SEMVER));
     a.setOrganizationName(QStringLiteral(APPLICATION_ORG_NAME));
     a.setOrganizationDomain(QStringLiteral(APPLICATION_ORG_DOMAIN));
+
+    createApplicationDirectories();
 
     QQmlEngine m_engine;
     engine = &m_engine;

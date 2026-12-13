@@ -44,9 +44,12 @@ namespace Maintenance {
         };
         Q_ENUM(RevealFlag)
 
-        Q_INVOKABLE static void reveal(RevealFlag flag);
+        Q_INVOKABLE void reveal(RevealFlag flag) const;
 
         Q_INVOKABLE void generateDiagnosticReport() const;
+
+    private:
+        void revealSystemPluginsDirectory() const;
     };
 
 }
