@@ -157,8 +157,10 @@ namespace Synth::Internal {
         }
 
         process.start();
-        timer.start(timeoutMs);
-        eventLoop.exec();
+        if (!processError && !processFinished) {
+            timer.start(timeoutMs);
+            eventLoop.exec();
+        }
         cancellationTimer.stop();
 
         if ((timedOut || result.cancelled) && process.state() != QProcess::NotRunning) {
@@ -297,10 +299,10 @@ namespace Synth::Internal {
         return result;
     }
 
-    QString localizedPackageText(const QJsonValue &value) {
+    QString localizedPackageText(const QJsonValue &value, const QLocale &locale) {
         const auto object = value.toObject();
         const auto fallback = object.value(QStringLiteral("_")).toString();
-        const auto requested = QLocale().bcp47Name().toStdString();
+        const auto requested = locale.bcp47Name().toStdString();
         if (requested.empty())
             return fallback;
 

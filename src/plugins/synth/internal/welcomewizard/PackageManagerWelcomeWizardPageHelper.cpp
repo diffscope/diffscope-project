@@ -3,15 +3,17 @@
 
 #include "PackageManagerWelcomeWizardPageHelper.h"
 
+#include <CoreApi/runtimeinterface.h>
+
 #include <synth/internal/PackageManagerController.h>
 
 namespace Synth::Internal {
 
-    PackageManagerWelcomeWizardPageHelper::PackageManagerWelcomeWizardPageHelper(QObject *parent) : QObject(parent), m_packageManager(new PackageManagerController(this)) {
+    PackageManagerWelcomeWizardPageHelper::PackageManagerWelcomeWizardPageHelper(QObject *parent) : QObject(parent) {
     }
 
     void PackageManagerWelcomeWizardPageHelper::openPackageManager(QWindow *parent) {
-        m_packageManager->openPackageManager(parent);
+        Core::RuntimeInterface::instance()->getFirstObject<PackageManagerController>()->openPackageManager(parent);
     }
 
 }

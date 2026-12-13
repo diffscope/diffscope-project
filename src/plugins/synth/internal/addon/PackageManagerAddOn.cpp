@@ -15,13 +15,13 @@
 
 namespace Synth::Internal {
 
-    PackageManagerAddOn::PackageManagerAddOn(QObject *parent) : Core::WindowInterfaceAddOn(parent), m_packageManager(new PackageManagerController(this)) {
+    PackageManagerAddOn::PackageManagerAddOn(QObject *parent) : Core::WindowInterfaceAddOn(parent) {
     }
 
     PackageManagerAddOn::~PackageManagerAddOn() = default;
 
     void PackageManagerAddOn::openPackageManager() {
-        m_packageManager->openPackageManager(windowHandle()->window());
+        Core::RuntimeInterface::instance()->getFirstObject<PackageManagerController>()->openPackageManager(windowHandle()->window());
     }
 
     void PackageManagerAddOn::initialize() {

@@ -303,10 +303,7 @@ Window {
                 DialogButton.layoutRole: DialogButton.AcceptRole
                 DialogButton.emphasis: DialogButton.Primary
                 enabled: dialog.installModel.canInstall
-                onClicked: {
-                    if (dialog.installModel.install(dialog))
-                        dialog.finish(true)
-                }
+                onClicked: dialog.installModel.install(dialog)
             }
             Button {
                 text: qsTranslate("QPlatformTheme", "Cancel")
@@ -318,6 +315,9 @@ Window {
 
     Connections {
         target: dialog.installModel
+        function onInstallationSucceeded() {
+            dialog.finish(true)
+        }
         function onProgressChanged() {
             const row = dialog.installModel.activeRow
             if (row >= 0 && packageList.currentIndex !== row) {

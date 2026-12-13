@@ -10,8 +10,6 @@
 
 namespace Synth::Internal {
 
-    class PackageManagerController;
-
     class PackageManagerAddOn : public Core::WindowInterfaceAddOn {
         Q_OBJECT
         QML_ELEMENT
@@ -27,8 +25,6 @@ namespace Synth::Internal {
         void extensionsInitialized() override;
         bool delayedInitialize() override;
 
-    private:
-        PackageManagerController *m_packageManager;
     };
 
 }

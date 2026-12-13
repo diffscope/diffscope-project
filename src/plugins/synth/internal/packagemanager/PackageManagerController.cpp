@@ -6,17 +6,19 @@
 #include <initializer_list>
 #include <memory>
 #include <utility>
+#include <vector>
 
 #include <QByteArray>
 #include <QDir>
-#include <QEventLoop>
 #include <QFileInfo>
+#include <QFutureWatcher>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QLocale>
 #include <QLoggingCategory>
+#include <QPromise>
 #include <QQmlComponent>
 #include <QRegularExpression>
 #include <QScopeGuard>
@@ -24,6 +26,7 @@
 #include <QStandardItem>
 #include <QTimer>
 #include <QUrl>
+#include <QtConcurrentRun>
 
 #include <CoreApi/runtimeinterface.h>
 
@@ -39,6 +42,12 @@
 namespace Synth::Internal {
 
     Q_STATIC_LOGGING_CATEGORY(lcPackageManager, "diffscope.synth.packagemanager")
+
+    struct PackageReadResult {
+        QString directory;
+        QString error;
+        std::vector<std::unique_ptr<QStandardItem>> items;
+    };
 
     namespace {
 
@@ -62,8 +71,8 @@ namespace Synth::Internal {
             packageItem->setChild(UIShell::USDef::PI_Singers, createSubtree(Synth::Internal::PackageManagerController::tr("Singers")));
         }
 
-        QString resourcePath(const QJsonValue &value, const QString &directory) {
-            const auto path = localizedPackageText(value);
+        QString resourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
+            const auto path = localizedPackageText(value, locale);
             if (path.isEmpty()) {
                 return {};
             }
@@ -76,8 +85,8 @@ namespace Synth::Internal {
             return QDir::toNativeSeparators(QDir(directory).absoluteFilePath(path));
         }
 
-        QString imageSourcePath(const QJsonValue &value, const QString &directory) {
-            const auto path = resourcePath(value, directory);
+        QString imageSourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
+            const auto path = resourcePath(value, directory, locale);
             if (path.isEmpty())
                 return {};
             const auto url = QUrl(path);
@@ -126,41 +135,40 @@ namespace Synth::Internal {
             return result;
         }
 
-        DspmResult runDspmJson(const QStringList &arguments) {
-            const QPointer<DsspServerManager> server = Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>();
-            const auto result = parseDspmQueryResult(runCommandLineTool(PackageManagerSettings::dspmPath(), arguments, PackageManagerSettings::timeoutSeconds(), [server] {
-                return !server || server->isShuttingDown();
-            }));
-            if (!result.ok)
-                qCWarning(lcPackageManager) << "dspm query failed" << arguments << result.errorMessage;
-            return result;
-        }
-
-        QStringList baseDspmArguments() {
+        QStringList baseDspmArguments(const QString &directory) {
             return {
                 QStringLiteral("--json"),
                 QStringLiteral("--packages-dir"),
-                PackageManagerSettings::packageDir(),
+                directory,
             };
         }
 
-        QStandardItem *createPackageItem(const QJsonObject &data, const QString &root) {
-            const auto package = data.value(QStringLiteral("package")).toObject();
-            const auto installation = data.value(QStringLiteral("installation")).toObject();
+        QString itemTarget(const QStandardItem *item) {
+            return dspmTarget(item->data(UIShell::USDef::PR_IdRole).toString(), item->data(UIShell::USDef::PR_VersionRole).toString());
+        }
+
+        std::unique_ptr<QStandardItem> createPackageSummary(const QJsonObject &package, const QJsonObject &installation, const QString &root, const QLocale &locale) {
             const auto packagePath = QDir(root).absoluteFilePath(installation.value(QStringLiteral("directory")).toString());
-            auto packageItem = createItem({
+            auto packageItem = std::unique_ptr<QStandardItem>(createItem({
                 {UIShell::USDef::PR_IdRole, package.value(QStringLiteral("id")).toString()},
                 {UIShell::USDef::PR_VersionRole, package.value(QStringLiteral("version")).toString()},
                 {UIShell::USDef::PR_PathRole, QDir::toNativeSeparators(packagePath)},
                 {UIShell::USDef::PR_InstallationTimeRole, installation.value(QStringLiteral("installedAt")).toInteger()},
-                {UIShell::USDef::PR_NameRole, localizedPackageText(package.value(QStringLiteral("name")))},
-                {UIShell::USDef::PR_DescriptionRole, localizedPackageText(package.value(QStringLiteral("description")))},
-                {UIShell::USDef::PR_VendorRole, localizedPackageText(package.value(QStringLiteral("vendor")))},
-                {UIShell::USDef::PR_ReadmePathRole, localizedPackageText(package.value(QStringLiteral("readme")))},
-                {UIShell::USDef::PR_LicensePathRole, localizedPackageText(package.value(QStringLiteral("license")))},
-                {UIShell::USDef::PR_UrlRole, package.value(QStringLiteral("url")).toString()},
-            });
-            addPackageSubtrees(packageItem);
+                {UIShell::USDef::PR_NameRole, localizedPackageText(package.value(QStringLiteral("name")), locale)},
+                {UIShell::USDef::PR_DescriptionRole, localizedPackageText(package.value(QStringLiteral("description")), locale)},
+                {UIShell::USDef::PR_VendorRole, localizedPackageText(package.value(QStringLiteral("vendor")), locale)},
+            }));
+            addPackageSubtrees(packageItem.get());
+            return packageItem;
+        }
+
+        std::unique_ptr<QStandardItem> createPackageDetails(const QJsonObject &package, const QJsonObject &installation, const QString &root, const QLocale &locale) {
+            auto packageItem = std::make_unique<QStandardItem>();
+            addPackageSubtrees(packageItem.get());
+            const auto packagePath = QDir(root).absoluteFilePath(installation.value(QStringLiteral("directory")).toString());
+            packageItem->setData(localizedPackageText(package.value(QStringLiteral("readme")), locale), UIShell::USDef::PR_ReadmePathRole);
+            packageItem->setData(localizedPackageText(package.value(QStringLiteral("license")), locale), UIShell::USDef::PR_LicensePathRole);
+            packageItem->setData(package.value(QStringLiteral("url")).toString(), UIShell::USDef::PR_UrlRole);
 
             auto dependencies = packageItem->child(UIShell::USDef::PI_Dependencies);
             for (const auto &dependencyValue : package.value(QStringLiteral("dependencies")).toArray()) {
@@ -189,37 +197,130 @@ namespace Synth::Internal {
                 }
                 const auto singer = contribution.value(QStringLiteral("singer")).toObject();
                 const auto directory = QFileInfo(contributionPath).absolutePath();
-                item->setData(localizedPackageText(contribution.value(QStringLiteral("name"))), UIShell::USDef::PR_NameRole);
+                item->setData(localizedPackageText(contribution.value(QStringLiteral("name")), locale), UIShell::USDef::PR_NameRole);
                 item->setData(contribution.value(QStringLiteral("interface")).toString(), UIShell::USDef::PR_InterfaceRole);
                 const auto level = contribution.value(QStringLiteral("level"));
-                item->setData(level.isDouble() ? QLocale().toString(level.toInteger()) : QString{}, UIShell::USDef::PR_LevelRole);
+                item->setData(level.isDouble() ? locale.toString(level.toInteger()) : QString{}, UIShell::USDef::PR_LevelRole);
                 item->setData(contribution.value(QStringLiteral("variant")).toString(), UIShell::USDef::PR_VariantRole);
                 item->setData(contribution.value(QStringLiteral("metadataError")).toString(), UIShell::USDef::PR_MetadataErrorRole);
-                item->setData(imageSourcePath(singer.value(QStringLiteral("avatar")), directory), UIShell::USDef::PR_AvatarPathRole);
-                item->setData(imageSourcePath(singer.value(QStringLiteral("background")), directory), UIShell::USDef::PR_BackgroundPathRole);
-                item->setData(resourcePath(singer.value(QStringLiteral("demoAudio")), directory), UIShell::USDef::PR_DemoAudioPathRole);
+                item->setData(imageSourcePath(singer.value(QStringLiteral("avatar")), directory, locale), UIShell::USDef::PR_AvatarPathRole);
+                item->setData(imageSourcePath(singer.value(QStringLiteral("background")), directory, locale), UIShell::USDef::PR_BackgroundPathRole);
+                item->setData(resourcePath(singer.value(QStringLiteral("demoAudio")), directory, locale), UIShell::USDef::PR_DemoAudioPathRole);
                 singers->appendRow(item);
             }
 
             return packageItem;
         }
 
+        bool validInstallation(const QJsonObject &installation) {
+            static const QRegularExpression directoryPattern(QStringLiteral("^[0-9a-f]{64}$"));
+            return directoryPattern.match(installation.value(QStringLiteral("directory")).toString()).hasMatch()
+                   && installation.value(QStringLiteral("installedAt")).isDouble();
+        }
+
+        void readPackages(QPromise<PackageReadResult> &promise, const QString &executable, const QString &directory, int timeout, const QLocale &locale, const QString &target) {
+            auto arguments = baseDspmArguments(directory);
+            const auto command = target.isEmpty() ? QStringLiteral("list") : QStringLiteral("info");
+            arguments.append(command);
+            if (!target.isEmpty())
+                arguments.append({QStringLiteral("--installed"), QStringLiteral("--"), target});
+            auto response = parseDspmQueryResult(runCommandLineTool(executable, arguments, timeout, [&promise] { return promise.isCanceled(); }));
+            if (promise.isCanceled())
+                return;
+
+            PackageReadResult result;
+            result.directory = directory;
+            const auto invalidData = [&] { result.error = PackageManagerController::tr("The command returned invalid package data."); };
+            if (!response.ok) {
+                result.error = std::move(response.errorMessage);
+            } else if (response.command != command) {
+                invalidData();
+            } else if (target.isEmpty()) {
+                if (!response.data.isArray()) {
+                    invalidData();
+                } else {
+                    QSet<QString> identities;
+                    const auto packages = response.data.toArray();
+                    result.items.reserve(packages.size());
+                    for (const auto &value : packages) {
+                        if (promise.isCanceled())
+                            return;
+                        const auto package = value.toObject();
+                        const auto id = package.value(QStringLiteral("id")).toString();
+                        const auto version = package.value(QStringLiteral("version")).toString();
+                        const auto identity = dspmTarget(id, version);
+                        if (id.isEmpty() || version.isEmpty() || identities.contains(identity) || !validInstallation(package)) {
+                            invalidData();
+                            break;
+                        }
+                        identities.insert(identity);
+                        result.items.push_back(createPackageSummary(package, package, directory, locale));
+                    }
+                }
+            } else {
+                const auto data = response.data.toObject();
+                const auto package = data.value(QStringLiteral("package")).toObject();
+                const auto installation = data.value(QStringLiteral("installation")).toObject();
+                if (dspmTarget(package.value(QStringLiteral("id")).toString(), package.value(QStringLiteral("version")).toString()) != target
+                    || !package.value(QStringLiteral("dependencies")).isArray()
+                    || !package.value(QStringLiteral("contributions")).isArray()
+                    || !validInstallation(installation)) {
+                    invalidData();
+                } else {
+                    result.items.push_back(createPackageDetails(package, installation, directory, locale));
+                }
+            }
+            promise.addResult(std::move(result));
+        }
+
     }
 
-    PackageManagerController::PackageManagerController(QObject *parent) : QObject(parent) {
+    PackageManagerController::PackageManagerController(QObject *parent)
+        : QObject(parent), m_reader(new QFutureWatcher<PackageReadResult>(this)) {
         auto server = Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>();
         Q_ASSERT(server);
         connect(server, &DsspServerManager::stateChanged, this, &PackageManagerController::packageOperationActiveChanged);
+        connect(server, &DsspServerManager::stateChanged, this, &PackageManagerController::schedulePending);
+        connect(m_reader, &QFutureWatcherBase::finished, this, &PackageManagerController::finishRead);
+        auto settings = PackageManagerSettings::instance();
+        connect(settings, &PackageManagerSettings::packageDirChanged, this, &PackageManagerController::configurationChanged);
+        connect(settings, &PackageManagerSettings::dspmPathChanged, this, &PackageManagerController::configurationChanged);
+        connect(settings, &PackageManagerSettings::timeoutSecondsChanged, this, &PackageManagerController::configurationChanged);
     }
 
-    PackageManagerController::~PackageManagerController() = default;
+    PackageManagerController::~PackageManagerController() {
+        shutdown();
+        const auto windows = findChildren<QWindow *>(Qt::FindDirectChildrenOnly);
+        for (auto window : windows) {
+            disconnect(window, nullptr, this, nullptr);
+            delete window;
+        }
+    }
 
     QStandardItemModel *PackageManagerController::packageModel() {
         return &m_packageModel;
     }
 
     bool PackageManagerController::refreshing() const {
-        return m_refreshing;
+        return m_refreshPending || (m_reading && m_readTarget.isEmpty());
+    }
+
+    QString PackageManagerController::refreshError() const {
+        return m_refreshError;
+    }
+
+    bool PackageManagerController::detailsReady() const {
+        return m_loadedDetails.contains(m_selectedPackage);
+    }
+
+    QString PackageManagerController::detailError() const {
+        if (!detailsReady() && !m_listCurrent && !refreshing())
+            return m_refreshError;
+        return m_detailError;
+    }
+
+    bool PackageManagerController::canUninstall() const {
+        return m_listCurrent && !m_reading && !m_refreshPending;
     }
 
     bool PackageManagerController::uninstalling() const {
@@ -230,11 +331,19 @@ namespace Synth::Internal {
         return m_installing;
     }
 
-    QModelIndex PackageManagerController::invalidIndex() const {
-        return {};
+    void PackageManagerController::shutdown() {
+        if (m_shuttingDown)
+            return;
+        m_shuttingDown = true;
+        m_installRequests.clear();
+        m_mutationCompletion = {};
+        m_reader->cancel();
+        m_reader->waitForFinished();
     }
 
     void PackageManagerController::openPackageManager(QWindow *parent) {
+        if (m_shuttingDown)
+            return;
         if (m_window) {
             m_window->show();
             m_window->raise();
@@ -255,75 +364,201 @@ namespace Synth::Internal {
         if (!window) {
             qFatal("PackageManagerWindow in DiffScope.Synth is not QWindow");
         }
-        std::unique_ptr<QObject> windowObject(object);
         m_window = window;
+        window->QObject::setParent(this);
+        connect(window, &QWindow::visibleChanged, this, [this, window](bool visible) {
+            if (visible || m_window != window)
+                return;
+            m_window = nullptr;
+            selectPackage(-1);
+            window->deleteLater();
+        });
         window->setTransientParent(parent);
         window->show();
-
-        QEventLoop eventLoop;
-        connect(window, SIGNAL(finished()), &eventLoop, SLOT(quit()));
-        eventLoop.exec();
-        m_window = nullptr;
+        refresh();
     }
 
     void PackageManagerController::refresh() {
-        if (m_refreshing || m_uninstalling || m_installing || packageOperationActive()) {
+        if (m_shuttingDown || refreshing())
             return;
-        }
-
-        QString errorMessage;
-        if (!reloadPackageModel(&errorMessage))
-            showError(tr("Failed to refresh packages:\n\n%1").arg(errorMessage));
+        m_refreshError.clear();
+        m_refreshPending = true;
+        if (m_reading)
+            m_reader->cancel();
+        Q_EMIT readStateChanged();
+        schedulePending();
     }
 
-    bool PackageManagerController::reloadPackageModel(QString *errorMessage, bool clearModel) {
-        qCInfo(lcPackageManager) << "Refreshing package model";
-        setRefreshing(true);
-        Q_EMIT refreshStarted();
-        if (clearModel)
-            m_packageModel.clear();
+    void PackageManagerController::refreshAfterMutation(std::function<void(const QString &)> completion) {
+        if (m_shuttingDown)
+            return;
+        Q_ASSERT(!m_mutationCompletion);
+        m_mutationCompletion = std::move(completion);
+        m_listCurrent = false;
+        m_refreshError.clear();
+        m_refreshPending = true;
+        Q_EMIT readStateChanged();
+        schedulePending();
+    }
 
-        QStandardItemModel model;
-        const auto directory = PackageManagerSettings::packageDir();
-        auto ok = populatePackageModel(&model, errorMessage);
-        if (ok && directory != PackageManagerSettings::packageDir()) {
-            ok = false;
-            *errorMessage = tr("The package directory has changed. Refresh the package list before uninstalling packages.");
+    void PackageManagerController::selectPackage(int row) {
+        const auto item = m_packageModel.item(row);
+        const auto target = item ? itemTarget(item) : QString{};
+        if (target == m_selectedPackage)
+            return;
+        m_selectedPackage = target;
+        m_detailError.clear();
+        if (m_reading && !m_readTarget.isEmpty() && m_readTarget != target)
+            m_reader->cancel();
+        Q_EMIT readStateChanged();
+        schedulePending();
+    }
+
+    void PackageManagerController::retryDetails() {
+        if (!m_listCurrent) {
+            refresh();
+            return;
         }
-        if (ok) {
-            m_packageDirectory = directory;
-            m_packageModel.clear();
-            while (model.rowCount() > 0) {
-                m_packageModel.appendRow(model.takeRow(0));
+        m_detailError.clear();
+        Q_EMIT readStateChanged();
+        schedulePending();
+    }
+
+    void PackageManagerController::schedulePending() {
+        if (m_shuttingDown || m_dispatchScheduled)
+            return;
+        m_dispatchScheduled = true;
+        QMetaObject::invokeMethod(this, [this] {
+            m_dispatchScheduled = false;
+            processPending();
+        }, Qt::QueuedConnection);
+    }
+
+    void PackageManagerController::processPending() {
+        if (m_shuttingDown || m_reading || packageOperationActive())
+            return;
+        if (!m_mutationCompletion) {
+            if (m_installing || m_uninstalling)
+                return;
+            if (!m_installRequests.isEmpty()) {
+                openInstallDialog(m_installRequests.dequeue());
+                return;
             }
-            qCInfo(lcPackageManager) << "Package model refreshed" << m_packageModel.rowCount();
-        } else {
-            qCCritical(lcPackageManager) << "Failed to refresh package model" << *errorMessage;
         }
+        if (m_refreshPending) {
+            m_refreshPending = false;
+            startRead({});
+        } else if (m_window && m_listCurrent && !m_selectedPackage.isEmpty() && !detailsReady() && m_detailError.isEmpty()) {
+            startRead(m_selectedPackage);
+        }
+    }
 
-        setRefreshing(false);
-        return ok;
+    void PackageManagerController::startRead(const QString &target) {
+        m_readTarget = target;
+        m_reading = true;
+        m_reader->setFuture(QtConcurrent::run(readPackages, PackageManagerSettings::dspmPath(), PackageManagerSettings::packageDir(), PackageManagerSettings::timeoutSeconds(), QLocale(), target));
+        Q_EMIT readStateChanged();
+    }
+
+    void PackageManagerController::finishRead() {
+        if (m_shuttingDown)
+            return;
+        m_reading = false;
+        auto future = m_reader->future();
+        if (!future.isCanceled()) {
+            auto result = future.takeResult();
+            if (m_readTarget.isEmpty()) {
+                if (result.error.isEmpty()) {
+                    m_listCurrent = true;
+                    m_refreshError.clear();
+                    replacePackages(result);
+                } else {
+                    m_refreshError = tr("Failed to refresh packages:\n\n%1").arg(result.error);
+                    qCWarning(lcPackageManager) << m_refreshError;
+                }
+                if (auto completion = std::exchange(m_mutationCompletion, {}))
+                    completion(result.error);
+            } else if (m_readTarget == m_selectedPackage) {
+                if (result.error.isEmpty()) {
+                    applyDetails(result.items.front().get());
+                    m_loadedDetails.insert(m_readTarget);
+                } else {
+                    m_detailError = tr("Failed to get package information for %1:\n%2").arg(m_readTarget, result.error);
+                    qCWarning(lcPackageManager) << m_detailError;
+                }
+            }
+        }
+        Q_EMIT readStateChanged();
+        schedulePending();
+    }
+
+    void PackageManagerController::replacePackages(PackageReadResult &result) {
+        Q_EMIT packageModelAboutToChange();
+        m_loadedDetails.clear();
+        m_detailError.clear();
+        m_packageDirectory = result.directory;
+        m_packageModel.clear();
+        QList<QStandardItem *> rows;
+        rows.reserve(result.items.size());
+        for (auto &item : result.items)
+            rows.append(item.release());
+        m_packageModel.invisibleRootItem()->appendRows(rows);
+        Q_EMIT packageModelChanged();
+    }
+
+    void PackageManagerController::applyDetails(QStandardItem *details) {
+        QStandardItem *package = nullptr;
+        for (int row = 0; row < m_packageModel.rowCount(); ++row) {
+            const auto item = m_packageModel.item(row);
+            if (itemTarget(item) == m_readTarget) {
+                package = item;
+                break;
+            }
+        }
+        Q_ASSERT(package);
+        for (const auto role : {UIShell::USDef::PR_ReadmePathRole, UIShell::USDef::PR_LicensePathRole, UIShell::USDef::PR_UrlRole})
+            package->setData(details->data(role), role);
+        for (int row = 0; row < details->rowCount(); ++row) {
+            const auto subtree = details->child(row);
+            QList<QStandardItem *> children;
+            children.reserve(subtree->rowCount());
+            for (int child = 0; child < subtree->rowCount(); ++child)
+                children.append(subtree->takeChild(child));
+            package->child(row)->appendRows(children);
+        }
+    }
+
+    void PackageManagerController::configurationChanged() {
+        if (m_shuttingDown)
+            return;
+        m_refreshPending = refreshing() || m_window || bool(m_mutationCompletion);
+        if (m_reading)
+            m_reader->cancel();
+        m_listCurrent = false;
+        m_refreshError.clear();
+        if (!m_packageDirectory.isEmpty() && m_packageDirectory != PackageManagerSettings::packageDir()) {
+            PackageReadResult empty;
+            replacePackages(empty);
+        }
+        Q_EMIT readStateChanged();
+        schedulePending();
     }
 
     void PackageManagerController::uninstallPackage(int index) {
-        if (m_refreshing || m_uninstalling || m_installing || packageOperationActive() || index < 0 || index >= m_packageModel.rowCount())
+        if (m_shuttingDown || !canUninstall() || m_uninstalling || m_installing || packageOperationActive() || index < 0 || index >= m_packageModel.rowCount())
             return;
-        if (m_packageDirectory != PackageManagerSettings::packageDir()) {
-            showError(tr("The package directory has changed. Refresh the package list before uninstalling packages."));
-            return;
-        }
         const auto item = m_packageModel.item(index);
-        const auto target = dspmTarget(item->data(UIShell::USDef::PR_IdRole).toString(), item->data(UIShell::USDef::PR_VersionRole).toString());
+        const auto target = itemTarget(item);
         setUninstalling(true);
-        const auto guard = qScopeGuard([this] { setUninstalling(false); });
+        auto guard = qScopeGuard([this] { setUninstalling(false); });
 
         const auto executablePath = PackageManagerSettings::dspmPath();
-        const auto arguments = baseDspmArguments();
+        const auto arguments = baseDspmArguments(PackageManagerSettings::packageDir());
         const auto timeoutSeconds = PackageManagerSettings::timeoutSeconds();
         const auto packageLabel = [this](const QString &selector) {
             for (int row = 0; row < m_packageModel.rowCount(); ++row) {
                 const auto item = m_packageModel.item(row);
-                if (dspmTarget(item->data(UIShell::USDef::PR_IdRole).toString(), item->data(UIShell::USDef::PR_VersionRole).toString()) != selector)
+            if (itemTarget(item) != selector)
                     continue;
                 const auto name = item->data(UIShell::USDef::PR_NameRole).toString();
                 return name.isEmpty() ? selector : tr("%1 (%2)").arg(name, selector);
@@ -339,7 +574,7 @@ namespace Synth::Internal {
         });
         if (!progressObject)
             qFatal() << progressComponent.errorString();
-        std::unique_ptr<QObject> progressDialog(progressObject);
+        auto progressDialog = std::shared_ptr<QObject>(progressObject);
         auto progressWindow = qobject_cast<QWindow *>(progressObject);
         if (!progressWindow)
             qFatal("PackageUninstallProgressDialog in DiffScope.Synth is not QWindow");
@@ -419,7 +654,7 @@ namespace Synth::Internal {
                 showError(stopError);
             return;
         }
-        const auto operationGuard = qScopeGuard([server] {
+        auto operationGuard = qScopeGuard([server] {
             if (server)
                 server->endPackageOperation();
         });
@@ -434,22 +669,25 @@ namespace Synth::Internal {
             result.ok = false;
             result.errorMessage = tr("The package manager returned an invalid uninstall result.");
         }
-        QString refreshError;
-        progressDialog->setProperty("statusText", tr("Refreshing package information..."));
-        const auto refreshed = reloadPackageModel(&refreshError, true);
-        progressWindow->hide();
+        operationGuard.dismiss();
         if (server)
             server->endPackageOperation();
-        QString message;
-        if (!result.ok)
-            message = tr("Failed to uninstall packages:\n\n%1").arg(result.errorMessage);
-        if (!refreshed) {
+        progressDialog->setProperty("statusText", tr("Refreshing package information..."));
+        guard.dismiss();
+        refreshAfterMutation([this, progressWindow, progressDialog = std::move(progressDialog), result = std::move(result)](const QString &refreshError) {
+            progressWindow->hide();
+            QString message;
+            if (!result.ok)
+                message = tr("Failed to uninstall packages:\n\n%1").arg(result.errorMessage);
+            if (!refreshError.isEmpty()) {
+                if (!message.isEmpty())
+                    message.append(QStringLiteral("\n\n"));
+                message.append(tr("Failed to refresh packages:\n\n%1").arg(refreshError));
+            }
             if (!message.isEmpty())
-                message.append(QStringLiteral("\n\n"));
-            message.append(tr("Failed to refresh packages:\n\n%1").arg(refreshError));
-        }
-        if (!message.isEmpty())
-            showError(message);
+                showError(message);
+            setUninstalling(false);
+        });
     }
 
     void PackageManagerController::installPackages(const QList<QUrl> &files) {
@@ -457,11 +695,19 @@ namespace Synth::Internal {
     }
 
     void PackageManagerController::installPackages(const QList<QUrl> &files, QWindow *parent) {
-        if (m_refreshing || m_uninstalling || m_installing || packageOperationActive() || files.isEmpty())
+        if (m_shuttingDown || files.isEmpty())
             return;
+        m_installRequests.enqueue({files, parent});
+        if (m_reading && !m_readTarget.isEmpty())
+            m_reader->cancel();
+        processPending();
+    }
+
+    void PackageManagerController::openInstallDialog(const InstallRequest &request) {
         setInstalling(true);
         const auto guard = qScopeGuard([this] { setInstalling(false); });
-        PackageInstallModel model;
+        PackageInstallModel model(this);
+        const auto parent = m_window ? m_window.data() : request.parent.data();
         QQmlComponent component(Core::RuntimeInterface::qmlEngine(), "DiffScope.Synth", "PackageInstallDialog");
         if (component.isError())
             qFatal() << component.errorString();
@@ -472,72 +718,8 @@ namespace Synth::Internal {
         if (!object)
             qFatal() << component.errorString();
         std::unique_ptr<QObject> dialog(object);
-        QTimer::singleShot(0, &model, [&model, files] { model.addFiles(files); });
+        QTimer::singleShot(0, &model, [&model, files = request.files] { model.addFiles(files); });
         SVS::MessageBox::customExec(dialog.get());
-        if (model.attemptedInstallation()) {
-            QString errorMessage;
-            if (!reloadPackageModel(&errorMessage, true))
-                showError(tr("Failed to refresh packages:\n\n%1").arg(errorMessage), parent);
-        }
-    }
-
-    bool PackageManagerController::populatePackageModel(QStandardItemModel *model, QString *errorMessage) const {
-        const auto arguments = baseDspmArguments();
-        auto listArguments = arguments;
-        listArguments.append(QStringLiteral("list"));
-
-        const auto listRoot = runDspmJson(listArguments);
-        if (!listRoot.ok) {
-            *errorMessage = listRoot.errorMessage;
-            return false;
-        }
-
-        if (listRoot.command != QStringLiteral("list") || !listRoot.data.isArray()) {
-            *errorMessage = tr("The command returned invalid package data.");
-            return false;
-        }
-        const auto packages = listRoot.data.toArray();
-        for (const auto &packageValue : packages) {
-            const auto package = packageValue.toObject();
-            const auto id = package.value(QStringLiteral("id")).toString();
-            const auto version = package.value(QStringLiteral("version")).toString();
-            if (id.isEmpty() || version.isEmpty()) {
-                *errorMessage = tr("The command returned invalid package data.");
-                return false;
-            }
-
-            auto infoArguments = arguments;
-            infoArguments.append(QStringLiteral("info"));
-            infoArguments.append(QStringLiteral("--installed"));
-            infoArguments.append(QStringLiteral("--"));
-            infoArguments.append(dspmTarget(id, version));
-
-            const auto infoRoot = runDspmJson(infoArguments);
-            if (!infoRoot.ok) {
-                *errorMessage = tr("Failed to get package information for %1:\n%2").arg(dspmTarget(id, version), infoRoot.errorMessage);
-                return false;
-            }
-            const auto data = infoRoot.data.toObject();
-            const auto manifest = data.value(QStringLiteral("package")).toObject();
-            const auto installation = data.value(QStringLiteral("installation")).toObject();
-            static const QRegularExpression directoryPattern(QStringLiteral("^[0-9a-f]{64}$"));
-            if (infoRoot.command != QStringLiteral("info") ||
-                manifest.value(QStringLiteral("id")).toString() != id || manifest.value(QStringLiteral("version")).toString() != version ||
-                !manifest.value(QStringLiteral("dependencies")).isArray() || !manifest.value(QStringLiteral("contributions")).isArray() ||
-                !directoryPattern.match(installation.value(QStringLiteral("directory")).toString()).hasMatch() || !installation.value(QStringLiteral("installedAt")).isDouble()) {
-                *errorMessage = tr("The command returned invalid package data.");
-                return false;
-            }
-            model->appendRow(createPackageItem(data, arguments.at(2)));
-        }
-        return true;
-    }
-
-    void PackageManagerController::setRefreshing(bool refreshing) {
-        if (m_refreshing == refreshing)
-            return;
-        m_refreshing = refreshing;
-        Q_EMIT refreshingChanged();
     }
 
     bool PackageManagerController::packageOperationActive() const {
@@ -549,6 +731,8 @@ namespace Synth::Internal {
             return;
         m_uninstalling = uninstalling;
         Q_EMIT uninstallingChanged();
+        if (!uninstalling)
+            schedulePending();
     }
 
     void PackageManagerController::setInstalling(bool installing) {
@@ -556,15 +740,12 @@ namespace Synth::Internal {
             return;
         m_installing = installing;
         Q_EMIT installingChanged();
+        if (!installing)
+            schedulePending();
     }
 
-    void PackageManagerController::showError(const QString &message, QWindow *parent) const {
-        SVS::MessageBox::critical(
-            Core::RuntimeInterface::qmlEngine(),
-            parent ? parent : m_window.data(),
-            tr("Package Manager"),
-            message
-        );
+    void PackageManagerController::showError(const QString &message) const {
+        SVS::MessageBox::critical(Core::RuntimeInterface::qmlEngine(), m_window.data(), tr("Package Manager"), message);
     }
 
 }

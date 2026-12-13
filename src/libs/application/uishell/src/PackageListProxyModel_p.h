@@ -8,6 +8,7 @@
 
 #include <QIdentityProxyModel>
 #include <QString>
+#include <QVariantMap>
 
 namespace UIShell {
 
@@ -24,6 +25,7 @@ namespace UIShell {
             return QModelIndex();
         }
         Q_INVOKABLE QModelIndex packageModelIndex(int index) const;
+        Q_INVOKABLE QVariantMap packageData(int row) const;
 
         Q_INVOKABLE QModelIndex entryIndex(const QModelIndex &index) const;
         Q_INVOKABLE QModelIndex singerModelIndexForIndex(const QModelIndex &index) const;

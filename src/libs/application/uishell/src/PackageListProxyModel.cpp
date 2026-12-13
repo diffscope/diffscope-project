@@ -41,6 +41,15 @@ namespace UIShell {
         return this->index(index, 0);
     }
 
+    QVariantMap PackageListProxyModel::packageData(int row) const {
+        const auto index = packageModelIndex(row);
+        const auto roles = roleNames();
+        QVariantMap result;
+        for (auto it = roles.cbegin(); it != roles.cend(); ++it)
+            result.insert(QString::fromUtf8(it.value()), data(index, it.key()));
+        return result;
+    }
+
     QModelIndex PackageListProxyModel::entryIndex(const QModelIndex &index) const {
         const auto singerRootIndex = this->singerRootIndexForIndex(index);
         if (!singerRootIndex.isValid() || rowCount(singerRootIndex) == 0) {

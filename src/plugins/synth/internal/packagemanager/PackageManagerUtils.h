@@ -8,6 +8,7 @@
 
 #include <QByteArray>
 #include <QJsonValue>
+#include <QLocale>
 #include <QString>
 #include <QStringList>
 
@@ -35,7 +36,7 @@ namespace Synth::Internal {
     CommandResult validateDspmExecutable(const QString &path, int timeoutSeconds, const std::function<bool()> &isCancelled = {});
     DspmResult parseDspmQueryResult(const CommandResult &command);
     DspmResult parseDspmMutationResult(const CommandResult &command, const QString &operation, bool dryRun);
-    QString localizedPackageText(const QJsonValue &value);
+    QString localizedPackageText(const QJsonValue &value, const QLocale &locale = QLocale());
 
 }
 

@@ -27,6 +27,7 @@
 #include <SVSCraftQuick/MessageBox.h>
 
 #include <synth/internal/DsspServerManager.h>
+#include <synth/internal/PackageManagerController.h>
 #include <synth/internal/PackageManagerSettings.h>
 
 namespace Synth::Internal {
@@ -75,8 +76,8 @@ namespace Synth::Internal {
 
     }
 
-    PackageInstallModel::PackageInstallModel(QObject *parent)
-        : QAbstractListModel(parent), m_executablePath(PackageManagerSettings::dspmPath()), m_timeoutSeconds(PackageManagerSettings::timeoutSeconds()) {
+    PackageInstallModel::PackageInstallModel(PackageManagerController *packageManager, QObject *parent)
+        : QAbstractListModel(parent), m_packageManager(packageManager), m_executablePath(PackageManagerSettings::dspmPath()), m_timeoutSeconds(PackageManagerSettings::timeoutSeconds()) {
         const auto directory = PackageManagerSettings::packageDir();
         m_arguments = {QStringLiteral("--json"), QStringLiteral("--packages-dir"), directory};
         auto server = Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>();
@@ -147,10 +148,6 @@ namespace Synth::Internal {
     QString PackageInstallModel::packageLabel(int row) const {
         const auto &entry = m_entries.at(row);
         return entry.valid ? tr("%1 (%2)").arg(entry.name.isEmpty() ? entry.id : entry.name, identity(entry.id, entry.version)) : tr("Unknown package");
-    }
-
-    bool PackageInstallModel::attemptedInstallation() const {
-        return m_attemptedInstallation;
     }
 
     void PackageInstallModel::addFiles(const QList<QUrl> &files) {
@@ -483,18 +480,13 @@ namespace Synth::Internal {
         return true;
     }
 
-    bool PackageInstallModel::install(QWindow *parent) {
+    void PackageInstallModel::install(QWindow *parent) {
         if (!canInstall())
-            return false;
+            return;
         m_busy = true;
         m_errorMessage.clear();
         Q_EMIT stateChanged();
-        const auto guard = qScopeGuard([this] {
-            m_busy = false;
-            setActivity({});
-            notifyEntries();
-            Q_EMIT stateChanged();
-        });
+        auto guard = qScopeGuard([this] { finishInstallation(); });
         bool overwrite = false;
         for (const auto &entry : std::as_const(m_entries))
             overwrite |= entry.status == OverwriteRequired;
@@ -503,44 +495,55 @@ namespace Synth::Internal {
                 tr("Some selected packages have different contents from installed packages with the same identifier. Replace the installed packages?"),
                 SVS::SVSCraft::Yes | SVS::SVSCraft::No, SVS::SVSCraft::No
             ) != SVS::SVSCraft::Yes)
-            return false;
+            return;
         if (m_arguments.at(2) != PackageManagerSettings::packageDir() || m_executablePath != PackageManagerSettings::dspmPath()) {
             m_errorMessage = tr("The package manager settings have changed. Reopen the installation dialog.");
-            return false;
+            return;
         }
         const QPointer<DsspServerManager> server = Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>();
         setActivity(tr("Preparing package installation..."));
         if (!server->beginPackageOperation(parent, &m_errorMessage))
-            return false;
-        const auto operationGuard = qScopeGuard([server] {
+            return;
+        auto operationGuard = qScopeGuard([server] {
             if (server)
                 server->endPackageOperation();
         });
-        m_attemptedInstallation = true;
         const auto result = runInstallation(false, overwrite);
         QString actionError;
         const bool installed = result.ok && applyActions(result.data.toObject().value(QStringLiteral("actions")).toArray(), overwrite, &actionError);
-        const auto installationProgress = m_progressText;
-        const auto installationDetail = m_progressDetail;
-        setActivity(tr("Refreshing package information..."));
-        const auto current = query({QStringLiteral("list")});
-        const bool refreshed = current.ok && current.command == QStringLiteral("list") && current.data.isArray();
-        if (installed && refreshed)
-            return true;
         if (!installed) {
-            QStringList details{installationProgress};
-            if (!installationDetail.isEmpty())
-                details.append(installationDetail);
+            QStringList details{m_progressText};
+            if (!m_progressDetail.isEmpty())
+                details.append(m_progressDetail);
             details.append(result.ok ? actionError : result.errorMessage);
             m_errorMessage = tr("Package installation failed:\n\n%1").arg(details.join(QStringLiteral("\n\n")));
         }
-        if (!refreshed) {
-            if (!m_errorMessage.isEmpty())
-                m_errorMessage.append(QStringLiteral("\n\n"));
-            m_errorMessage.append(tr("Could not read installed packages:\n%1").arg(current.ok ? tr("The package manager returned invalid package information.") : current.errorMessage));
-        }
-        qCWarning(lcPackageInstall) << m_errorMessage;
-        return false;
+        operationGuard.dismiss();
+        if (server)
+            server->endPackageOperation();
+        setActivity(tr("Refreshing package information..."));
+        guard.dismiss();
+        m_packageManager->refreshAfterMutation([model = QPointer(this)](const QString &error) {
+            if (!model)
+                return;
+            if (!error.isEmpty()) {
+                if (!model->m_errorMessage.isEmpty())
+                    model->m_errorMessage.append(QStringLiteral("\n\n"));
+                model->m_errorMessage.append(tr("Could not read installed packages:\n%1").arg(error));
+            }
+            model->finishInstallation();
+            if (model->m_errorMessage.isEmpty())
+                Q_EMIT model->installationSucceeded();
+            else
+                qCWarning(lcPackageInstall) << model->m_errorMessage;
+        });
+    }
+
+    void PackageInstallModel::finishInstallation() {
+        m_busy = false;
+        setActivity({});
+        notifyEntries();
+        Q_EMIT stateChanged();
     }
 
 }

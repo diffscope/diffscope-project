@@ -70,6 +70,7 @@ namespace Synth::Internal {
         m_dsspServer->initialize();
 
         m_packageManager = new PackageManagerController(this);
+        Core::RuntimeInterface::instance()->addObject(m_packageManager);
         Core::CoreInterface::fileOpenDispatcher()->registerHandler(new PackageFileOpenHandler(m_packageManager, this));
 
         auto rootPage = new SynthesisPage;
@@ -123,6 +124,8 @@ namespace Synth::Internal {
 
     ExtensionSystem::IPlugin::ShutdownFlag SynthPlugin::aboutToShutdown() {
         qCInfo(lcSynthPlugin) << "Shutting down";
+        if (m_packageManager)
+            m_packageManager->shutdown();
         if (m_dsspServer)
             m_dsspServer->shutdown();
         if (m_service)

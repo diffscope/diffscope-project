@@ -17,6 +17,8 @@
 
 namespace Synth::Internal {
 
+    class PackageManagerController;
+
     class PackageInstallModel : public QAbstractListModel {
         Q_OBJECT
         QML_ELEMENT
@@ -40,7 +42,7 @@ namespace Synth::Internal {
         };
         Q_ENUM(Status)
 
-        explicit PackageInstallModel(QObject *parent = nullptr);
+        explicit PackageInstallModel(PackageManagerController *packageManager, QObject *parent = nullptr);
         ~PackageInstallModel() override;
 
         int rowCount(const QModelIndex &parent = {}) const override;
@@ -55,15 +57,15 @@ namespace Synth::Internal {
         double progress() const;
         bool progressIndeterminate() const;
         int activeRow() const;
-        bool attemptedInstallation() const;
 
         Q_INVOKABLE void addFiles(const QList<QUrl> &files);
         Q_INVOKABLE void removeFile(int row);
-        Q_INVOKABLE bool install(QWindow *parent);
+        Q_INVOKABLE void install(QWindow *parent);
 
     Q_SIGNALS:
         void stateChanged();
         void progressChanged();
+        void installationSucceeded();
 
     private:
         enum Role {
@@ -95,14 +97,15 @@ namespace Synth::Internal {
         void updateProgress(const QJsonObject &record);
         bool hasErrors() const;
         void notifyEntries();
+        void finishInstallation();
 
+        PackageManagerController *m_packageManager;
         QList<Entry> m_entries;
         QString m_executablePath;
         QStringList m_arguments;
         int m_timeoutSeconds{};
         bool m_busy{};
         bool m_planValid{};
-        bool m_attemptedInstallation{};
         QString m_errorMessage;
         QString m_progressText;
         QString m_progressDetail;

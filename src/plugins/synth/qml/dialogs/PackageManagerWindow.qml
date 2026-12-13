@@ -14,6 +14,7 @@ Window {
     id: window
 
     required property PackageManagerController packageManager
+    property var packageSelection: null
 
     width: 1080
     height: 640
@@ -24,14 +25,10 @@ Window {
     WindowSystem.windowSystem: CoreInterface.windowSystem
     WindowSystem.id: "org.diffscope.synth.packagemanagerwindow"
 
-    signal finished()
     onClosing: (event) => {
         if (packageManager.uninstalling || packageManager.installing)
             event.accepted = false
-        else
-            finished()
     }
-    Component.onCompleted: Qt.callLater(() => packageManager.refresh())
 
     PackageManagerView {
         id: packageManagerView
@@ -39,10 +36,19 @@ Window {
         enabled: !window.packageManager.packageOperationActive
         model: window.packageManager.packageModel
         refreshing: window.packageManager.refreshing
+        refreshError: window.packageManager.refreshError
+        detailsReady: window.packageManager.detailsReady
+        detailError: window.packageManager.detailError
+        canUninstall: window.packageManager.canUninstall
         uninstalling: window.packageManager.uninstalling
         installing: window.packageManager.installing
 
         onRefreshRequested: window.packageManager.refresh()
+        onDetailsRequested: (index) => {
+            if (window.visible)
+                window.packageManager.selectPackage(index)
+        }
+        onDetailRetryRequested: window.packageManager.retryDetails()
         onUninstallRequested: (index) => window.packageManager.uninstallPackage(index)
         onInstallRequested: packageFileDialog.open()
     }
@@ -54,8 +60,13 @@ Window {
 
     Connections {
         target: window.packageManager
-        function onRefreshStarted() {
-            packageManagerView.currentIndex = window.packageManager.invalidIndex()
+        enabled: window.visible
+        function onPackageModelAboutToChange() {
+            window.packageSelection = packageManagerView.takePackageSelection()
+        }
+        function onPackageModelChanged() {
+            packageManagerView.restorePackageSelection(window.packageSelection)
+            window.packageSelection = null
         }
     }
 }

@@ -23,12 +23,40 @@ Item {
     property var currentIndex: packageListProxyModel.invalidIndex()
     property Component singerExtraDelegate: null
     property bool refreshing: false
+    property string refreshError: ""
+    property bool detailsReady: true
+    property string detailError: ""
+    property bool canUninstall: true
     property bool uninstalling: false
     property bool installing: false
+    readonly property int currentPackageRow: packageListProxyModel.packageIndexForIndex(currentIndex)
 
     signal refreshRequested()
     signal installRequested()
     signal uninstallRequested(index: int)
+    signal detailsRequested(index: int)
+    signal detailRetryRequested()
+
+    onCurrentPackageRowChanged: detailsRequested(currentPackageRow)
+    onDetailsReadyChanged: {
+        if (detailsReady && currentPackageRow >= 0)
+            currentIndex = packageListProxyModel.entryIndex(packageListProxyModel.packageModelIndex(currentPackageRow))
+    }
+
+    function takePackageSelection(): var {
+        if (currentPackageRow < 0)
+            return null
+        const selection = packageListProxyModel.packageData(currentPackageRow)
+        currentIndex = packageListProxyModel.invalidIndex()
+        return selection
+    }
+
+    function restorePackageSelection(selection: var) {
+        if (selection) {
+            const row = packageListProxyModel.findPackageIndex(selection.id, selection.version)
+            currentIndex = packageListProxyModel.entryIndex(packageListProxyModel.packageModelIndex(row))
+        }
+    }
 
     PackageListProxyModel {
         id: packageListProxyModel
@@ -140,6 +168,7 @@ Item {
         spacing: 16
         required property var modelData
         required property int index
+        required property real availableWidth
         readonly property var modelIndex: packageListProxyModel.packageModelIndex(index)
         ColumnLayout {
             Layout.fillWidth: true
@@ -173,7 +202,7 @@ Item {
                 }
                 Button {
                     text: qsTr("Uninstall")
-                    enabled: !view.refreshing && !view.uninstalling && !view.installing
+                    enabled: view.canUninstall && !view.refreshing && !view.uninstalling && !view.installing
                     icon.source: "image://fluent-system-icons/delete"
                     onClicked: view.uninstallRequested(pane.index)
                 }
@@ -220,7 +249,7 @@ Item {
             }
             SelectableLabel {
                 text: pane.modelData.description
-                Layout.maximumWidth: packageDetailsPane.width - 32
+                Layout.maximumWidth: pane.availableWidth - 32
                 DescriptiveText.toolTip: qsTr("Description")
                 Accessible.description: DescriptiveText.toolTip
                 DescriptiveText.activated: descriptionHoverHandler.hovered
@@ -332,6 +361,7 @@ Item {
                                                     visible: !singerButton.modelData.avatarPath
                                                 }
                                                 Image {
+                                                    asynchronous: true
                                                     width: 64
                                                     height: 64
                                                     anchors.centerIn: parent
@@ -405,6 +435,7 @@ Item {
                                                             visible: !singerDetailView.modelData.avatarPath
                                                         }
                                                         Image {
+                                                            asynchronous: true
                                                             width: 64
                                                             height: 64
                                                             anchors.centerIn: parent
@@ -516,6 +547,7 @@ Item {
                                                 anchors.fill: parent
                                                 ThemedItem.backgroundLevel: SVS.BL_Tertiary
                                                 Image {
+                                                    asynchronous: true
                                                     anchors.fill: parent
                                                     anchors.margins: 8
                                                     source: singerDetailView.modelData.backgroundPath ?? ""
@@ -728,6 +760,16 @@ Item {
                     }
                 }
             }
+            Label {
+                Layout.fillWidth: true
+                Layout.leftMargin: 8
+                Layout.rightMargin: 8
+                visible: text.length > 0
+                text: view.refreshError
+                textFormat: Text.PlainText
+                color: Theme.errorColor
+                wrapMode: Text.Wrap
+            }
             ScrollView {
                 id: packagesScrollView
                 contentWidth: availableWidth
@@ -740,10 +782,9 @@ Item {
                         text: qsTr("No package")
                         ThemedItem.foregroundLevel: SVS.FL_Secondary
                         Layout.alignment: Qt.AlignHCenter
-                        visible: packageCollectionLayout.visibleChildren.length === 1
+                        visible: !view.refreshing && view.refreshError.length === 0 && packageCollectionRepeater.count === 0
                     }
                     ColumnLayout {
-                        id: packageCollectionLayout
                         spacing: 0
                         Layout.fillWidth: true
                         Layout.leftMargin: 8
@@ -762,15 +803,63 @@ Item {
     }
     component PackageDetailsView: Pane {
         id: packageDetailsPane
+        required property bool active
         ThemedItem.backgroundLevel: view.ThemedItem.backgroundLevel
         topPadding: 16
-        StackLayout {
-            currentIndex: packageListProxyModel.packageIndexForIndex(view.currentIndex) + 1
+        Loader {
+            active: packageDetailsPane.active && view.currentPackageRow >= 0
             anchors.fill: parent
-            Item {}
-            Repeater {
-                model: packageListProxyModel
-                PackageDetailsPaneContent {}
+            sourceComponent: view.detailsReady ? detailsComponent : detailsStatusComponent
+        }
+        Component {
+            id: detailsComponent
+            PackageDetailsPaneContent {
+                index: view.currentPackageRow
+                modelData: packageListProxyModel.packageData(index)
+                availableWidth: packageDetailsPane.width
+            }
+        }
+        Component {
+            id: detailsStatusComponent
+            ColumnLayout {
+                RowLayout {
+                    Layout.fillWidth: true
+                    Layout.margins: 16
+                    ToolButton {
+                        text: qsTr("Back")
+                        icon.source: "image://fluent-system-icons/arrow_left?size=24"
+                        display: AbstractButton.IconOnly
+                        visible: !view.useSplitView
+                        onClicked: view.currentIndex = packageListProxyModel.invalidIndex()
+                    }
+                    BusyIndicator {
+                        running: view.detailError.length === 0
+                        visible: running
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: view.detailError
+                        visible: text.length > 0
+                        textFormat: Text.PlainText
+                        color: Theme.errorColor
+                        wrapMode: Text.Wrap
+                    }
+                    Button {
+                        visible: view.detailError.length > 0
+                        enabled: !view.refreshing && !view.uninstalling && !view.installing
+                        text: qsTr("Refresh")
+                        onClicked: view.detailRetryRequested()
+                    }
+                    Button {
+                        visible: view.detailError.length > 0
+                        enabled: view.canUninstall && !view.refreshing && !view.uninstalling && !view.installing
+                        text: qsTr("Uninstall")
+                        onClicked: view.uninstallRequested(view.currentPackageRow)
+                    }
+                }
+                Item {
+                    Layout.fillHeight: true
+                }
             }
         }
     }
@@ -782,13 +871,13 @@ Item {
         initialItem: PackageListView {
         }
         readonly property Item detailsItem: PackageDetailsView {
-
+            active: !view.useSplitView
         }
-        readonly property bool hasDetailPage: packageListProxyModel.packageIndexForIndex(view.currentIndex) >= 0
+        readonly property bool hasDetailPage: !view.useSplitView && view.currentPackageRow >= 0
         onHasDetailPageChanged: () => {
             if (hasDetailPage) {
                 push(detailsItem)
-            } else {
+            } else if (depth > 1) {
                 pop()
             }
         }
@@ -807,6 +896,7 @@ Item {
             }
         }
         PackageDetailsView {
+            active: view.useSplitView
             SplitView.fillHeight: true
         }
     }
