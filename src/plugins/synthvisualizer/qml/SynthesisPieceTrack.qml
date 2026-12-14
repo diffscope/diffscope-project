@@ -89,6 +89,13 @@ QtObject {
             }
 
             Action {
+                text: qsTr("Resynthesize with Other Singers...")
+                icon.source: "image://fluent-system-icons/arrow_sync"
+                enabled: pieceMenu.piece !== null && d.addOn.windowHandle.projectDocumentContext.document.transactionController.canBeginTransaction
+                onTriggered: control.pieceModel.resynthesizeWithOtherSingers(pieceMenu.piece)
+            }
+
+            Action {
                 text: qsTr("Terminate Task")
                 icon.source: "image://fluent-system-icons/stop"
                 enabled: pieceMenu.canTerminate && pieceMenu.piece !== null
@@ -112,7 +119,7 @@ QtObject {
                 return
             const dialog = resynthesizeDialogComponent.createObject(
                 window.contentItem, {
-                    resynthesizeFrom: 0,
+                    resynthesizeFrom: control.pieceModel.resynthesisStartStage(piece),
                     disableCache: false,
                 })
             if (dialog === null)

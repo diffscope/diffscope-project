@@ -67,7 +67,8 @@ namespace Synth {
             int synthesizingPieceCount() const;
             int queuedPieceCount() const;
 
-            Q_INVOKABLE void resynthesizeSelectedItems();
+            Q_INVOKABLE void resynthesizeSelectedItems(bool otherSingers = false);
+            void resynthesizeWithOtherSingers(SynthesisPiece *piece);
             void resynthesizeProject(SynthesisTaskType fromType, const SynthesisTaskOptions &options);
             void resynthesizeClip(dspx::SingingClip *clip, SynthesisTaskType fromType, const SynthesisTaskOptions &options);
             void resynthesizePiece(SynthesisPiece *piece, SynthesisTaskType fromType, const SynthesisTaskOptions &options);
@@ -82,6 +83,18 @@ namespace Synth {
 
             friend class SynthesisExportListener;
             friend class SynthesisRenderPreparationProvider;
+            friend class OtherSingersScenario;
+
+            struct PredictionInterruption {
+                double position;
+                double length;
+                SynthesisTaskType resumeFrom;
+                QString error;
+                QString diagnosticFilePath;
+            };
+
+            void resynthesizeSelection(bool otherSingers, SynthesisPiece *explicitPiece);
+            void refreshPredictedPieces(const QList<SynthesisPiece *> &pieces, const QHash<SynthesisPiece *, PredictionInterruption> &interruptions);
 
             QList<dspx::SingingClip *> synchronizeDocument();
             ClipRuntime *runtimeForClip(dspx::SingingClip *clip) const;
@@ -117,6 +130,7 @@ namespace Synth {
             void finalizeLanguageWave(ClipRuntime *runtime);
             void invalidate(ClipRuntime *runtime, SynthesisTaskType fromType, const QList<SynthesisPiece *> &pieces, const SynthesisTaskOptions &options, const std::optional<QStringList> &requestedParameters = std::nullopt);
             void schedulePieceLanguage(ClipRuntime *runtime, SynthesisPiece *piece, SynthesisTaskType fromType, const SynthesisTaskOptions &options);
+            void supersedeLanguageRequests(ClipRuntime *runtime, const std::function<bool(double, double)> &overlaps);
             void scheduleLanguageRange(ClipRuntime *runtime, double position, double length, SynthesisTaskType fromType, const SynthesisTaskOptions &options);
             void schedulePieceStage(ClipRuntime *runtime, SynthesisPiece *piece, SynthesisTaskType type, const SynthesisTaskOptions &options, const std::optional<QStringList> &requestedParameters = std::nullopt);
             void bindPieceTask(ClipRuntime *runtime, SynthesisPiece *piece, SynthesisTask *task, quint64 revision, const SynthesisTaskOptions &options);

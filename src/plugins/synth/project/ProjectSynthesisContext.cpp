@@ -71,6 +71,12 @@ namespace Synth {
             d->controller->resynthesizePiece(piece, fromType, {readCache, writeCache, 0});
     }
 
+    void ProjectSynthesisContext::resynthesizeWithOtherSingers(SynthesisPiece *piece) {
+        Q_D(ProjectSynthesisContext);
+        if (d->controller && piece)
+            d->controller->resynthesizeWithOtherSingers(piece);
+    }
+
     bool ProjectSynthesisContext::cancelPiece(SynthesisPiece *piece) {
         Q_D(ProjectSynthesisContext);
         return d->controller && d->controller->cancelPiece(piece);

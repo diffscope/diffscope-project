@@ -14,6 +14,8 @@
 #include <coreplugin/ProjectWindowInterface.h>
 #include <singercatalog/ArchitectureInfo.h>
 
+#include <dspxmodelORM/AnchorNode.h>
+#include <dspxmodelORM/AnchorNodeSequence.h>
 #include <dspxmodelORM/FreeValueDataArray.h>
 #include <dspxmodelORM/Model.h>
 #include <dspxmodelORM/Note.h>
@@ -24,6 +26,7 @@
 #include <dspxmodelORM/PhonemeSequence.h>
 #include <dspxmodelORM/SingingClip.h>
 #include <synth/SynthesisPiece.h>
+#include <synth/internal/SynthesisParameterEvaluator.h>
 #include <synth/internal/SynthesisProjectInput.h>
 
 namespace Synth::Internal::DocumentWriter {
@@ -37,9 +40,10 @@ namespace Synth::Internal::DocumentWriter {
         }
     }
 
-    void replaceOriginalPhonemes(dspx::Note *note, const QList<SynthesisPhoneme> &phonemes) {
+    void replacePhonemes(dspx::Note *note, const QList<SynthesisPhoneme> &phonemes, bool edited) {
         auto model = note->model();
-        const auto old = note->originalPhonemes()->asRange();
+        auto sequence = edited ? note->editedPhonemes() : note->originalPhonemes();
+        const auto old = sequence->asRange();
         QList<dspx::Phoneme *> toRemove;
         for (auto phoneme : old) {
             toRemove.append(phoneme);
@@ -48,19 +52,73 @@ namespace Synth::Internal::DocumentWriter {
             model->destroyItem(phoneme);
         }
         for (const auto &source : phonemes) {
-            auto phoneme = model->createOriginalPhoneme();
+            auto phoneme = edited ? model->createPhoneme() : model->createOriginalPhoneme();
             phoneme->setToken(source.token);
             phoneme->setOnset(source.onset);
             phoneme->setLanguage(source.language);
             phoneme->setStart(static_cast<int>(std::round(source.start * 1000.0)));
-            note->originalPhonemes()->insertItem(phoneme);
+            sequence->insertItem(phoneme);
         }
     }
 
-    void writeParameterOrigins(Core::ProjectWindowInterface *window, dspx::SingingClip *clip, SynthesisPiece *piece, const QMap<QString, SynthesisParameter> &parameters) {
+    static int firstIndexAtOrAfter(double position, int step = 1) {
+        return std::max(0, static_cast<int>(std::ceil(position / step)));
+    }
+
+    bool hasParameterEdits(dspx::SingingClip *clip, SynthesisPiece *piece, const QString &id) {
+        auto parameter = clip->parameters()->item(id);
+        if (!parameter)
+            return false;
+        const auto step = dspx::FreeValueDataArray::step();
+        const auto first = firstIndexAtOrAfter(piece->position(), step);
+        const auto last = firstIndexAtOrAfter(piece->position() + piece->length(), step);
+        if (std::ranges::any_of(parameter->freeEdited()->slice(first, last - first), [](const QVariant &value) { return !value.isNull(); }))
+            return true;
+        const auto start = firstIndexAtOrAfter(piece->position());
+        const auto end = firstIndexAtOrAfter(piece->position() + piece->length());
+        return !parameter->anchorEdited()->slice(start, end - start).isEmpty() ||
+               SynthesisParameterEvaluator(parameter, start, end).editedAnchorValue(start).has_value();
+    }
+
+    static bool cutAnchors(dspx::Parameter *parameter, int start, int end) {
+        auto sequence = parameter->anchorEdited();
+        if (sequence->size() == 0 || end <= start)
+            return false;
+        auto model = parameter->model();
+        const SynthesisParameterEvaluator evaluator(parameter, std::max(0, start - 1), end);
+        const auto nodes = sequence->slice(start, end - start);
+        if (nodes.isEmpty() && !evaluator.editedAnchorValue(start))
+            return false;
+        const auto split = [&](int tick, bool finish) {
+            const auto value = evaluator.editedAnchorValue(tick);
+            if (!value)
+                return;
+            auto node = sequence->slice(tick, 1).value(0);
+            if (!node) {
+                node = model->createAnchorNode();
+                node->setX(tick);
+                node->setY(SingerCatalog::ParameterInfo::toDspxModelValue(*value));
+                sequence->insertItem(node);
+                if (auto previous = node->previousItem())
+                    node->setInterpolationMode(previous->interpolationMode());
+            }
+            if (finish)
+                node->setInterpolationMode(dspx::AnchorNode::None);
+        };
+        split(end, false);
+        if (start > 0)
+            split(start - 1, true);
+        for (auto node : nodes)
+            model->destroyItem(node);
+        return true;
+    }
+
+    static bool writeParameters(Core::ProjectWindowInterface *window, dspx::SingingClip *clip, SynthesisPiece *piece, const QMap<QString, SynthesisParameter> &parameters, bool edited) {
         auto timeline = window->projectTimeline()->musicTimeline();
-        const int firstIndex = std::max(0, static_cast<int>(std::floor(piece->position() / dspx::FreeValueDataArray::step())));
-        const int lastIndex = std::max(firstIndex, static_cast<int>(std::ceil((piece->position() + piece->length()) / dspx::FreeValueDataArray::step())));
+        const auto step = dspx::FreeValueDataArray::step();
+        const int firstIndex = edited ? firstIndexAtOrAfter(piece->position(), step) : std::max(0, static_cast<int>(std::floor(piece->position() / step)));
+        const int lastIndex = firstIndexAtOrAfter(piece->position() + piece->length(), step);
+        bool changed = false;
         const double pieceStartSeconds = ProjectInput::tickSeconds(timeline, clip->start() + piece->position());
         for (auto it = parameters.cbegin(); it != parameters.cend(); ++it) {
             auto modelParameter = clip->parameters()->item(it.key());
@@ -77,13 +135,26 @@ namespace Synth::Internal::DocumentWriter {
                 const double value = std::lerp(it->values.at(leftIndex), it->values.at(rightIndex), samplePosition - static_cast<double>(leftIndex));
                 values.append(SingerCatalog::ParameterInfo::toDspxModelValue(value));
             }
-            auto original = modelParameter->original();
-            if (original->size() < firstIndex) {
-                original->splice(original->size(), 0, QList<QVariant>(firstIndex - original->size()));
+            auto array = edited ? modelParameter->freeEdited() : modelParameter->original();
+            if (edited) {
+                changed |= cutAnchors(modelParameter, firstIndexAtOrAfter(piece->position()), firstIndexAtOrAfter(piece->position() + piece->length()));
+                if (array->slice(firstIndex, values.size()) == values)
+                    continue;
             }
-            const int removed = std::min(static_cast<int>(values.size()), original->size() - firstIndex);
-            original->splice(firstIndex, std::max(0, removed), values);
+            if (array->size() < firstIndex)
+                array->splice(array->size(), 0, QList<QVariant>(firstIndex - array->size()));
+            const int removed = std::min(static_cast<int>(values.size()), array->size() - firstIndex);
+            changed |= array->splice(firstIndex, removed, values);
         }
+        return changed;
+    }
+
+    bool writeEditedParameters(Core::ProjectWindowInterface *window, dspx::SingingClip *clip, SynthesisPiece *piece, const QMap<QString, SynthesisParameter> &parameters) {
+        return writeParameters(window, clip, piece, parameters, true);
+    }
+
+    void writeParameterOrigins(Core::ProjectWindowInterface *window, dspx::SingingClip *clip, SynthesisPiece *piece, const QMap<QString, SynthesisParameter> &parameters) {
+        writeParameters(window, clip, piece, parameters, false);
     }
 
     void clearParameterOrigins(dspx::SingingClip *clip, const QList<QPair<double, double>> &ranges, const std::optional<QStringList> &parameterIds) {

@@ -763,12 +763,17 @@ namespace Synth {
             }
             SynthesisTaskResult result;
             const auto inputNotes = task->request().score.notes;
-            for (int noteIndex = 0; noteIndex < response.value().output.notes.size(); ++noteIndex) {
-                QList<SynthesisPhoneme> phonemes = noteIndex < inputNotes.size()
-                                                       ? inputNotes.at(noteIndex).phonemes
-                                                       : QList<SynthesisPhoneme>{};
-                const auto starts = response.value().output.notes.at(noteIndex).phonemes;
-                for (int index = 0; index < std::min(phonemes.size(), starts.size()); ++index) {
+            const auto &outputNotes = response.value().output.notes;
+            if (!std::ranges::equal(inputNotes, outputNotes, [](const auto &input, const auto &output) {
+                    return input.phonemes.size() == output.phonemes.size();
+                })) {
+                fail(task, SynthesisTaskManager::tr("The duration result does not match the requested phonemes."));
+                return;
+            }
+            for (qsizetype noteIndex = 0; noteIndex < inputNotes.size(); ++noteIndex) {
+                auto phonemes = inputNotes.at(noteIndex).phonemes;
+                const auto &starts = outputNotes.at(noteIndex).phonemes;
+                for (qsizetype index = 0; index < phonemes.size(); ++index) {
                     phonemes[index].start = starts.at(index).start;
                 }
                 result.phonemes.append(phonemes);
@@ -818,6 +823,7 @@ namespace Synth {
             complete(task, std::move(combined));
             return;
         }
+        SynthesisTaskPrivate::get(task)->result = combined;
         requestModel.score.requestedParameters = pending;
         for (const auto &target : pending) {
             if (!requestModel.score.parameters.contains(target)) {

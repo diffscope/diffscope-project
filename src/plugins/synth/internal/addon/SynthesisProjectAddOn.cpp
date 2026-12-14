@@ -83,6 +83,7 @@
 #include <synth/SynthesisPiece.h>
 #include <synth/SynthesisTask.h>
 #include <synth/SynthesisTaskManager.h>
+#include <synth/internal/OtherSingersScenario.h>
 #include <synth/internal/SynthService.h>
 #include <synth/internal/SynthesisAudioController.h>
 #include <synth/internal/SynthesisDocumentWriter.h>
@@ -1406,6 +1407,60 @@ namespace Synth::Internal {
         scheduleLanguageRange(runtime, piece->position(), piece->length(), fromType, options);
     }
 
+    void SynthesisProjectAddOn::supersedeLanguageRequests(ClipRuntime *runtime, const std::function<bool(double, double)> &overlaps) {
+        QList<ClipRuntime::LanguageContinuation> preservedContinuations;
+        for (const auto &continuation : runtime->languageContinuations) {
+            if (!overlaps(continuation.position, continuation.length))
+                continue;
+            for (auto piece : synthesisPiecesIn(runtime, piecesInRange(runtime->clip, continuation.position, continuation.length))) {
+                if (overlaps(piece->position(), piece->length()))
+                    continue;
+                auto preserved = continuation;
+                preserved.position = piece->position();
+                preserved.length = piece->length();
+                preservedContinuations.append(preserved);
+            }
+        }
+        runtime->languageContinuations.erase(
+            std::remove_if(
+                runtime->languageContinuations.begin(), runtime->languageContinuations.end(),
+                [&overlaps](const ClipRuntime::LanguageContinuation &continuation) {
+                    return overlaps(continuation.position, continuation.length);
+                }
+            ),
+            runtime->languageContinuations.end()
+        );
+        runtime->languageContinuations.append(preservedContinuations);
+        QHash<SynthesisPiece *, TaskWriteback *> deferredLanguagePieces;
+        for (auto oldWriteback : m_taskWritebacks) {
+            if (!oldWriteback || oldWriteback->discarded ||
+                oldWriteback->scope != TaskWriteback::Language ||
+                oldWriteback->clipHandle != runtime->clipHandle ||
+                !overlaps(oldWriteback->piecePosition, oldWriteback->pieceLength)) {
+                continue;
+            }
+            for (auto piece : synthesisPiecesIn(runtime, piecesInRange(runtime->clip, oldWriteback->piecePosition, oldWriteback->pieceLength))) {
+                if (overlaps(piece->position(), piece->length()))
+                    continue;
+                const auto existing = deferredLanguagePieces.value(piece);
+                if (!existing || oldWriteback->type < existing->type)
+                    deferredLanguagePieces.insert(piece, oldWriteback);
+            }
+            discardTaskWriteback(oldWriteback);
+            if (oldWriteback->task && oldWriteback->task->isQueued())
+                m_taskManager->cancel(oldWriteback->task);
+        }
+        for (auto it = deferredLanguagePieces.cbegin(); it != deferredLanguagePieces.cend(); ++it) {
+            auto piece = it.key();
+            auto oldWriteback = it.value();
+            if (!piece || !oldWriteback)
+                continue;
+            schedulePieceLanguage(
+                runtime, piece, oldWriteback->type, oldWriteback->options
+            );
+        }
+    }
+
     void SynthesisProjectAddOn::scheduleLanguageRange(ClipRuntime *runtime, double position, double length, SynthesisTaskType fromType, const SynthesisTaskOptions &options) {
         if (m_closing || !runtime || !runtime->clip || !runtime->divider || length <= 0.0 || documentTransactionActive())
             return;
@@ -1436,57 +1491,9 @@ namespace Synth::Internal {
                 notifyFailure(piece, tr("No healthy service supports the singers selected for this clip"), data);
             return;
         }
-        QList<ClipRuntime::LanguageContinuation> preservedContinuations;
-        for (const auto &continuation : runtime->languageContinuations) {
-            if (!rangesOverlap(position, length, continuation.position, continuation.length))
-                continue;
-            for (auto piece : synthesisPiecesIn(runtime, piecesInRange(runtime->clip, continuation.position, continuation.length))) {
-                if (rangesOverlap(position, length, piece->position(), piece->length()))
-                    continue;
-                auto preserved = continuation;
-                preserved.position = piece->position();
-                preserved.length = piece->length();
-                preservedContinuations.append(preserved);
-            }
-        }
-        runtime->languageContinuations.erase(
-            std::remove_if(
-                runtime->languageContinuations.begin(), runtime->languageContinuations.end(),
-                [position, length](const ClipRuntime::LanguageContinuation &continuation) {
-                    return rangesOverlap(position, length, continuation.position, continuation.length);
-                }
-            ),
-            runtime->languageContinuations.end()
-        );
-        runtime->languageContinuations.append(preservedContinuations);
-        QHash<SynthesisPiece *, TaskWriteback *> deferredLanguagePieces;
-        for (auto oldWriteback : m_taskWritebacks) {
-            if (!oldWriteback || oldWriteback->discarded ||
-                oldWriteback->scope != TaskWriteback::Language ||
-                oldWriteback->clipHandle != runtime->clipHandle ||
-                !rangesOverlap(position, length, oldWriteback->piecePosition, oldWriteback->pieceLength)) {
-                continue;
-            }
-            for (auto piece : synthesisPiecesIn(runtime, piecesInRange(runtime->clip, oldWriteback->piecePosition, oldWriteback->pieceLength))) {
-                if (rangesOverlap(position, length, piece->position(), piece->length()))
-                    continue;
-                const auto existing = deferredLanguagePieces.value(piece);
-                if (!existing || oldWriteback->type < existing->type)
-                    deferredLanguagePieces.insert(piece, oldWriteback);
-            }
-            discardTaskWriteback(oldWriteback);
-            if (oldWriteback->task && oldWriteback->task->isQueued())
-                m_taskManager->cancel(oldWriteback->task);
-        }
-        for (auto it = deferredLanguagePieces.cbegin(); it != deferredLanguagePieces.cend(); ++it) {
-            auto piece = it.key();
-            auto oldWriteback = it.value();
-            if (!piece || !oldWriteback)
-                continue;
-            schedulePieceLanguage(
-                runtime, piece, oldWriteback->type, oldWriteback->options
-            );
-        }
+        supersedeLanguageRequests(runtime, [position, length](double start, double duration) {
+            return rangesOverlap(position, length, start, duration);
+        });
         fromType = executableStage(pipeline, fromType);
         if (fromType >= SynthesisTaskType::Duration) {
             for (auto piece : affectedPieces)
@@ -1802,7 +1809,22 @@ namespace Synth::Internal {
         updatePriorities();
     }
 
-    void SynthesisProjectAddOn::resynthesizeSelectedItems() {
+    void SynthesisProjectAddOn::resynthesizeSelectedItems(bool otherSingers) {
+        resynthesizeSelection(otherSingers, nullptr);
+    }
+
+    void SynthesisProjectAddOn::resynthesizeWithOtherSingers(SynthesisPiece *piece) {
+        if (piece)
+            resynthesizeSelection(true, piece);
+    }
+
+    void SynthesisProjectAddOn::resynthesizeSelection(bool otherSingers, SynthesisPiece *explicitPiece) {
+        QPointer<SynthesisPiece> requestedPiece(explicitPiece);
+        if (otherSingers) {
+            processPendingWork();
+            if (!m_transactionController || !m_transactionController->canBeginTransaction() || m_commitPending || (explicitPiece && !requestedPiece))
+                return;
+        }
         auto *windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
         auto *window = qobject_cast<QQuickWindow *>(windowInterface ? windowInterface->window() : nullptr);
         auto *document = windowInterface ? windowInterface->projectDocumentContext()->document() : nullptr;
@@ -1815,13 +1837,17 @@ namespace Synth::Internal {
             return;
         }
         const auto selectionType = selectionModel->selectionType();
-        if (selectionType != dspx::SelectionModel::ST_Clip && selectionType != dspx::SelectionModel::ST_Note)
+        if (!explicitPiece && selectionType != dspx::SelectionModel::ST_Clip && selectionType != dspx::SelectionModel::ST_Note)
             return;
 
         QList<dspx::SingingClip *> clips;
         QList<dspx::Note *> notes;
         dspx::NoteSequence *noteSequence{};
-        if (selectionType == dspx::SelectionModel::ST_Clip) {
+        if (explicitPiece) {
+            if (!runtimeForPiece(explicitPiece))
+                return;
+            clips.append(explicitPiece->singingClip());
+        } else if (selectionType == dspx::SelectionModel::ST_Clip) {
             const auto selectedClips = selectionModel->clipSelectionModel()->selectedItems();
             clips.reserve(selectedClips.size());
             for (auto *item : selectedClips) {
@@ -1861,6 +1887,55 @@ namespace Synth::Internal {
             return;
         }
 
+        const auto selectedPieces = [&] {
+            QSet<SynthesisPiece *> pieces;
+            if (!noteSequence)
+                return pieces;
+            std::sort(notes.begin(), notes.end(), [](const dspx::Note *lhs, const dspx::Note *rhs) {
+                return lhs->position() < rhs->position();
+            });
+            const auto collect = [&](double position, double length) {
+                const auto found = piecesInRange(noteSequence->singingClip(), position, length);
+                for (auto *piece : found) {
+                    pieces.insert(piece);
+                }
+            };
+            int intervalStart = -1;
+            int intervalEnd = -1;
+            for (const auto *note : std::as_const(notes)) {
+                const int start = note->position();
+                const int end = note->position() + note->length();
+                if (intervalStart < 0 || start > intervalEnd) {
+                    if (intervalStart >= 0) {
+                        collect(intervalStart, intervalEnd - intervalStart);
+                    }
+                    intervalStart = start;
+                    intervalEnd = end;
+                } else if (end > intervalEnd) {
+                    intervalEnd = end;
+                }
+            }
+            if (intervalStart >= 0) {
+                collect(intervalStart, intervalEnd - intervalStart);
+            }
+            return pieces;
+        };
+        if (otherSingers) {
+            const auto pieces = selectedPieces();
+            QList<SynthesisPiece *> targets;
+            for (auto clip : std::as_const(clips)) {
+                for (auto piece : synthesisPiecesForClip(runtimeForClip(clip))) {
+                    if ((!explicitPiece || piece == explicitPiece) && (!noteSequence || pieces.contains(piece)))
+                        targets.append(piece);
+                }
+            }
+            if (!targets.isEmpty()) {
+                OtherSingersScenario scenario(this, windowInterface, targets);
+                scenario.exec(window, readLock);
+            }
+            return;
+        }
+
         QQmlComponent component(Core::RuntimeInterface::qmlEngine(), QStringLiteral("DiffScope.Synth"), QStringLiteral("ResynthesizeDialog"));
         if (component.isError()) {
             qFatal() << component.errorString();
@@ -1885,44 +1960,89 @@ namespace Synth::Internal {
         const auto fromType = static_cast<SynthesisTaskType>(std::clamp(dialog->property("resynthesizeFrom").toInt(), 0, static_cast<int>(SynthesisTaskType::Audio)));
         const SynthesisTaskOptions options{!dialog->property("disableCache").toBool(), true, 0};
 
-        if (selectionType == dspx::SelectionModel::ST_Clip) {
+        if (!noteSequence) {
             for (auto *clip : clips) {
                 resynthesizeClip(clip, fromType, options);
             }
             return;
         }
-
-        std::sort(notes.begin(), notes.end(), [](const dspx::Note *lhs, const dspx::Note *rhs) {
-            return lhs->position() < rhs->position();
-        });
-        QSet<SynthesisPiece *> pieces;
-        const auto collect = [&](double position, double length) {
-            const auto found = piecesInRange(noteSequence->singingClip(), position, length);
-            for (auto *piece : found) {
-                pieces.insert(piece);
-            }
-        };
-        int intervalStart = -1;
-        int intervalEnd = -1;
-        for (const auto *note : std::as_const(notes)) {
-            const int start = note->position();
-            const int end = note->position() + note->length();
-            if (intervalStart < 0 || start > intervalEnd) {
-                if (intervalStart >= 0) {
-                    collect(intervalStart, intervalEnd - intervalStart);
-                }
-                intervalStart = start;
-                intervalEnd = end;
-            } else if (end > intervalEnd) {
-                intervalEnd = end;
-            }
-        }
-        if (intervalStart >= 0) {
-            collect(intervalStart, intervalEnd - intervalStart);
-        }
-        for (auto *piece : pieces) {
+        for (auto *piece : selectedPieces())
             resynthesizePiece(piece, fromType, options);
+    }
+
+    void SynthesisProjectAddOn::refreshPredictedPieces(const QList<SynthesisPiece *> &pieces, const QHash<SynthesisPiece *, PredictionInterruption> &interruptions) {
+        QHash<dspx::SingingClip *, QList<SynthesisPiece *>> byClip;
+        for (auto piece : pieces)
+            byClip[piece->singingClip()].append(piece);
+        for (auto it = byClip.cbegin(); it != byClip.cend(); ++it) {
+            auto runtime = runtimeForClip(it.key());
+            runtime->watcher->takeChanges();
+            const auto overlaps = [&](double start, double length) {
+                return std::ranges::any_of(it.value(), [&](auto piece) {
+                    return rangesOverlap(start, length, piece->position(), piece->length());
+                });
+            };
+            supersedeLanguageRequests(runtime, overlaps);
+            QSet<SynthesisTask *> superseded;
+            for (auto writeback : std::as_const(m_taskWritebacks)) {
+                if (writeback->scope == TaskWriteback::Piece && writeback->clipHandle == runtime->clipHandle &&
+                    overlaps(writeback->piecePosition, writeback->pieceLength)) {
+                    discardTaskWriteback(writeback);
+                    if (writeback->task)
+                        superseded.insert(writeback->task);
+                }
+            }
+            QList<PredictionInterruption> interruptedRanges;
+            for (auto piece : it.value()) {
+                const auto interruption = interruptions.constFind(piece);
+                if (interruption != interruptions.cend())
+                    interruptedRanges.append(interruption.value());
+                ++SynthesisPiecePrivate::get(piece)->revision;
+                m_pieceTasks.remove(piece);
+            }
+            for (auto task : superseded) {
+                if (!task->isFinished())
+                    m_taskManager->cancel(task);
+            }
+            configureDivider(runtime->divider);
+            runtime->divider->update();
+            auto affected = synchronizePieces(runtime);
+            for (auto piece : it.value()) {
+                if (piece->singingClip() && !affected.contains(piece))
+                    affected.append(piece);
+            }
+            QList<SynthesisPiece *> completed;
+            for (auto piece : synthesisPiecesIn(runtime, affected)) {
+                std::optional<SynthesisTaskType> resumeFrom;
+                const PredictionInterruption *failure = nullptr;
+                for (const auto &range : std::as_const(interruptedRanges)) {
+                    if (!rangesOverlap(piece->position(), piece->length(), range.position, range.length))
+                        continue;
+                    if (!resumeFrom || range.resumeFrom < *resumeFrom)
+                        resumeFrom = range.resumeFrom;
+                    if (!failure && !range.error.isEmpty())
+                        failure = &range;
+                }
+                if (!resumeFrom) {
+                    completed.append(piece);
+                    continue;
+                }
+                auto d = SynthesisPiecePrivate::get(piece);
+                d->currentTaskType = *resumeFrom;
+                d->taskOptions = {};
+                d->progress = 0;
+                if (failure) {
+                    notifyFailure(piece, failure->error, failure->diagnosticFilePath);
+                } else {
+                    removeAudio(piece);
+                    d->state = SynthesisPiece::Stale;
+                    d->errorMessage.clear();
+                    publishPieceState(piece);
+                }
+            }
+            invalidate(runtime, SynthesisTaskType::Audio, completed, {});
         }
+        updatePriorities();
     }
 
     bool SynthesisProjectAddOn::cancelPiece(SynthesisPiece *piece) {
@@ -2393,7 +2513,7 @@ namespace Synth::Internal {
 
     void SynthesisProjectAddOn::processPhonemeWriteback(ClipRuntime *runtime, TaskWriteback *writeback, const QList<dspx::Note *> &notes, const SynthesisTaskResult &result) {
         for (int index = 0; index < notes.size(); ++index) {
-            replaceOriginalPhonemes(notes.at(index), result.phonemes.at(index));
+            DocumentWriter::replacePhonemes(notes.at(index), result.phonemes.at(index), false);
         }
         runtime->languageContinuations.append({
             writeback->piecePosition,
@@ -2421,7 +2541,7 @@ namespace Synth::Internal {
 
     void SynthesisProjectAddOn::processDurationWriteback(ClipRuntime *runtime, TaskWriteback *writeback, const QList<dspx::Note *> &notes, const SynthesisTaskResult &result) {
         for (int index = 0; index < notes.size(); ++index) {
-            replaceOriginalPhonemes(notes.at(index), result.phonemes.at(index));
+            DocumentWriter::replacePhonemes(notes.at(index), result.phonemes.at(index), false);
         }
         // Leading padding depends on the timed phonemes and can change the duration input.
         configureDivider(runtime->divider);

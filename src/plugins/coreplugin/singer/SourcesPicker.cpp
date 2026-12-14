@@ -17,7 +17,7 @@
 
 namespace Core {
 
-    std::optional<DspxProject::SourcesSelection> pickSources(const DspxProject::SourcesSelection &initial, QQuickWindow *window) {
+    std::optional<DspxProject::SourcesSelection> pickSources(const DspxProject::SourcesSelection &initial, QQuickWindow *window, const SourcesPickerOptions &options) {
         if (!window)
             return std::nullopt;
 
@@ -29,6 +29,8 @@ namespace Core {
         }
         QObject *object = component.createWithInitialProperties({
             {"sourcesModel", QVariant::fromValue(&draft)},
+            {"allowEmpty", options.allowEmpty},
+            {"allowedSingerIds", options.allowedSingerIds ? QVariant(*options.allowedSingerIds) : QVariant{}},
         });
         if (!object) {
             qFatal() << component.errorString();

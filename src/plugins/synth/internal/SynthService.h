@@ -7,6 +7,7 @@
 #include <memory>
 
 #include <QObject>
+#include <QVariantMap>
 
 #include <synth/ServiceTypes.h>
 
@@ -41,6 +42,7 @@ namespace Synth::Internal {
         bool replaceServiceConfigurations(const QList<ServiceInstanceConfiguration> &configurations, QString *errorMessage = nullptr);
 
         bool managesArchitecture(const QString &architectureId) const;
+        QVariantMap managedSingerIds() const;
         bool refreshing() const;
 
     public Q_SLOTS:

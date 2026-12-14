@@ -44,6 +44,7 @@ namespace Synth::Internal::ProjectInput {
     struct BuiltLanguageRequest {
         SynthesisTaskRequest request;
         QList<dspx::Handle> noteHandles;
+        int skipped{};
     };
 
     void configureDivider(dspx::PieceDivider *divider);
@@ -60,7 +61,7 @@ namespace Synth::Internal::ProjectInput {
     SynthesisTaskType nextStage(const SynthesisPipeline &pipeline, SynthesisTaskType completedStage);
 
     BuiltScore buildScore(Core::ProjectWindowInterface *window, dspx::SingingClip *clip, SynthesisPiece *piece, const SynthesisPipeline &pipeline, bool forAudio, const std::optional<QStringList> &requestedParameters = std::nullopt);
-    BuiltLanguageRequest buildLanguageRequest(dspx::SingingClip *clip, double piecePosition, double pieceLength, SynthesisTaskType type, const SynthesisContext &context);
+    BuiltLanguageRequest buildLanguageRequest(dspx::SingingClip *clip, double piecePosition, double pieceLength, SynthesisTaskType type, const SynthesisContext &context, bool requireSupportedLanguage = false);
 
     double tickSeconds(SVS::MusicTimeline *timeline, double tick);
 

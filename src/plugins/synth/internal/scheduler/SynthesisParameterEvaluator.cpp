@@ -223,6 +223,10 @@ namespace Synth::Internal {
 
     SynthesisParameterEvaluator::~SynthesisParameterEvaluator() = default;
 
+    std::optional<double> SynthesisParameterEvaluator::editedAnchorValue(int tick) const {
+        return anchorValue(m_data->editedAnchors, tick);
+    }
+
     double SynthesisParameterEvaluator::evaluate(double tick, double fallback) const {
         if (!std::isfinite(fallback))
             fallback = 0.0;

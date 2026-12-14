@@ -175,6 +175,13 @@ namespace Synth::Internal {
         return m_managedArchitectures.contains(architectureId);
     }
 
+    QVariantMap CoreMetadataRegistry::managedSingerIds() const {
+        QVariantMap result;
+        for (const auto &id : m_managedArchitectures)
+            result.insert(id, m_ownedSingers.value(id).values());
+        return result;
+    }
+
     QQmlComponent *CoreMetadataRegistry::controlPanelComponent(const QString &architectureId) {
         auto provider = m_controlPanelProviders.value(architectureId);
         if (!provider) {

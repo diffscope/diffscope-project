@@ -188,6 +188,10 @@ namespace Synth::Internal {
         return m_coreRegistry && m_coreRegistry->managesArchitecture(architectureId);
     }
 
+    QVariantMap SynthService::managedSingerIds() const {
+        return m_coreRegistry ? m_coreRegistry->managedSingerIds() : QVariantMap{};
+    }
+
     bool SynthService::refreshing() const {
         return m_metadataController->isRefreshing();
     }

@@ -69,6 +69,13 @@ SPDX-License-Identifier: LGPL-3.0-or-later
                 icon="arrow_sync"
                 description="Choose which synthesis stages to rerun for the selected clips or notes."
         />
+        <action
+                id="org.diffscope.synth.resynthesizeWithOtherSingers"
+                category="Synth"
+                text="Resynthesize with &amp;Other Singers..."
+                icon="arrow_sync"
+                description="Use other singers to predict pronunciation, phonemes, duration, or parameters."
+        />
 
         <group id="org.diffscope.synth.statusIndicators" text="Synthesis Status Indicators" />
         <group id="org.diffscope.synth.synthesisActions" />
@@ -97,6 +104,7 @@ SPDX-License-Identifier: LGPL-3.0-or-later
         </group>
         <group id="org.diffscope.synth.synthesisActions">
             <action id="org.diffscope.synth.resynthesize" />
+            <action id="org.diffscope.synth.resynthesizeWithOtherSingers" />
         </group>
     </layouts>
 

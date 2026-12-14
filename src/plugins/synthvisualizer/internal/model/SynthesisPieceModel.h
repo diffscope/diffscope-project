@@ -70,6 +70,8 @@ namespace SynthVisualizer::Internal {
         QHash<int, QByteArray> roleNames() const override;
 
         Q_INVOKABLE bool cancelPieceTask(QObject *piece);
+        Q_INVOKABLE void resynthesizeWithOtherSingers(QObject *piece);
+        Q_INVOKABLE int resynthesisStartStage(QObject *piece) const;
         Q_INVOKABLE void resynthesizePiece(QObject *piece, int fromType, bool readCache, bool writeCache);
         Q_INVOKABLE QObject *pieceForRangeIndicator(sflow::RangeIndicatorViewModel *viewItem) const;
         Q_INVOKABLE bool isPieceTaskActive(QObject *piece) const;

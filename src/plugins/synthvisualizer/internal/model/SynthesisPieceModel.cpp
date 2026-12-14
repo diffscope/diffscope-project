@@ -146,11 +146,23 @@ namespace SynthVisualizer::Internal {
         };
     }
 
+    void SynthesisPieceModel::resynthesizeWithOtherSingers(QObject *pieceObject) {
+        if (m_context)
+            m_context->resynthesizeWithOtherSingers(qobject_cast<Synth::SynthesisPiece *>(pieceObject));
+    }
+
     bool SynthesisPieceModel::cancelPieceTask(QObject *pieceObject) {
         auto piece = qobject_cast<Synth::SynthesisPiece *>(pieceObject);
         if (!piece || !m_context)
             return false;
         return m_context->cancelPieceTask(piece);
+    }
+
+    int SynthesisPieceModel::resynthesisStartStage(QObject *pieceObject) const {
+        auto piece = qobject_cast<Synth::SynthesisPiece *>(pieceObject);
+        if (piece && (piece->state() == Synth::SynthesisPiece::Failed || piece->state() == Synth::SynthesisPiece::Stale))
+            return static_cast<int>(piece->currentTaskType());
+        return static_cast<int>(Synth::SynthesisTaskType::Pronunciation);
     }
 
     void SynthesisPieceModel::resynthesizePiece(QObject *pieceObject, int fromType, bool readCache, bool writeCache) {

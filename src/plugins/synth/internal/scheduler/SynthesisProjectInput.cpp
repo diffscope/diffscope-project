@@ -594,7 +594,7 @@ namespace Synth::Internal::ProjectInput {
         return result;
     }
 
-    BuiltLanguageRequest buildLanguageRequest(dspx::SingingClip *clip, double piecePosition, double pieceLength, SynthesisTaskType type, const SynthesisContext &context) {
+    BuiltLanguageRequest buildLanguageRequest(dspx::SingingClip *clip, double piecePosition, double pieceLength, SynthesisTaskType type, const SynthesisContext &context, bool requireSupportedLanguage) {
         BuiltLanguageRequest result;
         result.request.type = type;
         result.request.context = context;
@@ -614,10 +614,13 @@ namespace Synth::Internal::ProjectInput {
             if (type == SynthesisTaskType::Pronunciation && text.continuation)
                 continue;
             const auto language = pipeline.group.languages.constFind(text.language);
-            if (language != pipeline.group.languages.cend()
-                && ((type == SynthesisTaskType::Pronunciation && language->pronunciationMode == QStringLiteral("skip"))
-                    || (type == SynthesisTaskType::Phoneme && language->phonemeMode == QStringLiteral("skip"))))
+            const bool skip = language == pipeline.group.languages.cend()
+                                  ? requireSupportedLanguage
+                                  : (type == SynthesisTaskType::Pronunciation ? language->pronunciationMode : language->phonemeMode) == QStringLiteral("skip");
+            if (skip) {
+                ++result.skipped;
                 continue;
+            }
             result.noteHandles.append(note->handle());
             if (type == SynthesisTaskType::Pronunciation) {
                 result.request.lyricNotes.append({text.lyric, text.language});

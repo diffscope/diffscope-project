@@ -5,6 +5,7 @@
 #define DIFFSCOPE_SYNTH_SYNTHESISPARAMETEREVALUATOR_H
 
 #include <memory>
+#include <optional>
 
 namespace dspx {
     class Parameter;
@@ -18,6 +19,7 @@ namespace Synth::Internal {
         ~SynthesisParameterEvaluator();
 
         double evaluate(double tick, double fallback) const;
+        std::optional<double> editedAnchorValue(int tick) const;
 
     private:
         struct Data;

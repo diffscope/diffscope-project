@@ -6,6 +6,8 @@
 
 #include <optional>
 
+#include <QVariant>
+
 #include <dspxproject/SourcesSelection.h>
 
 #include <coreplugin/coreglobal.h>
@@ -14,7 +16,12 @@ class QQuickWindow;
 
 namespace Core {
 
-    CORE_EXPORT std::optional<DspxProject::SourcesSelection> pickSources(const DspxProject::SourcesSelection &initial, QQuickWindow *window);
+    struct SourcesPickerOptions {
+        bool allowEmpty{true};
+        std::optional<QVariantMap> allowedSingerIds;
+    };
+
+    CORE_EXPORT std::optional<DspxProject::SourcesSelection> pickSources(const DspxProject::SourcesSelection &initial, QQuickWindow *window, const SourcesPickerOptions &options = {});
 
 }
 

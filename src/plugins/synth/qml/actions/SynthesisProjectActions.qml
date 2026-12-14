@@ -22,6 +22,7 @@ ActionCollection {
     required property QtObject addOn
 
     RuntimeAction {
+        id: resynthesizeAction
         actionId: "org.diffscope.synth.resynthesize"
         enabled: {
             let document = root.addOn?.windowHandle?.projectDocumentContext?.document
@@ -36,6 +37,12 @@ ActionCollection {
                    && selectionModel.noteSelectionModel.selectedCount > 0
         }
         onTriggered: root.addOn.resynthesizeSelectedItems()
+    }
+
+    RuntimeAction {
+        actionId: "org.diffscope.synth.resynthesizeWithOtherSingers"
+        enabled: resynthesizeAction.enabled && root.addOn.windowHandle.projectDocumentContext.document.transactionController.canBeginTransaction
+        onTriggered: root.addOn.resynthesizeSelectedItems(true)
     }
 
     ActionItem {

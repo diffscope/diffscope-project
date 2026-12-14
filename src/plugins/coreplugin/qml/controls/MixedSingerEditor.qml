@@ -17,6 +17,7 @@ Item {
     id: control
 
     required property SourcesPickerModel sourcesModel
+    property var allowedSingerIds
     required property var modelIndex
 
     readonly property bool modelIndexValid: {
@@ -432,10 +433,13 @@ Item {
             const componentUrl = targetKind === SourcesPickerModel.MixedSinger
                                  ? Qt.resolvedUrl("MixedSingerEditor.qml")
                                  : Qt.resolvedUrl("SourcesSingerControlPanel.qml")
-            configurationLoader.setSource(componentUrl, {
+            const properties = {
                 sourcesModel: control.sourcesModel,
                 modelIndex: targetIndex
-            })
+            }
+            if (targetKind === SourcesPickerModel.MixedSinger)
+                properties.allowedSingerIds = control.allowedSingerIds
+            configurationLoader.setSource(componentUrl, properties)
         }
         onClosed: configurationLoader.source = ""
 
@@ -459,6 +463,7 @@ Item {
 
         SingerPicker {
             anchors.fill: parent
+            allowedSingerIds: control.allowedSingerIds
             architectureId: control.sourcesModel.architectureId
             mixGroup: control.mixedGroup
 
@@ -496,6 +501,7 @@ Item {
 
         SingerPicker {
             anchors.fill: parent
+            allowedSingerIds: control.allowedSingerIds
             enabled: replacementPopup.targetIndexValid
                      && control.mixedValid
                      && replacementPopup.targetMixGroup !== ""

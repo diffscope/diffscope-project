@@ -7,6 +7,7 @@
 #include <QHash>
 #include <QObject>
 #include <QSet>
+#include <QVariantMap>
 
 #include <synth/ServiceTypes.h>
 
@@ -22,6 +23,7 @@ namespace Synth::Internal {
         ~CoreMetadataRegistry() override;
 
         bool managesArchitecture(const QString &architectureId) const;
+        QVariantMap managedSingerIds() const;
 
         void reconcile(const QList<ServiceInstanceConfiguration> &serviceOrder,
                        const QList<ServiceInstanceDetails> &details);

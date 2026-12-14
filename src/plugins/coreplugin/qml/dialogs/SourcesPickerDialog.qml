@@ -19,6 +19,10 @@ Window {
     id: dialog
 
     required property SourcesPickerModel sourcesModel
+    property bool allowEmpty: true
+    property var allowedSingerIds
+    readonly property bool canAccept: (allowEmpty || !sourcesModel.empty)
+        && (!allowedSingerIds || (sourcesModel.valid && initialPicker.acceptsSources(sourcesModel)))
 
     property int currentRow: 0
     property bool acceptedResult: false
@@ -406,6 +410,8 @@ Window {
                     currentIndex: dialog.needsInitialPicker || dialog.addPickerSelected ? 0 : 1
 
                     SingerPicker {
+                        id: initialPicker
+                        allowedSingerIds: dialog.allowedSingerIds
                         architectureId: !dialog.needsInitialPicker
                                         && dialog.sourcesModel.architectureExists
                                         ? dialog.sourcesModel.architectureId
@@ -434,7 +440,10 @@ Window {
             hostWindow: dialog
             standardButtons: DialogButtonBox.Ok | DialogButtonBox.Cancel
             defaultStandardButton: DialogButtonBox.Ok
+            Component.onCompleted: standardButton(DialogButtonBox.Ok).enabled = Qt.binding(() => dialog.canAccept)
             onAccepted: {
+                if (!dialog.canAccept)
+                    return
                 dialog.acceptedResult = true
                 dialog.close()
             }
@@ -455,6 +464,7 @@ Window {
         id: mixedEditorComponent
 
         MixedSingerEditor {
+            allowedSingerIds: dialog.allowedSingerIds
             sourcesModel: dialog.sourcesModel
             modelIndex: dialog.selectedModelIndex
         }

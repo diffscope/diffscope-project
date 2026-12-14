@@ -20,12 +20,23 @@ Rectangle {
 
     property string architectureId
     property string mixGroup
+    property var allowedSingerIds
     property bool draggable: false
 
     readonly property string sourcesPickerModelMimeType: "application/x.diffscope.sourcespickermodel"
     readonly property var presetEntries: CoreInterface.mixedSingerPresets.presets
 
     signal singerSelected(SourcesPickerModel sources)
+
+    function acceptsSources(sources) {
+        if (!allowedSingerIds)
+            return true
+        const ids = allowedSingerIds[sources.architectureId]
+        function accepts(node) {
+            return typeof node === "string" ? ids.includes(node) : !!node && node.every(accepts)
+        }
+        return !!ids && sources.singerTree.every(accepts)
+    }
 
     color: Theme.backgroundColor(control.ThemedItem.backgroundLevel)
 
@@ -136,6 +147,8 @@ Rectangle {
                                             sources.revision
                                             if (sources.architectureId !== architectureId)
                                                 continue
+                                            if (!control.acceptsSources(sources))
+                                                continue
                                             if (control.mixGroup !== "" && sources.valid && sources.mixGroup !== control.mixGroup)
                                                 continue
                                             if (architectureMatches || matches(entry.name))
@@ -145,6 +158,8 @@ Rectangle {
                                         for (let i = 0; i < singerInfoInstantiator.count; ++i) {
                                             const provider = singerInfoInstantiator.objectAt(i)
                                             if (!provider || !provider.exists)
+                                                continue
+                                            if (control.allowedSingerIds && !control.allowedSingerIds[architectureId]?.includes(provider.singerId))
                                                 continue
                                             if (control.mixGroup !== "" && provider.info.mixGroup !== control.mixGroup)
                                                 continue
