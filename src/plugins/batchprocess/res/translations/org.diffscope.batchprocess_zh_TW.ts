@@ -4,12 +4,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -17,12 +17,12 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="312"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="312"/>
         <source>Batchprocess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="313"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="313"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -30,12 +30,12 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="316"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="316"/>
         <source>Choose a batch processing task to run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="317"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="317"/>
         <source>Refresh the batch processing menu with scripts from disk.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -43,27 +43,27 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="304"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="304"/>
         <source>&amp;Batch Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="305"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="305"/>
         <source>&amp;Reload Scripts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
         <source>JavaScript Debug &amp;Console...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
         <source>Java Script Debug Console Actions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -661,72 +661,72 @@
 <context>
     <name>BatchProcess::Internal::JavaScriptDebugConsoleDialog</name>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="544"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="558"/>
         <source>JavaScript Debug Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="556"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="570"/>
         <source>&amp;Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="560"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="574"/>
         <source>Filter Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="561"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="575"/>
         <source>Filter console output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="573"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="587"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="574"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="588"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="575"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="589"/>
         <source>Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="576"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="590"/>
         <source>Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="577"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="591"/>
         <source>Debug</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="586"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="600"/>
         <source>Show %1 messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="611"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="625"/>
         <source>%1 (%L2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="636"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="650"/>
         <source>Copy Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="636"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="650"/>
         <source>Copy All Messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="650"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="664"/>
         <source>&amp;Output</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1270,13 +1270,13 @@
 <context>
     <name>DocumentInterface</name>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="179"/>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="666"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="181"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="731"/>
         <source>The script document operation is not available in the current state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="344"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="346"/>
         <source>Cleaning up script objects</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1284,7 +1284,7 @@
 <context>
     <name>DspxProject::EditItemsScenario</name>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="1043"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="1108"/>
         <source>Bouncing to clip</source>
         <translation type="unfinished"></translation>
     </message>

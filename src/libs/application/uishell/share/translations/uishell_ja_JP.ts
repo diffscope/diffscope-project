@@ -240,181 +240,184 @@ If %1 crashes, automatic recovery files will be displayed here.</translation>
 <context>
     <name>PackageManagerView</name>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="153"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="183"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="829"/>
         <source>Back</source>
         <translation type="unfinished">Back</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="163"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="193"/>
         <source>Package name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="174"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="204"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="856"/>
         <source>Uninstall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="185"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="215"/>
         <source>Vendor</source>
         <translation type="unfinished">Vendor</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="199"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="229"/>
         <source>Version</source>
         <translation type="unfinished">Version</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="215"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="245"/>
         <source>Visit package homepage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="223"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="253"/>
         <source>Description</source>
         <translation type="unfinished">Description</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="249"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="279"/>
         <source>Singers (%L1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="261"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="291"/>
         <source>Details</source>
         <translation type="unfinished">Details</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="267"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="297"/>
         <source>Dependencies</source>
         <translation type="unfinished">Dependencies</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="288"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="318"/>
         <source>This package does not contain any singers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="421"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="453"/>
         <source>Singer name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="430"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="462"/>
         <source>Preview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="437"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="593"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="469"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="626"/>
         <source>Identifier</source>
         <translation type="unfinished">Identifier</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="478"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="510"/>
         <source>Advanced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="484"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="516"/>
         <source>Configuration file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="490"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="567"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="522"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="600"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">Reveal in %1</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="512"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="544"/>
         <source>Portrait</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="597"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="630"/>
         <source>Readme file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="604"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="619"/>
         <location filename="../../src/qml/PackageManagerView.qml" line="637"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="652"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="670"/>
         <source>Open in %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="612"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="645"/>
         <source>License file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="627"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="660"/>
         <source>Installation time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="631"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="664"/>
         <source>Installation location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="661"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="694"/>
         <source>This package does not depend on any other packages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="699"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="732"/>
         <source>Search</source>
         <translation type="unfinished">Search</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="712"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="745"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="850"/>
         <source>Refresh</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="739"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="782"/>
         <source>No package</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="255"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="285"/>
         <source>Other Contributions (%L1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="441"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="473"/>
         <source>Interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="446"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="478"/>
         <source>API level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="451"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="483"/>
         <source>Variant</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="456"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="488"/>
         <source>Metadata error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="498"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="530"/>
         <source>Demo audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="537"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="570"/>
         <source>This package does not contain any other contributions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="704"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="737"/>
         <source>Install Packages...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -449,122 +452,122 @@ If %1 crashes, automatic recovery files will be displayed here.</translation>
     </message>
     <message>
         <location filename="../../src/qml/PluginView.qml" line="145"/>
-        <location filename="../../src/qml/PluginView.qml" line="301"/>
+        <location filename="../../src/qml/PluginView.qml" line="302"/>
         <source>Restart required</source>
         <translation type="unfinished">Restart required</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="214"/>
+        <location filename="../../src/qml/PluginView.qml" line="215"/>
         <source>Back</source>
         <translation type="unfinished">Back</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="224"/>
+        <location filename="../../src/qml/PluginView.qml" line="225"/>
         <source>Plugin name</source>
         <translation type="unfinished">Plugin name</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="237"/>
+        <location filename="../../src/qml/PluginView.qml" line="238"/>
         <source>Vendor</source>
         <translation type="unfinished">Vendor</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="251"/>
+        <location filename="../../src/qml/PluginView.qml" line="252"/>
         <source>Version</source>
         <translation type="unfinished">Version</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="267"/>
+        <location filename="../../src/qml/PluginView.qml" line="268"/>
         <source>Visit plugin homepage</source>
         <translation type="unfinished">Visit plugin homepage</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="275"/>
+        <location filename="../../src/qml/PluginView.qml" line="276"/>
         <source>Description</source>
         <translation type="unfinished">Description</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Required</source>
         <translation type="unfinished">Required</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Enabled</source>
         <translation type="unfinished">Enabled</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Disabled</source>
         <translation type="unfinished">Disabled</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Error</source>
         <translation type="unfinished">Plugin status: Error</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Not loaded</source>
         <translation type="unfinished">Plugin status: Not loaded</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Loaded</source>
         <translation type="unfinished">Plugin status: Loaded</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="308"/>
+        <location filename="../../src/qml/PluginView.qml" line="309"/>
         <source>Error details</source>
         <translation type="unfinished">Error details</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="318"/>
+        <location filename="../../src/qml/PluginView.qml" line="319"/>
         <source>Details</source>
         <translation type="unfinished">Details</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="323"/>
+        <location filename="../../src/qml/PluginView.qml" line="324"/>
         <source>Dependencies</source>
         <translation type="unfinished">Dependencies</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="326"/>
+        <location filename="../../src/qml/PluginView.qml" line="327"/>
         <source>Plugins required by this plugin, including indirect dependencies</source>
         <translation type="unfinished">Plugins required by this plugin, including indirect dependencies</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="330"/>
+        <location filename="../../src/qml/PluginView.qml" line="331"/>
         <source>Dependents</source>
         <translation type="unfinished">Dependents</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="333"/>
+        <location filename="../../src/qml/PluginView.qml" line="334"/>
         <source>Plugins that require this plugin, including indirect dependants</source>
         <translation type="unfinished">Plugins that require this plugin, including indirect dependants</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="337"/>
+        <location filename="../../src/qml/PluginView.qml" line="338"/>
         <source>Additional Info</source>
         <translation type="unfinished">Additional Info</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="366"/>
+        <location filename="../../src/qml/PluginView.qml" line="367"/>
         <source>Identifier</source>
         <translation type="unfinished">Identifier</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="370"/>
+        <location filename="../../src/qml/PluginView.qml" line="371"/>
         <source>Category</source>
         <translation type="unfinished">Category</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="389"/>
+        <location filename="../../src/qml/PluginView.qml" line="390"/>
         <source>Path</source>
         <translation type="unfinished">Path</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="403"/>
+        <location filename="../../src/qml/PluginView.qml" line="404"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">Reveal in %1</translation>
     </message>
@@ -577,57 +580,57 @@ If %1 crashes, automatic recovery files will be displayed here.</translation>
         <translation type="obsolete">File Explorer</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="412"/>
+        <location filename="../../src/qml/PluginView.qml" line="413"/>
         <source>Compat version</source>
         <translation type="unfinished">Compat version</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="417"/>
+        <location filename="../../src/qml/PluginView.qml" line="418"/>
         <source>Copyright</source>
         <translation type="unfinished">Copyright</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="422"/>
+        <location filename="../../src/qml/PluginView.qml" line="423"/>
         <source>License</source>
         <translation type="unfinished">License</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="442"/>
+        <location filename="../../src/qml/PluginView.qml" line="443"/>
         <source>This plugin does not require other plugins.</source>
         <translation type="unfinished">This plugin does not require other plugins.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="474"/>
+        <location filename="../../src/qml/PluginView.qml" line="475"/>
         <source>No plugins require this plugin.</source>
         <translation type="unfinished">No plugins require this plugin.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="505"/>
+        <location filename="../../src/qml/PluginView.qml" line="506"/>
         <source>Plugin is not available on this platform.</source>
         <translation type="unfinished">Plugin is not available on this platform.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="507"/>
+        <location filename="../../src/qml/PluginView.qml" line="508"/>
         <source>Plugin is enabled as dependency of an enabled plugin.</source>
         <translation type="unfinished">Plugin is enabled as dependency of an enabled plugin.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="509"/>
+        <location filename="../../src/qml/PluginView.qml" line="510"/>
         <source>Plugin is enabled by command line argument.</source>
         <translation type="unfinished">Plugin is enabled by command line argument.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="511"/>
+        <location filename="../../src/qml/PluginView.qml" line="512"/>
         <source>Plugin is disabled by command line argument.</source>
         <translation type="unfinished">Plugin is disabled by command line argument.</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="530"/>
+        <location filename="../../src/qml/PluginView.qml" line="531"/>
         <source>Search</source>
         <translation type="unfinished">Search</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="544"/>
+        <location filename="../../src/qml/PluginView.qml" line="545"/>
         <source>No result found</source>
         <translation type="unfinished">No result found</translation>
     </message>
@@ -640,7 +643,7 @@ If %1 crashes, automatic recovery files will be displayed here.</translation>
         <translation type="unfinished">Empty</translation>
     </message>
     <message>
-        <location filename="../../src/qml/ProjectWindow.qml" line="299"/>
+        <location filename="../../src/qml/ProjectWindow.qml" line="295"/>
         <source>&amp;Main Menu</source>
         <translation type="unfinished"></translation>
     </message>

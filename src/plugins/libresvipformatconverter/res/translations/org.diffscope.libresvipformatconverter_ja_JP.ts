@@ -4,12 +4,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
     </message>
@@ -618,37 +618,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="124"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="125"/>
         <source>Add Local Installation...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="131"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="132"/>
         <source>Remove Local Installation from List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="144"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="145"/>
         <source>No LibreSVIP installation is selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="145"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="146"/>
         <source>Executable path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="160"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="161"/>
         <source>Uninstall Downloaded Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="153"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="154"/>
         <source>Download LibreSVIP...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="169"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="170"/>
         <source>Automatically check for LibreSVIP updates</source>
         <translation type="unfinished"></translation>
     </message>

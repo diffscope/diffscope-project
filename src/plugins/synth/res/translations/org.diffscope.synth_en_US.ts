@@ -11,12 +11,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
     </message>
@@ -24,22 +24,22 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1091"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1133"/>
         <source>Extract</source>
         <translation type="unfinished">Extract</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1092"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1134"/>
         <source>Panel</source>
         <translation type="unfinished">Panel</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1089"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1131"/>
         <source>Synth</source>
         <translation type="unfinished">Synth</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1090"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1132"/>
         <source>Preferences</source>
         <translation type="unfinished">Preferences</translation>
     </message>
@@ -47,37 +47,42 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1095"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1137"/>
         <source>Control the local DiffSinger Synthesis Program service.</source>
         <translation type="unfinished">Control the local DiffSinger Synthesis Program service.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1096"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1138"/>
         <source>Choose an extraction task for the current audio clip.</source>
         <translation type="unfinished">Choose an extraction task for the current audio clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1097"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1139"/>
         <source>Create an editable singing clip from the current audio clip.</source>
         <translation type="unfinished">Create an editable singing clip from the current audio clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1098"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1140"/>
         <source>Apply the tempo of the current audio clip to the project.</source>
         <translation type="unfinished">Apply the tempo of the current audio clip to the project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1100"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1142"/>
         <source>Split the current audio clip into separate audio tracks.</source>
         <translation type="unfinished">Split the current audio clip into separate audio tracks.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1101"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1143"/>
         <source>Choose which synthesis stages to rerun for the selected clips or notes.</source>
         <translation type="unfinished">Choose which synthesis stages to rerun for the selected clips or notes.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1099"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1144"/>
+        <source>Use other singers to predict pronunciation, phonemes, duration, or parameters.</source>
+        <translation type="unfinished">Use other singers to predict pronunciation, phonemes, duration, or parameters.</translation>
+    </message>
+    <message>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1141"/>
         <source>Create a singing clip with an editable pitch curve from the current audio clip.</source>
         <translation type="unfinished">Create a singing clip with an editable pitch curve from the current audio clip.</translation>
     </message>
@@ -85,102 +90,107 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1079"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1120"/>
         <source>Synthesis Services</source>
         <translation type="unfinished">Synthesis Services</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1080"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1121"/>
         <source>Synthesis Status</source>
         <translation type="unfinished">Synthesis Status</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1081"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1122"/>
         <source>&amp;Resynthesize...</source>
         <translation type="unfinished">&amp;Resynthesize...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1083"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1125"/>
         <source>Synthesis Actions</source>
         <translation type="unfinished">Synthesis Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1074"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1115"/>
         <source>Audio Extraction</source>
         <translation type="unfinished">Audio Extraction</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1063"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1104"/>
         <source>Main Menu</source>
         <translation type="unfinished">Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1075"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1116"/>
         <source>Extract Notes...</source>
         <translation type="unfinished">Extract Notes...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1076"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1117"/>
         <source>Extract Tempo...</source>
         <translation type="unfinished">Extract Tempo...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1078"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1119"/>
         <source>Separate Audio...</source>
         <translation type="unfinished">Separate Audio...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1084"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1123"/>
+        <source>Resynthesize with &amp;Other Singers...</source>
+        <translation type="unfinished">Resynthesize with &amp;Other Singers...</translation>
+    </message>
+    <message>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1126"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">Workspace Panel Widgets</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1066"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1107"/>
         <source>DiffSinger Synthesis Program</source>
         <translation type="unfinished">DiffSinger Synthesis Program</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1073"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1114"/>
         <source>DiffSinger Synthesis Program Status</source>
         <translation type="unfinished">DiffSinger Synthesis Program Status</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1070"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1111"/>
         <source>Restart</source>
         <translation type="unfinished">Restart</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1068"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1109"/>
         <source>Start</source>
         <translation type="unfinished">Start</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1069"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1110"/>
         <source>Stop</source>
         <translation type="unfinished">Stop</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1067"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1108"/>
         <source>DiffSinger Synthesis Program Status Menu Item</source>
         <translation type="unfinished">DiffSinger Synthesis Program Status Menu Item</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1071"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1112"/>
         <source>Settings...</source>
         <translation type="unfinished">Settings...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1082"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1124"/>
         <source>Synthesis Status Indicators</source>
         <translation type="unfinished">Synthesis Status Indicators</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1072"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1113"/>
         <source>Package Manager</source>
         <translation type="unfinished">Package Manager</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1077"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1118"/>
         <source>Extract Pitch...</source>
         <translation type="unfinished">Extract Pitch...</translation>
     </message>
@@ -433,22 +443,22 @@
         <translation type="unfinished">Add DiffSinger Synthesis Program Installation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="114"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="115"/>
         <source>Add Local Installation...</source>
         <translation type="unfinished">Add Local Installation...</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="312"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="313"/>
         <source>Additional Command-Line Arguments</source>
         <translation type="unfinished">Additional Command-Line Arguments</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="161"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="162"/>
         <source>Automatically start DiffSinger Synthesis Program</source>
         <translation type="unfinished">Automatically start DiffSinger Synthesis Program</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="269"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="270"/>
         <source>Device</source>
         <translation type="unfinished">Device</translation>
     </message>
@@ -458,7 +468,7 @@
         <translation type="unfinished">DiffSinger Synthesis Program</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="145"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="146"/>
         <source>Download DiffSinger Synthesis Program...</source>
         <translation type="unfinished">Download DiffSinger Synthesis Program...</translation>
     </message>
@@ -468,22 +478,22 @@
         <translation type="unfinished">Executable files (*)</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="136"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="137"/>
         <source>Executable path</source>
         <translation type="unfinished">Executable path</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="232"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="233"/>
         <source>Execution Device</source>
         <translation type="unfinished">Execution Device</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="252"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="253"/>
         <source>Execution provider</source>
         <translation type="unfinished">Execution provider</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="181"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="182"/>
         <source>Host</source>
         <translation type="unfinished">Host</translation>
     </message>
@@ -493,133 +503,133 @@
         <translation type="unfinished">Installation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="208"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="209"/>
         <source>Log level</source>
         <translation type="unfinished">Log level</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="135"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="136"/>
         <source>No DiffSinger Synthesis Program installation is selected</source>
         <translation type="unfinished">No DiffSinger Synthesis Program installation is selected</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="194"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="195"/>
         <source>Port</source>
         <translation type="unfinished">Port</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="286"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="287"/>
         <source>Refresh Devices</source>
         <translation type="unfinished">Refresh Devices</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="121"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="122"/>
         <source>Remove Local Installation from List</source>
         <translation type="unfinished">Remove Local Installation from List</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="171"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="172"/>
         <source>Server Options</source>
         <translation type="unfinished">Server Options</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="151"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="152"/>
         <source>Uninstall Downloaded Version</source>
         <translation type="unfinished">Uninstall Downloaded Version</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="240"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="241"/>
         <source>Use the default execution provider and device</source>
         <translation type="unfinished">Use the default execution provider and device</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="219"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="220"/>
         <source>Critical</source>
         <translation type="unfinished">Critical</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="215"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="216"/>
         <source>Debug</source>
         <translation type="unfinished">Debug</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="220"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="221"/>
         <source>Fatal</source>
         <translation type="unfinished">Fatal</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="217"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="218"/>
         <source>Information</source>
         <translation type="unfinished">Information</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="216"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="217"/>
         <source>Success</source>
         <translation type="unfinished">Success</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="214"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="215"/>
         <source>Trace</source>
         <translation type="unfinished">Trace</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="218"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="219"/>
         <source>Warning</source>
         <translation type="unfinished">Warning</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="326"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="327"/>
         <source>Additional command-line arguments</source>
         <translation type="unfinished">Additional command-line arguments</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="337"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="338"/>
         <source>Logging</source>
         <translation type="unfinished">Logging</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="350"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="351"/>
         <source>Max file size</source>
         <translation type="unfinished">Max file size</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="361"/>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="377"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="362"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="378"/>
         <source>KiB</source>
         <translation type="unfinished">KiB</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="366"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="367"/>
         <source>Max archive size</source>
         <translation type="unfinished">Max archive size</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="382"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="383"/>
         <source>Max archive days</source>
         <translation type="unfinished">Max archive days</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="395"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="396"/>
         <source>Compression level</source>
         <translation type="unfinished">Compression level</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="407"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="408"/>
         <source>%L1 = no compression, %L2 = best compression</source>
         <translation type="unfinished">%L1 = no compression, %L2 = best compression</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="414"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="415"/>
         <source>Notify about warnings</source>
         <translation type="unfinished">Notify about warnings</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="425"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="426"/>
         <source>Log directory</source>
         <translation type="unfinished">Log directory</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DsspServerPage.qml" line="428"/>
+        <location filename="../../qml/settings/DsspServerPage.qml" line="429"/>
         <source>Open in %1</source>
         <translation type="unfinished">Open in %1</translation>
     </message>
@@ -700,6 +710,109 @@
     </message>
 </context>
 <context>
+    <name>OtherSingersDialog</name>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="33"/>
+        <source>Pronunciation</source>
+        <translation type="unfinished">Pronunciation</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="33"/>
+        <source>Phonemes</source>
+        <translation type="unfinished">Phonemes</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="33"/>
+        <source>Duration</source>
+        <translation type="unfinished">Duration</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="43"/>
+        <source>Resynthesize with Other Singers</source>
+        <translation type="unfinished">Resynthesize with Other Singers</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="121"/>
+        <source>Singer for %1, %2</source>
+        <translation type="unfinished">Singer for %1, %2</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="133"/>
+        <source>Reset Singer for %1</source>
+        <translation type="unfinished">Reset Singer for %1</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="162"/>
+        <source>Resynthesize</source>
+        <translation type="unfinished">Resynthesize</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="171"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Cancel</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="216"/>
+        <source>Choose Singer for All Stages...</source>
+        <translation type="unfinished">Choose Singer for All Stages...</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="256"/>
+        <source>Parameters</source>
+        <translation type="unfinished">Parameters</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="263"/>
+        <source>Choose Singer for All Parameters...</source>
+        <translation type="unfinished">Choose Singer for All Parameters...</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="269"/>
+        <source>All Parameters</source>
+        <translation type="unfinished">All Parameters</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="277"/>
+        <source>Show All Parameters</source>
+        <translation type="unfinished">Show All Parameters</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="285"/>
+        <source>Target parameter</source>
+        <translation type="unfinished">Target parameter</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="290"/>
+        <source>Singer</source>
+        <translation type="unfinished">Singer</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="294"/>
+        <source>Source parameter</source>
+        <translation type="unfinished">Source parameter</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="301"/>
+        <source>No parameters available.</source>
+        <translation type="unfinished">No parameters available.</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="377"/>
+        <source>Source parameter for %1</source>
+        <translation type="unfinished">Source parameter for %1</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="381"/>
+        <source>Select a parameter</source>
+        <translation type="unfinished">Select a parameter</translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/OtherSingersDialog.qml" line="434"/>
+        <source>Synthesis progress</source>
+        <translation type="unfinished">Synthesis progress</translation>
+    </message>
+</context>
+<context>
     <name>PackageFileDialog</name>
     <message>
         <location filename="../../qml/dialogs/PackageFileDialog.qml" line="7"/>
@@ -750,33 +863,33 @@
         <translation type="unfinished">Already installed</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="167"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="171"/>
         <source>No packages selected</source>
         <translation type="unfinished">No packages selected</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="184"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="188"/>
         <source>Add Packages...</source>
         <translation type="unfinished">Add Packages...</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="191"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="195"/>
         <source>Remove from List</source>
         <translation type="unfinished">Remove from List</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="297"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="301"/>
         <source>Install</source>
         <translation type="unfinished">Install</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="248"/>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="278"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="252"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="282"/>
         <source>Installation diagnostics</source>
         <translation type="unfinished">Installation diagnostics</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="252"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="256"/>
         <source>Copy Diagnostics</source>
         <translation type="unfinished">Copy Diagnostics</translation>
     </message>
@@ -799,17 +912,17 @@
         <translation type="unfinished">Package Manager</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="178"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="179"/>
         <source>Browse</source>
         <translation type="unfinished">Browse</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="168"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="169"/>
         <source>Package directory</source>
         <translation type="unfinished">Package directory</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="199"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="200"/>
         <source>seconds</source>
         <translation type="unfinished">seconds</translation>
     </message>
@@ -824,42 +937,42 @@
         <translation type="unfinished">Installation</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="116"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="117"/>
         <source>Add Local Installation...</source>
         <translation type="unfinished">Add Local Installation...</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="122"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="123"/>
         <source>Remove Local Installation from List</source>
         <translation type="unfinished">Remove Local Installation from List</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="134"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="135"/>
         <source>No package manager installation is selected</source>
         <translation type="unfinished">No package manager installation is selected</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="135"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="136"/>
         <source>Executable path</source>
         <translation type="unfinished">Executable path</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="142"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="143"/>
         <source>Download Package Manager...</source>
         <translation type="unfinished">Download Package Manager...</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="148"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="149"/>
         <source>Uninstall Downloaded Version</source>
         <translation type="unfinished">Uninstall Downloaded Version</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="159"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="160"/>
         <source>Package Options</source>
         <translation type="unfinished">Package Options</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PackageManagerPage.qml" line="186"/>
+        <location filename="../../qml/settings/PackageManagerPage.qml" line="187"/>
         <source>Output timeout</source>
         <translation type="unfinished">Output timeout</translation>
     </message>
@@ -868,7 +981,7 @@
     <name>PackageManagerWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/PackageManagerWelcomeWizardPage.qml" line="18"/>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1065"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1106"/>
         <source>Package Manager</source>
         <translation type="unfinished">Package Manager</translation>
     </message>
@@ -896,7 +1009,7 @@
 <context>
     <name>PackageManagerWindow</name>
     <message>
-        <location filename="../../qml/dialogs/PackageManagerWindow.qml" line="22"/>
+        <location filename="../../qml/dialogs/PackageManagerWindow.qml" line="23"/>
         <source>Package Manager</source>
         <translation type="unfinished">Package Manager</translation>
     </message>
@@ -950,7 +1063,7 @@
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="308"/>
+        <location filename="../../qml/dialogs/PackageInstallDialog.qml" line="309"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
     </message>
@@ -1179,37 +1292,37 @@ X-Custom-Header-2: bar</translation>
         <translation type="unfinished">Unnamed service</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="134"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="135"/>
         <source>Disabled</source>
         <translation type="unfinished">Disabled</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="144"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="145"/>
         <source>No DSSP services configured</source>
         <translation type="unfinished">No DSSP services configured</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="161"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="162"/>
         <source>Add Service</source>
         <translation type="unfinished">Add Service</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="167"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="168"/>
         <source>Delete</source>
         <translation type="unfinished">Delete</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="174"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="175"/>
         <source>Move Up</source>
         <translation type="unfinished">Move Up</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="181"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="182"/>
         <source>Move Down</source>
         <translation type="unfinished">Move Down</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ServicesPage.qml" line="212"/>
+        <location filename="../../qml/settings/ServicesPage.qml" line="213"/>
         <source>Select a service to edit.</source>
         <translation type="unfinished">Select a service to edit.</translation>
     </message>
@@ -1805,68 +1918,68 @@ Some files could not be restored. Backups are in %2.
 <context>
     <name>Synth::Internal::CommandLineTool</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="196"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="198"/>
         <source>The command exited with code %1.</source>
         <translation type="unfinished">The command exited with code %1.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="212"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="229"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="236"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="214"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="231"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="238"/>
         <source>The command did not return valid JSON.</source>
         <translation type="unfinished">The command did not return valid JSON.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="214"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="216"/>
         <source>The selected command is not dspm.</source>
         <translation type="unfinished">The selected command is not dspm.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="283"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="285"/>
         <source>The command reported an error.</source>
         <translation type="unfinished">The command reported an error.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="183"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="185"/>
         <source>The command produced no output for %L1 seconds.</source>
         <translation type="unfinished">The command produced no output for %L1 seconds.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="253"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="255"/>
         <source>Invalid JSON at output line %L1: %2
 %3</source>
         <translation type="unfinished">Invalid JSON at output line %L1: %2
 %3</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="257"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="259"/>
         <source>Output followed the final operation record:
 %1</source>
         <translation type="unfinished">Output followed the final operation record:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="268"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="276"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="270"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="278"/>
         <source>Unexpected operation record:
 %1</source>
         <translation type="unfinished">Unexpected operation record:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="292"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="294"/>
         <source>Invalid operation summary:
 %1</source>
         <translation type="unfinished">Invalid operation summary:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="293"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="295"/>
         <source>The command completed without an operation summary.</source>
         <translation type="unfinished">The command completed without an operation summary.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="294"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="296"/>
         <source>The package manager returned an invalid operation result:
 %1</source>
         <translation type="unfinished">The package manager returned an invalid operation result:
@@ -2319,118 +2432,290 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
     </message>
 </context>
 <context>
+    <name>Synth::Internal::OtherSingersScenario</name>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="84"/>
+        <source>Pitch</source>
+        <translation type="unfinished">Pitch</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="86"/>
+        <source>Unnamed parameter</source>
+        <translation type="unfinished">Unnamed parameter</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="184"/>
+        <source>The synthesis piece is no longer available.</source>
+        <translation type="unfinished">The synthesis piece is no longer available.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="208"/>
+        <source>A singer for &quot;%1&quot; is unavailable.</source>
+        <translation type="unfinished">A singer for &quot;%1&quot; is unavailable.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="250"/>
+        <source>Duration prediction is unavailable. New phonemes will have no timing.</source>
+        <translation type="unfinished">Duration prediction is unavailable. New phonemes will have no timing.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="252"/>
+        <source>The selected singer cannot predict duration. The clip&apos;s singer will predict timing for the new phonemes.</source>
+        <translation type="unfinished">The selected singer cannot predict duration. The clip&apos;s singer will predict timing for the new phonemes.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="254"/>
+        <source>Duration will be skipped because the singer cannot predict it.</source>
+        <translation type="unfinished">Duration will be skipped because the singer cannot predict it.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="295"/>
+        <source>%1 (cannot predict)</source>
+        <translation type="unfinished">%1 (cannot predict)</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="324"/>
+        <source>The mappings for %1 form a dependency cycle.</source>
+        <translation type="unfinished">The mappings for %1 form a dependency cycle.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="334"/>
+        <source>Pronunciation prediction is unavailable for %Ln note(s) and will be skipped.</source>
+        <translation type="unfinished">
+            <numerusform>Pronunciation prediction is unavailable for %Ln note and will be skipped.</numerusform>
+            <numerusform>Pronunciation prediction is unavailable for %Ln notes and will be skipped.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="336"/>
+        <source>Phoneme prediction is unavailable for %Ln note(s) and will be skipped.</source>
+        <translation type="unfinished">
+            <numerusform>Phoneme prediction is unavailable for %Ln note and will be skipped.</numerusform>
+            <numerusform>Phoneme prediction is unavailable for %Ln notes and will be skipped.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="338"/>
+        <source>Edited pronunciation will be replaced on %Ln note(s).</source>
+        <translation type="unfinished">
+            <numerusform>Edited pronunciation will be replaced on %Ln note.</numerusform>
+            <numerusform>Edited pronunciation will be replaced on %Ln notes.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="340"/>
+        <source>Edited phonemes or timing will be replaced on %Ln note(s).</source>
+        <translation type="unfinished">
+            <numerusform>Edited phonemes or timing will be replaced on %Ln note.</numerusform>
+            <numerusform>Edited phonemes or timing will be replaced on %Ln notes.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="347"/>
+        <source>The selected singer cannot predict %1. The clip&apos;s singer will predict these parameters.</source>
+        <translation type="unfinished">The selected singer cannot predict %1. The clip&apos;s singer will predict these parameters.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="349"/>
+        <source>The selected singer cannot predict %1. These parameters will be skipped.</source>
+        <translation type="unfinished">The selected singer cannot predict %1. These parameters will be skipped.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="351"/>
+        <source>Edits to %1 will be replaced.</source>
+        <translation type="unfinished">Edits to %1 will be replaced.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="401"/>
+        <source>No available synthesis service supports the selected singer.</source>
+        <translation type="unfinished">No available synthesis service supports the selected singer.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <source>Pronunciation</source>
+        <translation type="unfinished">Pronunciation</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <source>Phonemes</source>
+        <translation type="unfinished">Phonemes</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <source>Duration</source>
+        <translation type="unfinished">Duration</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <source>Parameters</source>
+        <translation type="unfinished">Parameters</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="459"/>
+        <source>The prediction does not match the requested notes or parameters.</source>
+        <translation type="unfinished">The prediction does not match the requested notes or parameters.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="467"/>
+        <source>%1 (piece %L2 of %L3)</source>
+        <translation type="unfinished">%1 (piece %L2 of %L3)</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="586"/>
+        <source>%1
+%2</source>
+        <translation type="unfinished">%1
+%2</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="586"/>
+        <source>Prediction failed.</source>
+        <translation type="unfinished">Prediction failed.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="646"/>
+        <source>Resynthesize with other singers</source>
+        <translation type="unfinished">Resynthesize with other singers</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="722"/>
+        <source>Synthesis failed for %Ln piece(s).</source>
+        <translation type="unfinished">
+            <numerusform>Synthesis failed for %Ln piece.</numerusform>
+            <numerusform>Synthesis failed for %Ln pieces.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="724"/>
+        <source>Synthesis was canceled for %Ln piece(s).</source>
+        <translation type="unfinished">
+            <numerusform>Synthesis was canceled for %Ln piece.</numerusform>
+            <numerusform>Synthesis was canceled for %Ln pieces.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="728"/>
+        <source>Completed results have been kept.</source>
+        <translation type="unfinished">Completed results have been kept.</translation>
+    </message>
+    <message>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="732"/>
+        <source>Resynthesize with Other Singers</source>
+        <translation type="unfinished">Resynthesize with Other Singers</translation>
+    </message>
+</context>
+<context>
     <name>Synth::Internal::PackageInstallModel</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="149"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="150"/>
         <source>%1 (%2)</source>
         <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="149"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="150"/>
         <source>Unknown package</source>
         <translation type="unfinished">Unknown package</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="502"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="494"/>
         <source>Overwrite Existing Packages</source>
         <translation type="unfinished">Overwrite Existing Packages</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="503"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="495"/>
         <source>Some selected packages have different contents from installed packages with the same identifier. Replace the installed packages?</source>
         <translation type="unfinished">Some selected packages have different contents from installed packages with the same identifier. Replace the installed packages?</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="213"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="210"/>
         <source>Checking packages...</source>
         <translation type="unfinished">Checking packages...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="213"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="210"/>
         <source>Installing packages...</source>
         <translation type="unfinished">Installing packages...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="259"/>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="329"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="256"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="326"/>
         <source>Inspecting %1</source>
         <translation type="unfinished">Inspecting %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="261"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="258"/>
         <source>Extracting %1</source>
         <translation type="unfinished">Extracting %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="263"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="260"/>
         <source>Verifying %1</source>
         <translation type="unfinished">Verifying %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="265"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="262"/>
         <source>Checking dependencies...</source>
         <translation type="unfinished">Checking dependencies...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="267"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="264"/>
         <source>Saving installed packages...</source>
         <translation type="unfinished">Saving installed packages...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="269"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="266"/>
         <source>Waiting for another package operation...</source>
         <translation type="unfinished">Waiting for another package operation...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="279"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="276"/>
         <source>Package %L1 of %L2</source>
         <translation type="unfinished">Package %L1 of %L2</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="284"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="281"/>
         <source>%1 of %2 (%L3%)</source>
         <translation type="unfinished">%1 of %2 (%L3%)</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="287"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="284"/>
         <source>%L1 of %L2 files</source>
         <translation type="unfinished">%L1 of %L2 files</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="342"/>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="366"/>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="379"/>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="540"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="339"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="363"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="376"/>
         <source>The package manager returned invalid package information.</source>
         <translation type="unfinished">The package manager returned invalid package information.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="350"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="347"/>
         <source>Could not inspect %1:
 %2</source>
         <translation type="unfinished">Could not inspect %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="357"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="354"/>
         <source>Multiple selected files identify %1.</source>
         <translation type="unfinished">Multiple selected files identify %1.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="361"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="358"/>
         <source>Reading installed packages...</source>
         <translation type="unfinished">Reading installed packages...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="366"/>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="540"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="363"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="532"/>
         <source>Could not read installed packages:
 %1</source>
         <translation type="unfinished">Could not read installed packages:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="395"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="392"/>
         <source>Could not prepare package installation:
 
 %1</source>
@@ -2439,7 +2724,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="399"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="396"/>
         <source>Missing or incompatible dependencies:
 %1
 
@@ -2450,38 +2735,38 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 </translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="407"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="404"/>
         <source>The package manager returned an invalid installation plan:
 %1</source>
         <translation type="unfinished">The package manager returned an invalid installation plan:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="441"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="438"/>
         <source>%1 requires %2.</source>
         <translation type="unfinished">%1 requires %2.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="449"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="446"/>
         <source>Expected %L1 package actions, but received %L2.</source>
         <translation type="unfinished">Expected %L1 package actions, but received %L2.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="459"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="456"/>
         <source>Unexpected installation action:
 %1</source>
         <translation type="unfinished">Unexpected installation action:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="469"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="466"/>
         <source>The installation action does not match %1:
 %2</source>
         <translation type="unfinished">The installation action does not match %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="535"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="519"/>
         <source>Package installation failed:
 
 %1</source>
@@ -2490,17 +2775,17 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="508"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="500"/>
         <source>The package manager settings have changed. Reopen the installation dialog.</source>
         <translation type="unfinished">The package manager settings have changed. Reopen the installation dialog.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="525"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="524"/>
         <source>Refreshing package information...</source>
         <translation type="unfinished">Refreshing package information...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="512"/>
+        <location filename="../../internal/packagemanager/PackageInstallModel.cpp" line="504"/>
         <source>Preparing package installation...</source>
         <translation type="unfinished">Preparing package installation...</translation>
     </message>
@@ -2508,31 +2793,30 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::PackageManagerController</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="60"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="69"/>
         <source>Dependencies</source>
         <translation type="unfinished">Dependencies</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="62"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="71"/>
         <source>Singers</source>
         <translation type="unfinished">Singers</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="517"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="486"/>
         <source>Failed to get package information for %1:
 %2</source>
         <translation type="unfinished">Failed to get package information for %1:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="565"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="748"/>
         <source>Package Manager</source>
         <translation type="unfinished">Package Manager</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="276"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="449"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="480"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="476"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="685"/>
         <source>Failed to refresh packages:
 
 %1</source>
@@ -2541,26 +2825,24 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="61"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="70"/>
         <source>Other Contributions</source>
         <translation type="unfinished">Other Contributions</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="496"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="505"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="528"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="233"/>
         <source>The command returned invalid package data.</source>
         <translation type="unfinished">The command returned invalid package data.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="107"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="387"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="435"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="116"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="622"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="670"/>
         <source>The package manager returned an invalid uninstall result.</source>
         <translation type="unfinished">The package manager returned an invalid uninstall result.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="388"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="623"/>
         <source>Failed to prepare package uninstallation:
 
 %1</source>
@@ -2569,12 +2851,12 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="329"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="564"/>
         <source>%1 (%2)</source>
         <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="445"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="681"/>
         <source>Failed to uninstall packages:
 
 %1</source>
@@ -2583,29 +2865,27 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="371"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="606"/>
         <source>Checking package dependencies...</source>
         <translation type="unfinished">Checking package dependencies...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="373"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="428"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="608"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="663"/>
         <source>Uninstalling packages...</source>
         <translation type="unfinished">Uninstalling packages...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="438"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="675"/>
         <source>Refreshing package information...</source>
         <translation type="unfinished">Refreshing package information...</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="291"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="312"/>
         <source>The package directory has changed. Refresh the package list before uninstalling packages.</source>
-        <translation type="unfinished">The package directory has changed. Refresh the package list before uninstalling packages.</translation>
+        <translation type="obsolete">The package directory has changed. Refresh the package list before uninstalling packages.</translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="412"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="647"/>
         <source>The package manager settings have changed. Retry the operation.</source>
         <translation type="unfinished">The package manager settings have changed. Retry the operation.</translation>
     </message>
@@ -2808,36 +3088,36 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::SynthesisProjectAddOn</name>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="399"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="400"/>
         <source>View Diagnostics</source>
         <translation type="unfinished">View Diagnostics</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="177"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="178"/>
         <source>Synthesized audio could not be prepared for the export sample rate</source>
         <translation type="unfinished">Synthesized audio could not be prepared for the export sample rate</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="220"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="221"/>
         <source>Synthesized audio positions could not be updated before export</source>
         <translation type="unfinished">Synthesized audio positions could not be updated before export</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="242"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="243"/>
         <source>The synthesis state could not be checked before audio export</source>
         <translation type="unfinished">The synthesis state could not be checked before audio export</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="246"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="319"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="247"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="320"/>
         <source>Audio synthesis did not complete successfully</source>
         <translation type="unfinished">Audio synthesis did not complete successfully</translation>
     </message>
     <message>
         <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="132"/>
         <location filename="../../internal/scheduler/SynthesisAudioController.cpp" line="278"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1053"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1076"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1054"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1077"/>
         <source>The synthesis piece is no longer available</source>
         <translation type="unfinished">The synthesis piece is no longer available</translation>
     </message>
@@ -2887,85 +3167,85 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="obsolete">Audio export cannot start while an edit is in progress. Finish or cancel the current edit and try again</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1142"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1143"/>
         <source>Audio export cannot continue while an edit is in progress. Finish or cancel the current edit and try again</source>
         <translation type="unfinished">Audio export cannot continue while an edit is in progress. Finish or cancel the current edit and try again</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1177"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1178"/>
         <source>Audio synthesis could not be started for clip &quot;%1&quot;</source>
         <translation type="unfinished">Audio synthesis could not be started for clip &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1191"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1192"/>
         <source>Audio export was stopped because clip &quot;%1&quot; contains a synthesis piece without completed audio</source>
         <translation type="unfinished">Audio export was stopped because clip &quot;%1&quot; contains a synthesis piece without completed audio</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1196"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1197"/>
         <source>Audio export was stopped because audio synthesis was canceled for a synthesis piece in clip &quot;%1&quot;</source>
         <translation type="unfinished">Audio export was stopped because audio synthesis was canceled for a synthesis piece in clip &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1205"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1206"/>
         <source>Unknown synthesis error</source>
         <translation type="unfinished">Unknown synthesis error</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1206"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1207"/>
         <source>Audio export was stopped because synthesis failed for a synthesis piece in clip &quot;%1&quot;: %2</source>
         <translation type="unfinished">Audio export was stopped because synthesis failed for a synthesis piece in clip &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1429"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1484"/>
         <source>The clip has no valid singer source</source>
         <translation type="unfinished">The clip has no valid singer source</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1525"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1636"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1532"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1643"/>
         <source>The synthesis task could not be queued</source>
         <translation type="unfinished">The synthesis task could not be queued</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1606"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1613"/>
         <source>No healthy service can synthesize this synthesis piece</source>
         <translation type="unfinished">No healthy service can synthesize this synthesis piece</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1858"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1884"/>
         <source>Resynthesize</source>
         <translation type="unfinished">Resynthesize</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1859"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1885"/>
         <source>The following clips cannot be resynthesized because their sources are not managed by a synthesis service:
 %1</source>
         <translation type="unfinished">The following clips cannot be resynthesized because their sources are not managed by a synthesis service:
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2110"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2230"/>
         <source>The pronunciation result does not match the requested score</source>
         <translation type="unfinished">The pronunciation result does not match the requested score</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2112"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2232"/>
         <source>The phoneme result does not match the requested score</source>
         <translation type="unfinished">The phoneme result does not match the requested score</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2114"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2234"/>
         <source>The duration result does not match the score for the requested synthesis piece</source>
         <translation type="unfinished">The duration result does not match the score for the requested synthesis piece</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2346"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2466"/>
         <source>Synthesis was canceled</source>
         <translation type="unfinished">Synthesis was canceled</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1436"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1491"/>
         <source>No healthy service supports the singers selected for this clip</source>
         <translation type="unfinished">No healthy service supports the singers selected for this clip</translation>
     </message>
@@ -3270,74 +3550,79 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::SynthesisTaskManager</name>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="299"/>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="586"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="303"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="590"/>
         <source>No healthy synthesis service supports the selected architecture and all required singers</source>
         <translation type="unfinished">No healthy synthesis service supports the selected architecture and all required singers</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="521"/>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="919"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="525"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="929"/>
         <source>The synthesis service returned HTTP status %1</source>
         <translation type="unfinished">The synthesis service returned HTTP status %1</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="524"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="528"/>
         <source>The synthesis service request failed</source>
         <translation type="unfinished">The synthesis service request failed</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="910"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="770"/>
+        <source>The duration result does not match the requested phonemes.</source>
+        <translation type="unfinished">The duration result does not match the requested phonemes.</translation>
+    </message>
+    <message>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="920"/>
         <source>The synthesis service request failed: %1</source>
         <translation type="unfinished">The synthesis service request failed: %1</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="921"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="931"/>
         <source>The synthesis service returned HTTP status %1: %2</source>
         <translation type="unfinished">The synthesis service returned HTTP status %1: %2</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="942"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="952"/>
         <source>The synthesized audio response is empty or exceeds the configured size limit</source>
         <translation type="unfinished">The synthesized audio response is empty or exceeds the configured size limit</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="947"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="959"/>
         <source>Could not store synthesized audio locally</source>
         <translation type="unfinished">Could not store synthesized audio locally</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="959"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1009"/>
         <source>The synthesis service returned an invalid audio data URL</source>
         <translation type="unfinished">The synthesis service returned an invalid audio data URL</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="974"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1024"/>
         <source>The synthesis service returned an unsupported audio URL</source>
         <translation type="unfinished">The synthesis service returned an unsupported audio URL</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="992"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1042"/>
         <source>The synthesized audio URL redirected too many times</source>
         <translation type="unfinished">The synthesized audio URL redirected too many times</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="1057"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1107"/>
         <source>The synthesized audio exceeds the configured download size limit</source>
         <translation type="unfinished">The synthesized audio exceeds the configured download size limit</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="659"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="663"/>
         <source>Audio request contains an invalid parameter value</source>
         <translation type="unfinished">Audio request contains an invalid parameter value</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="779"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="788"/>
         <source>Parameter request contains an invalid value</source>
         <translation type="unfinished">Parameter request contains an invalid value</translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="786"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="795"/>
         <source>The selected singer cannot predict parameter %1</source>
         <translation type="unfinished">The selected singer cannot predict parameter %1</translation>
     </message>
@@ -3346,7 +3631,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
     <name>SynthesisEnvironmentWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/SynthesisEnvironmentWelcomeWizardPage.qml" line="20"/>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1064"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1105"/>
         <source>Synthesis Environment</source>
         <translation type="unfinished">Synthesis Environment</translation>
     </message>
@@ -3599,7 +3884,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>SynthesisProjectActions</name>
     <message numerus="yes">
-        <location filename="../../qml/actions/SynthesisProjectActions.qml" line="50"/>
+        <location filename="../../qml/actions/SynthesisProjectActions.qml" line="57"/>
         <source>%Ln synthesis task(s)</source>
         <translation type="unfinished">
             <numerusform>%Ln synthesis task</numerusform>
@@ -3607,7 +3892,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         </translation>
     </message>
     <message>
-        <location filename="../../qml/actions/SynthesisProjectActions.qml" line="50"/>
+        <location filename="../../qml/actions/SynthesisProjectActions.qml" line="57"/>
         <source>No synthesis tasks</source>
         <translation type="unfinished">No synthesis tasks</translation>
     </message>

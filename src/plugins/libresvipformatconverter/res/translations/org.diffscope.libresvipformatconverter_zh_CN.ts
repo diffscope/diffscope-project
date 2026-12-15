@@ -4,12 +4,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation>版本 %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation>版权所有 © %1-%2 %3。保留所有权利。</translation>
     </message>
@@ -829,27 +829,27 @@
         <translation type="unfinished">安装</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="124"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="125"/>
         <source>Add Local Installation...</source>
         <translation type="unfinished">添加本地安装...</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="131"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="132"/>
         <source>Remove Local Installation from List</source>
         <translation type="unfinished">从列表中移除本地安装</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="144"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="145"/>
         <source>No LibreSVIP installation is selected</source>
         <translation type="unfinished">未选择 LibreSVIP 安装</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="145"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="146"/>
         <source>Executable path</source>
         <translation type="unfinished">可执行文件路径</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="160"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="161"/>
         <source>Uninstall Downloaded Version</source>
         <translation type="unfinished">卸载已下载的版本</translation>
     </message>
@@ -870,7 +870,7 @@
         <translation type="obsolete">浏览...</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="153"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="154"/>
         <source>Download LibreSVIP...</source>
         <translation type="unfinished">下载 LibreSVIP...</translation>
     </message>
@@ -879,7 +879,7 @@
         <translation type="obsolete">卸载已下载的 LibreSVIP</translation>
     </message>
     <message>
-        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="169"/>
+        <location filename="../../qml/LibreSVIPSettingsPage.qml" line="170"/>
         <source>Automatically check for LibreSVIP updates</source>
         <translation type="unfinished">自动检查 LibreSVIP 更新</translation>
     </message>

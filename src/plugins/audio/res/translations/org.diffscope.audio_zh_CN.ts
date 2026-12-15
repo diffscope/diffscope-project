@@ -11,12 +11,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished">版本 %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished">版权所有 © %1-%2 %3。保留所有权利。</translation>
     </message>
@@ -24,27 +24,27 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
         <source>Playback</source>
-        <translation type="unfinished">播放</translation>
+        <translation type="unfinished">回放</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
         <source>Insert</source>
         <translation type="unfinished">插入</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
         <source>Edit</source>
         <translation type="unfinished">编辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
         <source>Export</source>
         <translation type="unfinished">导出</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
         <source>Panel</source>
         <translation type="unfinished">面板</translation>
     </message>
@@ -52,37 +52,37 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
         <source>Start playback, or pause or stop it according to playback settings.</source>
-        <translation type="unfinished">开始播放，或根据播放设置暂停或停止播放。</translation>
+        <translation type="unfinished">开始回放，或根据回放设置暂停或停止回放。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
         <source>Choose an audio file and its position in the project.</source>
         <translation type="unfinished">选择音频文件及其在工程中的位置。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
         <source>Choose a different audio file for the current audio clip.</source>
         <translation type="unfinished">为当前音频剪辑选择其他音频文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
         <source>Render the project mix or separate tracks to audio files.</source>
         <translation type="unfinished">将工程混音或各个轨道渲染为音频文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
         <source>Record MIDI notes into the current singing clip.</source>
         <translation type="unfinished">将 MIDI 音符录制到当前歌声剪辑中。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
         <source>Store the source audio in the project.</source>
         <translation type="unfinished">将源音频存储在工程中。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
         <source>Extract embedded audio to a file and link the clip to it.</source>
         <translation type="unfinished">将嵌入音频提取到文件，并将剪辑链接到该文件。</translation>
     </message>
@@ -90,112 +90,112 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
         <source>Main Menu</source>
         <translation>主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
         <source>&amp;Play</source>
         <translation type="unfinished">播放(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
         <source>P&amp;ause</source>
         <translation type="unfinished">暂停(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
         <source>&amp;Stop</source>
         <translation type="unfinished">停止(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
         <source>Toggle Playback</source>
-        <translation type="unfinished">切换播放状态</translation>
+        <translation type="unfinished">切换回放状态</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
         <source>&amp;Metronome</source>
         <translation type="unfinished">节拍器(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
         <source>Play Button</source>
         <translation type="unfinished">播放按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
         <source>Pause Button</source>
         <translation type="unfinished">暂停按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
         <source>Record Button</source>
         <translation type="unfinished">录制按钮</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
         <source>Insert Audio Clip...</source>
         <translation type="unfinished">插入音频剪辑...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
         <source>Replace Audio Clip...</source>
         <translation type="unfinished">替换音频剪辑...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
         <source>Export Audio...</source>
         <translation type="unfinished">导出音频...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
         <source>Effects (Experimental)</source>
         <translation type="unfinished">效果器（实验性）</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
         <source>Export Audio Actions</source>
         <translation type="unfinished">音频导出操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
         <source>Playback Actions</source>
-        <translation type="unfinished">播放操作</translation>
+        <translation type="unfinished">回放操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
         <source>Metronome Actions</source>
         <translation type="unfinished">节拍器操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
         <source>Embedded Audio Actions</source>
         <translation type="unfinished">嵌入音频操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
         <source>Audio Processing Actions</source>
         <translation type="unfinished">音频处理操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">工作区面板小部件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
         <source>Record</source>
         <translation type="unfinished">录制</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
         <source>Embed Audio...</source>
         <translation type="unfinished">嵌入音频...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
         <source>Relink to File...</source>
         <translation type="unfinished">重新链接到文件...</translation>
     </message>
@@ -208,103 +208,103 @@
         <translation type="unfinished">无标题</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="389"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="385"/>
         <source>Invalid audio export configuration.</source>
         <translation type="unfinished">无效的音频导出配置。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="392"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="388"/>
         <source>Cannot open file for writing.</source>
         <translation type="unfinished">无法打开文件进行写入。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="395"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="391"/>
         <source>Audio format is not supported.</source>
         <translation type="unfinished">不支持该音频格式。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="398"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="394"/>
         <source>Cannot start audio exporting.</source>
         <translation type="unfinished">无法开始导出音频。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="401"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="397"/>
         <source>Audio exporting failed.</source>
         <translation type="unfinished">音频导出失败。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="404"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="400"/>
         <source>Cannot rename temporary files to target files.</source>
         <translation type="unfinished">无法将临时文件重命名为目标文件。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="407"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="403"/>
         <source>Audio exporting was cancelled.</source>
         <translation type="unfinished">音频导出已取消。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="410"/>
-        <location filename="../../audioexport/AudioExporter.cpp" line="770"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="406"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="766"/>
         <source>Unknown error.</source>
         <translation type="unfinished">未知错误。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="498"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="494"/>
         <source>No file will be exported. Please check if any source is selected.</source>
         <translation type="unfinished">不会导出任何文件。请检查是否选择了声源。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="501"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="497"/>
         <source>The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</source>
         <translation type="unfinished">待导出的文件中存在重名文件。请检查文件名模板能否为每个声源生成唯一名称。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="504"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="500"/>
         <source>The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</source>
         <translation type="unfinished">待导出的文件与现有文件同名。若继续，现有文件将被覆盖。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="507"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="503"/>
         <source>Unrecognized file name template. Please check the syntax of the file name template.</source>
         <translation type="unfinished">无法识别文件名模板。请检查模板语法。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="510"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="506"/>
         <source>The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</source>
         <translation type="unfinished">当前选择的是有损格式。为避免音质损失，请使用 WAV 或 FLAC 格式。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="545"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="541"/>
         <source>Audio exporting is already running.</source>
         <translation type="unfinished">音频导出已在进行中。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="633"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="629"/>
         <source>Cannot open file for writing: %1</source>
         <translation type="unfinished">无法打开文件进行写入：%1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="643"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="639"/>
         <source>Format not supported: %1</source>
         <translation type="unfinished">不支持的格式：%1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="689"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="685"/>
         <source>Cannot reopen audio after exported</source>
         <translation type="unfinished">导出后无法重新打开音频</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="695"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="691"/>
         <source>Audio export was rejected by a listener.</source>
         <translation type="unfinished">音频导出被监听器拒绝。</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="722"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="718"/>
         <source>Internal Error</source>
         <translation type="unfinished">内部错误</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="736"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="732"/>
         <source>Cannot rename temporary files to target files</source>
         <translation type="unfinished">无法将临时文件重命名为目标文件</translation>
     </message>
@@ -804,48 +804,48 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
         <translation type="obsolete">音频导出完成</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="264"/>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="297"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="261"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="294"/>
         <source>WAV (*.wav)</source>
         <translation type="unfinished">WAV (*.wav)</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="265"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="262"/>
         <source>FLAC (*.flac)</source>
         <translation type="unfinished">FLAC (*.flac)</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="266"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="263"/>
         <source>Ogg Container (*.ogg *.opus)</source>
         <translation type="unfinished">Ogg 容器（*.ogg *.opus）</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="298"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="295"/>
         <source>Ogg Vorbis (*.ogg)</source>
         <translation type="unfinished">Ogg Vorbis (*.ogg)</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="440"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="437"/>
         <source>Audio exported to %1</source>
         <translation type="unfinished">音频已导出到 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="443"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="440"/>
         <source>Audio export completed, no files exported</source>
         <translation type="unfinished">音频导出已完成，未导出任何文件</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="446"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="443"/>
         <source>Audio exported to multiple files</source>
         <translation type="unfinished">音频已导出到多个文件</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="458"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="455"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">在 %1 中显示</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="267"/>
+        <location filename="../../internal/addon/ExportAudioAddOn.cpp" line="264"/>
         <source>MP3 (*.mp3)</source>
         <translation type="unfinished">MP3 (*.mp3)</translation>
     </message>
@@ -984,7 +984,7 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
     <message>
         <location filename="../../internal/settings/MidiPage.cpp" line="20"/>
         <source>Configure MIDI input, preview sounds, and playback control</source>
-        <translation type="unfinished">配置 MIDI 输入、预览音色和播放控制</translation>
+        <translation type="unfinished">配置 MIDI 输入、预览音色和回放控制</translation>
     </message>
 </context>
 <context>
@@ -1000,12 +1000,12 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
     <message>
         <location filename="../../internal/settings/PlaybackPage.cpp" line="19"/>
         <source>Playback</source>
-        <translation type="unfinished">播放</translation>
+        <translation type="unfinished">回放</translation>
     </message>
     <message>
         <location filename="../../internal/settings/PlaybackPage.cpp" line="20"/>
         <source>Configure playback behavior</source>
-        <translation type="unfinished">配置播放行为</translation>
+        <translation type="unfinished">配置回放行为</translation>
     </message>
 </context>
 <context>
@@ -1754,7 +1754,7 @@ Estimated size of each file: %3</source>
     <name>AudioOutputWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/AudioOutputWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
         <source>Audio Output</source>
         <translation>音频输出</translation>
     </message>
@@ -1985,53 +1985,53 @@ Estimated size of each file: %3</source>
         <translation type="unfinished">关闭</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="113"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="114"/>
         <source>No presets</source>
         <translation type="unfinished">无预设</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="130"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="131"/>
         <source>Save As Preset</source>
         <translation type="unfinished">另存为预设</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="137"/>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="142"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="138"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="143"/>
         <source>Delete Preset</source>
         <translation type="unfinished">删除预设</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="143"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="144"/>
         <source>Are you sure you want to delete preset &quot;%1&quot;?</source>
         <translation type="unfinished">确定要删除预设“%1”吗？</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="159"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="160"/>
         <source>Save Preset As</source>
         <translation type="unfinished">预设另存为</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="166"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="167"/>
         <source>Preset name</source>
         <translation type="unfinished">预设名称</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="178"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="179"/>
         <source>A preset with this name already exists. Overwrite it?</source>
         <translation type="unfinished">已存在同名预设。要覆盖它吗？</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="187"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="188"/>
         <source>OK</source>
         <translation type="unfinished">确定</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="196"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="197"/>
         <source>Overwrite Preset</source>
         <translation type="unfinished">覆盖预设</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="197"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="198"/>
         <source>A preset with the name &quot;%1&quot; already exists. Overwrite it?</source>
         <translation type="unfinished">已存在名为“%1”的预设。要覆盖它吗？</translation>
     </message>
@@ -2313,77 +2313,82 @@ Estimated size of each file: %3</source>
 <context>
     <name>PlaybackPage</name>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="25"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="26"/>
         <source>Return to start position</source>
         <translation type="unfinished">返回起始位置</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="26"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="27"/>
         <source>Keep at current position</source>
         <translation type="unfinished">停留在当前位置</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="27"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="28"/>
         <source>Keep at current position, but play from start position next time</source>
         <translation type="unfinished">停留在当前位置，但下次从起始位置播放</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="30"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="31"/>
         <source>Play/Stop</source>
         <translation type="unfinished">播放/停止</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="31"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="32"/>
         <source>Play/Pause</source>
         <translation type="unfinished">播放/暂停</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="50"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="52"/>
         <source>Playback</source>
-        <translation type="unfinished">播放</translation>
+        <translation type="unfinished">回放</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="60"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="62"/>
         <source>When playback stops, make playhead</source>
-        <translation type="unfinished">播放停止时，将播放头</translation>
+        <translation type="unfinished">回放停止时，将播放头</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="75"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="77"/>
         <source>Playback toggling action</source>
-        <translation type="unfinished">播放切换操作</translation>
+        <translation type="unfinished">回放切换操作</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="91"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="92"/>
+        <source>Stop playback at project end</source>
+        <translation type="unfinished">在工程结束时停止回放</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="102"/>
         <source>Metronome</source>
         <translation type="unfinished">节拍器</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="101"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="112"/>
         <source>Enable metronome</source>
         <translation type="unfinished">启用节拍器</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="109"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="120"/>
         <source>Metronome gain (dB)</source>
         <translation type="unfinished">节拍器增益（dB）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="134"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="145"/>
         <source>Metronome pan (%)</source>
         <translation type="unfinished">节拍器声像（%）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="160"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="171"/>
         <source>Buffering</source>
         <translation type="unfinished">缓冲</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="172"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="183"/>
         <source>Read-ahead buffer size (samples)</source>
         <translation type="unfinished">预读缓冲区大小（采样点）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/PlaybackPage.qml" line="189"/>
+        <location filename="../../qml/settings/PlaybackPage.qml" line="200"/>
         <source>Read-ahead buffering can prevent audio dropouts when reading audio files from slow storage, such as hard disk drives or network drives. If dropouts persist at the maximum buffer size, consider moving the audio files to another drive.</source>
         <translation type="unfinished">从机械硬盘或网络驱动器等较慢的存储设备读取音频文件时，预读缓冲可以防止音频丢帧。如果缓冲区大小已设为最大值，音频仍有丢帧，可以考虑将音频文件移到另一个驱动器。</translation>
     </message>

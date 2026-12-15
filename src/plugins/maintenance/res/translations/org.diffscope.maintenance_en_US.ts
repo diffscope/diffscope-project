@@ -11,12 +11,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
     </message>
@@ -24,17 +24,17 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="913"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="913"/>
         <source>Diagnosis</source>
         <translation>Diagnosis</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="914"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="914"/>
         <source>Get Involved</source>
         <translation>Get Involved</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="915"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="915"/>
         <source>Update</source>
         <translation>Update</translation>
     </message>
@@ -50,22 +50,22 @@
         <translation type="vanished">Report bugs, request new features, or ask for support</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="918"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="918"/>
         <source>Save diagnostic information to a file for troubleshooting.</source>
         <translation type="unfinished">Save diagnostic information to a file for troubleshooting.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="919"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="919"/>
         <source>Open a snapshot of the current project as JSON in the default app.</source>
         <translation type="unfinished">Open a snapshot of the current project as JSON in the default app.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="920"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="920"/>
         <source>Open the issue tracker for bug reports, feature requests, or support.</source>
         <translation type="unfinished">Open the issue tracker for bug reports, feature requests, or support.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="921"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="921"/>
         <source>Open the guide to contributing to DiffScope.</source>
         <translation type="unfinished">Open the guide to contributing to DiffScope.</translation>
     </message>
@@ -73,37 +73,37 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="889"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="889"/>
         <source>Main Menu</source>
         <translation type="unfinished">Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="890"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="890"/>
         <source>Generate Diagnostic Report...</source>
         <translation>Generate Diagnostic Report...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="891"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="891"/>
         <source>Open Config Directory</source>
         <translation type="unfinished">Open Config Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="893"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="893"/>
         <source>Open State Directory</source>
         <translation type="unfinished">Open State Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="894"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="894"/>
         <source>Open Cache Directory</source>
         <translation type="unfinished">Open Cache Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="895"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="895"/>
         <source>Open Logs Directory</source>
         <translation>Open Logs Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="892"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="892"/>
         <source>Open Data Directory</source>
         <translation>Open Data Directory</translation>
     </message>
@@ -112,57 +112,57 @@
         <translation type="vanished">Open Plugins Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="896"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="896"/>
         <source>Open Built-in Plugins Directory</source>
         <translation type="unfinished">Open Built-in Plugins Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="897"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="897"/>
         <source>Open System Plugins Directory</source>
         <translation type="unfinished">Open System Plugins Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="898"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="898"/>
         <source>Open User Plugins Directory</source>
         <translation type="unfinished">Open User Plugins Directory</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="899"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="899"/>
         <source>View JSON Code of Project</source>
         <translation type="unfinished">View JSON Code of Project</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="900"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="900"/>
         <source>Report Issue</source>
         <translation>Report Issue</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="901"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="901"/>
         <source>Contribute to DiffScope</source>
         <translation>Contribute to DiffScope</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="902"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="902"/>
         <source>Join the Community</source>
         <translation>Join the Community</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="903"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="903"/>
         <source>Check for Updates</source>
         <translation>Check for Updates</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="904"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="904"/>
         <source>View Release Log</source>
         <translation>View Release Log</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="905"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="905"/>
         <source>Diagnosis</source>
         <translation type="unfinished">Diagnosis</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="906"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="906"/>
         <source>Open Directory Actions</source>
         <translation type="unfinished">Open Directory Actions</translation>
     </message>
@@ -171,12 +171,12 @@
         <translation type="vanished">Diagnosis Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="907"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="907"/>
         <source>Get Involved Actions</source>
         <translation>Get Involved Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="908"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/maintenance/res/qak_org.diffscope.maintenance_actions.cpp" line="908"/>
         <source>Update Actions</source>
         <translation>Update Actions</translation>
     </message>
@@ -185,7 +185,7 @@
     <name>Maintenance::ApplicationUpdateChecker</name>
     <message>
         <location filename="../../internal/ApplicationUpdateChecker.cpp" line="125"/>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="146"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="149"/>
         <source>Update Check Failed</source>
         <translation type="unfinished">Update Check Failed</translation>
     </message>
@@ -195,32 +195,32 @@
         <translation type="unfinished">The installed version could not be determined.</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="172"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="177"/>
         <source>No Updates Available</source>
         <translation type="unfinished">No Updates Available</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="173"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="177"/>
         <source>No newer version of %1 was found.</source>
         <translation type="unfinished">No newer version of %1 was found.</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="191"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="208"/>
         <source>Update Available</source>
         <translation type="unfinished">Update Available</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="193"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="208"/>
         <source>%1 %2 is available.</source>
         <translation type="unfinished">%1 %2 is available.</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="195"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="210"/>
         <source>Download</source>
         <translation type="unfinished">Download</translation>
     </message>
     <message>
-        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="197"/>
+        <location filename="../../internal/ApplicationUpdateChecker.cpp" line="212"/>
         <source>Skip This Version</source>
         <translation type="unfinished">Skip This Version</translation>
     </message>
@@ -228,26 +228,26 @@
 <context>
     <name>Maintenance::MaintenanceAddOn</name>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="136"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="137"/>
         <source>Create System Plugins Directory?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Create System Plugins Directory?</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="137"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="138"/>
         <source>Try creating the system plugins directory with administrator privileges?</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Try creating the system plugins directory with administrator privileges?</translation>
     </message>
     <message>
         <source>Important Notice</source>
         <translation type="vanished">Important Notice</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="219"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="220"/>
         <source>Disclaimer</source>
         <translation type="unfinished">Disclaimer</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="220"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="221"/>
         <source>&lt;p&gt;The diagnostic report may contain &lt;b&gt;sensitive information&lt;/b&gt; (e.g., usernames, hostnames, network addresses, personalized configurations).&lt;/p&gt;
 &lt;p&gt;If you do not wish to make such information public, please &lt;b&gt;do not&lt;/b&gt; share this report on public platforms like GitHub Issues or online chat rooms.&lt;/p&gt;
 &lt;p&gt;You may follow the feedback guidelines to send the report privately via email to the DiffScope development team.&lt;/p&gt;
@@ -260,17 +260,17 @@
 </translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="228"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="229"/>
         <source>Save Diagnostic Report</source>
         <translation>Save Diagnostic Report</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="238"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="239"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="239"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="240"/>
         <source>Failed to open the file for writing:
 
 %1</source>
@@ -279,12 +279,12 @@
 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="272"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="273"/>
         <source>Diagnostic Report Generated</source>
         <translation>Diagnostic Report Generated</translation>
     </message>
     <message>
-        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="273"/>
+        <location filename="../../internal/addons/MaintenanceAddOn.cpp" line="274"/>
         <source>The identifier of report is:</source>
         <translation>The identifier of report is:</translation>
     </message>

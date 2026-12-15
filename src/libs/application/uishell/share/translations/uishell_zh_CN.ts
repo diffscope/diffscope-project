@@ -240,181 +240,184 @@ If %1 crashes, automatic recovery files will be displayed here.</source>
 <context>
     <name>PackageManagerView</name>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="153"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="183"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="829"/>
         <source>Back</source>
         <translation type="unfinished">返回</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="163"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="193"/>
         <source>Package name</source>
         <translation type="unfinished">包名称</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="174"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="204"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="856"/>
         <source>Uninstall</source>
         <translation type="unfinished">卸载</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="185"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="215"/>
         <source>Vendor</source>
         <translation type="unfinished">供应商</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="199"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="229"/>
         <source>Version</source>
         <translation type="unfinished">版本</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="215"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="245"/>
         <source>Visit package homepage</source>
         <translation type="unfinished">访问包主页</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="223"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="253"/>
         <source>Description</source>
         <translation type="unfinished">描述</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="249"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="279"/>
         <source>Singers (%L1)</source>
         <translation type="unfinished">歌手（%L1）</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="261"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="291"/>
         <source>Details</source>
         <translation type="unfinished">详情</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="267"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="297"/>
         <source>Dependencies</source>
         <translation type="unfinished">依赖项</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="288"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="318"/>
         <source>This package does not contain any singers.</source>
         <translation type="unfinished">此包不包含任何歌手。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="421"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="453"/>
         <source>Singer name</source>
         <translation type="unfinished">歌手名称</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="430"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="462"/>
         <source>Preview</source>
         <translation type="unfinished">预览</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="437"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="593"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="469"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="626"/>
         <source>Identifier</source>
         <translation type="unfinished">标识符</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="478"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="510"/>
         <source>Advanced</source>
         <translation type="unfinished">高级</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="484"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="516"/>
         <source>Configuration file</source>
         <translation type="unfinished">配置文件</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="490"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="567"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="522"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="600"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">在 %1 中显示</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="512"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="544"/>
         <source>Portrait</source>
         <translation type="unfinished">立绘</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="597"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="630"/>
         <source>Readme file</source>
         <translation type="unfinished">自述文件</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="604"/>
-        <location filename="../../src/qml/PackageManagerView.qml" line="619"/>
         <location filename="../../src/qml/PackageManagerView.qml" line="637"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="652"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="670"/>
         <source>Open in %1</source>
         <translation type="unfinished">在 %1 中打开</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="612"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="645"/>
         <source>License file</source>
         <translation type="unfinished">许可证文件</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="627"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="660"/>
         <source>Installation time</source>
         <translation type="unfinished">安装时间</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="631"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="664"/>
         <source>Installation location</source>
         <translation type="unfinished">安装位置</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="661"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="694"/>
         <source>This package does not depend on any other packages.</source>
         <translation type="unfinished">此包不依赖任何其他包。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="699"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="732"/>
         <source>Search</source>
         <translation type="unfinished">搜索</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="712"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="745"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="850"/>
         <source>Refresh</source>
         <translation type="unfinished">刷新</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="739"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="782"/>
         <source>No package</source>
         <translation type="unfinished">无包</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="255"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="285"/>
         <source>Other Contributions (%L1)</source>
         <translation type="unfinished">其他贡献（%L1）</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="441"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="473"/>
         <source>Interface</source>
         <translation type="unfinished">接口</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="446"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="478"/>
         <source>API level</source>
         <translation type="unfinished">API 级别</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="451"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="483"/>
         <source>Variant</source>
         <translation type="unfinished">变体</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="456"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="488"/>
         <source>Metadata error</source>
         <translation type="unfinished">元数据错误</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="498"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="530"/>
         <source>Demo audio</source>
         <translation type="unfinished">演示音频</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="537"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="570"/>
         <source>This package does not contain any other contributions.</source>
         <translation type="unfinished">此包不包含其他贡献。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PackageManagerView.qml" line="704"/>
+        <location filename="../../src/qml/PackageManagerView.qml" line="737"/>
         <source>Install Packages...</source>
         <translation type="unfinished">安装包...</translation>
     </message>
@@ -449,122 +452,122 @@ If %1 crashes, automatic recovery files will be displayed here.</source>
     </message>
     <message>
         <location filename="../../src/qml/PluginView.qml" line="145"/>
-        <location filename="../../src/qml/PluginView.qml" line="301"/>
+        <location filename="../../src/qml/PluginView.qml" line="302"/>
         <source>Restart required</source>
         <translation>需要重新启动</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="214"/>
+        <location filename="../../src/qml/PluginView.qml" line="215"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="224"/>
+        <location filename="../../src/qml/PluginView.qml" line="225"/>
         <source>Plugin name</source>
         <translation>插件名</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="237"/>
+        <location filename="../../src/qml/PluginView.qml" line="238"/>
         <source>Vendor</source>
         <translation>供应商</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="251"/>
+        <location filename="../../src/qml/PluginView.qml" line="252"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="267"/>
+        <location filename="../../src/qml/PluginView.qml" line="268"/>
         <source>Visit plugin homepage</source>
         <translation>访问插件主页</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="275"/>
+        <location filename="../../src/qml/PluginView.qml" line="276"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Required</source>
         <translation>必需</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Enabled</source>
         <translation>已启用</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="289"/>
+        <location filename="../../src/qml/PluginView.qml" line="290"/>
         <source>Disabled</source>
         <translation>已禁用</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Error</source>
         <translation>插件状态：错误</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Not loaded</source>
         <translation>插件状态：未加载</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="296"/>
+        <location filename="../../src/qml/PluginView.qml" line="297"/>
         <source>Plugin status: Loaded</source>
         <translation>插件状态：已加载</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="308"/>
+        <location filename="../../src/qml/PluginView.qml" line="309"/>
         <source>Error details</source>
         <translation>错误详情</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="318"/>
+        <location filename="../../src/qml/PluginView.qml" line="319"/>
         <source>Details</source>
         <translation>详情</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="323"/>
+        <location filename="../../src/qml/PluginView.qml" line="324"/>
         <source>Dependencies</source>
         <translation>依赖项</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="326"/>
+        <location filename="../../src/qml/PluginView.qml" line="327"/>
         <source>Plugins required by this plugin, including indirect dependencies</source>
         <translation>此插件需要的其他插件，包括间接依赖</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="330"/>
+        <location filename="../../src/qml/PluginView.qml" line="331"/>
         <source>Dependents</source>
         <translation>被依赖项</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="333"/>
+        <location filename="../../src/qml/PluginView.qml" line="334"/>
         <source>Plugins that require this plugin, including indirect dependants</source>
         <translation>需要此插件的其他插件，包括间接依赖</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="337"/>
+        <location filename="../../src/qml/PluginView.qml" line="338"/>
         <source>Additional Info</source>
         <translation>附加信息</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="366"/>
+        <location filename="../../src/qml/PluginView.qml" line="367"/>
         <source>Identifier</source>
         <translation>标识符</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="370"/>
+        <location filename="../../src/qml/PluginView.qml" line="371"/>
         <source>Category</source>
         <translation>类别</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="389"/>
+        <location filename="../../src/qml/PluginView.qml" line="390"/>
         <source>Path</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="403"/>
+        <location filename="../../src/qml/PluginView.qml" line="404"/>
         <source>Reveal in %1</source>
         <translation>在 %1 中显示</translation>
     </message>
@@ -577,57 +580,57 @@ If %1 crashes, automatic recovery files will be displayed here.</source>
         <translation type="vanished">文件资源管理器</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="412"/>
+        <location filename="../../src/qml/PluginView.qml" line="413"/>
         <source>Compat version</source>
         <translation>兼容版本</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="417"/>
+        <location filename="../../src/qml/PluginView.qml" line="418"/>
         <source>Copyright</source>
         <translation>版权</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="422"/>
+        <location filename="../../src/qml/PluginView.qml" line="423"/>
         <source>License</source>
         <translation>许可证</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="442"/>
+        <location filename="../../src/qml/PluginView.qml" line="443"/>
         <source>This plugin does not require other plugins.</source>
         <translation>此插件不需要其他插件。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="474"/>
+        <location filename="../../src/qml/PluginView.qml" line="475"/>
         <source>No plugins require this plugin.</source>
         <translation>没有插件需要此插件。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="505"/>
+        <location filename="../../src/qml/PluginView.qml" line="506"/>
         <source>Plugin is not available on this platform.</source>
         <translation>插件在当前平台上不可用。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="507"/>
+        <location filename="../../src/qml/PluginView.qml" line="508"/>
         <source>Plugin is enabled as dependency of an enabled plugin.</source>
         <translation>插件作为一个已启用的插件的依赖项而启用。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="509"/>
+        <location filename="../../src/qml/PluginView.qml" line="510"/>
         <source>Plugin is enabled by command line argument.</source>
         <translation>插件被命令行参数启用。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="511"/>
+        <location filename="../../src/qml/PluginView.qml" line="512"/>
         <source>Plugin is disabled by command line argument.</source>
         <translation>插件被命令行参数禁用。</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="530"/>
+        <location filename="../../src/qml/PluginView.qml" line="531"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../../src/qml/PluginView.qml" line="544"/>
+        <location filename="../../src/qml/PluginView.qml" line="545"/>
         <source>No result found</source>
         <translation>未找到结果</translation>
     </message>
@@ -640,7 +643,7 @@ If %1 crashes, automatic recovery files will be displayed here.</source>
         <translation>空</translation>
     </message>
     <message>
-        <location filename="../../src/qml/ProjectWindow.qml" line="299"/>
+        <location filename="../../src/qml/ProjectWindow.qml" line="295"/>
         <source>&amp;Main Menu</source>
         <translation type="unfinished">主菜单(&amp;M)</translation>
     </message>

@@ -11,12 +11,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished">Version %1</translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
     </message>
@@ -24,12 +24,12 @@
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="512"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="512"/>
         <source>File</source>
         <translation type="unfinished">File</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="513"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="513"/>
         <source>Project</source>
         <translation type="unfinished">Project</translation>
     </message>
@@ -38,7 +38,7 @@
         <translation type="obsolete">Edit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="514"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="514"/>
         <source>Panel</source>
         <translation type="unfinished">Panel</translation>
     </message>
@@ -46,17 +46,17 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="517"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="517"/>
         <source>Choose a file format to import as a new project.</source>
         <translation type="unfinished">Choose a file format to import as a new project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="518"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="518"/>
         <source>Choose a file format for exporting the current project.</source>
         <translation type="unfinished">Choose a file format for exporting the current project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="519"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="519"/>
         <source>Choose a file format to add tracks to the current project.</source>
         <translation type="unfinished">Choose a file format to add tracks to the current project.</translation>
     </message>
@@ -64,12 +64,12 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="500"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="500"/>
         <source>&amp;Import</source>
         <translation type="unfinished">&amp;Import</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="501"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="501"/>
         <source>&amp;Export</source>
         <translation type="unfinished">&amp;Export</translation>
     </message>
@@ -78,12 +78,12 @@
         <translation type="obsolete">Import as Tracks...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="499"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="499"/>
         <source>Main Menu</source>
         <translation type="unfinished">Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="502"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="502"/>
         <source>Import Tracks from File</source>
         <translation type="unfinished">Import Tracks from File</translation>
     </message>
@@ -96,27 +96,27 @@
         <translation type="obsolete">Paste Special...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="503"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="503"/>
         <source>Import</source>
         <translation type="unfinished">Import</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="504"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="504"/>
         <source>Import Export Actions</source>
         <translation type="unfinished">Import Export Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="505"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="505"/>
         <source>Import Actions</source>
         <translation type="unfinished">Import Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="506"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="506"/>
         <source>Import Tracks Actions</source>
         <translation type="unfinished">Import Tracks Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="507"/>
+        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="507"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">Workspace Panel Widgets</translation>
     </message>

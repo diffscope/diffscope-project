@@ -4,12 +4,12 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../../../../app/main.cpp" line="108"/>
+        <location filename="../../../../app/main.cpp" line="125"/>
         <source>Version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../app/main.cpp" line="109"/>
+        <location filename="../../../../app/main.cpp" line="126"/>
         <source>Copyright © %1-%2 %3. All rights reserved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -57,98 +57,98 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="240"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="241"/>
         <source>Use spaces to separate words</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="247"/>
-        <location filename="../../qml/LyricExportDialog.qml" line="315"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="248"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="316"/>
         <source>Filter lyrics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="292"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="293"/>
         <source>Remove Filter %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="314"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="315"/>
         <source>Add a filter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="320"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="321"/>
         <source>Add Filter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="369"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="370"/>
         <source>Interlude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="407"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="408"/>
         <source>Insert Line Break</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="429"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="430"/>
         <source>Empty Lyric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="451"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="452"/>
         <source>Insert Interlude</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="471"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="472"/>
         <source>Remove Line Break</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="471"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="472"/>
         <source>End of Lyrics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="558"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="559"/>
         <source>Lyrics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="560"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="561"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="560"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="561"/>
         <source>End</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="572"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="573"/>
         <source>No lyrics remain after filtering.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="601"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="602"/>
         <source>Previous</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="615"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="616"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="615"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="616"/>
         <source>Next</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/LyricExportDialog.qml" line="621"/>
+        <location filename="../../qml/LyricExportDialog.qml" line="622"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
