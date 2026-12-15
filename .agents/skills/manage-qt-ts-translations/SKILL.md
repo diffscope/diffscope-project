@@ -1,6 +1,8 @@
 ---
 name: manage-qt-ts-translations
 description: Audit, complete, translate, validate, and safely patch existing Qt Linguist TS translation files. Use for English source proofreading, en_US completion, translation into one or all existing locales, translation review and correction, terminology or sibling-file consistency checks, coverage inventories, and source-code localization-readiness checks involving Qt placeholders, plurals, rich text, numbers, dates, or times. Operate only on existing TS files and preserve every translation review-state attribute.
+metadata:
+  internal: true
 ---
 
 # Manage Qt TS Translations
