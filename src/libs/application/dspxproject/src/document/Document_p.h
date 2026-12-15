@@ -7,13 +7,18 @@
 #include <dspxproject/Document.h>
 
 #include <optional>
+#include <set>
 
+#include <QHash>
 #include <QList>
+#include <QSet>
 
 #include <dspxproject/ClipboardData.h>
 
 namespace dspx {
+    class Clip;
     class Parameter;
+    class Track;
 }
 
 namespace DspxProject {
@@ -22,6 +27,13 @@ namespace DspxProject {
     public:
 
         void initConnections();
+        void watchEndOfAllClipsTrack(dspx::Track *track);
+        void unwatchEndOfAllClipsTrack(dspx::Track *track);
+        void addEndOfAllClipsClip(dspx::Clip *clip);
+        void removeEndOfAllClipsClip(dspx::Clip *clip);
+        void forgetEndOfAllClipsClip(dspx::Clip *clip);
+        void refreshEndOfAllClipsClip(dspx::Clip *clip);
+        void updateEndOfAllClips();
 
         bool updateEditScopeFocused();
 
@@ -94,6 +106,10 @@ namespace DspxProject {
         Core::TransactionController *transactionController = nullptr;
         DocumentProblemManager *problemManager = nullptr;
         bool editScopeFocused{false};
+        int endOfAllClips{0};
+        QSet<dspx::Track *> endOfAllClipsTracks;
+        QHash<dspx::Clip *, int> endOfAllClipsClipEnds;
+        std::multiset<int> endOfAllClipsValues;
     };
 }
 

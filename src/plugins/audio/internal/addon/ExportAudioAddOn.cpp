@@ -201,12 +201,9 @@ namespace Audio::Internal {
             return;
 
         AudioExporter exporter(windowInterface, this);
-        auto model = windowInterface->projectDocumentContext()->document()->model();
-        auto timeRangeAllEnd = std::ranges::max(std::views::transform(model->tracks()->items(), [](dspx::Track *track) {
-            return track->clips()->size() == 0 ? 0 : std::ranges::max(std::views::transform(track->clips()->asRange(), [](dspx::Clip *clip) {
-                return clip->position() + clip->clipLength();
-            }));
-        }));
+        auto document = windowInterface->projectDocumentContext()->document();
+        auto model = document->model();
+        auto timeRangeAllEnd = document->endOfAllClips();
         auto timeRangeLoopSectionStart = 0;
         auto timeRangeLoopSectionEnd = timeRangeAllEnd;
         if (model->loopEnabled() && model->loopLength() > 0) {

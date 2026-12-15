@@ -24,6 +24,7 @@ namespace Audio::Internal {
         Q_DECLARE_PRIVATE(AudioPreference)
         Q_PROPERTY(AudioPreference::PlayheadBehavior playbackBehavior READ playbackBehavior WRITE setPlaybackBehavior NOTIFY playbackBehaviorChanged)
         Q_PROPERTY(AudioPreference::PlaybackTogglingAction playbackTogglingAction READ playbackTogglingAction WRITE setPlaybackTogglingAction NOTIFY playbackTogglingActionChanged)
+        Q_PROPERTY(bool playbackStopAtProjectEnd READ playbackStopAtProjectEnd WRITE setPlaybackStopAtProjectEnd NOTIFY playbackStopAtProjectEndChanged)
         Q_PROPERTY(int readAheadSize READ readAheadSize WRITE setReadAheadSize NOTIFY readAheadSizeChanged)
         Q_PROPERTY(bool audioExporterClippingCheckEnabled READ audioExporterClippingCheckEnabled WRITE setAudioExporterClippingCheckEnabled NOTIFY audioExporterClippingCheckEnabledChanged)
         Q_PROPERTY(bool audioExporterEnableAdvancedOptions READ audioExporterEnableAdvancedOptions WRITE setAudioExporterEnableAdvancedOptions NOTIFY audioExporterEnableAdvancedOptionsChanged)
@@ -59,6 +60,8 @@ namespace Audio::Internal {
         static void setPlaybackBehavior(PlayheadBehavior playbackBehavior);
         static PlaybackTogglingAction playbackTogglingAction();
         static void setPlaybackTogglingAction(PlaybackTogglingAction playbackTogglingAction);
+        static bool playbackStopAtProjectEnd();
+        static void setPlaybackStopAtProjectEnd(bool enabled);
         static int readAheadSize();
         static void setReadAheadSize(int size);
         static bool audioExporterClippingCheckEnabled();
@@ -73,6 +76,7 @@ namespace Audio::Internal {
     Q_SIGNALS:
         void playbackBehaviorChanged();
         void playbackTogglingActionChanged();
+        void playbackStopAtProjectEndChanged();
         void readAheadSizeChanged();
         void audioExporterClippingCheckEnabledChanged();
         void audioExporterEnableAdvancedOptionsChanged();

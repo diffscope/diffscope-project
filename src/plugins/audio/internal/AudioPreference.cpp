@@ -18,6 +18,7 @@ namespace Audio::Internal {
     public:
         AudioPreference::PlayheadBehavior playbackBehavior{};
         AudioPreference::PlaybackTogglingAction playbackTogglingAction{AudioPreference::PTA_PlayStop};
+        bool playbackStopAtProjectEnd{false};
         int readAheadSize{defaultReadAheadSize};
         bool audioExporterClippingCheckEnabled{true};
         bool audioExporterEnableAdvancedOptions{false};
@@ -46,6 +47,7 @@ namespace Audio::Internal {
         settings->beginGroup(QStringLiteral("org.diffscope.audio.preference"));
         d->playbackBehavior = settings->value("playbackBehavior", QVariant::fromValue(PB_ReturnToStart)).value<PlayheadBehavior>();
         d->playbackTogglingAction = settings->value("playbackTogglingAction", QVariant::fromValue(PTA_PlayStop)).value<PlaybackTogglingAction>();
+        d->playbackStopAtProjectEnd = settings->value("playbackStopAtProjectEnd", false).toBool();
         bool readAheadSizeValid = false;
         const int readAheadSize = settings->value("readAheadSize", defaultReadAheadSize).toInt(&readAheadSizeValid);
         d->audioExporterClippingCheckEnabled = settings->value("audioExporterClippingCheckEnabled", true).toBool();
@@ -54,6 +56,7 @@ namespace Audio::Internal {
         d->shouldPlayNotificationSoundWhenExportCompleted = settings->value("shouldPlayNotificationSoundWhenExportCompleted", true).toBool();
         emit playbackBehaviorChanged();
         emit playbackTogglingActionChanged();
+        emit playbackStopAtProjectEndChanged();
         emit audioExporterClippingCheckEnabledChanged();
         emit audioExporterEnableAdvancedOptionsChanged();
         emit audioExporterUseTemporaryFileChanged();
@@ -68,6 +71,7 @@ namespace Audio::Internal {
         settings->beginGroup(QStringLiteral("org.diffscope.audio.preference"));
         settings->setValue("playbackBehavior", d->playbackBehavior);
         settings->setValue("playbackTogglingAction", d->playbackTogglingAction);
+        settings->setValue("playbackStopAtProjectEnd", d->playbackStopAtProjectEnd);
         settings->setValue("readAheadSize", d->readAheadSize);
         settings->setValue("audioExporterClippingCheckEnabled", d->audioExporterClippingCheckEnabled);
         settings->setValue("audioExporterEnableAdvancedOptions", d->audioExporterEnableAdvancedOptions);
@@ -104,6 +108,19 @@ namespace Audio::Internal {
             return;
         d->playbackTogglingAction = playbackTogglingAction;
         emit m_instance->playbackTogglingActionChanged();
+    }
+
+    bool AudioPreference::playbackStopAtProjectEnd() {
+        M_INSTANCE_D;
+        return d->playbackStopAtProjectEnd;
+    }
+
+    void AudioPreference::setPlaybackStopAtProjectEnd(bool enabled) {
+        M_INSTANCE_D;
+        if (d->playbackStopAtProjectEnd == enabled)
+            return;
+        d->playbackStopAtProjectEnd = enabled;
+        emit m_instance->playbackStopAtProjectEndChanged();
     }
 
     int AudioPreference::readAheadSize() {

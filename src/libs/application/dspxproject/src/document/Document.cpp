@@ -670,6 +670,97 @@ namespace DspxProject {
         return true;
     }
 
+    void DocumentPrivate::addEndOfAllClipsClip(dspx::Clip *clip) {
+        if (!clip || endOfAllClipsClipEnds.contains(clip))
+            return;
+        const int end = clip->position() + clip->clipLength();
+        endOfAllClipsClipEnds.insert(clip, end);
+        endOfAllClipsValues.insert(end);
+        QObject::connect(clip, &dspx::Clip::positionChanged, q_ptr, [this, clip] {
+            refreshEndOfAllClipsClip(clip);
+        });
+        QObject::connect(clip, &dspx::Clip::clipLengthChanged, q_ptr, [this, clip] {
+            refreshEndOfAllClipsClip(clip);
+        });
+        QObject::connect(clip, &QObject::destroyed, q_ptr, [this, clip](QObject *) {
+            forgetEndOfAllClipsClip(clip);
+        });
+        updateEndOfAllClips();
+    }
+
+    void DocumentPrivate::removeEndOfAllClipsClip(dspx::Clip *clip) {
+        auto it = endOfAllClipsClipEnds.find(clip);
+        if (it == endOfAllClipsClipEnds.end())
+            return;
+        const auto valueIt = endOfAllClipsValues.find(it.value());
+        if (valueIt != endOfAllClipsValues.end())
+            endOfAllClipsValues.erase(valueIt);
+        endOfAllClipsClipEnds.erase(it);
+        QObject::disconnect(clip, nullptr, q_ptr, nullptr);
+        updateEndOfAllClips();
+    }
+
+    void DocumentPrivate::forgetEndOfAllClipsClip(dspx::Clip *clip) {
+        auto it = endOfAllClipsClipEnds.find(clip);
+        if (it == endOfAllClipsClipEnds.end())
+            return;
+        const auto valueIt = endOfAllClipsValues.find(it.value());
+        if (valueIt != endOfAllClipsValues.end())
+            endOfAllClipsValues.erase(valueIt);
+        endOfAllClipsClipEnds.erase(it);
+        updateEndOfAllClips();
+    }
+
+    void DocumentPrivate::refreshEndOfAllClipsClip(dspx::Clip *clip) {
+        auto it = endOfAllClipsClipEnds.find(clip);
+        if (it == endOfAllClipsClipEnds.end())
+            return;
+        const int end = clip->position() + clip->clipLength();
+        if (it.value() == end)
+            return;
+        const auto valueIt = endOfAllClipsValues.find(it.value());
+        if (valueIt != endOfAllClipsValues.end())
+            endOfAllClipsValues.erase(valueIt);
+        endOfAllClipsValues.insert(end);
+        it.value() = end;
+        updateEndOfAllClips();
+    }
+
+    void DocumentPrivate::watchEndOfAllClipsTrack(dspx::Track *track) {
+        if (!track || endOfAllClipsTracks.contains(track))
+            return;
+        endOfAllClipsTracks.insert(track);
+        auto *clips = track->clips();
+        QObject::connect(clips, &dspx::ClipSequence::itemInserted, q_ptr, [this](dspx::Clip *clip) {
+            addEndOfAllClipsClip(clip);
+        });
+        QObject::connect(clips, &dspx::ClipSequence::itemRemoved, q_ptr, [this](dspx::Clip *clip) {
+            if (!clip->clipSequence())
+                removeEndOfAllClipsClip(clip);
+        });
+        QObject::connect(track, &QObject::destroyed, q_ptr, [this, track](QObject *) {
+            endOfAllClipsTracks.remove(track);
+        });
+        for (auto *clip : clips->asRange())
+            addEndOfAllClipsClip(clip);
+    }
+
+    void DocumentPrivate::unwatchEndOfAllClipsTrack(dspx::Track *track) {
+        if (!track || !endOfAllClipsTracks.remove(track))
+            return;
+        for (auto *clip : track->clips()->asRange())
+            removeEndOfAllClipsClip(clip);
+        QObject::disconnect(track->clips(), nullptr, q_ptr, nullptr);
+    }
+
+    void DocumentPrivate::updateEndOfAllClips() {
+        const int value = endOfAllClipsValues.empty() ? 0 : *endOfAllClipsValues.rbegin();
+        if (endOfAllClips == value)
+            return;
+        endOfAllClips = value;
+        Q_EMIT q_ptr->endOfAllClipsChanged();
+    }
+
     void DocumentPrivate::initConnections() {
         updateEditScopeFocused();
         QObject::connect(selectionModel, &dspx::SelectionModel::hasSelectionChanged,
@@ -693,6 +784,15 @@ namespace DspxProject {
                          q_ptr, &Document::pasteTargetsChanged);
         QObject::connect(selectionModel->freeParameterSelectionModel(), &dspx::FreeParameterSelectionModel::contextChanged,
                          q_ptr, &Document::pasteTargetsChanged);
+        QObject::connect(model->tracks(), &dspx::TrackList::itemInserted, q_ptr, [this](int, dspx::Track *track) {
+            watchEndOfAllClipsTrack(track);
+        });
+        QObject::connect(model->tracks(), &dspx::TrackList::itemRemoved, q_ptr, [this](int, dspx::Track *track) {
+            unwatchEndOfAllClipsTrack(track);
+        });
+        for (auto *track : model->tracks()->items())
+            watchEndOfAllClipsTrack(track);
+        updateEndOfAllClips();
     }
 
     bool DocumentPrivate::updateEditScopeFocused() {
@@ -1467,6 +1567,11 @@ namespace DspxProject {
     bool Document::isEditScopeFocused() {
         Q_D(Document);
         return d->editScopeFocused;
+    }
+
+    int Document::endOfAllClips() const {
+        Q_D(const Document);
+        return d->endOfAllClips;
     }
 
     std::optional<ClipboardData> Document::copySelection(int playheadPosition) const {

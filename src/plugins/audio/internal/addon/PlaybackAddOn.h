@@ -11,6 +11,7 @@
 #include <audio/ProjectAudioContext.h>
 
 namespace DspxProject {
+    class Document;
     class ProjectTimeline;
 }
 
@@ -69,9 +70,12 @@ namespace Audio::Internal {
         void finishRecordingPlayback(bool stopRequested);
 
         ProjectAudioContext *m_context{};
+        DspxProject::Document *m_document{};
         DspxProject::ProjectTimeline *m_projectTimeline{};
         dspx::Model *m_documentModel{};
         bool m_transportPositionFlag{true};
+        bool m_syncingPlaybackPosition{false};
+        int m_lastPlaybackPosition{};
         Audio::ProjectAudioContext::PlaybackStatus m_lastStatus{};
         quint64 m_playRequestSerial{};
     };

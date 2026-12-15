@@ -19,6 +19,7 @@ ScrollView {
 
     property int playbackBehavior
     property int playbackTogglingAction
+    property bool playbackStopAtProjectEnd
     property int readAheadSize
 
     readonly property var playbackBehaviorModel: [
@@ -33,6 +34,7 @@ ScrollView {
 
     onPlaybackBehaviorChanged: if (started) pageHandle.markDirty()
     onPlaybackTogglingActionChanged: if (started) pageHandle.markDirty()
+    onPlaybackStopAtProjectEndChanged: if (started) pageHandle.markDirty()
     onReadAheadSizeChanged: if (started) pageHandle.markDirty()
 
     anchors.fill: parent
@@ -84,6 +86,15 @@ ScrollView {
                         model: page.playbackTogglingActionModel
                         currentIndex: page.playbackTogglingAction
                         onCurrentValueChanged: page.playbackTogglingAction = currentValue
+                    }
+                    CheckBox {
+                        Layout.columnSpan: 2
+                        text: qsTr("Stop playback at project end")
+                        checked: page.playbackStopAtProjectEnd
+                        onToggled: page.playbackStopAtProjectEnd = checked
+                        TextMatcherItem on text {
+                            matcher: page.matcher
+                        }
                     }
                 }
             }

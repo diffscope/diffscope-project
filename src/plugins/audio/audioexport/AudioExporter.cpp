@@ -166,11 +166,7 @@ namespace Audio {
                 return {parameter.rangeStart(), parameter.rangeLength()};
         }
 
-        return {0, std::ranges::max(std::views::transform(model->tracks()->items(), [](dspx::Track *track) {
-            return track->clips()->size() == 0 ? 0 : std::ranges::max(std::views::transform(track->clips()->asRange(), [](dspx::Clip *clip) {
-                return clip->position() + clip->clipLength();
-            }));
-        }))};
+        return {0, document->endOfAllClips()};
     }
 
     QList<int> AudioExporterPrivate::sourceIndexes(bool *ok) const {

@@ -71,7 +71,9 @@ namespace Audio::Internal {
         };
         m_projectTimeline = windowInterface->projectTimeline();
         Q_ASSERT(m_projectTimeline);
-        m_documentModel = windowInterface->projectDocumentContext()->document()->model();
+        m_document = windowInterface->projectDocumentContext()->document();
+        Q_ASSERT(m_document);
+        m_documentModel = m_document->model();
         Q_ASSERT(m_documentModel);
 
         if (!windowInterface->isManaged()) {
@@ -272,6 +274,7 @@ namespace Audio::Internal {
             sample = m_context->transport()->position();
         }
         const QScopedValueRollback positionFlag(m_transportPositionFlag, false);
+        const QScopedValueRollback syncingFlag(m_syncingPlaybackPosition, true);
         m_projectTimeline->setPosition(sampleToTick(sample));
     }
 
@@ -310,8 +313,10 @@ namespace Audio::Internal {
                         m_projectTimeline->setLastPosition(m_projectTimeline->position());
                     }
                 }
-                if (status == ProjectAudioContext::Playing)
+                if (status == ProjectAudioContext::Playing) {
                     handlePlaybackPositionChanged(m_projectTimeline->position());
+                    m_lastPlaybackPosition = m_projectTimeline->position();
+                }
                 if (!context->localPlaybackEnabled) {
                     auto device = GlobalAudioContext::device();
                     if (device && device->isOpen() && !device->isStarted())
@@ -342,6 +347,15 @@ namespace Audio::Internal {
             if (context->localPlaybackEnabled)
                 context->renderSeekGeneration->fetch_add(1, std::memory_order_relaxed);
             m_context->transport()->setPosition(tickToSample(positionTick));
+        }
+        if (m_context->status() == ProjectAudioContext::Playing) {
+            if (m_syncingPlaybackPosition && AudioPreference::playbackStopAtProjectEnd() && m_document &&
+                !(m_documentModel->loopEnabled() && m_documentModel->loopLength() > 0)) {
+                const int end = m_document->endOfAllClips();
+                if (m_lastPlaybackPosition <= end && positionTick > end)
+                    togglePlayback();
+            }
+            m_lastPlaybackPosition = positionTick;
         }
     }
 

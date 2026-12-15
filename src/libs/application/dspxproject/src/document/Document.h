@@ -60,6 +60,7 @@ namespace DspxProject {
         Q_PROPERTY(Core::TransactionController *transactionController READ transactionController CONSTANT)
         Q_PROPERTY(bool anyItemsSelected READ anyItemsSelected NOTIFY anyItemsSelectedChanged)
         Q_PROPERTY(bool editScopeFocused READ isEditScopeFocused NOTIFY editScopeFocusedChanged)
+        Q_PROPERTY(int endOfAllClips READ endOfAllClips NOTIFY endOfAllClipsChanged)
     public:
         /** The placement policy for pasted data. */
         enum PasteMode {
@@ -87,6 +88,8 @@ namespace DspxProject {
         bool anyItemsSelected();
         /** Returns whether an edit scope other than ST_None is active. */
         bool isEditScopeFocused();
+        /** Returns the maximum clip end position in project ticks, or 0 without clips. */
+        int endOfAllClips() const;
         /**
          * Copies the selection with the playhead in project ticks.
          * Returns nullopt if no selection can be copied. Does not modify the clipboard.
@@ -222,6 +225,8 @@ namespace DspxProject {
         void anyItemsSelectedChanged();
         /** Notifies that edit scope focus changed. */
         void editScopeFocusedChanged();
+        /** Notifies that the maximum clip end position changed. */
+        void endOfAllClipsChanged();
         /** Notifies that selection changes may affect paste targets. */
         void pasteTargetsChanged();
 
