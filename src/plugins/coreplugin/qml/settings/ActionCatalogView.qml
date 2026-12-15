@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import QtQuick.Controls.impl as Impl
 
 import SVSCraft
+import SVSCraft.UIComponents
 
 import DiffScope.UIShell as UIShell
 
