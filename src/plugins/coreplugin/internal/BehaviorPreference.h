@@ -29,6 +29,7 @@ namespace Core::Internal {
         Q_PROPERTY(BehaviorPreference::CentralCName centralCName READ centralCName WRITE setCentralCName NOTIFY centralCNameChanged)
         Q_PROPERTY(QString fallbackLyricText READ fallbackLyricText WRITE setFallbackLyricText NOTIFY fallbackLyricTextChanged)
         Q_PROPERTY(bool skipParameterResamplingCheck READ skipParameterResamplingCheck WRITE setSkipParameterResamplingCheck NOTIFY skipParameterResamplingCheckChanged)
+        Q_PROPERTY(bool moveEditedPitchWithNotes READ moveEditedPitchWithNotes WRITE setMoveEditedPitchWithNotes NOTIFY moveEditedPitchWithNotesChanged)
         Q_PROPERTY(bool hasNotificationSoundAlert READ hasNotificationSoundAlert WRITE setHasNotificationSoundAlert NOTIFY hasNotificationSoundAlertChanged)
         Q_PROPERTY(int notificationAutoHideTimeout READ notificationAutoHideTimeout WRITE setNotificationAutoHideTimeout NOTIFY notificationAutoHideTimeoutChanged)
         Q_PROPERTY(int commandPaletteHistoryCount READ commandPaletteHistoryCount WRITE setCommandPaletteHistoryCount NOTIFY commandPaletteHistoryCountChanged)
@@ -110,6 +111,8 @@ namespace Core::Internal {
 
         static bool skipParameterResamplingCheck();
         static void setSkipParameterResamplingCheck(bool skipParameterResamplingCheck);
+        static bool moveEditedPitchWithNotes();
+        static void setMoveEditedPitchWithNotes(bool moveEditedPitchWithNotes);
 
         static bool hasNotificationSoundAlert();
         static void setHasNotificationSoundAlert(bool hasNotificationSoundAlert);
@@ -257,6 +260,7 @@ namespace Core::Internal {
         void shortNoteThresholdChanged();
         void shortGapThresholdChanged();
         void skipParameterResamplingCheckChanged();
+        void moveEditedPitchWithNotesChanged();
         void hasNotificationSoundAlertChanged();
         void notificationAutoHideTimeoutChanged();
         void commandPaletteHistoryCountChanged();

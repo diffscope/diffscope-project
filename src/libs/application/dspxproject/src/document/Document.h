@@ -18,6 +18,7 @@
 #include <dspxmodelORM/FreeValueDataArray.h>
 
 #include <dspxproject/ClipboardData.h>
+#include <dspxproject/NoteMove.h>
 #include <dspxproject/dspxprojectglobal.h>
 
 namespace dspx {
@@ -174,6 +175,18 @@ namespace DspxProject {
          * for clips and clip content ticks for notes. @pre A transaction is active.
          */
         QList<QObject *> splitItems(int position);
+        /**
+         * Moves or copies existing notes using their target values in clip content coordinates.
+         * If followEditedPitch is true, continuous free edited pitch regions are associated with the notes using note and phoneme timing.
+         * Returns Changed after writing the batch, NoChange if no values differ, or the failure reason.
+         * Requires an active transaction. The caller must abort the transaction on WriteFailed.
+         */
+        NoteMoveResult moveNotes(const QList<NoteMove> &moves, NoteMoveMode mode, bool followEditedPitch);
+        /**
+         * Returns the free edited pitch patches for the proposed moves without writing to the document.
+         * Returns an empty list if validation fails or the proposed moves produce no pitch patches.
+         */
+        QList<EditedPitchPatch> previewNoteMovePitch(const QList<NoteMove> &moves, NoteMoveMode mode) const;
         /**
          * Bounces selected singing clips into a single singing clip per track.
          * Returns false without selected singing clips, or true after processing.

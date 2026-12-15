@@ -3,10 +3,15 @@
 
 #include "NoteViewModelContextData_p.h"
 
+#include <algorithm>
+#include <iterator>
+#include <utility>
+
 #include <QLoggingCategory>
 #include <QQuickItem>
 #include <QState>
 #include <QStateMachine>
+#include <QTimer>
 
 #include <ScopicFlowCore/NoteEditLayerInteractionController.h>
 #include <ScopicFlowCore/NoteViewModel.h>
@@ -15,8 +20,6 @@
 #include <ScopicFlowCore/TimeManipulator.h>
 #include <ScopicFlowCore/TimeViewModel.h>
 #include <ScopicFlowCore/TimeLayoutViewModel.h>
-
-#include <opendspx/note.h>
 
 #include <dspxmodelORM/ClipSequence.h>
 #include <dspxmodelORM/Model.h>
@@ -35,9 +38,10 @@
 #include <coreplugin/CoreInterface.h>
 #include <singercatalog/DefaultLyricManager.h>
 
+#include <visualeditor/PianoRollPanelInterface.h>
+#include <visualeditor/ParameterEditorContext.h>
 #include <visualeditor/ProjectViewModelContext.h>
 #include <visualeditor/private/NoteSelectionController_p.h>
-#include <visualeditor/PianoRollPanelInterface.h>
 
 namespace VisualEditor {
 
@@ -59,16 +63,6 @@ namespace VisualEditor {
                 return {};
             }
             return note->editedPronunciation().isEmpty() ? note->originalPronunciation() : note->editedPronunciation();
-        }
-
-        inline dspx::Note *duplicateNote(dspx::Note *source, dspx::Model *model) {
-            if (!source || !model) {
-                return nullptr;
-            }
-
-            auto duplicated = model->createNote();
-            duplicated->fromOpenDSPX(source->toOpenDSPX());
-            return duplicated;
         }
     }
 
@@ -527,33 +521,17 @@ namespace VisualEditor {
         });
 
         connect(viewItem, &sflow::NoteViewModel::positionChanged, item, [=, this] {
-            if (!(stateMachine->configuration().contains(moveProcessingState) || stateMachine->configuration().contains(adjustProcessingState) || stateMachine->configuration().contains(drawProcessingState))) {
+            if (stateMachine->configuration().contains(moveProcessingState)) {
+                updateMovePreview(viewItem);
+                return;
+            }
+            if (!(stateMachine->configuration().contains(adjustProcessingState) || stateMachine->configuration().contains(drawProcessingState))) {
                 viewItem->setPosition(item->position());
                 return;
             }
             qCDebug(lcNoteViewModelContextData) << "Note view position updated" << viewItem << viewItem->position();
 
-            auto duplicateSelectionIfNeeded = [=, this] {
-                if (!shouldCopyBeforeMove || !stateMachine->configuration().contains(moveProcessingState)) {
-                    return;
-                }
-                shouldCopyBeforeMove = false;
-                for (auto selectedItem : noteSelectionModel->selectedItems()) {
-                    auto duplicated = duplicateNote(selectedItem, document->model());
-                    if (!duplicated) {
-                        continue;
-                    }
-                    if (auto sequence = selectedItem->noteSequence()) {
-                        sequence->insertItem(duplicated);
-                    }
-                }
-            };
-            duplicateSelectionIfNeeded();
             item->setPosition(viewItem->position());
-            if (stateMachine->configuration().contains(moveProcessingState)) {
-                moveChanged = true;
-                moveUpdatedNotes.insert(viewItem);
-            }
             if (stateMachine->configuration().contains(adjustProcessingState)) {
                 lengthChanged = true;
                 lengthUpdatedNotes.insert(viewItem);
@@ -580,29 +558,17 @@ namespace VisualEditor {
             }
         });
         connect(viewItem, &sflow::NoteViewModel::keyChanged, item, [=, this] {
-            if (!(stateMachine->configuration().contains(moveProcessingState) || stateMachine->configuration().contains(drawProcessingState))) {
+            if (stateMachine->configuration().contains(moveProcessingState)) {
+                updateMovePreview(viewItem);
+                return;
+            }
+            if (!stateMachine->configuration().contains(drawProcessingState)) {
                 viewItem->setKey(item->keyNumber());
                 return;
             }
             qCDebug(lcNoteViewModelContextData) << "Note view key updated" << viewItem << viewItem->key();
 
-            if (shouldCopyBeforeMove && stateMachine->configuration().contains(moveProcessingState)) {
-                shouldCopyBeforeMove = false;
-                for (auto selectedItem : noteSelectionModel->selectedItems()) {
-                    auto duplicated = duplicateNote(selectedItem, document->model());
-                    if (!duplicated) {
-                        continue;
-                    }
-                    if (auto sequence = selectedItem->noteSequence()) {
-                        sequence->insertItem(duplicated);
-                    }
-                }
-            }
             item->setKeyNumber(viewItem->key());
-            if (stateMachine->configuration().contains(moveProcessingState)) {
-                moveChanged = true;
-                moveUpdatedNotes.insert(viewItem);
-            }
             if (stateMachine->configuration().contains(drawProcessingState)) {
                 drawChanged = true;
                 targetNote = item;
@@ -680,8 +646,8 @@ namespace VisualEditor {
         });
 
         connect(controller, &sflow::NoteEditLayerInteractionController::movingStarted, this, [=, this](QQuickItem *, sflow::NoteViewModel *, sflow::NoteEditLayerInteractionController::MoveFlag flag) {
-            shouldCopyBeforeMove = (flag == sflow::NoteEditLayerInteractionController::MF_CopyAndMove);
-            moveChanged = false;
+            moveMode = flag == sflow::NoteEditLayerInteractionController::MF_CopyAndMove
+                ? Core::NoteMoveMode::CopyAndMove : Core::NoteMoveMode::Move;
             Q_EMIT moveTransactionWillStart();
         });
         connect(controller, &sflow::NoteEditLayerInteractionController::movingCommitted, this, [=, this](QQuickItem *, sflow::NoteViewModel *) {
@@ -828,6 +794,8 @@ namespace VisualEditor {
         moveTransactionId = document->transactionController()->beginTransaction();
         moveUpdatedNotes.clear();
         if (moveTransactionId != Core::TransactionController::TransactionId::Invalid) {
+            movePitchFollow = Core::CoreInterface::notePitchFollowsMoves()
+                ? Core::NotePitchFollowMode::Follow : Core::NotePitchFollowMode::DoNotFollow;
             Q_EMIT moveTransactionStarted();
         } else {
             qCWarning(lcNoteViewModelContextData) << "Failed to move a note because the transaction could not start.";
@@ -837,23 +805,105 @@ namespace VisualEditor {
     }
 
     void NoteViewModelContextData::onMoveCommittingStateEntered() {
-        if (!moveChanged) {
-            document->transactionController()->abortTransaction(moveTransactionId);
-        } else {
+        const auto result = Core::CoreInterface::moveNotes(document, noteMoves(), moveMode, movePitchFollow);
+        if (result == Core::NoteMoveResult::Changed)
             document->transactionController()->commitTransaction(moveTransactionId, tr("Moving note"));
-        }
+        else
+            document->transactionController()->abortTransaction(moveTransactionId);
         moveTransactionId = {};
-        moveChanged = false;
-        moveUpdatedNotes.clear();
-        shouldCopyBeforeMove = false;
+        clearMovePreview();
     }
 
     void NoteViewModelContextData::onMoveAbortingStateEntered() {
         document->transactionController()->abortTransaction(moveTransactionId);
         moveTransactionId = {};
-        moveChanged = false;
+        clearMovePreview();
+    }
+
+    void NoteViewModelContextData::updateMovePreview(sflow::NoteViewModel *viewItem) {
+        moveUpdatedNotes.insert(viewItem);
+        if (movePreviewPending)
+            return;
+        movePreviewPending = true;
+        QTimer::singleShot(0, this, [this] {
+            movePreviewPending = false;
+            if (stateMachine->configuration().contains(moveProcessingState)) {
+                updateMoveOverlapPreview();
+                if (movePitchFollow == Core::NotePitchFollowMode::Follow) {
+                    q_ptr->parameterEditorContext()->setPitchMovePreview(
+                        Core::CoreInterface::previewNoteMovePitch(document, noteMoves(), moveMode, movePitchFollow));
+                }
+            }
+        });
+    }
+
+    QList<Core::NoteMove> NoteViewModelContextData::noteMoves() const {
+        QList<Core::NoteMove> moves;
+        moves.reserve(moveUpdatedNotes.size());
+        for (const auto viewItem : moveUpdatedNotes) {
+            if (auto *note = noteDocumentItemMap.value(viewItem))
+                moves.append({.note = note, .position = viewItem->position(), .keyNumber = viewItem->key()});
+        }
+        return moves;
+    }
+
+    QSet<dspx::NoteSequence *> NoteViewModelContextData::movePreviewSequences() const {
+        QSet<dspx::NoteSequence *> result;
+        for (auto *viewItem : moveUpdatedNotes) {
+            if (auto *note = noteDocumentItemMap.value(viewItem); note && note->noteSequence())
+                result.insert(note->noteSequence());
+        }
+        return result;
+    }
+
+    void NoteViewModelContextData::updateMoveOverlapPreview() {
+        struct Range {
+            int start{};
+            qint64 end{};
+            sflow::NoteViewModel *viewItem{};
+        };
+        for (auto *sequence : movePreviewSequences()) {
+            QList<Range> ranges;
+            for (auto *note = sequence->firstItem(); note; note = note->nextItem()) {
+                auto *viewItem = noteViewItemMap.value(note);
+                if (!viewItem)
+                    continue;
+                if (note->length() == 0) {
+                    viewItem->setOverlapped(false);
+                    continue;
+                }
+                ranges.append({viewItem->position(), qint64(viewItem->position()) + note->length(), viewItem});
+                if (moveMode == Core::NoteMoveMode::CopyAndMove &&
+                    (note->position() != viewItem->position() || note->keyNumber() != viewItem->key())) {
+                    ranges.append({note->position(), qint64(note->position()) + note->length(), nullptr});
+                }
+            }
+            std::ranges::sort(ranges, {}, &Range::start);
+            qint64 previousEnd = 0;
+            for (auto it = ranges.cbegin(); it != ranges.cend(); ++it) {
+                const auto next = std::next(it);
+                if (it->viewItem)
+                    it->viewItem->setOverlapped(previousEnd > it->start || (next != ranges.cend() && next->start < it->end));
+                previousEnd = std::max(previousEnd, it->end);
+            }
+        }
+    }
+
+    void NoteViewModelContextData::clearMovePreview() {
+        q_ptr->parameterEditorContext()->setPitchMovePreview({});
+        for (auto *viewItem : std::as_const(moveUpdatedNotes)) {
+            if (const auto *note = noteDocumentItemMap.value(viewItem)) {
+                viewItem->setPosition(note->position());
+                viewItem->setKey(note->keyNumber());
+            }
+        }
+        for (auto *sequence : movePreviewSequences()) {
+            for (auto *note = sequence->firstItem(); note; note = note->nextItem()) {
+                if (auto *viewItem = noteViewItemMap.value(note))
+                    viewItem->setOverlapped(note->overlapped());
+            }
+        }
         moveUpdatedNotes.clear();
-        shouldCopyBeforeMove = false;
     }
 
     void NoteViewModelContextData::onAdjustPendingStateEntered() {

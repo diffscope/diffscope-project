@@ -98,11 +98,11 @@ module.exports = defineScript({
                     }
                 }
 
-                for (const note of notes.values()) {
-                    note.keyNumber = note.keyNumber + semitone;
-                }
-
-                transaction.commit(t("transpose.title"));
+                const moves = Array.from(notes.values(), note => ({ note, keyNumber: note.keyNumber + semitone }));
+                if (transaction.moveNotes(moves))
+                    transaction.commit(t("transpose.title"));
+                else
+                    transaction.abort();
             }
         }
     ]

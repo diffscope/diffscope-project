@@ -24,6 +24,7 @@ PropertyEditorGroupBox {
             windowHandle: groupBox.windowHandle
             propertyMapper: groupBox.propertyMapper
             key: "keyNumber"
+            moveNotesOnCommit: true
             label: qsTr("Pitch")
             from: 0
             to: 127

@@ -335,9 +335,63 @@ declare module "diffscope:core" {
         timeSignatureAt(measure: MeasureIndex): TimeSignatureValue;
     }
 
+    /**
+     * Controls free edited pitch for a single batch of note moves.
+     * `"auto"` uses the current Document preference in the application.
+     * `"follow"` enables pitch follow for the batch, and `"doNotFollow"` disables it.
+     */
+    export type NotePitchFollowMode = "auto" | "follow" | "doNotFollow";
+
+    /** Specifies absolute target values in the note's current singing clip. */
+    export interface NoteMove {
+        /** An attached note from the transaction's document. Each note may appear once per batch. */
+        readonly note: Note;
+        /** The nonnegative integer onset in clip content ticks. Omit to retain the current onset. */
+        readonly position?: Tick;
+        /** The integer MIDI key number from 0 through 127. Omit to retain the current key. */
+        readonly keyNumber?: number;
+        /** The nonnegative duration in ticks. Omit to retain the current duration. */
+        readonly length?: Tick;
+    }
+
     export interface Transaction {
         /** Remains readable after completion. */
         readonly active: boolean;
+        /**
+         * Moves an explicit batch of existing notes in this active write transaction.
+         * Notes can belong to different singing clips in the same document. Each note
+         * remains in its own clip. The selection has no effect on the operation.
+         * Each resulting onset plus duration must fit in a signed 32-bit integer.
+         *
+         * Pitch follow defaults to `"auto"`. When enabled, only the free edited pitch
+         * curve follows changes to the onset or MIDI key. Changing the duration alone
+         * leaves the curve in place. The host associates continuous runs of valid
+         * samples with the original notes using the effective phoneme timing. The
+         * first phoneme of the following note can end the preceding note's pitch
+         * range before its score end. A run can extend before or after its note
+         * spans. A continuous transition between
+         * notes with the same time and pitch offsets can follow the group. A shorter
+         * target limits the portion that follows, and a longer target adds no samples.
+         * A time shift preserves the anticipation's millisecond offset from the
+         * note onset. Time shifts use silent linear resampling when necessary.
+         * Valid incoming samples replace destination samples in writable regions.
+         * Overlaps with stationary notes or competing shifts preserve protected
+         * regions. The batch uses one snapshot, so its result is independent of input order.
+         *
+         * Returns true if any note changed, or false for an empty or unchanged batch.
+         * The caller commits or aborts through this transaction. A successful commit
+         * groups the note and pitch edits in one undo step.
+         *
+         * @throws {TypeError} If moves is not an array of records with Note objects,
+         * or if a record contains unrecognized fields.
+         * @throws {CoreError} With code invalidState if the transaction has ended,
+         * transactionConflict if its write access is unavailable, invalidObject for
+         * unavailable notes, invalidData for duplicate or detached notes, notes from a
+         * different document, invalid coordinates, or an unsupported pitch policy, and
+         * unknown if writing the edit fails. Input validation precedes model changes.
+         * A failure during native writes aborts the transaction.
+         */
+        moveNotes(moves: readonly NoteMove[], pitchFollow?: NotePitchFollowMode): boolean;
         /**
          * Commits the transaction with a non-blank, localized user-facing undo step name.
          * Other calls after completion throw CoreError with code invalidState.

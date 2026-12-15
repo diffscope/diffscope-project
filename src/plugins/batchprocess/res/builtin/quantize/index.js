@@ -174,24 +174,10 @@ module.exports = defineScript({
                     }
                 }
 
-                if (changes.length === 0) {
+                if (transaction.moveNotes(changes))
+                    transaction.commit(t("quantize.title"));
+                else
                     transaction.abort();
-                    return;
-                }
-
-                for (const { note, position, length } of changes) {
-                    if (length < note.length) {
-                        note.length = length;
-                    }
-                    if (position !== note.position) {
-                        note.position = position;
-                    }
-                    if (length > note.length) {
-                        note.length = length;
-                    }
-                }
-
-                transaction.commit(t("quantize.title"));
 
             }
         }

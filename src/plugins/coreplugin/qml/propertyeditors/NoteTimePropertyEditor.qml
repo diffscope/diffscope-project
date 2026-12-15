@@ -24,6 +24,7 @@ PropertyEditorGroupBox {
             windowHandle: groupBox.windowHandle
             propertyMapper: groupBox.propertyMapper
             key: "position"
+            moveNotesOnCommit: true
             label: qsTr("Onset position (relative to clip)")
             transactionName: qsTr("Editing onset position")
         }

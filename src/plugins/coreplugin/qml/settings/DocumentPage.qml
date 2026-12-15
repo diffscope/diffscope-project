@@ -21,11 +21,13 @@ ScrollView {
     property int shortNoteThreshold
     property int shortGapThreshold
     property bool skipParameterResamplingCheck
+    property bool moveEditedPitchWithNotes
 
     onFallbackLyricTextChanged: if (started) pageHandle.markDirty()
     onShortNoteThresholdChanged: if (started) pageHandle.markDirty()
     onShortGapThresholdChanged: if (started) pageHandle.markDirty()
     onSkipParameterResamplingCheckChanged: if (started) pageHandle.markDirty()
+    onMoveEditedPitchWithNotesChanged: if (started) pageHandle.markDirty()
 
     anchors.fill: parent
     contentWidth: availableWidth
@@ -106,6 +108,13 @@ ScrollView {
                         value: page.shortGapThreshold
                         onValueModified: page.shortGapThreshold = value
                         Accessible.name: shortGapThresholdLabel.text
+                    }
+                    CheckBox {
+                        Layout.columnSpan: 2
+                        text: qsTr("Move edited pitch along with notes")
+                        checked: page.moveEditedPitchWithNotes
+                        onClicked: page.moveEditedPitchWithNotes = checked
+                        TextMatcherItem on text { matcher: page.matcher }
                     }
                 }
             }

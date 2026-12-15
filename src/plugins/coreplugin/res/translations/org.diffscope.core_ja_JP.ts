@@ -4691,42 +4691,52 @@ Do you want to save as a new file or overwrite it?</translation>
 <context>
     <name>DocumentPage</name>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="56"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="58"/>
         <source>Default Virtual Singer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="69"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="71"/>
         <source>Notes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="77"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="79"/>
         <source>Fallback lyric text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="88"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="90"/>
         <source>Short note threshold (ticks)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="100"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="102"/>
         <source>Short gap threshold (ticks)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="113"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="114"/>
+        <source>Move edited pitch with notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/DocumentPage.qml" line="124"/>
+        <source>Applies to freehand pitch curves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/DocumentPage.qml" line="130"/>
         <source>Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="119"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="136"/>
         <source>Skip parameter resampling checks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="128"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="145"/>
         <source>Parameter curves not aligned to step size will be resampled automatically when pasting or bouncing clips.</source>
         <translation type="unfinished"></translation>
     </message>

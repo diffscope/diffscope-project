@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <exception>
 #include <functional>
 #include <limits>
 #include <optional>
@@ -21,9 +22,12 @@
 
 #include <opendspx/clip.h>
 #include <opendspx/mixedsinger.h>
+#include <opendspx/note.h>
 #include <opendspx/singlesinger.h>
 #include <opendspx/sources.h>
 #include <opendspx/track.h>
+
+#include <SVSCraftCore/MusicTimeline.h>
 
 #include <dini/engine.h>
 #include <dini/transaction.h>
@@ -65,6 +69,7 @@
 #include <dspxmodelSelectionModel/TrackSelectionModel.h>
 
 #include <dspxproject/DocumentProblemManager.h>
+#include <dspxproject/private/EditedPitchMove_p.h>
 #include <dspxproject/private/FreeParameterResampling_p.h>
 
 #include <singercatalog/ArchitectureInfo.h>
@@ -1691,6 +1696,95 @@ namespace DspxProject {
                 break;
         }
         return inserted;
+    }
+
+    namespace {
+        using MovesByClip = QHash<dspx::SingingClip *, QList<ResolvedNoteMove>>;
+
+        NoteMoveResult resolveNoteMoves(const dspx::Model *model, const QList<NoteMove> &moves, MovesByClip &resolved) {
+            QSet<const dspx::Note *> seen;
+            for (const auto &move : moves) {
+                auto *note = move.note;
+                if (!note || note->model() != model || seen.contains(note) || !note->noteSequence())
+                    return NoteMoveResult::InvalidInput;
+                seen.insert(note);
+                auto *clip = note->noteSequence()->singingClip();
+                if (!clip->clipSequence() || !clip->clipSequence()->track()->trackList())
+                    return NoteMoveResult::InvalidInput;
+
+                const int position = move.position.value_or(note->position());
+                const int keyNumber = move.keyNumber.value_or(note->keyNumber());
+                const int length = move.length.value_or(note->length());
+                if (length < 0)
+                    return NoteMoveResult::LengthOutOfRange;
+                if (position < 0 || position > std::numeric_limits<int>::max() - length)
+                    return NoteMoveResult::PositionOutOfRange;
+                if (keyNumber < 0 || keyNumber > 127)
+                    return NoteMoveResult::KeyNumberOutOfRange;
+                if (position != note->position() || keyNumber != note->keyNumber() || length != note->length())
+                    resolved[clip].append({note, position, keyNumber, length});
+            }
+            return resolved.isEmpty() ? NoteMoveResult::NoChange : NoteMoveResult::Changed;
+        }
+
+        QList<EditedPitchPatch> noteMovePitchPatches(const dspx::Model *model, const MovesByClip &moves, NoteMoveMode mode) {
+            SVS::MusicTimeline timeline;
+            QList<QPair<int, double>> tempi;
+            for (const auto *tempo : model->tempos()->asRange())
+                tempi.append({tempo->position(), tempo->value()});
+            timeline.setTempi(tempi);
+
+            QList<EditedPitchPatch> patches;
+            for (auto it = moves.cbegin(); it != moves.cend(); ++it)
+                patches.append(planEditedPitchMove(it.key(), it.value(), mode == NoteMoveMode::CopyAndMove, timeline));
+            return patches;
+        }
+    }
+
+    NoteMoveResult Document::moveNotes(const QList<NoteMove> &moves, NoteMoveMode mode, bool followEditedPitch) {
+        Q_D(Document);
+        if (!d->transactionController->isTransactionActive())
+            return NoteMoveResult::TransactionConflict;
+
+        MovesByClip resolved;
+        const auto result = resolveNoteMoves(d->model, moves, resolved);
+        if (result != NoteMoveResult::Changed)
+            return result;
+
+        const auto patches = followEditedPitch ? noteMovePitchPatches(d->model, resolved, mode) : QList<EditedPitchPatch>{};
+        try {
+            for (const auto &clipMoves : std::as_const(resolved)) {
+                for (const auto &move : clipMoves) {
+                    auto *note = move.note;
+                    if (mode == NoteMoveMode::CopyAndMove) {
+                        auto *copy = d->model->createNote();
+                        copy->fromOpenDSPX(note->toOpenDSPX());
+                        if (!note->noteSequence()->insertItem(copy))
+                            return NoteMoveResult::WriteFailed;
+                    }
+                    if (move.length < note->length())
+                        note->setLength(move.length);
+                    if (move.position != note->position())
+                        note->setPosition(move.position);
+                    if (move.keyNumber != note->keyNumber())
+                        note->setKeyNumber(move.keyNumber);
+                    if (move.length > note->length())
+                        note->setLength(move.length);
+                }
+            }
+            return applyEditedPitchMove(patches) ? NoteMoveResult::Changed : NoteMoveResult::WriteFailed;
+        } catch (const std::exception &error) {
+            qCWarning(lcDocument) << error.what();
+            return NoteMoveResult::WriteFailed;
+        }
+    }
+
+    QList<EditedPitchPatch> Document::previewNoteMovePitch(const QList<NoteMove> &moves, NoteMoveMode mode) const {
+        Q_D(const Document);
+        MovesByClip resolved;
+        if (resolveNoteMoves(d->model, moves, resolved) != NoteMoveResult::Changed)
+            return {};
+        return noteMovePitchPatches(d->model, resolved, mode);
     }
 
     bool Document::isClipSingerLayoutIdentical() const {

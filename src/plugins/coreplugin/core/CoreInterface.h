@@ -4,12 +4,15 @@
 #ifndef DIFFSCOPE_COREPLUGIN_COREINTERFACE_H
 #define DIFFSCOPE_COREPLUGIN_COREINTERFACE_H
 
+#include <QList>
 #include <QObject>
 #include <qqmlintegration.h>
 
 #include <CoreApi/coreinterfacebase.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
+
+#include <dspxproject/NoteMove.h>
 
 #include <coreplugin/coreglobal.h>
 
@@ -19,6 +22,7 @@ class QWindow;
 
 namespace DspxProject {
     class CheckerRegistry;
+    class Document;
     class DocumentPersistenceHookRegistry;
     class ProjectLifecycleScenario;
 }
@@ -49,6 +53,16 @@ namespace Core {
     class PropertyEditorManager;
     class TrackColorSchema;
     class MixedSingerPresets;
+
+    using NoteMove = DspxProject::NoteMove;
+    using NoteMoveMode = DspxProject::NoteMoveMode;
+    using NoteMoveResult = DspxProject::NoteMoveResult;
+
+    enum class NotePitchFollowMode {
+        Auto,
+        Follow,
+        DoNotFollow,
+    };
 
     class CoreInterfacePrivate;
 
@@ -90,6 +104,15 @@ namespace Core {
 
         static DspxProject::ProjectLifecycleScenario *projectLifecycleScenario();
         static ProjectWindowInterface *createManagedProject(QObject *owner, bool fileBacked, bool initiallyVisible);
+        // Applies note moves within the caller's write transaction. Auto uses the document editing preference.
+        // The caller must abort the transaction on WriteFailed.
+        static NoteMoveResult moveNotes(
+            DspxProject::Document *document, const QList<NoteMove> &moves,
+            NoteMoveMode mode = NoteMoveMode::Move, NotePitchFollowMode pitchFollow = NotePitchFollowMode::Auto);
+        static QList<DspxProject::EditedPitchPatch> previewNoteMovePitch(
+            DspxProject::Document *document, const QList<NoteMove> &moves,
+            NoteMoveMode mode = NoteMoveMode::Move, NotePitchFollowMode pitchFollow = NotePitchFollowMode::Auto);
+        static bool notePitchFollowsMoves();
 
         static Notifications::NotificationModel *globalNotifications();
         // Returns active notifications across all scopes.

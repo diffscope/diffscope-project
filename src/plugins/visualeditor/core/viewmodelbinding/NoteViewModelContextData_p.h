@@ -7,6 +7,7 @@
 #include <QHash>
 #include <QSet>
 
+#include <coreplugin/CoreInterface.h>
 #include <transactional/TransactionController.h>
 #include <visualeditor/ProjectViewModelContext.h>
 
@@ -21,6 +22,7 @@ namespace DspxProject {
 namespace dspx {
     class Note;
     class NoteSelectionModel;
+    class NoteSequence;
     class SelectionModel;
     class SingingClip;
     class Track;
@@ -62,8 +64,9 @@ namespace VisualEditor {
         QSet<sflow::NoteViewModel *> lyricUpdatedNotes;
         QSet<sflow::NoteViewModel *> additionalTextUpdatedNotes;
 
-        bool shouldCopyBeforeMove{};
-        bool moveChanged{};
+        Core::NoteMoveMode moveMode{Core::NoteMoveMode::Move};
+        Core::NotePitchFollowMode movePitchFollow{Core::NotePitchFollowMode::DoNotFollow};
+        bool movePreviewPending{};
         bool lengthChanged{};
         bool lyricChanged{};
         bool additionalTextChanged{};
@@ -121,6 +124,11 @@ namespace VisualEditor {
         void onMovePendingStateEntered();
         void onMoveCommittingStateEntered();
         void onMoveAbortingStateEntered();
+        void updateMovePreview(sflow::NoteViewModel *viewItem);
+        QList<Core::NoteMove> noteMoves() const;
+        QSet<dspx::NoteSequence *> movePreviewSequences() const;
+        void updateMoveOverlapPreview();
+        void clearMovePreview();
 
         void onAdjustPendingStateEntered();
         void onAdjustCommittingStateEntered();

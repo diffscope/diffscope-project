@@ -270,6 +270,8 @@ namespace VisualEditor {
 
         ParameterDefinitionListModel *parameterModel{};
         ParameterViewModelBinding *pitchBinding{};
+        sflow::FreeParameterViewModel *pitchMovePreview{};
+        bool showPitchMovePreview{};
         QList<ParameterEditorRow *> rows;
         int currentRowIndex{};
         bool transformEditing{};

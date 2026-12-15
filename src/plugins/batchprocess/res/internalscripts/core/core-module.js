@@ -521,6 +521,24 @@
     };
     const transactionValue = token => freeze({
         get active() { return result(bridge.transaction(token, "active", "")); },
+        moveNotes(moves, pitchFollow = "auto") {
+            V.array(moves);
+            const values = [];
+            for (let index = 0; index < moves.length; ++index) {
+                const move = V.object(moves[index]);
+                for (const key of keys(move))
+                    V.oneOf(key, ["note", "position", "keyNumber", "length"]);
+                if (!own(move, "note") || !weakGet(states, move.note))
+                    throw new Type("A note reference is required.");
+                values[index] = {
+                    note: requireKind(move.note, "Note").raw,
+                    position: own(move, "position") ? move.position : undefined,
+                    keyNumber: own(move, "keyNumber") ? move.keyNumber : undefined,
+                    length: own(move, "length") ? move.length : undefined
+                };
+            }
+            return result(bridge.moveNotes(token, values, pitchFollow));
+        },
         commit(name) { V.nonempty(name); if (!name.trim().length) throw new Type("A non-blank transaction name is required."); result(bridge.transaction(token, "commit", name)); },
         abort() { result(bridge.transaction(token, "abort", "")); },
     });

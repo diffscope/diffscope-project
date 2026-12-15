@@ -71,7 +71,8 @@ Item {
             visible: (binding?.available ?? false) && (enabled || noteEditPitchCurveVisible)
             enabled: pitchLayer.pianoRollPanelInterface?.pitchToolActive ?? false
             opacity: enabled ? 1.0 : 0.5 * noteEditPitchCurveOpacityFactor
-            freeParameterViewModel: binding?.freeEdited ?? null
+            freeParameterViewModel: pitchLayer.projectViewModelContext?.parameterEditorContext.pitchMovePreview
+                ?? binding?.freeEdited ?? null
             anchorParameterViewModel: binding?.anchorEdited ?? null
             originalParameterViewModel: binding?.original ?? null
             freeTransformParameterViewModel: binding?.freeTransform ?? null

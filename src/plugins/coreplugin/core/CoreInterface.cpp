@@ -39,6 +39,7 @@
 #include <SVSCraftQuick/Theme.h>
 
 #include <dspxproject/CheckerRegistry.h>
+#include <dspxproject/Document.h>
 #include <dspxproject/DocumentPersistenceHookRegistry.h>
 #include <dspxproject/ProjectDocumentContext.h>
 #include <dspxproject/ProjectLifecycleScenario.h>
@@ -200,6 +201,27 @@ namespace Core {
                 QApplication::setQuitOnLastWindowClosed(d->quitOnLastWindowClosed);
         });
         return project;
+    }
+
+    static bool followsEditedPitch(NotePitchFollowMode mode) {
+        return mode == NotePitchFollowMode::Follow ||
+               (mode == NotePitchFollowMode::Auto && CoreInterface::notePitchFollowsMoves());
+    }
+
+    NoteMoveResult CoreInterface::moveNotes(DspxProject::Document *document, const QList<NoteMove> &moves, NoteMoveMode mode, NotePitchFollowMode pitchFollow) {
+        if (!document)
+            return NoteMoveResult::InvalidInput;
+        return document->moveNotes(moves, mode, followsEditedPitch(pitchFollow));
+    }
+
+    QList<DspxProject::EditedPitchPatch> CoreInterface::previewNoteMovePitch(DspxProject::Document *document, const QList<NoteMove> &moves, NoteMoveMode mode, NotePitchFollowMode pitchFollow) {
+        if (!document || !followsEditedPitch(pitchFollow))
+            return {};
+        return document->previewNoteMovePitch(moves, mode);
+    }
+
+    bool CoreInterface::notePitchFollowsMoves() {
+        return Internal::BehaviorPreference::moveEditedPitchWithNotes();
     }
 
     Notifications::NotificationModel *CoreInterface::globalNotifications() {

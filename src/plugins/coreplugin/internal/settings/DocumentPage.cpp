@@ -59,6 +59,7 @@ namespace Core::Internal {
         m_widget->setProperty("shortNoteThreshold", BehaviorPreference::shortNoteThreshold());
         m_widget->setProperty("shortGapThreshold", BehaviorPreference::shortGapThreshold());
         m_widget->setProperty("skipParameterResamplingCheck", BehaviorPreference::skipParameterResamplingCheck());
+        m_widget->setProperty("moveEditedPitchWithNotes", BehaviorPreference::moveEditedPitchWithNotes());
         m_widget->setProperty("started", true);
         ISettingPage::beginSetting();
     }
@@ -70,6 +71,7 @@ namespace Core::Internal {
         BehaviorPreference::setShortNoteThreshold(m_widget->property("shortNoteThreshold").toInt());
         BehaviorPreference::setShortGapThreshold(m_widget->property("shortGapThreshold").toInt());
         BehaviorPreference::setSkipParameterResamplingCheck(m_widget->property("skipParameterResamplingCheck").toBool());
+        BehaviorPreference::setMoveEditedPitchWithNotes(m_widget->property("moveEditedPitchWithNotes").toBool());
         BehaviorPreference::instance()->save();
         return ISettingPage::accept();
     }

@@ -1291,6 +1291,7 @@ namespace VisualEditor {
         parameterModel = new ParameterDefinitionListModel(q);
         pitchBinding = ParameterViewModelBindingPrivate::create(q, true);
         ParameterViewModelBindingPrivate::get(pitchBinding)->initialize(document, windowHandle);
+        pitchMovePreview = new sflow::FreeParameterViewModel(q);
 
         auto *noteSelection = document->selectionModel()->noteSelectionModel();
         QObject::connect(noteSelection, &dspx::NoteSelectionModel::noteSequenceWithSelectedItemsChanged,
@@ -1321,6 +1322,7 @@ namespace VisualEditor {
         Q_Q(ParameterEditorContext);
         if (singingClip == clip)
             return;
+        q->setPitchMovePreview({});
         ParameterViewModelBindingPrivate::get(pitchBinding)->abortActiveEdit();
         for (auto *row : std::as_const(rows))
             ParameterViewModelBindingPrivate::get(ParameterEditorRowPrivate::get(row)->editingBinding)->abortActiveEdit();
@@ -1704,6 +1706,36 @@ namespace VisualEditor {
     }
 
     ParameterViewModelBinding *ParameterEditorContext::pitchBinding() const { Q_D(const ParameterEditorContext); return d->pitchBinding; }
+
+    sflow::FreeParameterViewModel *ParameterEditorContext::pitchMovePreview() const {
+        Q_D(const ParameterEditorContext);
+        return d->showPitchMovePreview ? d->pitchMovePreview : nullptr;
+    }
+
+    void ParameterEditorContext::setPitchMovePreview(const QList<DspxProject::EditedPitchPatch> &patches) {
+        Q_D(ParameterEditorContext);
+        const auto *clip = singingClip();
+        const bool show = clip && std::ranges::any_of(patches, [clip](const auto &patch) { return patch.clip == clip; });
+        if (show) {
+            const auto *original = d->pitchBinding->freeEdited();
+            auto values = original->slice(0, original->size());
+            const auto *binding = ParameterViewModelBindingPrivate::get(d->pitchBinding);
+            for (const auto &patch : patches) {
+                if (patch.clip != clip)
+                    continue;
+                const auto replacement = binding->valuesFromDspx(patch.values);
+                values.resize(std::max(values.size(), patch.firstIndex + replacement.size()));
+                std::ranges::copy(replacement, values.begin() + patch.firstIndex);
+            }
+            d->pitchMovePreview->splice(0, d->pitchMovePreview->size(), values);
+        } else if (d->showPitchMovePreview) {
+            d->pitchMovePreview->splice(0, d->pitchMovePreview->size(), {});
+        }
+        if (show != d->showPitchMovePreview) {
+            d->showPitchMovePreview = show;
+            Q_EMIT pitchMovePreviewChanged();
+        }
+    }
 
     void ParameterEditorContext::setSingingClip(dspx::SingingClip *singingClip) {
         Q_D(ParameterEditorContext);

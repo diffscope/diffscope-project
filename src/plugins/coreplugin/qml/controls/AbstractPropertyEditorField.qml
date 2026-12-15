@@ -18,13 +18,18 @@ ColumnLayout {
     required property string key
     required property string transactionName
     property string label
-    readonly property var value: propertyMapper?.[key]
+    property bool moveNotesOnCommit: false
+    readonly property var value: pendingNotePlacement ?? propertyMapper?.[key]
+    property var pendingNotePlacement
+    property var placementNotes: []
     property int transactionId: 0
     Layout.fillWidth: true
     function beginTransaction() {
         let a = d.windowHandle.projectDocumentContext.document.transactionController.beginTransaction()
         if (a) {
             transactionId = a
+            if (moveNotesOnCommit)
+                placementNotes = Array.from(d.windowHandle.projectDocumentContext.document.selectionModel.noteSelectionModel.selectedItems)
             return true
         }
         console.warn("The property edit transaction could not be started.")
@@ -36,13 +41,24 @@ ColumnLayout {
             return
         const id = transactionId
         transactionId = 0
-        d.windowHandle.projectDocumentContext.document.transactionController.commitTransaction(id, d.transactionName)
+        const controller = d.windowHandle.projectDocumentContext.document.transactionController
+        const changed = !moveNotesOnCommit || (pendingNotePlacement !== undefined
+            && d.windowHandle.moveNotesForPropertyEditor(placementNotes, key, pendingNotePlacement))
+        pendingNotePlacement = undefined
+        placementNotes = []
+        if (!changed) {
+            controller.abortTransaction(id)
+            return false
+        }
+        return controller.commitTransaction(id, d.transactionName)
     }
     function abortTransaction() {
         if (!transactionId)
             return
         const id = transactionId
         transactionId = 0
+        pendingNotePlacement = undefined
+        placementNotes = []
         d.windowHandle?.projectDocumentContext?.document?.transactionController?.abortTransaction(id)
     }
     Component.onDestruction: abortTransaction()
@@ -52,9 +68,12 @@ ColumnLayout {
         const started = continuous ? transactionId !== 0 : beginTransaction()
         if (!started)
             return false
-        propertyMapper[key] = v
+        if (moveNotesOnCommit)
+            pendingNotePlacement = v
+        else
+            propertyMapper[key] = v
         if (!continuous)
-            commitTransaction()
+            return commitTransaction()
         return true
     }
 }

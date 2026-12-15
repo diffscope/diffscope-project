@@ -316,6 +316,23 @@ namespace Core {
         }));
     }
 
+    bool ProjectWindowInterface::moveNotesForPropertyEditor(const QList<dspx::Note *> &notes, const QString &property, int value) {
+        const bool changePitch = property == QStringLiteral("keyNumber");
+        if (!changePitch && property != QStringLiteral("position"))
+            return false;
+        QList<NoteMove> moves;
+        moves.reserve(notes.size());
+        for (auto *note : notes) {
+            NoteMove move{.note = note};
+            if (changePitch)
+                move.keyNumber = value;
+            else
+                move.position = value;
+            moves.append(move);
+        }
+        return CoreInterface::moveNotes(projectDocumentContext()->document(), moves) == NoteMoveResult::Changed;
+    }
+
     void ProjectWindowInterface::sendOperationConflictNotification() {
         Q_D(ProjectWindowInterface);
         if (!d->operationConflictMessage) {

@@ -40,6 +40,7 @@
 
 #include <notifications/NotificationMessage.h>
 
+#include <coreplugin/CoreInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
 
 namespace Core::Internal {
@@ -197,18 +198,21 @@ namespace Core::Internal {
     }
     void EditActionsAddOn::shiftNotes(int semitone) {
         auto windowInterface = windowHandle()->cast<ProjectWindowInterface>();
-        auto noteSelectionModel = windowInterface->projectDocumentContext()->document()->selectionModel()->noteSelectionModel();
-        auto notes = noteSelectionModel->selectedItems();
-        windowInterface->projectDocumentContext()->document()->transactionController()->beginScopedTransaction(tr("Shifting note pitch"), [=, this] {
-            for (auto *note : notes) {
-                auto p = note->keyNumber() + semitone;
-                if (p < 0 || p > 127) {
-                    windowInterface->sendNotification(m_pitchOutOfRangeNotification, ProjectWindowInterface::AutoHide);
-                    return false;
-                }
-                note->setKeyNumber(p);
-            }
-            return true;
+        auto *document = windowInterface->projectDocumentContext()->document();
+        const auto notes = document->selectionModel()->noteSelectionModel()->selectedItems();
+        if (!notes.isEmpty() && (semitone < -127 || semitone > 127)) {
+            windowInterface->sendNotification(m_pitchOutOfRangeNotification, ProjectWindowInterface::AutoHide);
+            return;
+        }
+        QList<NoteMove> moves;
+        moves.reserve(notes.size());
+        for (auto *note : notes)
+            moves.append({.note = note, .keyNumber = note->keyNumber() + semitone});
+        document->transactionController()->beginScopedTransaction(tr("Shifting note pitch"), [=, this] {
+            const auto result = CoreInterface::moveNotes(document, moves);
+            if (result == NoteMoveResult::KeyNumberOutOfRange)
+                windowInterface->sendNotification(m_pitchOutOfRangeNotification, ProjectWindowInterface::AutoHide);
+            return result == NoteMoveResult::Changed;
         }, [windowInterface] {
             qCWarning(lcEditActionsAddOn) << "The note pitch shift transaction could not be started.";
             windowInterface->sendOperationConflictNotification();

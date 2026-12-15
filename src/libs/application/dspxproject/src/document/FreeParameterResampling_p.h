@@ -26,6 +26,11 @@ namespace DspxProject {
         static FreeParameterClipboardData capture(const dspx::FreeValueDataArray *array, int start, int end);
         /** Returns whether the destination sampling grid requires interpolation of nonempty data. */
         static bool requiresResampling(const FreeParameterClipboardData &data, int targetStart);
+        /**
+         * Returns the interpolated sample at a position relative to the captured interval start.
+         * Returns an invalid value if a required source sample is absent.
+         */
+        static QVariant sample(const FreeParameterClipboardData &data, double position);
         /** Returns samples in the translated interval using linear interpolation and preserving gaps. */
         static Result resample(const FreeParameterClipboardData &data, int targetStart);
     };

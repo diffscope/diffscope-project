@@ -39,6 +39,7 @@
 
 #include <dspxmodelORM/FreeValueDataArray.h>
 #include <dspxmodelORM/Handle.h>
+#include <dspxmodelORM/Note.h>
 #include <dspxmodelSelectionModel/FreeParameterSelectionModel.h>
 #include <dspxmodelSelectionModel/SelectionModel.h>
 
@@ -101,6 +102,7 @@ namespace BatchProcess::Internal {
         Q_INVOKABLE QJSValue splice(QObject *array, int index, int count, const QJSValue &values);
         Q_INVOKABLE QJSValue begin(QObject *object);
         Q_INVOKABLE QJSValue transaction(const QString &token, const QString &operation, const QString &name);
+        Q_INVOKABLE QJSValue moveNotes(const QString &token, const QJSValue &values, const QString &pitchFollow);
         Q_INVOKABLE QJSValue acquireReadLock(QObject *object, bool required);
         Q_INVOKABLE bool isReadLockActive(const QString &token) const;
         Q_INVOKABLE bool releaseReadLock(const QString &token);
@@ -423,6 +425,69 @@ namespace BatchProcess::Internal {
             });
         }
         return operation == QStringLiteral("active") ? success(false) : failure(QStringLiteral("invalidState"), operation);
+    }
+
+    QJSValue CoreModuleBridge::moveNotes(const QString &token, const QJSValue &values, const QString &pitchFollow) {
+        const auto operation = QStringLiteral("moveNotes");
+        QPointer<DspxProject::Document> doc;
+        for (auto it = m_edits.cbegin(); it != m_edits.cend(); ++it) {
+            if (it->token == token) {
+                doc = it->document;
+                break;
+            }
+        }
+        if (!doc)
+            return failure(QStringLiteral("invalidState"), operation);
+
+        return guarded(doc, operation, true, [&] {
+            auto policy = Core::NotePitchFollowMode::Auto;
+            if (pitchFollow == QStringLiteral("follow"))
+                policy = Core::NotePitchFollowMode::Follow;
+            else if (pitchFollow == QStringLiteral("doNotFollow"))
+                policy = Core::NotePitchFollowMode::DoNotFollow;
+            else if (pitchFollow != QStringLiteral("auto"))
+                return failure(QStringLiteral("invalidData"), operation);
+
+            if (!values.isArray())
+                return failure(QStringLiteral("invalidData"), operation);
+            const auto count = values.property(QStringLiteral("length")).toUInt();
+            QList<Core::NoteMove> moves;
+            for (quint32 index = 0; index < count; ++index) {
+                const auto entry = values.property(index);
+                auto *note = qobject_cast<dspx::Note *>(entry.property(QStringLiteral("note")).toQObject());
+                if (!note || !liveEntity(note))
+                    return failure(QStringLiteral("invalidObject"), operation);
+                Core::NoteMove move{.note = note};
+                const auto readInt = [&entry](const QString &key, std::optional<int> &target) {
+                    const auto value = entry.property(key);
+                    if (value.isUndefined())
+                        return true;
+                    if (!value.isNumber() || value.toNumber() != value.toInt())
+                        return false;
+                    target = value.toInt();
+                    return true;
+                };
+                if (!readInt(QStringLiteral("position"), move.position) ||
+                    !readInt(QStringLiteral("keyNumber"), move.keyNumber) ||
+                    !readInt(QStringLiteral("length"), move.length))
+                    return failure(QStringLiteral("invalidData"), operation);
+                moves.append(move);
+            }
+
+            switch (Core::CoreInterface::moveNotes(doc, moves, Core::NoteMoveMode::Move, policy)) {
+                case Core::NoteMoveResult::Changed:
+                    return success(QJSValue(true));
+                case Core::NoteMoveResult::NoChange:
+                    return success(QJSValue(false));
+                case Core::NoteMoveResult::TransactionConflict:
+                    return failure(QStringLiteral("transactionConflict"), operation);
+                case Core::NoteMoveResult::WriteFailed:
+                    finish(doc);
+                    return failure(QStringLiteral("unknown"), operation);
+                default:
+                    return failure(QStringLiteral("invalidData"), operation);
+            }
+        });
     }
 
     QJSValue CoreModuleBridge::acquireReadLock(QObject *object, bool required) {

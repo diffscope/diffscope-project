@@ -25,6 +25,7 @@ namespace Core::Internal {
         int shortNoteThreshold = 30;
         int shortGapThreshold = 30;
         bool skipParameterResamplingCheck{};
+        bool moveEditedPitchWithNotes{};
         bool hasNotificationSoundAlert{};
         int notificationAutoHideTimeout{};
         int commandPaletteHistoryCount{};
@@ -90,6 +91,7 @@ namespace Core::Internal {
         setShortGapThreshold(settings->value("shortGapThreshold", 30).toInt());
         d->skipParameterResamplingCheck = settings->value("skipParameterResamplingCheck", false).toBool();
         Q_EMIT skipParameterResamplingCheckChanged();
+        setMoveEditedPitchWithNotes(settings->value("moveEditedPitchWithNotes", false).toBool());
         d->hasNotificationSoundAlert = settings->value("hasNotificationSoundAlert", false).toBool();
         emit hasNotificationSoundAlertChanged();
         d->notificationAutoHideTimeout = settings->value("notificationAutoHideTimeout", 5000).toInt();
@@ -165,6 +167,7 @@ namespace Core::Internal {
         settings->setValue("shortNoteThreshold", d->shortNoteThreshold);
         settings->setValue("shortGapThreshold", d->shortGapThreshold);
         settings->setValue("skipParameterResamplingCheck", d->skipParameterResamplingCheck);
+        settings->setValue("moveEditedPitchWithNotes", d->moveEditedPitchWithNotes);
         settings->setValue("hasNotificationSoundAlert", d->hasNotificationSoundAlert);
         settings->setValue("notificationAutoHideTimeout", d->notificationAutoHideTimeout);
         settings->setValue("commandPaletteHistoryCount", d->commandPaletteHistoryCount);
@@ -303,6 +306,19 @@ namespace Core::Internal {
         d->skipParameterResamplingCheck = skipParameterResamplingCheck;
         Q_EMIT m_instance->skipParameterResamplingCheckChanged();
     }
+    bool BehaviorPreference::moveEditedPitchWithNotes() {
+        M_INSTANCE_D;
+        return d->moveEditedPitchWithNotes;
+    }
+
+    void BehaviorPreference::setMoveEditedPitchWithNotes(bool moveEditedPitchWithNotes) {
+        M_INSTANCE_D;
+        if (d->moveEditedPitchWithNotes == moveEditedPitchWithNotes)
+            return;
+        d->moveEditedPitchWithNotes = moveEditedPitchWithNotes;
+        Q_EMIT m_instance->moveEditedPitchWithNotesChanged();
+    }
+
     bool BehaviorPreference::hasNotificationSoundAlert() {
         M_INSTANCE_D;
         return d->hasNotificationSoundAlert;

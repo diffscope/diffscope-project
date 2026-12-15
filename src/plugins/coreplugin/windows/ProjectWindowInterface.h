@@ -4,6 +4,7 @@
 #ifndef DIFFSCOPE_COREPLUGIN_PROJECTWINDOWINTERFACE_H
 #define DIFFSCOPE_COREPLUGIN_PROJECTWINDOWINTERFACE_H
 
+#include <QList>
 #include <qqmlintegration.h>
 
 #include <SVSCraftCore/SVSCraftNamespace.h>
@@ -34,6 +35,10 @@ namespace Notifications {
 class QAbstractItemModel;
 class QJSValue;
 
+namespace dspx {
+    class Note;
+}
+
 namespace Core {
 
     class ProjectWindowInterfacePrivate;
@@ -43,6 +48,7 @@ namespace Core {
         Q_OBJECT
         QML_ELEMENT
         QML_UNCREATABLE("")
+        Q_MOC_INCLUDE(<dspxmodelORM/Note.h>)
         Q_PROPERTY(DspxProject::ProjectTimeline *projectTimeline READ projectTimeline CONSTANT)
         Q_PROPERTY(DspxProject::ProjectDocumentContext *projectDocumentContext READ projectDocumentContext CONSTANT)
         Q_PROPERTY(bool managed READ isManaged CONSTANT)
@@ -92,6 +98,7 @@ namespace Core {
         Q_INVOKABLE void boundTimelineRangeHint();
 
         Q_INVOKABLE void sendOperationConflictNotification();
+        Q_INVOKABLE bool moveNotesForPropertyEditor(const QList<dspx::Note *> &notes, const QString &property, int value);
 
     Q_SIGNALS:
         void managedCloseRequested();

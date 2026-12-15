@@ -11,6 +11,7 @@
 #include <QVariantList>
 #include <qqmlintegration.h>
 
+#include <dspxproject/NoteMove.h>
 #include <singercatalog/ArchitectureInfo.h>
 
 #include <visualeditor/ParameterEditorRow.h>
@@ -106,6 +107,7 @@ namespace VisualEditor {
         Q_PROPERTY(int currentRowIndex READ currentRowIndex WRITE setCurrentRowIndex NOTIFY currentRowIndexChanged)
         Q_PROPERTY(bool transformEditing READ transformEditing WRITE setTransformEditing NOTIFY transformEditingChanged)
         Q_PROPERTY(ParameterViewModelBinding *pitchBinding READ pitchBinding CONSTANT)
+        Q_PROPERTY(sflow::FreeParameterViewModel *pitchMovePreview READ pitchMovePreview NOTIFY pitchMovePreviewChanged)
 
     public:
         ~ParameterEditorContext() override;
@@ -119,6 +121,8 @@ namespace VisualEditor {
         void setTransformEditing(bool transformEditing);
 
         ParameterViewModelBinding *pitchBinding() const;
+        sflow::FreeParameterViewModel *pitchMovePreview() const;
+        void setPitchMovePreview(const QList<DspxProject::EditedPitchPatch> &patches);
 
         void setSingingClip(dspx::SingingClip *singingClip);
 
@@ -132,6 +136,7 @@ namespace VisualEditor {
         void rowsChanged();
         void currentRowIndexChanged();
         void transformEditingChanged();
+        void pitchMovePreviewChanged();
 
     private:
         friend class ProjectViewModelContext;

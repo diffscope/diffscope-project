@@ -3,6 +3,10 @@
 
 #include "FreeParameterResampling_p.h"
 
+#include <cmath>
+
+#include <QtMath>
+
 #include <dspxmodelORM/FreeValueDataArray.h>
 #include <dspxproject/ClipboardData.h>
 
@@ -16,27 +20,27 @@ namespace DspxProject {
             const int step = dspx::FreeValueDataArray::step();
             return position / step + (position % step > 0);
         }
+    }
 
-        QVariant sampleFreeParameter(const FreeParameterClipboardData &data, int position) {
-            const int step = dspx::FreeValueDataArray::step();
-            const int relativePosition = position - data.offset;
-            if (relativePosition < 0)
-                return {};
-            const int leftIndex = relativePosition / step;
-            if (leftIndex >= data.values.size() || !data.values.at(leftIndex).isValid())
-                return {};
-            const auto &leftValue = data.values.at(leftIndex);
-            if (relativePosition % step == 0)
-                return leftValue;
-            const int rightIndex = leftIndex + 1;
-            if (rightIndex >= data.values.size() || !data.values.at(rightIndex).isValid())
-                return {};
-            const double fraction = static_cast<double>(relativePosition % step) / step;
-            const double left = SingerCatalog::ParameterInfo::fromDspxModelValue(leftValue.toInt());
-            const double right = SingerCatalog::ParameterInfo::fromDspxModelValue(data.values.at(rightIndex).toInt());
-            return SingerCatalog::ParameterInfo::toDspxModelValue(left + (right - left) * fraction);
-        }
-
+    QVariant FreeParameterResampling::sample(const FreeParameterClipboardData &data, double position) {
+        const int step = dspx::FreeValueDataArray::step();
+        double relativePosition = position - data.offset;
+        const double nearest = std::round(relativePosition / step) * step;
+        if (qFuzzyIsNull(relativePosition - nearest))
+            relativePosition = nearest;
+        if (!(relativePosition >= 0 && relativePosition < static_cast<double>(data.values.size()) * step))
+            return {};
+        const int leftIndex = static_cast<int>(relativePosition / step);
+        const double fraction = (relativePosition - static_cast<double>(leftIndex) * step) / step;
+        const auto &leftValue = data.values.at(leftIndex);
+        if (!leftValue.isValid() || fraction == 0)
+            return leftValue;
+        const int rightIndex = leftIndex + 1;
+        if (rightIndex >= data.values.size() || !data.values.at(rightIndex).isValid())
+            return {};
+        const double left = SingerCatalog::ParameterInfo::fromDspxModelValue(leftValue.toInt());
+        const double right = SingerCatalog::ParameterInfo::fromDspxModelValue(data.values.at(rightIndex).toInt());
+        return SingerCatalog::ParameterInfo::toDspxModelValue(left + (right - left) * fraction);
     }
 
     FreeParameterClipboardData FreeParameterResampling::capture(const dspx::FreeValueDataArray *array, int start, int end) {
@@ -75,7 +79,7 @@ namespace DspxProject {
         const int endIndex = ceilToIndex(targetStart + data.length);
         result.values.reserve(endIndex - result.firstIndex);
         for (int index = result.firstIndex; index < endIndex; ++index)
-            result.values.append(sampleFreeParameter(data, index * step - targetStart));
+            result.values.append(sample(data, index * step - targetStart));
         return result;
     }
 

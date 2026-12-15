@@ -4822,42 +4822,52 @@ Do you want to continue opening it?</source>
 <context>
     <name>DocumentPage</name>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="56"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="58"/>
         <source>Default Virtual Singer</source>
         <translation type="unfinished">默认虚拟歌手</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="69"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="71"/>
         <source>Notes</source>
         <translation type="unfinished">音符</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="77"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="79"/>
         <source>Fallback lyric text</source>
         <translation type="unfinished">后备歌词文本</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="88"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="90"/>
         <source>Short note threshold (ticks)</source>
         <translation type="unfinished">短音符阈值（刻）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="100"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="102"/>
         <source>Short gap threshold (ticks)</source>
         <translation type="unfinished">短间隔阈值（刻）</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="113"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="114"/>
+        <source>Move edited pitch with notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/DocumentPage.qml" line="124"/>
+        <source>Applies to freehand pitch curves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/DocumentPage.qml" line="130"/>
         <source>Parameters</source>
         <translation type="unfinished">参数</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="119"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="136"/>
         <source>Skip parameter resampling checks</source>
         <translation type="unfinished">跳过参数重采样检查</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/DocumentPage.qml" line="128"/>
+        <location filename="../../qml/settings/DocumentPage.qml" line="145"/>
         <source>Parameter curves not aligned to step size will be resampled automatically when pasting or bouncing clips.</source>
         <translation type="unfinished">在粘贴或合并剪辑时，未与步长对齐的参数曲线将自动进行重采样。</translation>
     </message>
