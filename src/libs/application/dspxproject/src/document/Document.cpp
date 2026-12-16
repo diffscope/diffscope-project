@@ -542,8 +542,8 @@ namespace DspxProject {
 
         void clearAnchorSequence(dspx::AnchorNodeSequence *sequence, dspx::Model *model) {
             while (auto *node = sequence->firstItem()) {
-                sequence->removeItem(node);
-                model->destroyItem(node);
+                if (!model->destroyItem(node))
+                    return;
             }
         }
 
@@ -587,8 +587,8 @@ namespace DspxProject {
 
         void clearDynamicMixingAnchors(dspx::DynamicMixingAnchorSequence *sequence, dspx::Model *model) {
             while (auto *anchor = sequence->firstItem()) {
-                sequence->removeItem(anchor);
-                model->destroyItem(anchor);
+                if (!model->destroyItem(anchor))
+                    return;
             }
         }
 
@@ -1320,8 +1320,7 @@ namespace DspxProject {
                     continue;
             }
 
-            if (tempoSequence->removeItem(item)) {
-                model->destroyItem(item);
+            if (tempoSequence->contains(item) && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1332,8 +1331,7 @@ namespace DspxProject {
         auto *labelSequence = model->labels();
         int removedCount = 0;
         for (auto *item : selectionModel->labelSelectionModel()->selectedItems()) {
-            if (labelSequence->removeItem(item)) {
-                model->destroyItem(item);
+            if (labelSequence->contains(item) && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1345,8 +1343,7 @@ namespace DspxProject {
         int removedCount = 0;
         for (auto *item : selectionModel->keySignatureSelectionModel()->selectedItems()) {
             // Note: KeySignature allows deletion at position 0, unlike Tempo
-            if (keySignatureSequence->removeItem(item)) {
-                model->destroyItem(item);
+            if (keySignatureSequence->contains(item) && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1354,24 +1351,14 @@ namespace DspxProject {
     }
 
     int DocumentPrivate::deleteTracks() {
-        auto *trackList = model->tracks();
-        const auto allTracks = trackList->items();
-        QList<int> indexes;
-        for (auto *item : selectionModel->trackSelectionModel()->selectedItems()) {
-            const int index = allTracks.indexOf(item);
-            if (index >= 0)
-                indexes.append(index);
-        }
-
-        std::sort(indexes.begin(), indexes.end(), [](int lhs, int rhs) {
-            return lhs > rhs;
-        });
+        const auto allTracks = model->tracks()->items();
+        const auto selection = selectionModel->trackSelectionModel()->selectedItems();
+        const QSet<dspx::Track *> selectedTracks(selection.cbegin(), selection.cend());
 
         int removedCount = 0;
-        for (const int index : std::as_const(indexes)) {
-            auto *removedTrack = trackList->removeItem(index);
-            if (removedTrack) {
-                model->destroyItem(removedTrack);
+        for (auto it = allTracks.crbegin(); it != allTracks.crend(); ++it) {
+            auto *track = *it;
+            if (selectedTracks.contains(track) && model->destroyItem(track)) {
                 ++removedCount;
             }
         }
@@ -1382,8 +1369,7 @@ namespace DspxProject {
     int DocumentPrivate::deleteClips() {
         int removedCount = 0;
         for (auto *item : selectionModel->clipSelectionModel()->selectedItems()) {
-            if (item->clipSequence()->removeItem(item)) {
-                model->destroyItem(item);
+            if (item->clipSequence() && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1393,8 +1379,7 @@ namespace DspxProject {
     int DocumentPrivate::deleteNotes() {
         int removedCount = 0;
         for (auto *item : selectionModel->noteSelectionModel()->selectedItems()) {
-            if (item->noteSequence()->removeItem(item)) {
-                model->destroyItem(item);
+            if (item->noteSequence() && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1406,8 +1391,7 @@ namespace DspxProject {
         auto *anchorSequence = anchorSelectionModel->anchorNodeSequenceWithSelectedItems();
         int removedCount = 0;
         for (auto *item : anchorSelectionModel->selectedItems()) {
-            if (anchorSequence->removeItem(item)) {
-                model->destroyItem(item);
+            if (anchorSequence && anchorSequence->contains(item) && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1419,8 +1403,7 @@ namespace DspxProject {
         auto *sequence = dynamicSelection->dynamicMixingAnchorSequenceWithSelectedItems();
         int removedCount = 0;
         for (auto *item : dynamicSelection->selectedItems()) {
-            if (sequence->removeItem(item)) {
-                model->destroyItem(item);
+            if (sequence && sequence->contains(item) && model->destroyItem(item)) {
                 ++removedCount;
             }
         }
@@ -1972,7 +1955,6 @@ namespace DspxProject {
                     clip->setClipStart(info.bouncedClipTime.clipStart);
                     clip->setClipLength(info.bouncedClipTime.clipLen);
                 } else {
-                    clip->clipSequence()->removeItem(clip);
                     d->model->destroyItem(clip);
                 }
             }
