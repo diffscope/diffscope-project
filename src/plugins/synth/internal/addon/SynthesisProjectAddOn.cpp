@@ -926,7 +926,7 @@ namespace Synth::Internal {
             return true;
         };
         m_processingPendingWork = true;
-        while (!documentTransactionActive()) {
+        while (!m_closing && !documentTransactionActive()) {
             bool processed{};
             if (m_commitPending) {
                 processed = writeDocument([this] {
@@ -962,14 +962,21 @@ namespace Synth::Internal {
             }
             if (!m_pendingTaskWritebacks.isEmpty()) {
                 const bool wroteBack = writeDocument([this] {
-                    auto writeback = m_pendingTaskWritebacks.takeFirst();
-                    if (!writeback)
-                        return;
-                    auto runtime = m_clips.value(writeback->clipHandle);
-                    m_taskWritebacks.remove(writeback);
-                    processTaskWriteback(writeback);
-                    delete writeback.data();
-                    finalizeLanguageWave(runtime);
+                    const auto batchSize = m_pendingTaskWritebacks.size();
+                    for (qsizetype index = 0; index < batchSize && !m_pendingTaskWritebacks.isEmpty(); ++index) {
+                        auto writeback = m_pendingTaskWritebacks.takeFirst();
+                        if (writeback) {
+                            auto runtime = m_clips.value(writeback->clipHandle);
+                            m_taskWritebacks.remove(writeback);
+                            processTaskWriteback(writeback);
+                            delete writeback.data();
+                            finalizeLanguageWave(runtime);
+                        }
+                        if (m_closing || documentTransactionActive() || m_commitPending || m_documentSyncPending ||
+                            m_architectureSyncPending || !m_pendingManualRequests.isEmpty() || !m_pendingFinalizers.isEmpty()) {
+                            break;
+                        }
+                    }
                 });
                 processed = processed || wroteBack;
             }

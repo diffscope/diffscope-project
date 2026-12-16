@@ -32,7 +32,18 @@ ScrollView {
     Dialog {
         id: clearCacheDialog
 
-        property var sizes: ({})
+        property var sizes: null
+
+        function sizeFor(type) {
+            return sizes ? page.formatCacheSize(sizes[type] || 0) : "\u2026"
+        }
+
+        Connections {
+            target: page.pageHandle
+            function onCacheSizesReady(sizes) {
+                clearCacheDialog.sizes = sizes
+            }
+        }
 
         function updateClearButton() {
             const button = standardButton(DialogButtonBox.Ok)
@@ -48,7 +59,8 @@ ScrollView {
         standardButtons: DialogButtonBox.Ok | DialogButtonBox.Cancel
 
         onAboutToShow: {
-            sizes = page.pageHandle.cacheSizes()
+            sizes = null
+            page.pageHandle.requestCacheSizes()
             pronunciationCheckBox.checked = true
             phonemeCheckBox.checked = true
             durationCheckBox.checked = true
@@ -89,31 +101,31 @@ ScrollView {
             CheckBox {
                 id: pronunciationCheckBox
                 Layout.fillWidth: true
-                text: qsTr("Pronunciation (%1)").arg(page.formatCacheSize(clearCacheDialog.sizes["pronunciation"] || 0))
+                text: qsTr("Pronunciation (%1)").arg(clearCacheDialog.sizeFor("pronunciation"))
                 onToggled: clearCacheDialog.updateClearButton()
             }
             CheckBox {
                 id: phonemeCheckBox
                 Layout.fillWidth: true
-                text: qsTr("Phoneme (%1)").arg(page.formatCacheSize(clearCacheDialog.sizes["phoneme"] || 0))
+                text: qsTr("Phoneme (%1)").arg(clearCacheDialog.sizeFor("phoneme"))
                 onToggled: clearCacheDialog.updateClearButton()
             }
             CheckBox {
                 id: durationCheckBox
                 Layout.fillWidth: true
-                text: qsTr("Duration (%1)").arg(page.formatCacheSize(clearCacheDialog.sizes["duration"] || 0))
+                text: qsTr("Duration (%1)").arg(clearCacheDialog.sizeFor("duration"))
                 onToggled: clearCacheDialog.updateClearButton()
             }
             CheckBox {
                 id: parameterCheckBox
                 Layout.fillWidth: true
-                text: qsTr("Parameter (%1)").arg(page.formatCacheSize(clearCacheDialog.sizes["parameter"] || 0))
+                text: qsTr("Parameter (%1)").arg(clearCacheDialog.sizeFor("parameter"))
                 onToggled: clearCacheDialog.updateClearButton()
             }
             CheckBox {
                 id: audioCheckBox
                 Layout.fillWidth: true
-                text: qsTr("Audio (%1)").arg(page.formatCacheSize(clearCacheDialog.sizes["audio"] || 0))
+                text: qsTr("Audio (%1)").arg(clearCacheDialog.sizeFor("audio"))
                 onToggled: clearCacheDialog.updateClearButton()
             }
         }

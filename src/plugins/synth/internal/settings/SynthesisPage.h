@@ -61,12 +61,13 @@ namespace Synth::Internal {
         int environmentTagTtlSeconds() const;
         void setEnvironmentTagTtlSeconds(int value);
 
-        Q_INVOKABLE QVariantMap cacheSizes() const;
+        Q_INVOKABLE void requestCacheSizes();
         Q_INVOKABLE void clearCache(const QStringList &taskTypes);
         Q_INVOKABLE void clearDiagnostics();
 
     Q_SIGNALS:
         void valuesChanged();
+        void cacheSizesReady(const QVariantMap &sizes);
 
     private:
         QObject *m_widget{};

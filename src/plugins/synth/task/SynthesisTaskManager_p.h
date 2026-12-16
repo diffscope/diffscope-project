@@ -9,6 +9,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <type_traits>
 #include <utility>
 
 #include <QDateTime>
@@ -18,8 +19,12 @@
 #include <QJsonObject>
 #include <QList>
 #include <QMap>
+#include <QMetaObject>
 #include <QPointer>
+#include <QPromise>
 #include <QSet>
+#include <QStringList>
+#include <QThread>
 
 #include <synth/ServiceTypes.h>
 #include <synth/SynthesisTask.h>
@@ -60,6 +65,7 @@ namespace Synth {
         };
 
         explicit SynthesisTaskManagerPrivate(SynthesisTaskManager *q);
+        ~SynthesisTaskManagerPrivate();
 
         static QString counterKey(const QUuid &serviceId, SynthesisTaskType type);
 
@@ -69,7 +75,7 @@ namespace Synth {
 
         QJsonObject cacheEnvelope(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const;
         QByteArray taskCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const;
-        QByteArray parameterCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag, const QString &target, const QMap<QString, SynthesisParameter> &parameters, const QSet<QString> &unavailableParameters = {}) const;
+        static QByteArray parameterCacheKey(const QJsonObject &baseEnvelope, const QString &target, const QStringList &dependsOn, const QMap<QString, SynthesisParameter> &parameters, const QSet<QString> &unavailableParameters = {});
 
         void setService(SynthesisTask *task, const ServiceInstanceConfiguration &service);
         void setState(SynthesisTask *task, SynthesisTask::State state, const QString &error = {}, const QJsonValue &errorPayload = QJsonValue::Undefined);
@@ -90,8 +96,48 @@ namespace Synth {
         void persistDiagnostics(SynthesisTask *task, const QString &message);
         void trimDiagnostics();
         void reloadDiagnosticsSettings();
+        void reloadCacheSettings();
         void scheduleCollection(SynthesisTask *task);
         void collect(SynthesisTask *task);
+
+        template <typename Operation>
+        void queueCacheWork(Operation operation) const {
+            QMetaObject::invokeMethod(cache, [cache = cache, operation = std::move(operation)]() mutable {
+                operation(*cache);
+            }, Qt::QueuedConnection);
+        }
+
+        template <typename Operation>
+        auto queryCache(Operation operation) const {
+            using Result = std::invoke_result_t<Operation, Internal::SynthesisTaskCache &>;
+            auto promise = std::make_shared<QPromise<Result>>();
+            promise->start();
+            auto future = promise->future();
+            queueCacheWork([promise, operation = std::move(operation)](Internal::SynthesisTaskCache &cache) mutable {
+                if (!promise->isCanceled()) {
+                    promise->addResult(operation(cache));
+                }
+                promise->finish();
+            });
+            return future;
+        }
+
+        template <typename Operation, typename Callback>
+        void watchCache(SynthesisTask *task, Operation operation, Callback callback) {
+            using Result = std::invoke_result_t<Operation, Internal::SynthesisTaskCache &>;
+            auto future = queryCache(std::move(operation));
+            auto watcher = new QFutureWatcher<Result>(q_ptr);
+            cancelFunctions.insert(task, [future]() mutable { future.cancel(); });
+            QObject::connect(watcher, &QFutureWatcherBase::finished, q_ptr, [this, watcher, task = QPointer<SynthesisTask>(task), resources = SynthesisTaskPrivate::retainResources(task), callback = std::move(callback)]() mutable {
+                Q_UNUSED(resources);
+                watcher->deleteLater();
+                if (!task || !task->isActive())
+                    return;
+                cancelFunctions.remove(task);
+                callback(task.data(), watcher->result());
+            });
+            watcher->setFuture(future);
+        }
 
         template <typename T, typename Callback>
         void watch(SynthesisTask *task, QFuture<Internal::Api::ApiResult<T>> future, Callback callback) {
@@ -118,11 +164,13 @@ namespace Synth {
         void obtainEnvironmentTag(SynthesisTask *task, const ServiceInstanceConfiguration &service);
         void requestEnvironmentTag(const QByteArray &key, const ServiceInstanceConfiguration &service, const SynthesisContext &context);
         void execute(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag);
+        void executeCacheMiss(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void maybeWriteAndComplete(SynthesisTask *task, const QByteArray &key, SynthesisTaskResult result);
         void executePronunciation(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void executePhoneme(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void executeDuration(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void executeParameter(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag);
+        void requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const Internal::SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined);
         void executeAudio(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
 
         QString suffixForMime(const QString &mimeName) const;
@@ -135,7 +183,10 @@ namespace Synth {
         SynthesisTaskManager *q_ptr{};
         Internal::Api::ApiClient *apiClient{};
         QNetworkAccessManager *networkManager{};
-        Internal::SynthesisTaskCache cache;
+        QThread cacheThread;
+        Internal::SynthesisTaskCache *cache{};
+        qint64 maximumDownloadBytes{};
+        int environmentTagTtlSeconds{};
         QList<SynthesisTask *> tasks;
         QList<SynthesisTask *> queue;
         QHash<QUuid, int> activeByService;

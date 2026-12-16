@@ -74,6 +74,7 @@ namespace Synth {
         if (!taskPrivate->resourcesReleased) {
             taskPrivate->request = {};
             taskPrivate->result = {};
+            taskPrivate->audioLease.reset();
             taskPrivate->resourcesReleased = true;
             diagnosticExchanges.remove(task);
             cancelFunctions.remove(task);
@@ -106,7 +107,13 @@ namespace Synth {
     SynthesisTaskManagerPrivate::SynthesisTaskManagerPrivate(SynthesisTaskManager *q)
         : q_ptr(q),
           apiClient(new Internal::Api::ApiClient(q)),
-          networkManager(new QNetworkAccessManager(q)) {
+          networkManager(new QNetworkAccessManager(q)),
+          cache(new Internal::SynthesisTaskCache) {
+        cache->moveToThread(&cacheThread);
+        QObject::connect(&cacheThread, &QThread::finished, cache, &QObject::deleteLater);
+        cacheThread.setObjectName(QStringLiteral("Synthesis cache"));
+        cacheThread.start();
+        reloadCacheSettings();
         const auto logsLocation = Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::Logs);
         diagnosticsRoot = QDir(logsLocation).filePath(QStringLiteral("synth/diagnostics-v1"));
         QDir().mkpath(diagnosticsRoot);
@@ -117,6 +124,11 @@ namespace Synth {
             QObject::connect(interface, &SynthInterface::serviceInstanceDetailsChanged, q, [this](const QUuid &) { pump(); });
         }
         QTimer::singleShot(0, q, [this] { pump(); });
+    }
+
+    SynthesisTaskManagerPrivate::~SynthesisTaskManagerPrivate() {
+        queueCacheWork([this](Internal::SynthesisTaskCache &) { cacheThread.quit(); });
+        cacheThread.wait();
     }
 
     QString SynthesisTaskManagerPrivate::counterKey(const QUuid &serviceId, SynthesisTaskType type) {
@@ -181,13 +193,11 @@ namespace Synth {
         return digest(cacheEnvelope(service, request, environmentTag));
     }
 
-    QByteArray SynthesisTaskManagerPrivate::parameterCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag, const QString &target, const QMap<QString, SynthesisParameter> &parameters, const QSet<QString> &unavailableParameters) const {
-        auto envelope = cacheEnvelope(service, request, environmentTag);
+    QByteArray SynthesisTaskManagerPrivate::parameterCacheKey(const QJsonObject &baseEnvelope, const QString &target, const QStringList &dependsOn, const QMap<QString, SynthesisParameter> &parameters, const QSet<QString> &unavailableParameters) {
+        auto envelope = baseEnvelope;
         auto requestJson = envelope.value(QStringLiteral("request")).toObject();
-        auto score = scoreCommonToJson(request.score);
+        auto score = requestJson.value(QStringLiteral("score")).toObject();
         QJsonObject dependencies;
-        const auto pipeline = synthesisPipeline(service, request.context);
-        const auto dependsOn = pipeline.group.parameterPipeline.value(target).dependsOn;
         for (const auto &dependency : dependsOn) {
             if (unavailableParameters.contains(dependency)) {
                 return {};
@@ -201,7 +211,6 @@ namespace Synth {
         score.insert(QStringLiteral("dependencies"), dependencies);
         score.insert(QStringLiteral("target"), target);
         requestJson.insert(QStringLiteral("score"), score);
-        requestJson.insert(QStringLiteral("type"), QStringLiteral("parameter-node"));
         envelope.insert(QStringLiteral("request"), requestJson);
         return digest(envelope);
     }
@@ -513,6 +522,19 @@ namespace Synth {
         settings->endGroup();
     }
 
+    void SynthesisTaskManagerPrivate::reloadCacheSettings() {
+        auto settings = Core::RuntimeInterface::settings();
+        settings->beginGroup(QStringLiteral("org.diffscope.synth.synthesis"));
+        const auto maximumBytes = settings->value(QStringLiteral("cacheMaximumBytes"), qint64(10) * 1024 * 1024 * 1024).toLongLong();
+        const auto expiryDays = settings->value(QStringLiteral("cacheExpiryDays"), 30).toInt();
+        maximumDownloadBytes = settings->value(QStringLiteral("audioDownloadMaximumBytes"), qint64(512) * 1024 * 1024).toLongLong();
+        environmentTagTtlSeconds = settings->value(QStringLiteral("environmentTagTtlSeconds"), 60).toInt();
+        settings->endGroup();
+        queueCacheWork([maximumBytes, expiryDays](Internal::SynthesisTaskCache &cache) {
+            cache.reload(maximumBytes, expiryDays);
+        });
+    }
+
     using namespace Internal::Api;
 
     namespace {
@@ -631,7 +653,7 @@ namespace Synth {
             }
             environmentTags.insert(key, {
                                             tag,
-                                            QDateTime::currentDateTimeUtc().addSecs(std::max(1, cache.environmentTagTtlSeconds())),
+                                            QDateTime::currentDateTimeUtc().addSecs(std::max(1, environmentTagTtlSeconds)),
                                         });
             for (const auto &task : validTasks) {
                 if (!task || !task->isActive()) {
@@ -664,11 +686,23 @@ namespace Synth {
             return;
         }
         const auto key = taskCacheKey(service, task->request(), environmentTag);
-        SynthesisTaskResult cached;
-        if (task->options().readCache && cache.read(task->type(), key, &cached)) {
-            complete(task, std::move(cached));
+        if (!task->options().readCache) {
+            executeCacheMiss(task, service, environmentTag, key);
             return;
         }
+        watchCache(task, [type = task->type(), key](Internal::SynthesisTaskCache &cache) {
+            return cache.read(type, key);
+        }, [this, service, environmentTag, key](SynthesisTask *task, std::optional<Internal::SynthesisTaskCache::Result> cached) {
+            if (cached) {
+                SynthesisTaskPrivate::get(task)->audioLease = std::move(cached->audioLease);
+                complete(task, std::move(cached->value));
+            } else {
+                executeCacheMiss(task, service, environmentTag, key);
+            }
+        });
+    }
+
+    void SynthesisTaskManagerPrivate::executeCacheMiss(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key) {
         switch (task->type()) {
             case SynthesisTaskType::Pronunciation:
                 executePronunciation(task, service, environmentTag, key);
@@ -689,7 +723,9 @@ namespace Synth {
 
     void SynthesisTaskManagerPrivate::maybeWriteAndComplete(SynthesisTask *task, const QByteArray &key, SynthesisTaskResult result) {
         if (task->options().writeCache) {
-            cache.write(task->type(), key, result);
+            queueCacheWork([type = task->type(), key, result](Internal::SynthesisTaskCache &cache) {
+                cache.write(type, key, result);
+            });
         }
         complete(task, std::move(result));
     }
@@ -796,35 +832,63 @@ namespace Synth {
                 return;
             }
         }
-        SynthesisTaskResult combined;
-        QStringList pending = requestModel.score.requestedParameters;
-        QSet<QString> unavailableParameters(pending.cbegin(), pending.cend());
-        bool progressed = true;
-        while (progressed && !pending.isEmpty()) {
-            progressed = false;
-            QStringList next;
-            for (const auto &target : pending) {
-                const auto key = parameterCacheKey(service, requestModel, environmentTag, target, requestModel.score.parameters, unavailableParameters);
-                SynthesisTaskResult cached;
-                if (!key.isEmpty() && task->options().readCache && cache.read(SynthesisTaskType::Parameter, key, &cached) && cached.parameters.contains(target)) {
-                    const auto parameter = cached.parameters.value(target);
-                    requestModel.score.parameters.insert(target, parameter);
-                    combined.parameters.insert(target, parameter);
-                    combined.fromCache = true;
-                    unavailableParameters.remove(target);
-                    progressed = true;
-                } else {
-                    next.append(target);
-                }
-            }
-            pending = next;
+        QJsonObject envelope;
+        if (task->options().readCache || task->options().writeCache) {
+            auto cacheRequest = requestModel;
+            cacheRequest.score.parameters.clear();
+            cacheRequest.score.requestedParameters.clear();
+            envelope = cacheEnvelope(service, cacheRequest, environmentTag);
+            auto request = envelope.value(QStringLiteral("request")).toObject();
+            auto score = request.value(QStringLiteral("score")).toObject();
+            score.remove(QStringLiteral("parameters"));
+            score.remove(QStringLiteral("requestedParameters"));
+            request.insert(QStringLiteral("score"), score);
+            request.insert(QStringLiteral("type"), QStringLiteral("parameter-node"));
+            envelope.insert(QStringLiteral("request"), request);
         }
+        if (!task->options().readCache) {
+            requestParameters(task, service, pipeline, envelope, std::move(requestModel), {});
+            return;
+        }
+
+        watchCache(task, [requestModel = std::move(requestModel), pipeline, envelope](Internal::SynthesisTaskCache &cache) mutable {
+            SynthesisTaskResult combined;
+            auto &pending = requestModel.score.requestedParameters;
+            QSet<QString> unavailableParameters(pending.cbegin(), pending.cend());
+            bool progressed = true;
+            while (progressed && !pending.isEmpty()) {
+                progressed = false;
+                QStringList next;
+                for (const auto &target : pending) {
+                    const auto dependsOn = pipeline.group.parameterPipeline.value(target).dependsOn;
+                    const auto key = parameterCacheKey(envelope, target, dependsOn, requestModel.score.parameters, unavailableParameters);
+                    const auto cached = key.isEmpty() ? std::nullopt : cache.read(SynthesisTaskType::Parameter, key);
+                    if (cached && cached->value.parameters.contains(target)) {
+                        const auto parameter = cached->value.parameters.value(target);
+                        requestModel.score.parameters.insert(target, parameter);
+                        combined.parameters.insert(target, parameter);
+                        combined.fromCache = true;
+                        unavailableParameters.remove(target);
+                        progressed = true;
+                    } else {
+                        next.append(target);
+                    }
+                }
+                pending = std::move(next);
+            }
+            return std::pair(std::move(requestModel), std::move(combined));
+        }, [this, service, pipeline, envelope](SynthesisTask *task, std::pair<SynthesisTaskRequest, SynthesisTaskResult> cached) {
+            requestParameters(task, service, pipeline, envelope, std::move(cached.first), std::move(cached.second));
+        });
+    }
+
+    void SynthesisTaskManagerPrivate::requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const Internal::SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined) {
+        const auto &pending = requestModel.score.requestedParameters;
         if (pending.isEmpty()) {
             complete(task, std::move(combined));
             return;
         }
         SynthesisTaskPrivate::get(task)->result = combined;
-        requestModel.score.requestedParameters = pending;
         for (const auto &target : pending) {
             if (!requestModel.score.parameters.contains(target)) {
                 requestModel.score.parameters.insert(target, {{}, 100.0});
@@ -849,7 +913,7 @@ namespace Synth {
             }
             request.input.parameters.values.insert(it.key(), parameter);
         }
-        watch(task, apiClient->synthesizeParameter(service, request, streamUpdateHandler(task)), [this, task, service, environmentTag, requestModel, combined = std::move(combined)](ApiResult<V1::ParameterResponse> response) mutable {
+        watch(task, apiClient->synthesizeParameter(service, request, streamUpdateHandler(task)), [this, task, pipeline, cacheEnvelope, requestModel, combined = std::move(combined)](ApiResult<V1::ParameterResponse> response) mutable {
             if (!response) {
                 fail(task, response.error());
                 return;
@@ -861,17 +925,20 @@ namespace Synth {
                 combined.parameters.insert(it.key(), parameter);
             }
             if (task->options().writeCache) {
-                for (auto it = combined.parameters.cbegin(); it != combined.parameters.cend(); ++it) {
-                    if (!requestModel.score.requestedParameters.contains(it.key())) {
-                        continue;
+                queueCacheWork([pipeline, cacheEnvelope, pending = requestModel.score.requestedParameters, available = std::move(available), parameters = combined.parameters](Internal::SynthesisTaskCache &cache) {
+                    for (auto it = parameters.cbegin(); it != parameters.cend(); ++it) {
+                        if (!pending.contains(it.key())) {
+                            continue;
+                        }
+                        const auto dependsOn = pipeline.group.parameterPipeline.value(it.key()).dependsOn;
+                        const auto key = parameterCacheKey(cacheEnvelope, it.key(), dependsOn, available);
+                        if (!key.isEmpty()) {
+                            SynthesisTaskResult node;
+                            node.parameters.insert(it.key(), it.value());
+                            cache.write(SynthesisTaskType::Parameter, key, node);
+                        }
                     }
-                    const auto key = parameterCacheKey(service, requestModel, environmentTag, it.key(), available);
-                    if (!key.isEmpty()) {
-                        SynthesisTaskResult node;
-                        node.parameters.insert(it.key(), it.value());
-                        cache.write(SynthesisTaskType::Parameter, key, node);
-                    }
-                }
+                });
             }
             complete(task, std::move(combined));
         });
@@ -948,18 +1015,21 @@ namespace Synth {
     }
 
     void SynthesisTaskManagerPrivate::finishAudioBytes(SynthesisTask *task, const QByteArray &key, const QByteArray &bytes, const QString &suffix) {
-        if (bytes.isEmpty() || bytes.size() > cache.maximumDownloadBytes()) {
+        if (bytes.isEmpty() || bytes.size() > maximumDownloadBytes) {
             fail(task, Synth::SynthesisTaskManager::tr("The synthesized audio response is empty or exceeds the configured size limit"));
             return;
         }
         const auto store = [this, key](SynthesisTask *task, const QByteArray &data, const QString &fileSuffix, bool persistent) {
-            SynthesisTaskResult result;
-            result.audioFilePath = cache.storeAudio(key, data, fileSuffix, persistent);
-            if (result.audioFilePath.isEmpty()) {
-                fail(task, Synth::SynthesisTaskManager::tr("Could not store synthesized audio locally"));
-                return;
-            }
-            complete(task, std::move(result));
+            watchCache(task, [key, data, fileSuffix, persistent](Internal::SynthesisTaskCache &cache) {
+                return cache.storeAudio(key, data, fileSuffix, persistent);
+            }, [this](SynthesisTask *task, Internal::SynthesisTaskCache::Result result) {
+                if (result.value.audioFilePath.isEmpty()) {
+                    fail(task, Synth::SynthesisTaskManager::tr("Could not store synthesized audio locally"));
+                    return;
+                }
+                SynthesisTaskPrivate::get(task)->audioLease = std::move(result.audioLease);
+                complete(task, std::move(result.value));
+            });
         };
         if (!task->options().writeCache) {
             store(task, bytes, suffix, false);
@@ -1073,7 +1143,7 @@ namespace Synth {
             Q_UNUSED(resources);
             if (!task || !task->isActive())
                 return;
-            if (received > cache.maximumDownloadBytes() || total > cache.maximumDownloadBytes()) {
+            if (received > maximumDownloadBytes || total > maximumDownloadBytes) {
                 cancelFunctions.remove(task);
                 reply->setProperty("synthDownloadTooLarge", true);
                 reply->abort();
@@ -1196,14 +1266,11 @@ namespace Synth {
         }));
     }
 
-    qint64 SynthesisTaskManager::cacheSize() const {
+    QFuture<QHash<SynthesisTaskType, qint64>> SynthesisTaskManager::cacheSizes() const {
         Q_D(const SynthesisTaskManager);
-        return d->cache.size();
-    }
-
-    qint64 SynthesisTaskManager::cacheSize(SynthesisTaskType type) const {
-        Q_D(const SynthesisTaskManager);
-        return d->cache.size(type);
+        return d->queryCache([](Internal::SynthesisTaskCache &cache) {
+            return cache.sizes();
+        });
     }
 
     QString SynthesisTaskManager::diagnosticsDirectory() const {
@@ -1289,12 +1356,12 @@ namespace Synth {
 
     void SynthesisTaskManager::clearCache() {
         Q_D(SynthesisTaskManager);
-        d->cache.clear();
+        d->queueCacheWork([](Internal::SynthesisTaskCache &cache) { cache.clear(); });
     }
 
     void SynthesisTaskManager::clearCache(const QList<SynthesisTaskType> &types) {
         Q_D(SynthesisTaskManager);
-        d->cache.clear(types);
+        d->queueCacheWork([types](Internal::SynthesisTaskCache &cache) { cache.clear(types); });
     }
 
     void SynthesisTaskManager::clearDiagnostics() {
@@ -1315,7 +1382,7 @@ namespace Synth {
 
     void SynthesisTaskManager::reloadSettings() {
         Q_D(SynthesisTaskManager);
-        d->cache.reload();
+        d->reloadCacheSettings();
         d->reloadDiagnosticsSettings();
         d->trimDiagnostics();
     }

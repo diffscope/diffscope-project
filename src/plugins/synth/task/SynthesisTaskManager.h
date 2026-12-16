@@ -4,6 +4,8 @@
 #ifndef DIFFSCOPE_SYNTH_SYNTHESISTASKMANAGER_H
 #define DIFFSCOPE_SYNTH_SYNTHESISTASKMANAGER_H
 
+#include <QFuture>
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QScopedPointer>
@@ -38,8 +40,7 @@ namespace Synth {
         QList<SynthesisTask *> tasksForService(const QUuid &serviceInstanceId) const;
         int runningTaskCount() const;
         int queuedTaskCount() const;
-        qint64 cacheSize() const;
-        qint64 cacheSize(SynthesisTaskType type) const;
+        QFuture<QHash<SynthesisTaskType, qint64>> cacheSizes() const;
         QString diagnosticsDirectory() const;
 
         bool setPriority(SynthesisTask *task, int priority);

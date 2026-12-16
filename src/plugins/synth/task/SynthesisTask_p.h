@@ -30,6 +30,7 @@ namespace Synth {
         SynthesisTaskRequest request;
         SynthesisTaskOptions options;
         SynthesisTaskResult result;
+        std::shared_ptr<void> audioLease;
         SynthesisTask::State state{SynthesisTask::Queued};
         double progress{};
         QUuid serviceId;

@@ -11,6 +11,7 @@
 
 #include <synth/SynthInterface.h>
 #include <synth/SynthesisTaskManager.h>
+#include <synth/internal/SynthesisTaskCodec.h>
 
 namespace Synth::Internal {
 
@@ -236,25 +237,19 @@ namespace Synth::Internal {
         }
     }
 
-    QVariantMap SynthesisPage::cacheSizes() const {
-        QVariantMap sizes{
-            {QStringLiteral("pronunciation"), 0},
-            {QStringLiteral("phoneme"), 0},
-            {QStringLiteral("duration"), 0},
-            {QStringLiteral("parameter"), 0},
-            {QStringLiteral("audio"), 0},
-        };
+    void SynthesisPage::requestCacheSizes() {
         auto interface = SynthInterface::instance();
         if (!interface || !interface->taskManager()) {
-            return sizes;
+            Q_EMIT cacheSizesReady({});
+            return;
         }
-        auto manager = interface->taskManager();
-        sizes.insert(QStringLiteral("pronunciation"), manager->cacheSize(SynthesisTaskType::Pronunciation));
-        sizes.insert(QStringLiteral("phoneme"), manager->cacheSize(SynthesisTaskType::Phoneme));
-        sizes.insert(QStringLiteral("duration"), manager->cacheSize(SynthesisTaskType::Duration));
-        sizes.insert(QStringLiteral("parameter"), manager->cacheSize(SynthesisTaskType::Parameter));
-        sizes.insert(QStringLiteral("audio"), manager->cacheSize(SynthesisTaskType::Audio));
-        return sizes;
+        interface->taskManager()->cacheSizes().then(this, [this](const QHash<SynthesisTaskType, qint64> &result) {
+            QVariantMap sizes;
+            for (auto it = result.cbegin(); it != result.cend(); ++it) {
+                sizes.insert(TaskCodec::typeName(it.key()), it.value());
+            }
+            Q_EMIT cacheSizesReady(sizes);
+        });
     }
 
     void SynthesisPage::clearCache(const QStringList &taskTypes) {

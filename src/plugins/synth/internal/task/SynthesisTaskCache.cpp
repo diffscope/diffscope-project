@@ -3,8 +3,6 @@
 
 #include "SynthesisTaskCache.h"
 
-#include <utility>
-
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -13,14 +11,12 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QSet>
-#include <QSettings>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QUuid>
 #include <QVariant>
 
 #include <CoreApi/applicationinfo.h>
-#include <CoreApi/runtimeinterface.h>
 
 #include <synth/internal/SynthesisTaskCodec.h>
 
@@ -57,26 +53,20 @@ namespace Synth::Internal {
     }
 
     SynthesisTaskCache::SynthesisTaskCache()
-        : m_root(QDir(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::Cache)).filePath(QStringLiteral("synth/cache-v1"))),
-          m_database(QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QUuid::createUuid().toString())),
-          m_temporaryDir(temporaryDirectoryPath()) {
-        reload();
+        : m_root(QDir(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::Cache)).filePath(QStringLiteral("synth/cache-v1"))) {
     }
 
     SynthesisTaskCache::~SynthesisTaskCache() {
         const auto name = m_database.connectionName();
         m_database = {};
-        QSqlDatabase::removeDatabase(name);
+        if (!name.isEmpty()) {
+            QSqlDatabase::removeDatabase(name);
+        }
     }
 
-    void SynthesisTaskCache::reload() {
-        auto settings = Core::RuntimeInterface::settings();
-        settings->beginGroup(QStringLiteral("org.diffscope.synth.synthesis"));
-        m_maximumBytes = settings->value(QStringLiteral("cacheMaximumBytes"), qint64(10) * 1024 * 1024 * 1024).toLongLong();
-        m_expiryDays = settings->value(QStringLiteral("cacheExpiryDays"), 30).toInt();
-        m_maximumDownloadBytes = settings->value(QStringLiteral("audioDownloadMaximumBytes"), qint64(512) * 1024 * 1024).toLongLong();
-        m_environmentTagTtlSeconds = settings->value(QStringLiteral("environmentTagTtlSeconds"), 60).toInt();
-        settings->endGroup();
+    void SynthesisTaskCache::reload(qint64 maximumBytes, int expiryDays) {
+        m_maximumBytes = maximumBytes;
+        m_expiryDays = expiryDays;
         if (!m_database.isOpen()) {
             openIndex();
         }
@@ -86,6 +76,9 @@ namespace Synth::Internal {
     void SynthesisTaskCache::openIndex() {
         if (!QDir(m_root).mkpath(QStringLiteral("audio"))) {
             return;
+        }
+        if (m_database.connectionName().isEmpty()) {
+            m_database = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"), QUuid::createUuid().toString());
         }
         m_database.setDatabaseName(QDir(m_root).filePath(QStringLiteral("index.sqlite3")));
         if (!m_database.open()) {
@@ -147,30 +140,30 @@ namespace Synth::Internal {
         }
     }
 
-    bool SynthesisTaskCache::read(SynthesisTaskType type, const QByteArray &key, SynthesisTaskResult *result) const {
+    std::optional<SynthesisTaskCache::Result> SynthesisTaskCache::read(SynthesisTaskType type, const QByteArray &key) {
         if (!m_database.isOpen()) {
-            return false;
+            return std::nullopt;
         }
         QSqlQuery query(m_database);
         query.prepare(QStringLiteral("SELECT last_access, size_bytes, payload FROM entries WHERE task_type = ? AND digest = ?"));
         query.addBindValue(static_cast<int>(type));
         query.addBindValue(key);
         if (!query.exec() || !query.next()) {
-            return false;
+            return std::nullopt;
         }
         const auto now = QDateTime::currentDateTimeUtc();
         const auto lastAccess = query.value(0).toLongLong();
         if (lastAccess == 0 || (m_expiryDays > 0 && lastAccess <= now.addDays(-m_expiryDays).toMSecsSinceEpoch())) {
-            return false;
+            return std::nullopt;
         }
-        SynthesisTaskResult parsed;
+        Result result;
         bool valid = true;
         if (type == SynthesisTaskType::Audio) {
             const QFileInfo file(audioPath(key));
             valid = file.isFile() && file.size() == query.value(1).toLongLong();
-            parsed.audioFilePath = file.filePath();
+            result.value.audioFilePath = file.filePath();
         } else {
-            valid = TaskCodec::decodeResult(query.value(2).toByteArray(), &parsed);
+            valid = TaskCodec::decodeResult(query.value(2).toByteArray(), &result.value);
         }
         query.finish();
         query.prepare(QStringLiteral("UPDATE entries SET last_access = ? WHERE task_type = ? AND digest = ?"));
@@ -179,11 +172,13 @@ namespace Synth::Internal {
         query.addBindValue(key);
         query.exec();
         if (!valid) {
-            return false;
+            return std::nullopt;
         }
-        parsed.fromCache = true;
-        *result = std::move(parsed);
-        return true;
+        if (type == SynthesisTaskType::Audio) {
+            result.audioLease = retainAudio(key);
+        }
+        result.value.fromCache = true;
+        return result;
     }
 
     bool SynthesisTaskCache::updateEntry(SynthesisTaskType type, const QByteArray &key, const QByteArray &payload, qint64 bytes) const {
@@ -211,15 +206,18 @@ namespace Synth::Internal {
         }
     }
 
-    QString SynthesisTaskCache::storeAudio(const QByteArray &key, const QByteArray &bytes, const QString &suffix, bool persistent) {
-        if (persistent && m_database.isOpen() && (m_maximumBytes <= 0 || bytes.size() <= m_maximumBytes)) {
+    SynthesisTaskCache::Result SynthesisTaskCache::storeAudio(const QByteArray &key, const QByteArray &bytes, const QString &suffix, bool persistent) {
+        Result result;
+        if (persistent && m_database.isOpen() && m_audioLeases.value(key).expired() && (m_maximumBytes <= 0 || bytes.size() <= m_maximumBytes)) {
             trim(bytes.size());
             if ((m_maximumBytes <= 0 || size() <= m_maximumBytes - bytes.size()) && m_database.transaction()) {
                 const auto path = audioPath(key);
                 const bool existed = QFileInfo::exists(path);
                 if (updateEntry(SynthesisTaskType::Audio, key, {}, bytes.size()) && writeAudioFile(path, bytes)) {
                     if (m_database.commit()) {
-                        return path;
+                        result.value.audioFilePath = path;
+                        result.audioLease = retainAudio(key);
+                        return result;
                     }
                     if (!existed) {
                         QFile::remove(path);
@@ -228,13 +226,32 @@ namespace Synth::Internal {
                 m_database.rollback();
             }
         }
-        if (!m_temporaryDir.isValid()) {
-            return {};
+        if (!m_temporaryDir) {
+            m_temporaryDir.emplace(temporaryDirectoryPath());
+        }
+        if (!m_temporaryDir->isValid()) {
+            return result;
         }
         static const QRegularExpression suffixPattern(QStringLiteral("\\A\\.[a-zA-Z0-9]{1,16}\\z"));
         const auto safeSuffix = suffixPattern.match(suffix).hasMatch() ? suffix : QStringLiteral(".audio");
-        const auto path = QDir(m_temporaryDir.path()).filePath(QUuid::createUuid().toString(QUuid::Id128) + safeSuffix);
-        return writeAudioFile(path, bytes) ? path : QString();
+        const auto path = QDir(m_temporaryDir->path()).filePath(QUuid::createUuid().toString(QUuid::Id128) + safeSuffix);
+        if (writeAudioFile(path, bytes)) {
+            result.value.audioFilePath = path;
+        }
+        return result;
+    }
+
+    QHash<SynthesisTaskType, qint64> SynthesisTaskCache::sizes() const {
+        QHash<SynthesisTaskType, qint64> result;
+        if (m_database.isOpen()) {
+            QSqlQuery query(m_database);
+            if (query.exec(QStringLiteral("SELECT task_type, SUM(size_bytes) FROM entries GROUP BY task_type"))) {
+                while (query.next()) {
+                    result.insert(static_cast<SynthesisTaskType>(query.value(0).toInt()), query.value(1).toLongLong());
+                }
+            }
+        }
+        return result;
     }
 
     qint64 SynthesisTaskCache::size() const {
@@ -320,7 +337,10 @@ namespace Synth::Internal {
             bool removable = true;
             if (entry.type == static_cast<int>(SynthesisTaskType::Audio)) {
                 const auto path = audioPath(entry.key);
-                removable = QFile::remove(path) || !QFileInfo::exists(path);
+                removable = m_audioLeases.value(entry.key).expired() && (QFile::remove(path) || !QFileInfo::exists(path));
+                if (removable) {
+                    m_audioLeases.remove(entry.key);
+                }
             }
             auto &query = removable ? remove : invalidate;
             query.bindValue(0, entry.type);
@@ -342,12 +362,14 @@ namespace Synth::Internal {
         }
     }
 
-    qint64 SynthesisTaskCache::maximumDownloadBytes() const {
-        return m_maximumDownloadBytes;
-    }
-
-    int SynthesisTaskCache::environmentTagTtlSeconds() const {
-        return m_environmentTagTtlSeconds;
+    std::shared_ptr<void> SynthesisTaskCache::retainAudio(const QByteArray &key) {
+        auto &entry = m_audioLeases[key];
+        auto lease = entry.lock();
+        if (!lease) {
+            lease = std::make_shared<QByteArray>(key);
+            entry = lease;
+        }
+        return lease;
     }
 
     QString SynthesisTaskCache::audioPath(const QByteArray &key) const {
