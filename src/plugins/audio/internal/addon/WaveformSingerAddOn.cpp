@@ -341,26 +341,7 @@ namespace Audio::Internal {
         ClipBinding(WaveformSingerAddOn *addOn, TrackBinding *trackBinding, dspx::SingingClip *clip)
             : QObject(addOn), m_addOn(addOn), m_trackBinding(trackBinding), m_clip(clip),
               m_model(std::make_shared<WaveformSingerClipModel>()) {
-            const auto geometryChanged = [this] { syncGeometry(); };
-            connect(clip, &dspx::Clip::positionChanged, this, geometryChanged);
-            connect(clip, &dspx::Clip::lengthChanged, this, geometryChanged);
-            connect(clip, &dspx::Clip::clipStartChanged, this, geometryChanged);
-            connect(clip, &dspx::Clip::clipLengthChanged, this, geometryChanged);
-            connect(clip, &dspx::Clip::gainChanged, this, [this] { syncControl(); });
-            connect(clip, &dspx::Clip::panChanged, this, [this] { syncControl(); });
-            connect(clip, &dspx::Clip::muteChanged, this, [this] { syncControl(); });
-            connect(m_addOn->m_audioContext, &ProjectAudioContext::playbackSuppressedClipChanged, this, [this] { syncControl(); });
             connect(clip, &dspx::SingingClip::sourcesChanged, this, [this] { syncSources(); });
-
-            syncGeometry();
-            syncParameters();
-            for (const auto note : clip->notes()->asRange()) {
-                addNote(note);
-            }
-            connect(clip->notes(), &dspx::NoteSequence::itemInserted, this,
-                    [this](dspx::Note *note) { addNote(note); });
-            connect(clip->notes(), &dspx::NoteSequence::itemRemoved, this,
-                    [this](dspx::Note *note) { removeNote(note); });
             syncSources();
         }
 
@@ -369,6 +350,9 @@ namespace Audio::Internal {
         }
 
         void tempoChanged() {
+            if (!m_backend) {
+                return;
+            }
             syncGeometry();
             for (const auto binding : std::as_const(m_notes)) {
                 binding->rebuild(false);
@@ -534,44 +518,55 @@ namespace Audio::Internal {
 
         void syncSources() {
             if (m_sourceWatcher) {
+                m_sourceWatcher->disconnect();
                 m_sourceWatcher->deleteLater();
             }
             m_sourceWatcher = new QObject(this);
-            auto voices = std::make_shared<WaveformSingerVoiceSnapshot>();
             const auto sources = m_clip->sources();
-            bool valid = sources && sources->category() == WaveformSingerMetadata::architectureId();
+            if (!sources) {
+                setEligible(false);
+                return;
+            }
+            connect(sources, &dspx::Sources::categoryChanged, m_sourceWatcher, [this] { syncSources(); });
+            if (sources->category() != WaveformSingerMetadata::architectureId()) {
+                setEligible(false);
+                return;
+            }
+            auto voices = std::make_shared<WaveformSingerVoiceSnapshot>();
+            bool valid = true;
             int leafCount = 0;
-            if (sources) {
-                connect(sources, &dspx::Sources::categoryChanged, m_sourceWatcher, [this] { syncSources(); });
-                watchSingerList(sources->singers());
-                const auto rootSingers = sources->singers()->items();
-                voices->roots.reserve(static_cast<std::size_t>(rootSingers.size()));
-                for (const auto singer : rootSingers) {
-                    std::array<double, waveformTypeCount> root{};
-                    flattenSinger(singer, 1.0, root, valid, leafCount);
-                    voices->roots.push_back(root);
-                }
-                const auto dynamicAnchors = sources->dynamicMixingAnchors();
-                connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemInserted,
+            watchSingerList(sources->singers());
+            const auto rootSingers = sources->singers()->items();
+            voices->roots.reserve(static_cast<std::size_t>(rootSingers.size()));
+            for (const auto singer : rootSingers) {
+                std::array<double, waveformTypeCount> root{};
+                flattenSinger(singer, 1.0, root, valid, leafCount);
+                voices->roots.push_back(root);
+            }
+            const auto dynamicAnchors = sources->dynamicMixingAnchors();
+            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemInserted,
+                    m_sourceWatcher, [this] { syncSources(); });
+            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemRemoved,
+                    m_sourceWatcher, [this] { syncSources(); });
+            for (const auto anchor : dynamicAnchors->asRange()) {
+                connect(anchor, &dspx::DynamicMixingAnchor::positionChanged,
                         m_sourceWatcher, [this] { syncSources(); });
-                connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemRemoved,
+                connect(anchor, &dspx::DynamicMixingAnchor::ratioChanged,
                         m_sourceWatcher, [this] { syncSources(); });
-                for (const auto anchor : dynamicAnchors->asRange()) {
-                    connect(anchor, &dspx::DynamicMixingAnchor::positionChanged,
-                            m_sourceWatcher, [this] { syncSources(); });
-                    connect(anchor, &dspx::DynamicMixingAnchor::ratioChanged,
-                            m_sourceWatcher, [this] { syncSources(); });
-                    voices->anchors.push_back({
-                        anchor->position(),
-                        logicalWeights(anchor->ratio(), rootSingers.size()),
-                    });
-                }
+                voices->anchors.push_back({
+                    anchor->position(),
+                    logicalWeights(anchor->ratio(), rootSingers.size()),
+                });
             }
             valid = valid && !voices->roots.empty() && leafCount > 0;
+            if (!valid) {
+                setEligible(false);
+                return;
+            }
             auto snapshot = mutableSnapshot();
             snapshot->voices = std::move(voices);
             publishClip(std::move(snapshot), false);
-            setEligible(valid);
+            setEligible(true);
         }
 
         void setEligible(bool eligible) {
@@ -583,22 +578,44 @@ namespace Audio::Internal {
                 return;
             }
             if (!eligible) {
-                for (const auto binding : std::as_const(m_notes)) {
-                    binding->setSource(nullptr);
+                delete std::exchange(m_activeWatcher, nullptr);
+                if (m_parameterWatcher) {
+                    m_parameterWatcher->disconnect();
+                    m_parameterWatcher->deleteLater();
+                    m_parameterWatcher = nullptr;
                 }
                 m_trackBinding->series()->removeClip(m_backend);
                 m_backend = nullptr;
+                qDeleteAll(m_notes);
+                m_notes.clear();
                 return;
             }
+            m_activeWatcher = new QObject(this);
+            const auto geometryChanged = [this] { syncGeometry(); };
+            connect(m_clip, &dspx::Clip::positionChanged, m_activeWatcher, geometryChanged);
+            connect(m_clip, &dspx::Clip::lengthChanged, m_activeWatcher, geometryChanged);
+            connect(m_clip, &dspx::Clip::clipStartChanged, m_activeWatcher, geometryChanged);
+            connect(m_clip, &dspx::Clip::clipLengthChanged, m_activeWatcher, geometryChanged);
+            connect(m_clip, &dspx::Clip::gainChanged, m_activeWatcher, [this] { syncControl(); });
+            connect(m_clip, &dspx::Clip::panChanged, m_activeWatcher, [this] { syncControl(); });
+            connect(m_clip, &dspx::Clip::muteChanged, m_activeWatcher, [this] { syncControl(); });
+            connect(m_addOn->m_audioContext, &ProjectAudioContext::playbackSuppressedClipChanged, m_activeWatcher, [this] { syncControl(); });
+            connect(m_clip->notes(), &dspx::NoteSequence::itemInserted, m_activeWatcher,
+                    [this](dspx::Note *note) { addNote(note); });
+            connect(m_clip->notes(), &dspx::NoteSequence::itemRemoved, m_activeWatcher,
+                    [this](dspx::Note *note) { removeNote(note); });
+
+            syncGeometry();
+            syncParameters();
             m_backend = m_trackBinding->series()->addClip(m_model);
-            for (const auto binding : std::as_const(m_notes)) {
-                binding->setSource(m_backend->addNote(binding->model()));
+            for (const auto note : m_clip->notes()->asRange()) {
+                addNote(note, false);
             }
             syncControl();
             refreshRanges();
         }
 
-        void addNote(dspx::Note *note) {
+        void addNote(dspx::Note *note, bool refresh = true) {
             if (m_notes.contains(note)) {
                 return;
             }
@@ -606,7 +623,9 @@ namespace Audio::Internal {
             m_notes.insert(note, binding);
             if (m_backend) {
                 binding->setSource(m_backend->addNote(binding->model()));
-                refreshRanges();
+                if (refresh) {
+                    refreshRanges();
+                }
             }
         }
 
@@ -628,6 +647,7 @@ namespace Audio::Internal {
         std::shared_ptr<WaveformSingerClipModel> m_model;
         WaveformSingerClipAudioSource *m_backend{};
         QHash<dspx::Note *, NoteBinding *> m_notes;
+        QObject *m_activeWatcher{};
         QObject *m_parameterWatcher{};
         QObject *m_sourceWatcher{};
     };
