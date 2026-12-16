@@ -128,6 +128,7 @@ namespace VisualEditor {
         void bindTrackSequences();
         void bindTrack(dspx::Track *track);
         void unbindTrack(dspx::Track *track);
+        sflow::PointSequenceViewModel *ensurePhonemeSequenceViewModel(dspx::SingingClip *clip);
         void bindSingingClip(dspx::SingingClip *clip);
         void unbindSingingClip(dspx::SingingClip *clip);
         void bindNote(dspx::Note *note);

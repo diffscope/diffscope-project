@@ -346,7 +346,7 @@ namespace VisualEditor {
 
     sflow::PointSequenceViewModel *ProjectViewModelContext::getPhonemeSequenceViewModel(dspx::SingingClip *clip) const {
         Q_D(const ProjectViewModelContext);
-        return d->phonemeData->phonemeSequenceViewModelMap.value(clip);
+        return d->phonemeData->ensurePhonemeSequenceViewModel(clip);
     }
 
 }

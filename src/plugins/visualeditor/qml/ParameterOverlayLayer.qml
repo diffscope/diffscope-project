@@ -25,8 +25,10 @@ Item {
         anchors.fill: parent
         visible: (EditorPreference.parameterPanelOverlay
             & EditorPreference.POF_AllPhonemes) !== 0
-        sequenceViewModel: layer.projectViewModelContext?.getPhonemeSequenceViewModel(
-            layer.editingClip) ?? null
+        sequenceViewModel: visible
+            ? (layer.projectViewModelContext?.getPhonemeSequenceViewModel(
+                layer.editingClip) ?? null)
+            : null
         timeViewModel: layer.timeViewModel
         timeLayoutViewModel: layer.timeLayoutViewModel
         clipViewModel: layer.clipViewModel

@@ -119,12 +119,6 @@ namespace VisualEditor {
         }
         boundTracks.insert(track);
         auto *sequence = track->clips();
-        connect(sequence, &dspx::ClipSequence::itemInserted, this,
-                [this](dspx::Clip *clip) {
-                    if (auto *singingClip = qobject_cast<dspx::SingingClip *>(clip)) {
-                        bindSingingClip(singingClip);
-                    }
-                });
         connect(sequence, &dspx::ClipSequence::itemRemoved, this,
                 [this](dspx::Clip *clip, dspx::ClipSequence *sequenceToWhichMoved) {
                     auto *singingClip = qobject_cast<dspx::SingingClip *>(clip);
@@ -137,11 +131,20 @@ namespace VisualEditor {
                     }
                     unbindSingingClip(singingClip);
                 });
-        for (auto *clip : sequence->asRange()) {
-            if (auto *singingClip = qobject_cast<dspx::SingingClip *>(clip)) {
-                bindSingingClip(singingClip);
-            }
+    }
+
+    sflow::PointSequenceViewModel *PhonemeViewModelContextData::ensurePhonemeSequenceViewModel(dspx::SingingClip *clip) {
+        if (!clip) {
+            return nullptr;
         }
+        if (auto *existing = phonemeSequenceViewModelMap.value(clip)) {
+            return existing;
+        }
+        if (!clip->clipSequence() || !boundTracks.contains(clip->clipSequence()->track())) {
+            return nullptr;
+        }
+        bindSingingClip(clip);
+        return phonemeSequenceViewModelMap.value(clip);
     }
 
     void PhonemeViewModelContextData::unbindTrack(dspx::Track *track) {
@@ -284,7 +287,6 @@ namespace VisualEditor {
         for (auto *phoneme : binding->activeSequence->asRange()) {
             bindActivePhoneme(binding, phoneme);
         }
-        rebuildLiveOrder(binding);
         updateNoteInterval(binding);
     }
 
