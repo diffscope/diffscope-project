@@ -16,6 +16,7 @@ namespace Audio::Internal {
         void afterSaveModel(DspxProject::ProjectDocumentContext &context, opendspx::Model &model, const QString &destination) override;
         void prepareReplacement(DspxProject::ProjectDocumentContext &context, DspxProject::ProjectDocumentContext &candidate) override;
         void finishReplacement(DspxProject::ProjectDocumentContext &context, DspxProject::ProjectDocumentContext &candidate) override;
+        void prepareReload(DspxProject::ProjectDocumentContext &context, DspxProject::ProjectDocumentContext &candidate, opendspx::Model &model) override;
     };
 
 }

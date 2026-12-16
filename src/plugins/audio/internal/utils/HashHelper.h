@@ -11,6 +11,7 @@ namespace Audio::Internal {
     class HashHelper {
     public:
         static QString digest(const QString &filePath);
+        static QString digestHex(const QString &filePath);
     };
 
 }

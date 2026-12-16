@@ -118,6 +118,8 @@ namespace DspxProject {
          * Returns the save outcome. @pre context is non-null with an initialized document.
          */
         Q_INVOKABLE Status saveProject(ProjectDocumentContext *context, QWindow *parent = nullptr);
+        Q_INVOKABLE Status resolveExternalFileChange(ProjectDocumentContext *context, QWindow *parent = nullptr);
+        Q_INVOKABLE Status reloadCurrentFile(ProjectDocumentContext *context, QWindow *parent = nullptr);
         /**
          * Saves the project to a new destination, requesting a path if empty.
          * Returns the save outcome. @pre context is non-null with an initialized document.

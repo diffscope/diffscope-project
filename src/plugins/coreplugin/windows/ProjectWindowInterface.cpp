@@ -53,6 +53,7 @@
 #include <dspxproject/ParameterResamplingScenario.h>
 #include <dspxproject/PickTrackColorScenario.h>
 #include <dspxproject/ProjectDocumentContext.h>
+#include <dspxproject/ProjectLifecycleScenario.h>
 #include <dspxproject/ProjectTimeline.h>
 
 #include <notifications/NotificationCenter.h>
@@ -91,6 +92,43 @@ namespace Core {
         auto document = projectDocumentContext->document();
         Q_ASSERT(!ProjectWindowInterface::of(document));
         notifications = RuntimeInterface::instance()->getFirstObject<Notifications::NotificationCenter>()->notificationsForScope(q);
+        auto *fileChange = new Notifications::NotificationMessage(q);
+        fileChange->setIcon(SVS::SVSCraft::Warning);
+        fileChange->setPrimaryButton(0);
+        fileChange->setClosable(false);
+        const auto setFileChangeContent = [context = projectDocumentContext, fileChange] {
+            const auto saveAsText = ProjectWindowInterface::tr("Save As...");
+            if (context->isFileMissing()) {
+                fileChange->setTitle(ProjectWindowInterface::tr("Project File Missing"));
+                fileChange->setText(ProjectWindowInterface::tr("The project file has been moved or deleted on disk."));
+                fileChange->setButtons({ProjectWindowInterface::tr("Recreate File"), saveAsText});
+            } else {
+                fileChange->setTitle(ProjectWindowInterface::tr("Project File Changed"));
+                fileChange->setText(ProjectWindowInterface::tr("The project file has changed on disk."));
+                fileChange->setButtons({ProjectWindowInterface::tr("Reload"), saveAsText, ProjectWindowInterface::tr("Overwrite")});
+            }
+        };
+        QObject::connect(projectDocumentContext, &DspxProject::ProjectDocumentContext::fileMissingChanged, q, setFileChangeContent);
+        setFileChangeContent();
+        QObject::connect(fileChange, &Notifications::NotificationMessage::buttonClicked, q, [q](int index) {
+            auto *scenario = CoreInterface::projectLifecycleScenario();
+            auto *context = q->projectDocumentContext();
+            if (index == 1) {
+                scenario->saveProjectAs(context, {}, q->window());
+            } else if (index == 0 && !context->isFileMissing()) {
+                scenario->reloadCurrentFile(context, q->window());
+            } else if (index == 0 || index == 2) {
+                scenario->resolveExternalFileChange(context, q->window());
+            }
+        });
+        const auto updateFileChangeNotification = [q, fileChange] {
+            if (q->projectDocumentContext()->isFileModifiedExternally())
+                q->sendNotification(fileChange);
+            else
+                fileChange->close();
+        };
+        QObject::connect(projectDocumentContext, &DspxProject::ProjectDocumentContext::fileModifiedExternallyChanged, q, updateFileChangeNotification);
+        updateFileChangeNotification();
         projectTimeline = new DspxProject::ProjectTimeline(document, q);
         workspacePanelRegistry = new WorkspacePanelRegistry(q);
         q->addObject(workspacePanelRegistry);

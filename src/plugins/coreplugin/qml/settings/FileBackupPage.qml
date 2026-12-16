@@ -60,18 +60,6 @@ ScrollView {
                         text: qsTr("Locking an open file prevents it from being modified by other programs. Change to this option will take effect only for projects opened after the change")
                     }
                     CheckBox {
-                        text: qsTr("Check for external modifications when saving a file")
-                        TextMatcherItem on text { matcher: page.matcher }
-                        checked: page.fileOption & BehaviorPreference.FO_CheckForExternalChangedOnSave
-                        onClicked: () => {
-                            if (checked) {
-                                page.fileOption |= BehaviorPreference.FO_CheckForExternalChangedOnSave
-                            } else {
-                                page.fileOption &= ~BehaviorPreference.FO_CheckForExternalChangedOnSave
-                            }
-                        }
-                    }
-                    CheckBox {
                         text: qsTr("Compress project files")
                         TextMatcherItem on text { matcher: page.matcher }
                         checked: page.fileOption & BehaviorPreference.FO_Compress

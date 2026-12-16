@@ -34,6 +34,7 @@ namespace DspxProject {
         void afterSaveModel(ProjectDocumentContext &context, opendspx::Model &model, const QString &destination) override;
         void prepareReplacement(ProjectDocumentContext &context, ProjectDocumentContext &candidate) override;
         void finishReplacement(ProjectDocumentContext &context, ProjectDocumentContext &candidate) override;
+        void prepareReload(ProjectDocumentContext &context, ProjectDocumentContext &candidate, opendspx::Model &model) override;
 
     private:
         QScopedPointer<DocumentPersistenceHookRegistryPrivate> d_ptr;

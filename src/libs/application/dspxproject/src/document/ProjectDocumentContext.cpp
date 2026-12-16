@@ -16,6 +16,7 @@
 #include <QFileInfo>
 #include <QLockFile>
 #include <QLoggingCategory>
+#include <QPointer>
 #include <QSaveFile>
 #include <QScopeGuard>
 #include <QScopedValueRollback>
@@ -246,6 +247,9 @@ namespace DspxProject {
     ProjectDocumentContext::ProjectDocumentContext(const Options &options, QObject *parent) : QObject(parent), d_ptr(new ProjectDocumentContextPrivate) {
         Q_D(ProjectDocumentContext);
         d->q_ptr = this;
+        d->fileMonitor = std::make_unique<ProjectFileMonitor>(
+            [this] { Q_EMIT fileModifiedExternallyChanged(); },
+            [this] { Q_EMIT fileMissingChanged(); });
         d->options = options;
         if (!d->options.recoveryRootPath.isEmpty()) {
             const auto uuid = QUuid::createUuid().toRfc4122().toBase64(QByteArray::Base64UrlEncoding | QByteArray::OmitTrailingEquals);
@@ -261,6 +265,16 @@ namespace DspxProject {
     Core::FileLocker *ProjectDocumentContext::fileLocker() const {
         Q_D(const ProjectDocumentContext);
         return d->fileLocker;
+    }
+
+    bool ProjectDocumentContext::isFileModifiedExternally() const {
+        Q_D(const ProjectDocumentContext);
+        return d->fileMonitor->isModified();
+    }
+
+    bool ProjectDocumentContext::isFileMissing() const {
+        Q_D(const ProjectDocumentContext);
+        return d->fileMonitor->isMissing();
     }
 
     QString ProjectDocumentContext::retainedReferenceFilePath() const {
@@ -408,8 +422,10 @@ namespace DspxProject {
         auto candidate = decodeProject(data);
         if (candidate.error.code != ProjectFileError::None)
             candidate.error.path = path;
-        else
+        else {
+            candidate.fileDigest = ProjectFileMonitor::digest(data);
             candidate.locker = std::move(locker);
+        }
         return candidate;
     }
 
@@ -479,14 +495,14 @@ namespace DspxProject {
         if (mode != OpenMode::Existing) {
             candidate.locker = mode == OpenMode::Template ? std::make_unique<Core::FileLocker>() : nullptr;
         }
-        auto error = initialize(candidate.model, name, std::move(candidate.locker));
+        auto error = initialize(candidate.model, name, std::move(candidate.locker), {}, candidate.fileDigest);
         if (error.code != ProjectFileError::None) {
             error.path = path;
         }
         return error;
     }
 
-    ProjectFileError ProjectDocumentContextPrivate::initialize(const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker, const QString &recoverySourceDirectory) {
+    ProjectFileError ProjectDocumentContextPrivate::initialize(const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker, const QString &recoverySourceDirectory, const QByteArray &fileDigest) {
         Q_Q(ProjectDocumentContext);
         if (document || initializing) {
             return {ProjectFileError::InvalidState, {}, {}};
@@ -516,7 +532,7 @@ namespace DspxProject {
         defaultDocumentName = name;
         document = newDocument.release();
         document->setParent(q);
-        setFileLocker(std::move(locker));
+        setFileLocker(std::move(locker), fileDigest);
         try {
             if (setupDocumentLog()) {
                 logGuard.dismiss();
@@ -527,7 +543,7 @@ namespace DspxProject {
         return {};
     }
 
-    void ProjectDocumentContextPrivate::setFileLocker(std::unique_ptr<Core::FileLocker> locker) {
+    void ProjectDocumentContextPrivate::setFileLocker(std::unique_ptr<Core::FileLocker> locker, const QByteArray &fileDigest) {
         Q_Q(ProjectDocumentContext);
         if (!fileLocker && !locker)
             return;
@@ -536,7 +552,9 @@ namespace DspxProject {
         if (fileLocker) {
             fileLocker->setParent(q);
             QObject::connect(fileLocker, &Core::FileLocker::pathChanged, q, [this] { writeRecoveryNameFile(); });
+            QObject::connect(fileLocker, &Core::FileLocker::fileSystemChanged, fileMonitor.get(), &ProjectFileMonitor::scheduleScan);
         }
+        fileMonitor->setBaseline(fileLocker ? fileLocker->path() : QString(), fileDigest);
         Q_EMIT q->fileLockerChanged();
     }
 
@@ -579,7 +597,7 @@ namespace DspxProject {
         }
         if (!document) {
             const auto name = documentName.isEmpty() && !candidate.locker ? options.untitledName : documentName;
-            return initialize(candidate.model, name, std::move(candidate.locker), recoverySourceDirectory);
+            return initialize(candidate.model, name, std::move(candidate.locker), recoverySourceDirectory, candidate.fileDigest);
         }
 
         const QScopedValueRollback initializingGuard(initializing, true);
@@ -618,7 +636,7 @@ namespace DspxProject {
         }
 
         retainedReferenceFilePath = std::move(candidate.referenceFilePath);
-        setFileLocker(std::move(candidate.locker));
+        setFileLocker(std::move(candidate.locker), candidate.fileDigest);
         document->selectionModel()->clearFreeParameterContext();
         document->selectionModel()->select(nullptr, dspx::SelectionModel::ClearPreviousSelection);
         if (options.persistenceHook)
@@ -631,6 +649,41 @@ namespace DspxProject {
         if (snapshot)
             snapshot->data = std::move(snapshotData);
         Q_EMIT q->reloaded();
+        return {};
+    }
+
+    ProjectFileError ProjectDocumentContextPrivate::applyCurrentFile(OpenCandidate candidate) {
+        Q_Q(ProjectDocumentContext);
+        const auto path = fileLocker->path();
+        if (initializing || saving)
+            return {ProjectFileError::Busy, path};
+        const QScopedValueRollback initializingGuard(initializing, true);
+        auto *controller = document->transactionController();
+        const auto transaction = controller->beginTransaction();
+        if (transaction == Core::TransactionController::TransactionId::Invalid)
+            return {ProjectFileError::Busy, path};
+        auto rollback = qScopeGuard([&] { controller->abortTransaction(transaction); });
+        try {
+            if (auto *hook = options.persistenceHook) {
+                auto stagingOptions = options;
+                stagingOptions.recoveryRootPath.clear();
+                ProjectDocumentContext staged(stagingOptions);
+                if (const auto error = staged.d_func()->initialize(candidate.model, {}, {}); error.code != ProjectFileError::None)
+                    return {error.code, path, error.detail};
+                candidate.model = staged.document()->model()->toOpenDSPX();
+                hook->prepareReload(*q, staged, candidate.model);
+            }
+            document->loadModel(candidate.model);
+            if (!controller->commitTransaction(transaction, ProjectDocumentContext::tr("Reload project from disk")))
+                return {ProjectFileError::Busy, path};
+        } catch (const std::exception &error) {
+            return {ProjectFileError::Load, path, QString::fromUtf8(error.what())};
+        }
+        rollback.dismiss();
+
+        setFileLocker(std::move(candidate.locker), candidate.fileDigest);
+        controller->setCleanStep(controller->currentStep());
+        Q_EMIT q->currentFileReloaded();
         return {};
     }
 
@@ -717,12 +770,25 @@ namespace DspxProject {
         }
     }
 
-    ProjectFileError ProjectDocumentContextPrivate::writeSave(const QByteArray &data, const QString &path, SaveMode mode) {
+    ProjectFileError ProjectDocumentContextPrivate::writeSave(const QByteArray &data, const QString &path, SaveMode mode, const ProjectFileRevision *expectedRevision) {
         Q_Q(ProjectDocumentContext);
         if (const auto error = validateSave(path, mode); error.code != ProjectFileError::None) {
             return error;
         }
-        const QScopedValueRollback saveGuard(saving, true);
+        const QPointer<ProjectDocumentContext> context(q);
+        saving = true;
+        const auto saveGuard = qScopeGuard([this, context] {
+            if (context)
+                saving = false;
+        });
+        if (mode == SaveMode::Current) {
+            const auto revision = ProjectFileMonitor::checkRevision(path);
+            if (!context)
+                return {ProjectFileError::Cancelled, path};
+            fileMonitor->recordRevision(revision);
+            if (expectedRevision ? revision != *expectedRevision : fileMonitor->differsFromBaseline(revision))
+                return {ProjectFileError::NeedsConfirmation, path};
+        }
         if (mode == SaveMode::Copy) {
             Core::FileLocker locker;
             if (!locker.saveAtomically(canonicalOrAbsolutePath(path), data)) {
@@ -734,12 +800,22 @@ namespace DspxProject {
         auto association = mode == SaveMode::Associate ? std::make_unique<Core::FileLocker>() : nullptr;
         auto *locker = association ? association.get() : fileLocker;
         const auto previousPath = mode == SaveMode::As ? locker->path() : QString();
-        if (!locker->saveAtomically(canonicalOrAbsolutePath(path), data, !options.externallyManaged && options.keepFileOpenAfterSave)) {
+        const bool keepFileOpen = !options.externallyManaged && options.keepFileOpenAfterSave;
+        if (mode == SaveMode::Current && expectedRevision && expectedRevision->status == ProjectFileRevision::Missing) {
+            const auto result = locker->create(data, keepFileOpen);
+            if (result == Core::FileLocker::CreateResult::AlreadyExists)
+                return {ProjectFileError::NeedsConfirmation, path};
+            if (result == Core::FileLocker::CreateResult::Failed)
+                return {ProjectFileError::Write, path, locker->errorString()};
+        } else if (!locker->saveAtomically(canonicalOrAbsolutePath(path), data, keepFileOpen)) {
             return {ProjectFileError::Write, path, locker->errorString()};
         }
 
+        const auto fileDigest = ProjectFileMonitor::digest(data);
         if (association)
-            setFileLocker(std::move(association));
+            setFileLocker(std::move(association), fileDigest);
+        else
+            fileMonitor->setBaseline(locker->path(), fileDigest);
         if (retainedReferenceFilePath.isEmpty())
             retainedReferenceFilePath = previousPath;
         auto controller = document->transactionController();

@@ -55,7 +55,6 @@ namespace Core::Internal {
 #ifdef Q_OS_WIN
             .keepOpenedFileLocked = fileOptions.testFlag(BehaviorPreference::FO_LockOpenedFiles),
 #endif
-            .checkExternalChanges = fileOptions.testFlag(BehaviorPreference::FO_CheckForExternalChangedOnSave),
             .compress = fileOptions.testFlag(BehaviorPreference::FO_Compress),
         };
     }
@@ -164,12 +163,12 @@ namespace Core::Internal {
         return ProjectFileDialogs(parent).confirmWarning(warning);
     }
 
-    DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice CoreProjectLifecycleStrategy::resolveExternalChange(const QString &path, QWindow *parent) {
-        return ProjectFileDialogs(parent).resolveExternalChange(path);
+    DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice CoreProjectLifecycleStrategy::resolveExternalChange(const QString &path, bool fileMissing, QWindow *parent) {
+        return ProjectFileDialogs(parent).resolveExternalChange(path, fileMissing);
     }
 
-    DspxProject::ProjectLifecycleStrategy::CloseChoice CoreProjectLifecycleStrategy::confirmClose(const QString &projectName, const QString &recoveryPath, QWindow *parent) {
-        return ProjectFileDialogs(parent).confirmClose(projectName, recoveryPath);
+    DspxProject::ProjectLifecycleStrategy::CloseChoice CoreProjectLifecycleStrategy::confirmClose(const QString &projectName, const QString &recoveryPath, bool hasExternalChange, bool fileMissing, QWindow *parent) {
+        return ProjectFileDialogs(parent).confirmClose(projectName, recoveryPath, hasExternalChange, fileMissing);
     }
 
     void CoreProjectLifecycleStrategy::notifyPartialRecovery(const DspxProject::ProjectFileError &error, QWindow *parent) {

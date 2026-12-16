@@ -15,4 +15,7 @@ namespace DspxProject {
     void IDocumentPersistenceHook::finishReplacement(ProjectDocumentContext &, ProjectDocumentContext &) {
     }
 
+    void IDocumentPersistenceHook::prepareReload(ProjectDocumentContext &, ProjectDocumentContext &, opendspx::Model &) {
+    }
+
 }

@@ -26,8 +26,8 @@ namespace Core {
 
         QString requestPath(const DspxProject::ProjectPathRequest &request);
         bool confirmWarning(const DspxProject::ProjectWarning &warning);
-        DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice resolveExternalChange(const QString &path);
-        DspxProject::ProjectLifecycleStrategy::CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath);
+        DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice resolveExternalChange(const QString &path, bool fileMissing);
+        DspxProject::ProjectLifecycleStrategy::CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath, bool hasExternalChange, bool fileMissing);
         void notifyPartialRecovery(const DspxProject::ProjectFileError &error);
         void reportError(const DspxProject::ProjectFileError &error);
 

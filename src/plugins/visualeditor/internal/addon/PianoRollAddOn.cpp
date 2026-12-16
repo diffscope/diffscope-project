@@ -116,7 +116,9 @@ namespace VisualEditor::Internal {
             if (auto context = window->getFirstObject<SVS::DockingContext>())
                 context->show(context->panel("org.diffscope.visualeditor.panel.pianoRoll"));
         });
-        connect(window->projectDocumentContext(), &DspxProject::ProjectDocumentContext::reloaded, this, &PianoRollAddOn::initializeProjectView, Qt::QueuedConnection);
+        auto *projectContext = window->projectDocumentContext();
+        connect(projectContext, &DspxProject::ProjectDocumentContext::reloaded, this, &PianoRollAddOn::initializeProjectView, Qt::QueuedConnection);
+        connect(projectContext, &DspxProject::ProjectDocumentContext::currentFileReloaded, this, &PianoRollAddOn::adjustViewForEditingClip, Qt::QueuedConnection);
     }
 
     bool PianoRollAddOn::delayedInitialize() {

@@ -582,9 +582,7 @@ namespace VisualEditor {
 
         connect(noteSelectionModel, &dspx::NoteSelectionModel::noteSequenceWithSelectedItemsChanged, this, [=, this] {
             auto noteSequence = noteSelectionModel->noteSequenceWithSelectedItems();
-            if (!noteSequence)
-                return;
-            setEditingClip(noteSequence->singingClip());
+            setEditingClip(noteSequence ? noteSequence->singingClip() : nullptr);
         });
 
         if (auto *noteSequence = noteSelectionModel->noteSequenceWithSelectedItems()) {

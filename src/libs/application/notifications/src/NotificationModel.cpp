@@ -169,7 +169,7 @@ namespace Notifications {
             }
         }
         for (const auto &message : messages) {
-            if (message) {
+            if (message && message->closable()) {
                 message->close();
             }
         }

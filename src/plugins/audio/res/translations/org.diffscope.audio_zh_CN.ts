@@ -2082,15 +2082,22 @@ Estimated size of each file: %3</source>
         <translation type="unfinished">无法存储嵌入音频。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="567"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="577"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="586"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="631"/>
         <source>Could not write embedded audio to the recovery directory.</source>
         <translation type="unfinished">无法将嵌入音频写入恢复目录。</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="643"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="723"/>
         <source>Could not save embedded audio with key %1.</source>
         <translation type="unfinished">无法保存键为 %1 的嵌入音频。</translation>
+    </message>
+    <message>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="598"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="612"/>
+        <source>Could not load embedded audio with key %1.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

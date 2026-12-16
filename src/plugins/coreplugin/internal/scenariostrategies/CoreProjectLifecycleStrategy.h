@@ -28,8 +28,8 @@ namespace Core::Internal {
 
         QString requestPath(const DspxProject::ProjectPathRequest &request, QWindow *parent) override;
         bool confirmWarning(const DspxProject::ProjectWarning &warning, QWindow *parent) override;
-        ExternalChangeChoice resolveExternalChange(const QString &path, QWindow *parent) override;
-        CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath, QWindow *parent) override;
+        ExternalChangeChoice resolveExternalChange(const QString &path, bool fileMissing, QWindow *parent) override;
+        CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath, bool hasExternalChange, bool fileMissing, QWindow *parent) override;
         void notifyPartialRecovery(const DspxProject::ProjectFileError &error, QWindow *parent) override;
         void reportError(const DspxProject::ProjectFileError &error, QWindow *parent) override;
 

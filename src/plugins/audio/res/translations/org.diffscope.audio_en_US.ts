@@ -2089,15 +2089,22 @@ Estimated size of each file: %3</numerusform>
         <translation type="unfinished">Could not store embedded audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="567"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="576"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="577"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="586"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="631"/>
         <source>Could not write embedded audio to the recovery directory.</source>
         <translation type="unfinished">Could not write embedded audio to the recovery directory.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="643"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="723"/>
         <source>Could not save embedded audio with key %1.</source>
         <translation type="unfinished">Could not save embedded audio with key %1.</translation>
+    </message>
+    <message>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="598"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="612"/>
+        <source>Could not load embedded audio with key %1.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -122,6 +122,7 @@ namespace Core::Internal {
     void EditActionsAddOn::extensionsInitialized() {
         auto *context = windowHandle()->cast<ProjectWindowInterface>()->projectDocumentContext();
         connect(context, &DspxProject::ProjectDocumentContext::reloaded, this, &EditActionsAddOn::selectFirstSingingClip);
+        connect(context, &DspxProject::ProjectDocumentContext::currentFileReloaded, this, &EditActionsAddOn::selectFirstSingingClip);
     }
 
     bool EditActionsAddOn::delayedInitialize() {

@@ -74,6 +74,7 @@ namespace DspxProject {
         Q_PROPERTY(Document *document READ document CONSTANT)
         Q_PROPERTY(QString defaultDocumentName READ defaultDocumentName NOTIFY defaultDocumentNameChanged)
         Q_PROPERTY(bool fileOperationsAllowed READ fileOperationsAllowed NOTIFY fileLockerChanged)
+        Q_PROPERTY(bool fileModifiedExternally READ isFileModifiedExternally NOTIFY fileModifiedExternallyChanged)
     public:
         /** The document persistence configuration. */
         struct Options {
@@ -118,6 +119,8 @@ namespace DspxProject {
          * Reacquire the locker after fileLockerChanged().
          */
         Core::FileLocker *fileLocker() const;
+        bool isFileModifiedExternally() const;
+        bool isFileMissing() const;
         /** Returns the source or former project file path retained for relative references, or an empty string if absent. */
         QString retainedReferenceFilePath() const;
         /** Returns whether file operations are enabled for the persistence mode. Externally managed contexts require a file locker. */
@@ -210,6 +213,9 @@ namespace DspxProject {
     Q_SIGNALS:
         /** Notifies that the file locker was replaced, created, or removed. */
         void fileLockerChanged();
+        void fileModifiedExternallyChanged();
+        void fileMissingChanged();
+        void currentFileReloaded();
         /** Notifies that an existing document is about to be replaced after preparing the candidate. */
         void aboutToReload();
         /** Notifies that the replacement and its file association have been committed. */

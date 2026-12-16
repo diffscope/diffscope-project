@@ -25,8 +25,8 @@
 
 #include <SVSCraftQuick/MessageBox.h>
 
-#include <coreplugin/DspxInspectorDialog.h>
 #include <dspxproject/ProjectDocumentContext.h>
+#include <coreplugin/DspxInspectorDialog.h>
 
 namespace Core {
 
@@ -167,6 +167,10 @@ namespace Core {
                     QObject::connect(warning.cancelOnDestroyed, &QObject::destroyed, window, &QWindow::close);
                 return SVS::MessageBox::customExec(window).toInt() == SVS::SVSCraft::Yes;
             }
+            case DspxProject::ProjectWarning::OverwriteDestination:
+                return SVS::MessageBox::warning(engine, d->window, tr("Replace Existing File"),
+                                                tr("Saving will replace the existing file “%1”.").arg(QFileInfo(warning.path).fileName()),
+                                                SVS::SVSCraft::Yes | SVS::SVSCraft::Cancel, SVS::SVSCraft::Cancel) == SVS::SVSCraft::Yes;
             case DspxProject::ProjectWarning::SaveIntegrity:
                 return SVS::MessageBox::warning(
                     engine,
@@ -179,49 +183,74 @@ namespace Core {
         Q_UNREACHABLE();
     }
 
-    DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice ProjectFileDialogs::resolveExternalChange(const QString &) {
+    DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice ProjectFileDialogs::resolveExternalChange(const QString &path, bool fileMissing) {
         Q_D(ProjectFileDialogs);
-        enum { SaveAs = 1, Overwrite };
+        using Choice = DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice;
+        const auto title = fileMissing ? tr("Project File Missing") : tr("Project File Changed");
+        const auto informativeText = (fileMissing
+            ? tr("The project file “%1” has been moved or deleted on disk. Recreate it at its original location or save the current project to a different file.")
+            : tr("The project file “%1” has changed on disk. Overwriting replaces the file with the current project and discards its external changes."))
+            .arg(QFileInfo(path).fileName());
+        QVariantList buttons{QVariantMap{{"id", static_cast<int>(Choice::SaveAs)}, {"text", tr("Save As...")}, {"role", QDialogButtonBox::ActionRole}}};
+        if (fileMissing) {
+            buttons.append(QVariantMap{{"id", static_cast<int>(Choice::Recreate)}, {"text", tr("Recreate File")}, {"role", QDialogButtonBox::AcceptRole}});
+        } else {
+            buttons.append(QVariantMap{{"id", static_cast<int>(Choice::Reload)}, {"text", tr("Reload")}, {"role", QDialogButtonBox::ActionRole}});
+            buttons.append(QVariantMap{{"id", static_cast<int>(Choice::Overwrite)}, {"text", tr("Overwrite")}, {"role", QDialogButtonBox::DestructiveRole}});
+        }
+        buttons.append(SVS::SVSCraft::Cancel);
         QQmlComponent component(RuntimeInterface::qmlEngine(), "SVSCraft.UIComponents", "MessageBoxDialog");
         if (component.isError()) {
             qFatal() << component.errorString();
         }
-        std::unique_ptr<QObject> object(component.createWithInitialProperties({
-            {"text", tr("File Modified Externally")},
-            {"informativeText", tr("The file has been modified by another program since it was last saved.\n\nDo you want to save as a new file or overwrite it?")},
-            {"buttons", QVariantList{
-                QVariantMap{{"id", SaveAs}, {"text", tr("Save As...")}, {"role", QDialogButtonBox::AcceptRole}},
-                QVariantMap{{"id", Overwrite}, {"text", tr("Overwrite")}, {"role", QDialogButtonBox::DestructiveRole}},
-                SVS::SVSCraft::Cancel,
-            }},
-            {"primaryButton", SaveAs},
+        auto *object = component.createWithInitialProperties({
+            {"text", title},
+            {"informativeText", informativeText},
+            {"buttons", buttons},
+            {"primaryButton", SVS::SVSCraft::Cancel},
             {"icon", SVS::SVSCraft::Warning},
+            {"textFormat", Qt::PlainText},
             {"transientParent", QVariant::fromValue(d->window.data())},
-        }));
+        });
         if (!object) {
             qFatal() << component.errorString();
         }
-        auto window = qobject_cast<QQuickWindow *>(object.get());
+        const std::unique_ptr<QObject> dialog(object);
+        auto *window = qobject_cast<QQuickWindow *>(object);
         if (!window) {
             qFatal("MessageBoxDialog in SVSCraft.UIComponents is not QQuickWindow");
         }
-        switch (SVS::MessageBox::customExec(window).toInt()) {
-            case SaveAs:
-                return DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice::SaveAs;
-            case Overwrite:
-                return DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice::Overwrite;
+        const auto result = SVS::MessageBox::customExec(window);
+        if (!result.isValid())
+            return Choice::Cancel;
+        switch (result.toInt()) {
+            case static_cast<int>(Choice::SaveAs):
+                return Choice::SaveAs;
+            case static_cast<int>(Choice::Reload):
+                return Choice::Reload;
+            case static_cast<int>(Choice::Overwrite):
+                return Choice::Overwrite;
+            case static_cast<int>(Choice::Recreate):
+                return Choice::Recreate;
             default:
-                return DspxProject::ProjectLifecycleStrategy::ExternalChangeChoice::Cancel;
+                return Choice::Cancel;
         }
     }
 
-    DspxProject::ProjectLifecycleStrategy::CloseChoice ProjectFileDialogs::confirmClose(const QString &, const QString &) {
+    DspxProject::ProjectLifecycleStrategy::CloseChoice ProjectFileDialogs::confirmClose(const QString &, const QString &, bool hasExternalChange, bool fileMissing) {
         Q_D(ProjectFileDialogs);
+        auto informativeText = tr("If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.");
+        if (hasExternalChange) {
+            const auto status = fileMissing
+                ? QCoreApplication::translate("Core::ProjectWindowInterface", "The project file has been moved or deleted on disk.")
+                : QCoreApplication::translate("Core::ProjectWindowInterface", "The project file has changed on disk.");
+            informativeText.prepend(status + QStringLiteral("\n\n"));
+        }
         const auto button = SVS::MessageBox::warning(
             RuntimeInterface::qmlEngine(),
             d->window,
             tr("Do you want to save before closing?"),
-            tr("If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation."),
+            informativeText,
             SVS::SVSCraft::Yes | SVS::SVSCraft::No | SVS::SVSCraft::Cancel,
             SVS::SVSCraft::Yes
         );
@@ -284,8 +313,11 @@ namespace Core {
                 SVS::MessageBox::critical(engine, d->window, tr("Failed to save file"), tr("The project cannot be saved in its current state."));
                 return;
             case DspxProject::ProjectFileError::PathInUse:
-            case DspxProject::ProjectFileError::NeedsConfirmation:
                 SVS::MessageBox::warning(engine, d->window, QCoreApplication::translate("Core::ProjectWindowInterface", "Operation Conflict"), details);
+                return;
+            case DspxProject::ProjectFileError::NeedsConfirmation:
+                SVS::MessageBox::warning(engine, d->window, tr("Project File Changed"),
+                                         tr("The file “%1” changed during the operation. Review the current file and try again.").arg(QFileInfo(path).fileName()));
                 return;
             case DspxProject::ProjectFileError::CopyToCurrentFile:
                 SVS::MessageBox::critical(engine, d->window, tr("Failed to save file"), tr("Choose a different path for the project copy."));

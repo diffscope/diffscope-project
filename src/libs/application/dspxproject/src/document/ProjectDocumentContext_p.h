@@ -13,6 +13,8 @@
 #include <CoreApi/filelocker.h>
 #include <opendspx/model.h>
 
+#include <dspxproject/private/ProjectFileMonitor_p.h>
+
 class QFile;
 class QLockFile;
 
@@ -26,6 +28,7 @@ namespace DspxProject {
             std::unique_ptr<Core::FileLocker> locker;
             ProjectFileError error;
             QString referenceFilePath;
+            QByteArray fileDigest;
         };
 
         struct ReplacementSnapshot {
@@ -49,21 +52,24 @@ namespace DspxProject {
         static OpenCandidate decodeProject(const QByteArray &data);
         static OpenCandidate restoreProjectModel(const QString &directory, bool allowPartialRecovery);
         ProjectFileError loadFile(const QString &path, const QString &name, OpenMode mode, const ProjectDocumentContext::OpenOptions &options);
-        ProjectFileError initialize(const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker, const QString &recoverySourceDirectory = {});
+        ProjectFileError initialize(const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker,
+                                    const QString &recoverySourceDirectory = {}, const QByteArray &fileDigest = {});
         ProjectFileError replace(OpenCandidate candidate, const ProjectDocumentContext::OpenOptions &options, ReplacementSnapshot *snapshot = nullptr,
                                  const QString &documentName = {}, const QString &recoverySourceDirectory = {});
-        void setFileLocker(std::unique_ptr<Core::FileLocker> locker);
+        ProjectFileError applyCurrentFile(OpenCandidate candidate);
+        void setFileLocker(std::unique_ptr<Core::FileLocker> locker, const QByteArray &fileDigest = {});
         ProjectFileError detachFile(QByteArray &data, qsizetype maximumBytes, const ProjectDocumentContext::SaveOptions &options);
         static QString canonicalOrAbsolutePath(const QString &path);
         ProjectFileError validateSave(const QString &path, SaveMode mode) const;
         ProjectFileError save(const QString &path, SaveMode mode, const ProjectDocumentContext::SaveOptions &options);
         ProjectFileError prepareSaveModel(opendspx::Model &model, const QString &destination = {});
         PreparedSave prepareSave(bool compress, const QString &destination = {});
-        ProjectFileError writeSave(const QByteArray &data, const QString &path, SaveMode mode);
+        ProjectFileError writeSave(const QByteArray &data, const QString &path, SaveMode mode, const ProjectFileRevision *expectedRevision = nullptr);
 
         ProjectDocumentContext *q_ptr;
 
         Core::FileLocker *fileLocker{};
+        std::unique_ptr<ProjectFileMonitor> fileMonitor;
         Document *document{};
         ProjectDocumentContext::Options options;
         QString defaultDocumentName;

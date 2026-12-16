@@ -214,4 +214,12 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>DspxProject::ProjectDocumentContext</name>
+    <message>
+        <location filename="../../src/document/ProjectDocumentContext.cpp" line="668"/>
+        <source>Reload project from disk</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>

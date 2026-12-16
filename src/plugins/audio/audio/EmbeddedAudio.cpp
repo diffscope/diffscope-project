@@ -51,6 +51,7 @@
 #include <audio/GlobalAudioContext.h>
 #include <audio/internal/EmbeddedAudioCodec.h>
 #include <audio/internal/EmbeddedAudioPersistenceHook.h>
+#include <audio/internal/HashHelper.h>
 #include <audio/private/AudioClipAudioContext_p.h>
 
 namespace Audio {
@@ -61,6 +62,7 @@ namespace Audio {
 
     static constexpr auto clipboardNamespace = "org.diffscope.audio";
     static constexpr auto audioDirectoryName = "embeddedAudio";
+    static constexpr auto embeddedAudioSourceKey = "embeddedAudioSourceKey";
     static constexpr qsizetype fileBlockSize = 3 * 64 * 1024;
 
     static bool validKey(const QString &key) {
@@ -84,6 +86,13 @@ namespace Audio {
             }
         }
         return {};
+    }
+
+    static void setEmbeddedKey(opendspx::Clip &clip, const QString &key) {
+        auto &audio = clip.workspace["diffscope"]["audio"];
+        auto properties = audio.toObject();
+        properties["embeddedKey"] = key.toStdString();
+        audio = std::move(properties);
     }
 
     static void collectKeys(const std::vector<opendspx::ClipRef> &clips, QSet<QString> &keys) {
@@ -280,6 +289,7 @@ namespace Audio {
             recordSavedKeys();
         }
         QObject::connect(context, &DspxProject::ProjectDocumentContext::saved, q, recordSavedKeys);
+        QObject::connect(context, &DspxProject::ProjectDocumentContext::currentFileReloaded, q, recordSavedKeys);
     }
 
     bool EmbeddedAudioPrivate::writeJournal(const QString &key, const EmbeddedAudioFile &audio) const {
@@ -577,6 +587,51 @@ namespace Audio {
         }
     }
 
+    void Internal::EmbeddedAudioPersistenceHook::prepareReload(DspxProject::ProjectDocumentContext &context, DspxProject::ProjectDocumentContext &candidate, opendspx::Model &model) {
+        const auto *source = EmbeddedAudio::of(&candidate)->d_func();
+        auto *target = EmbeddedAudio::of(&context)->d_func();
+        EmbeddedAudioPrivate::Files files;
+        QHash<QString, QString> replacementKeys;
+        for (const auto &key : modelKeys(model)) {
+            const auto incoming = source->entries.value(key).file;
+            if (!incoming)
+                throw std::runtime_error(EmbeddedAudio::tr("Could not load embedded audio with key %1.").arg(key).toStdString());
+            const auto existing = target->entries.value(key).file;
+            if (!existing) {
+                files.insert(key, incoming);
+                continue;
+            }
+            const auto digest = HashHelper::digestHex(incoming->path);
+            if (!digest.isEmpty() && digest == HashHelper::digestHex(existing->path))
+                continue;
+
+            const auto currentVersion = target->entries.value(digest).file;
+            const auto incomingVersion = source->entries.value(digest).file;
+            if (digest.isEmpty() || (currentVersion && HashHelper::digestHex(currentVersion->path) != digest)
+                || (incomingVersion && HashHelper::digestHex(incomingVersion->path) != digest)) {
+                throw std::runtime_error(EmbeddedAudio::tr("Could not load embedded audio with key %1.").arg(key).toStdString());
+            }
+            replacementKeys.insert(key, digest);
+            if (!currentVersion)
+                files.insert(digest, incoming);
+        }
+        for (auto &track : model.content.tracks) {
+            for (auto &clip : track.clips) {
+                const auto key = embeddedKey(clip);
+                const auto replacement = replacementKeys.value(key);
+                if (!replacement.isEmpty()) {
+                    stdc::json::Object sourceKeys;
+                    sourceKeys[replacement.toStdString()] = key.toStdString();
+                    clip->workspace["diffscope"][embeddedAudioSourceKey] = std::move(sourceKeys);
+                    setEmbeddedKey(*clip, replacement);
+                }
+            }
+        }
+        if (!target->publish(files)) {
+            throw std::runtime_error(EmbeddedAudio::tr("Could not write embedded audio to the recovery directory.").toStdString());
+        }
+    }
+
     void Internal::EmbeddedAudioPersistenceHook::finishReplacement(DspxProject::ProjectDocumentContext &context, DspxProject::ProjectDocumentContext &candidate) {
         auto *source = EmbeddedAudio::of(&candidate)->d_func();
         auto *audio = EmbeddedAudio::of(&context);
@@ -634,10 +689,39 @@ namespace Audio {
                 }
             }
         }
+        const auto keys = modelKeys(model);
+        QHash<QString, QString> serializedKeys;
+        for (auto &track : model.content.tracks) {
+            for (auto &clip : track.clips) {
+                if (!clip || clip->type != opendspx::Clip::Type::Audio)
+                    continue;
+                const auto workspace = clip->workspace.find("diffscope");
+                if (workspace == clip->workspace.end())
+                    continue;
+                const auto sourceKeys = workspace->second.extract(embeddedAudioSourceKey);
+                const auto key = embeddedKey(clip);
+                if (key.isEmpty())
+                    continue;
+
+                auto serializedKey = key;
+                if (const auto *source = sourceKeys.empty() ? nullptr : sourceKeys.mapped().asObject()) {
+                    const auto originalKey = source->find(key.toStdString());
+                    if (originalKey != source->end() && originalKey->second.isString()) {
+                        const auto original = QString::fromStdString(originalKey->second.toString());
+                        if (validKey(original) && !keys.contains(original) && serializedKeys.value(original, key) == key) {
+                            setEmbeddedKey(*clip, original);
+                            serializedKey = original;
+                        }
+                    }
+                }
+                serializedKeys.insert(serializedKey, key);
+            }
+        }
+
         const auto *store = EmbeddedAudio::of(&context)->d_func();
         stdc::json::Object audio;
-        for (const auto &key : modelKeys(model)) {
-            const auto file = store->entries.value(key).file;
+        for (const auto &[key, storageKey] : serializedKeys.asKeyValueRange()) {
+            const auto file = store->entries.value(storageKey).file;
             auto encoded = file ? encodeBase64(*file) : std::nullopt;
             if (!validKey(key) || !encoded) {
                 throw std::runtime_error(EmbeddedAudio::tr("Could not save embedded audio with key %1.").arg(key).toStdString());

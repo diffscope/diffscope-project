@@ -48,6 +48,7 @@ namespace DspxProject {
          * The default implementation does nothing. Work that can fail belongs in prepareReplacement().
          */
         virtual void finishReplacement(ProjectDocumentContext &context, ProjectDocumentContext &candidate);
+        virtual void prepareReload(ProjectDocumentContext &context, ProjectDocumentContext &candidate, opendspx::Model &model);
     };
 
 }

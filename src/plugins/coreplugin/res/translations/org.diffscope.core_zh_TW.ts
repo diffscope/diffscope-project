@@ -4446,36 +4446,12 @@ Do you want to continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="190"/>
-        <source>File Modified Externally</source>
-        <translation type="unfinished">File Modified Externally</translation>
-    </message>
-    <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
-        <source>The file has been modified by another program since it was last saved.
-
-Do you want to save as a new file or overwrite it?</source>
-        <translation type="unfinished">The file has been modified by another program since it was last saved.
-
-Do you want to save as a new file or overwrite it?</translation>
-    </message>
-    <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="193"/>
-        <source>Save As...</source>
-        <translation type="unfinished">Save As...</translation>
-    </message>
-    <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
-        <source>Overwrite</source>
-        <translation type="unfinished">Overwrite</translation>
-    </message>
-    <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="223"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="252"/>
         <source>Do you want to save before closing?</source>
         <translation type="unfinished">Do you want to save before closing?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="224"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="242"/>
         <source>If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</source>
         <translation type="unfinished">If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</translation>
     </message>
@@ -4530,6 +4506,62 @@ Do you want to save as a new file or overwrite it?</translation>
         <source>File created with incompatible %1 version</source>
         <translation type="obsolete">File created with incompatible %1 version</translation>
     </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="171"/>
+        <source>Replace Existing File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="172"/>
+        <source>Saving will replace the existing file “%1”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="319"/>
+        <source>Project File Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="320"/>
+        <source>The file “%1” changed during the operation. Review the current file and try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="192"/>
+        <source>The project file “%1” has changed on disk. Overwriting replaces the file with the current project and discards its external changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
+        <source>Save As...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="198"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="199"/>
+        <source>Overwrite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
+        <source>Project File Missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
+        <source>The project file “%1” has been moved or deleted on disk. Recreate it at its original location or save the current project to a different file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="196"/>
+        <source>Recreate File</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Core::ProjectWindowInterface</name>
@@ -4548,6 +4580,48 @@ Do you want to save as a new file or overwrite it?</translation>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="342"/>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="280"/>
         <source>Please wait until the current operation is complete before proceeding.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="106"/>
+        <source>Project File Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="107"/>
+        <source>The project file has changed on disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
+        <source>Overwrite</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="102"/>
+        <source>Project File Missing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="245"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="103"/>
+        <source>The project file has been moved or deleted on disk.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="104"/>
+        <source>Recreate File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="100"/>
+        <source>Save As...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5041,11 +5115,6 @@ Do you want to save as a new file or overwrite it?</translation>
         <location filename="../../qml/settings/FileBackupPage.qml" line="60"/>
         <source>Locking an open file prevents it from being modified by other programs. Change to this option will take effect only for projects opened after the change</source>
         <translation type="unfinished">Locking an open file prevents it from being modified by other programs. Change to this option will take effect only for projects opened after the change</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="63"/>
-        <source>Check for external modifications when saving a file</source>
-        <translation type="unfinished">Check for external modifications when saving a file</translation>
     </message>
     <message>
         <location filename="../../qml/settings/FileBackupPage.qml" line="75"/>

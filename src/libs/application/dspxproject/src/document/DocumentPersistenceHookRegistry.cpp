@@ -45,4 +45,9 @@ namespace DspxProject {
             hook->finishReplacement(context, candidate);
     }
 
+    void DocumentPersistenceHookRegistry::prepareReload(ProjectDocumentContext &context, ProjectDocumentContext &candidate, opendspx::Model &model) {
+        for (auto *hook : hooks())
+            hook->prepareReload(context, candidate, model);
+    }
+
 }

@@ -5,6 +5,7 @@ project(dspxproject VERSION ${APPLICATION_VERSION})
 
 qm_import(QtQml)
 find_package(opendspx CONFIG REQUIRED)
+find_package(xxHash CONFIG REQUIRED)
 
 file(GLOB_RECURSE _src CONFIGURE_DEPENDS *.h *.cpp)
 ck_add_library(${PROJECT_NAME} SHARED AUTOGEN)
@@ -24,7 +25,8 @@ qm_configure_target(${PROJECT_NAME}
         svscraft::Qml
         opendspx::serializer
         jsonconv::stdcorelib
-    QT_LINKS Core Gui Qml Quick
+        xxHash::xxhash
+    QT_LINKS Core Gui Qml Quick Concurrent
     INCLUDE_PRIVATE *
     PREFIX DSPXPROJECT
 )

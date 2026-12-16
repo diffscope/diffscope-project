@@ -242,7 +242,7 @@ namespace DspxProject {
             const auto documentName = name.isEmpty() ? options.document.untitledName + QStringLiteral(".dspx") : name;
             return presentProject(parentWindow, candidate.model, documentName, std::make_unique<Core::FileLocker>(), options, path, {}, currentProject);
         }
-        const QPointer<ProjectDocumentContext> context(presentProject(parentWindow, candidate.model, {}, std::move(candidate.locker), options, path, {}, currentProject));
+        const QPointer<ProjectDocumentContext> context(presentProject(parentWindow, candidate.model, {}, std::move(candidate.locker), options, path, {}, currentProject, candidate.fileDigest));
         if (context) {
             strategy->recordRecentFile(context.data(), false);
         }
@@ -255,7 +255,7 @@ namespace DspxProject {
         return presentProject(parent, model, documentName, fileBacked ? std::make_unique<Core::FileLocker>() : nullptr, options, {}, recoverySourceDirectory, current);
     }
 
-    ProjectDocumentContext *ProjectLifecycleScenarioPrivate::presentProject(QWindow *parent, const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker, const ProjectLifecycleOptions &options, const QString &sourcePath, const QString &recoverySourceDirectory, ProjectDocumentContext *current) {
+    ProjectDocumentContext *ProjectLifecycleScenarioPrivate::presentProject(QWindow *parent, const opendspx::Model &model, const QString &name, std::unique_ptr<Core::FileLocker> locker, const ProjectLifecycleOptions &options, const QString &sourcePath, const QString &recoverySourceDirectory, ProjectDocumentContext *current, const QByteArray &fileDigest) {
         if (current) {
             const QPointer<ProjectDocumentContext> currentProject(current);
             const QPointer<QWindow> parentWindow(parent);
@@ -272,7 +272,7 @@ namespace DspxProject {
                 if (resolveUnsavedChanges(current, parentWindow) != Status::Success || !currentProject || !parentWindow)
                     return nullptr;
                 auto *contextData = ProjectDocumentContextPrivate::get(current);
-                auto error = contextData->replace({.model = model, .locker = std::move(locker)}, {}, nullptr, name, recoverySourceDirectory);
+                auto error = contextData->replace({.model = model, .locker = std::move(locker), .fileDigest = fileDigest}, {}, nullptr, name, recoverySourceDirectory);
                 if (error.code != ProjectFileError::None) {
                     error.path = sourcePath;
                     reportFailure(strategy, error, parentWindow);
@@ -285,7 +285,7 @@ namespace DspxProject {
         auto documentOptions = options.document;
         documentOptions.keepFileOpenAfterSave = options.keepOpenedFileLocked;
         auto context = std::make_unique<ProjectDocumentContext>(documentOptions);
-        auto error = ProjectDocumentContextPrivate::get(context.get())->initialize(model, name, std::move(locker), recoverySourceDirectory);
+        auto error = ProjectDocumentContextPrivate::get(context.get())->initialize(model, name, std::move(locker), recoverySourceDirectory, fileDigest);
         if (error.code != ProjectFileError::None) {
             error.path = sourcePath;
             reportFailure(strategy, error, parent);
@@ -328,6 +328,22 @@ namespace DspxProject {
         return d->saveProjectWithGuard(context, parent, ProjectLifecycleScenarioPrivate::SaveMode::Current);
     }
 
+    ProjectLifecycleScenario::Status ProjectLifecycleScenario::resolveExternalFileChange(ProjectDocumentContext *context, QWindow *parent) {
+        Q_D(ProjectLifecycleScenario);
+        return d->saveProjectWithGuard(context, parent, ProjectLifecycleScenarioPrivate::SaveMode::Current, {},
+                                       ProjectLifecycleScenarioPrivate::SaveIntent::ResolveExternalChange);
+    }
+
+    ProjectLifecycleScenario::Status ProjectLifecycleScenario::reloadCurrentFile(ProjectDocumentContext *context, QWindow *parent) {
+        Q_D(ProjectLifecycleScenario);
+        if (d->busyProjects.contains(context))
+            return reportFailure(d->strategy, {ProjectFileError::Busy}, parent);
+        d->busyProjects.insert(context);
+        const auto guard = qScopeGuard([&] { d->busyProjects.remove(context); });
+        const QPointer<QWindow> parentWindow(parent);
+        return reportSaveResult(d->strategy, d->reloadCurrentFile(context, parent, d->strategy->projectLifecycleOptions()), parentWindow);
+    }
+
     ProjectLifecycleScenario::Status ProjectLifecycleScenario::saveProjectAs(ProjectDocumentContext *context, const QString &path, QWindow *parent) {
         Q_D(ProjectLifecycleScenario);
         return d->saveProjectWithGuard(context, parent, ProjectLifecycleScenarioPrivate::SaveMode::As, path);
@@ -356,8 +372,6 @@ namespace DspxProject {
             return {ProjectFileError::Busy, path};
         if (const auto error = d->checkPath(path, context); error.code != ProjectFileError::None)
             return error;
-        if (locker->isFileModifiedSinceLastSave())
-            return {ProjectFileError::NeedsConfirmation, path};
         const auto fileKey = ProjectDocumentContextPrivate::canonicalOrAbsolutePath(path);
         d->busyProjects.insert(context);
         d->fileOperationPaths.insert(fileKey);
@@ -376,7 +390,8 @@ namespace DspxProject {
         d->busyProjects.insert(context);
         const auto guard = qScopeGuard([&] { d->busyProjects.remove(context); });
         return d->saveProject(context, parent, d->strategy->projectLifecycleOptions(),
-                              ProjectLifecycleScenarioPrivate::SaveMode::Associate, {}, false, maximumPathBytes, cancelOnDestroyed);
+                              ProjectLifecycleScenarioPrivate::SaveMode::Associate, {}, ProjectLifecycleScenarioPrivate::SaveIntent::Normal,
+                              false, maximumPathBytes, cancelOnDestroyed);
     }
 
     ProjectFileError ProjectLifecycleScenario::restoreProjectFile(ProjectDocumentContext *context, const QString &path) {
@@ -497,7 +512,47 @@ namespace DspxProject {
         return context->loadSnapshot(data, {.checker = d->strategy->projectLifecycleOptions().checker});
     }
 
-    ProjectLifecycleScenario::Status ProjectLifecycleScenarioPrivate::saveProjectWithGuard(ProjectDocumentContext *context, QWindow *parent, SaveMode mode, const QString &path) {
+    ProjectFileError ProjectLifecycleScenarioPrivate::reloadCurrentFile(ProjectDocumentContext *context, QWindow *parent, const ProjectLifecycleOptions &options) {
+        const auto *locker = context->fileLocker();
+        const auto path = locker ? locker->path() : QString();
+        if (path.isEmpty())
+            return {ProjectFileError::InvalidState};
+        const auto fileKey = ProjectDocumentContextPrivate::canonicalOrAbsolutePath(path);
+        if (const auto error = checkPath(fileKey, context); error.code != ProjectFileError::None)
+            return error;
+        fileOperationPaths.insert(fileKey);
+        const auto guard = qScopeGuard([&] { fileOperationPaths.remove(fileKey); });
+
+        const QPointer<ProjectDocumentContext> project(context);
+        const QPointer<QWindow> parentWindow(parent);
+        Core::TransactionController::ScopedReadLock readLock(context->document()->transactionController());
+        if (!readLock)
+            return {ProjectFileError::Busy, path};
+        auto *contextData = ProjectDocumentContextPrivate::get(context);
+        auto candidate = ProjectDocumentContextPrivate::readProjectFile(path, !contextData->options.externallyManaged && options.keepOpenedFileLocked);
+        if (candidate.error.code != ProjectFileError::None)
+            return candidate.error;
+        const ProjectFileRevision revision{ProjectFileRevision::Readable, candidate.fileDigest};
+        if (!contextData->fileMonitor->differsFromBaseline(revision)) {
+            contextData->fileMonitor->recordRevision(revision);
+            return {};
+        }
+        for (const auto &warning : options.checker->runCheck(candidate.model, IChecker::Strong, true)) {
+            if (!strategy->confirmWarning({ProjectWarning::CheckerWarning, path, warning.message, warning.detail, project}, parentWindow) || !project)
+                return {ProjectFileError::Cancelled, path};
+        }
+        const auto latestRevision = ProjectFileMonitor::checkRevision(path);
+        if (!project)
+            return {ProjectFileError::Cancelled, path};
+        if (latestRevision != revision) {
+            contextData->fileMonitor->recordRevision(latestRevision);
+            return {ProjectFileError::NeedsConfirmation, path};
+        }
+        readLock.release();
+        return contextData->applyCurrentFile(std::move(candidate));
+    }
+
+    ProjectLifecycleScenario::Status ProjectLifecycleScenarioPrivate::saveProjectWithGuard(ProjectDocumentContext *context, QWindow *parent, SaveMode mode, const QString &path, SaveIntent intent) {
         if (busyProjects.contains(context)) {
             return Status::Failed;
         }
@@ -506,13 +561,13 @@ namespace DspxProject {
             busyProjects.remove(context);
         });
         const QPointer<QWindow> parentWindow(parent);
-        const auto error = saveProject(context, parent, strategy->projectLifecycleOptions(), mode, path);
+        const auto error = saveProject(context, parent, strategy->projectLifecycleOptions(), mode, path, intent);
         return reportSaveResult(strategy, error, parentWindow);
     }
 
     ProjectFileError ProjectLifecycleScenarioPrivate::saveProject(ProjectDocumentContext *context, QWindow *parent,
                                                                   const ProjectLifecycleOptions &options, SaveMode mode,
-                                                                  QString path, bool overwriteConfirmed,
+                                                                  QString path, SaveIntent intent, bool overwriteConfirmed,
                                                                   qsizetype maximumPathBytes, QObject *cancelOnDestroyed) {
         const QPointer<QWindow> parentWindow(parent);
         const QPointer<QObject> interaction(cancelOnDestroyed);
@@ -526,24 +581,50 @@ namespace DspxProject {
             return {ProjectFileError::InvalidState, path};
 
         const QPointer<ProjectDocumentContext> project(context);
-        if (!document->transactionController()->canAcquireReadLock())
+        Core::TransactionController::ScopedReadLock readLock(document->transactionController());
+        if (!readLock)
             return {ProjectFileError::Busy, currentPath};
+        const auto contextPrivate = ProjectDocumentContextPrivate::get(context);
 
         bool pathSelected = false;
+        ProjectFileRevision expectedRevision;
         if (mode == SaveMode::As && ProjectDocumentContext::sameFilePath(currentPath, path))
             mode = SaveMode::Current;
         if (mode == SaveMode::Current) {
             path = currentPath;
             if (path.isEmpty()) {
-                mode = SaveMode::As;
-            } else if (options.checkExternalChanges && locker->isFileModifiedSinceLastSave()) {
-                const auto choice = strategy->resolveExternalChange(currentPath, parentWindow);
-                if (!project || choice == ProjectLifecycleStrategy::ExternalChangeChoice::Cancel) {
+                if (intent == SaveIntent::ResolveExternalChange)
                     return {ProjectFileError::Cancelled};
-                }
-                if (choice == ProjectLifecycleStrategy::ExternalChangeChoice::SaveAs) {
-                    mode = SaveMode::As;
-                    path.clear();
+                mode = SaveMode::As;
+            } else {
+                expectedRevision = ProjectFileMonitor::checkRevision(path);
+                if (!project)
+                    return {ProjectFileError::Cancelled};
+                auto *monitor = contextPrivate->fileMonitor.get();
+                monitor->recordRevision(expectedRevision);
+                if (monitor->differsFromBaseline(expectedRevision)) {
+                    const bool fileMissing = expectedRevision.status == ProjectFileRevision::Missing;
+                    const auto choice = strategy->resolveExternalChange(currentPath, fileMissing, parentWindow);
+                    if (!project || choice == ProjectLifecycleStrategy::ExternalChangeChoice::Cancel)
+                        return {ProjectFileError::Cancelled};
+                    if (choice == ProjectLifecycleStrategy::ExternalChangeChoice::Reload) {
+                        readLock.release();
+                        const auto error = reloadCurrentFile(context, parentWindow, options);
+                        if (intent == SaveIntent::BeforeClose && error.code == ProjectFileError::None)
+                            return {ProjectFileError::Cancelled};
+                        return error;
+                    }
+                    if (choice == ProjectLifecycleStrategy::ExternalChangeChoice::SaveAs) {
+                        mode = SaveMode::As;
+                        path.clear();
+                    } else if (choice == ProjectLifecycleStrategy::ExternalChangeChoice::Overwrite) {
+                        if (expectedRevision.status != ProjectFileRevision::Readable)
+                            return {ProjectFileError::Read, path};
+                    } else if (!fileMissing) {
+                        return {ProjectFileError::NeedsConfirmation, path};
+                    }
+                } else if (intent == SaveIntent::ResolveExternalChange) {
+                    return {ProjectFileError::Cancelled};
                 }
             }
         }
@@ -555,10 +636,11 @@ namespace DspxProject {
                 return {ProjectFileError::Cancelled};
             }
             pathSelected = true;
-            if (mode == SaveMode::As && ProjectDocumentContext::sameFilePath(currentPath, path))
-                return saveProject(context, parentWindow, options, SaveMode::Current, {});
+            if (mode == SaveMode::As && ProjectDocumentContext::sameFilePath(currentPath, path)) {
+                readLock.release();
+                return saveProject(context, parentWindow, options, SaveMode::Current, {}, intent);
+            }
         }
-        const auto contextPrivate = ProjectDocumentContextPrivate::get(context);
         if (const auto error = contextPrivate->validateSave(path, mode); error.code != ProjectFileError::None) {
             return error;
         }
@@ -569,18 +651,14 @@ namespace DspxProject {
             return error;
         fileOperationPaths.insert(fileKey);
         const auto fileGuard = qScopeGuard([&] { fileOperationPaths.remove(fileKey); });
-        if (mode != SaveMode::Current && !pathSelected && !overwriteConfirmed && QFileInfo::exists(fileKey)) {
-            if (strategy->resolveExternalChange(fileKey, parentWindow) != ProjectLifecycleStrategy::ExternalChangeChoice::Overwrite || !project)
-                return {ProjectFileError::Cancelled};
-        }
-
         const QFileInfo destination(fileKey);
         const auto modifiedTime = destination.lastModified();
         const auto previousSize = destination.exists() ? destination.size() : -1;
+        if (mode != SaveMode::Current && !pathSelected && !overwriteConfirmed && previousSize >= 0) {
+            if (!strategy->confirmWarning({ProjectWarning::OverwriteDestination, fileKey}, parentWindow) || !project)
+                return {ProjectFileError::Cancelled};
+        }
 
-        Core::TransactionController::ScopedReadLock readLock(document->transactionController());
-        if (!readLock)
-            return {ProjectFileError::Busy, path};
         const auto prepared = contextPrivate->prepareSave(options.compress, fileKey);
         if (prepared.error.code != ProjectFileError::None) {
             auto error = prepared.error;
@@ -596,13 +674,14 @@ namespace DspxProject {
             }
         }
 
-        const QFileInfo finalDestination(fileKey);
-        if (finalDestination.lastModified() != modifiedTime || (finalDestination.exists() ? finalDestination.size() : -1) != previousSize) {
-            return {ProjectFileError::NeedsConfirmation, path};
+        if (mode != SaveMode::Current) {
+            const QFileInfo finalDestination(fileKey);
+            if (finalDestination.lastModified() != modifiedTime || (finalDestination.exists() ? finalDestination.size() : -1) != previousSize)
+                return {ProjectFileError::NeedsConfirmation, path};
         }
         if (cancellable && !interaction)
             return {ProjectFileError::Cancelled};
-        const auto error = contextPrivate->writeSave(prepared.data, mode == SaveMode::Current ? path : fileKey, mode);
+        const auto error = contextPrivate->writeSave(prepared.data, mode == SaveMode::Current ? path : fileKey, mode, &expectedRevision);
         readLock.release();
         if (error.code != ProjectFileError::None) {
             return error;
@@ -644,19 +723,30 @@ namespace DspxProject {
             const ProjectFileError error{ProjectFileError::Busy, currentPath, {}};
             return reportFailure(strategy, error, parentWindow);
         }
-        if (controller->cleanStep() == controller->currentStep() && !locker->isFileModifiedSinceLastSave()) {
+        const bool hasUnsavedEdits = controller->cleanStep() != controller->currentStep();
+        bool hasExternalChange = context->isFileModifiedExternally();
+        if (!hasUnsavedEdits && !currentPath.isEmpty()) {
+            const auto revision = ProjectFileMonitor::checkRevision(currentPath);
+            if (!contextGuard)
+                return Status::Cancelled;
+            auto *monitor = ProjectDocumentContextPrivate::get(context)->fileMonitor.get();
+            hasExternalChange = monitor->differsFromBaseline(revision);
+            monitor->recordRevision(revision);
+        }
+        if (!hasUnsavedEdits && !hasExternalChange) {
             return Status::Success;
         }
 
         const auto options = strategy->projectLifecycleOptions();
         const auto name = currentPath.isEmpty() ? context->defaultDocumentName() : locker->entryName();
-        const auto choice = strategy->confirmClose(name, options.recoveryCopyPath, parentWindow);
+        const auto choice = strategy->confirmClose(name, options.recoveryCopyPath, hasExternalChange, context->isFileMissing(), parentWindow);
         if (!contextGuard) {
             return Status::Cancelled;
         }
+        readLock.release();
         switch (choice) {
             case ProjectLifecycleStrategy::CloseChoice::Save: {
-                const auto error = saveProject(context, parentWindow, options, SaveMode::Current);
+                const auto error = saveProject(context, parentWindow, options, SaveMode::Current, {}, SaveIntent::BeforeClose);
                 return reportSaveResult(strategy, error, parentWindow);
             }
             case ProjectLifecycleStrategy::CloseChoice::Discard: {
@@ -665,7 +755,7 @@ namespace DspxProject {
                     const ProjectFileError error{ProjectFileError::Write, path, {}};
                     return reportFailure(strategy, error, parentWindow);
                 }
-                const auto error = saveProject(context, parentWindow, options, SaveMode::Copy, path, true);
+                const auto error = saveProject(context, parentWindow, options, SaveMode::Copy, path, SaveIntent::Normal, true);
                 return reportSaveResult(strategy, error, parentWindow);
             }
             case ProjectLifecycleStrategy::CloseChoice::Cancel:

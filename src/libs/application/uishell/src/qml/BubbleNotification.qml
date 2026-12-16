@@ -25,6 +25,12 @@ Item {
         acceptedButtons: Qt.AllButtons
         anchors.fill: parent
     }
+    RectangularShadow {
+        anchors.fill: backgroundArea
+        visible: dialog.popupLike
+        radius: backgroundArea.radius
+        color: Theme.shadowColor
+    }
     Rectangle {
         id: backgroundArea
         anchors.fill: parent
@@ -32,12 +38,6 @@ Item {
         border.color: dialog.handle?.icon === SVS.Warning ? Theme.warningColor : dialog.handle?.icon === SVS.Critical ? Theme.errorColor : dialog.handle?.icon === SVS.Success || dialog.handle?.icon === SVS.Tip ? Theme.accentColor : Theme.borderColor
         border.width: 2
         radius: 4
-    }
-    MultiEffect {
-        source: backgroundArea
-        anchors.fill: parent
-        shadowEnabled: dialog.popupLike
-        shadowColor: Theme.shadowColor
     }
     ColumnLayout {
         id: bubbleLayout

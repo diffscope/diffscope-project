@@ -35,8 +35,6 @@ namespace DspxProject {
         IChecker *checker = nullptr;
         /** Whether an opened project file remains locked after reading. */
         bool keepOpenedFileLocked = false;
-        /** Whether saving detects external file modifications. */
-        bool checkExternalChanges = true;
         /** Whether project serialization uses compression. */
         bool compress = true;
     };
@@ -67,7 +65,8 @@ namespace DspxProject {
         enum Code {
             CheckerWarning, /**< Project validation reported warnings. */
             SaveIntegrity, /**< Serialization reported integrity warnings. */
-            DirtyReplacement /**< Replacement discards unsaved document changes. */
+            DirtyReplacement, /**< Replacement discards unsaved document changes. */
+            OverwriteDestination
         };
 
         /** The warning category for this operation. */
@@ -96,7 +95,9 @@ namespace DspxProject {
         enum class ExternalChangeChoice {
             SaveAs, /**< Select a different destination. */
             Overwrite, /**< Replace the externally modified file. */
-            Cancel /**< Cancel saving. */
+            Cancel, /**< Cancel saving. */
+            Reload,
+            Recreate
         };
         /** The resolution of unsaved changes during closing. */
         enum class CloseChoice {
@@ -135,9 +136,9 @@ namespace DspxProject {
         /** Returns whether the user accepts the warning and permits continuation. */
         virtual bool confirmWarning(const ProjectWarning &warning, QWindow *parent) = 0;
         /** Returns the user's resolution of an externally modified project file. */
-        virtual ExternalChangeChoice resolveExternalChange(const QString &path, QWindow *parent) = 0;
+        virtual ExternalChangeChoice resolveExternalChange(const QString &path, bool fileMissing, QWindow *parent) = 0;
         /** Returns the user's close decision with recoveryPath as the discard copy destination. */
-        virtual CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath, QWindow *parent) = 0;
+        virtual CloseChoice confirmClose(const QString &projectName, const QString &recoveryPath, bool hasExternalChange, bool fileMissing, QWindow *parent) = 0;
         /** Reports a complete recovery failure before an attempt at partial recovery. */
         virtual void notifyPartialRecovery(const ProjectFileError &error, QWindow *parent) = 0;
         /** Reports a project file operation failure. */
