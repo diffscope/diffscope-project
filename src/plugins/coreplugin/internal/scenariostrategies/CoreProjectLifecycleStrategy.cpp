@@ -59,6 +59,22 @@ namespace Core::Internal {
         };
     }
 
+    void CoreProjectLifecycleStrategy::projectStartupStarted() {
+        ProjectStartupTimerAddOn::startTimer();
+    }
+
+    void CoreProjectLifecycleStrategy::projectStartupPaused() {
+        ProjectStartupTimerAddOn::pauseTimer();
+    }
+
+    void CoreProjectLifecycleStrategy::projectStartupResumed() {
+        ProjectStartupTimerAddOn::resumeTimer();
+    }
+
+    void CoreProjectLifecycleStrategy::projectStartupCancelled() {
+        ProjectStartupTimerAddOn::cancelTimer();
+    }
+
     DspxProject::ProjectDocumentContext *CoreProjectLifecycleStrategy::findOpenProject(const QString &canonicalPath) const {
         for (auto window : CoreInterface::windowSystem()->windows()) {
             auto project = qobject_cast<ProjectWindowInterface *>(window);

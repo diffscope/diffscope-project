@@ -19,6 +19,10 @@ namespace Core::Internal {
         static QString recoveryCopyPath();
 
         DspxProject::ProjectLifecycleOptions projectLifecycleOptions() const override;
+        void projectStartupStarted() override;
+        void projectStartupPaused() override;
+        void projectStartupResumed() override;
+        void projectStartupCancelled() override;
         DspxProject::ProjectDocumentContext *findOpenProject(const QString &canonicalPath) const override;
         void activateProject(DspxProject::ProjectDocumentContext *context) override;
         void presentProject(std::unique_ptr<DspxProject::ProjectDocumentContext> context) override;

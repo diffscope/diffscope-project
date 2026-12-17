@@ -23,6 +23,9 @@ namespace Core::Internal {
 
         static void startTimer();
         static void startTimerIfNotStarted();
+        static void pauseTimer();
+        static void resumeTimer();
+        static void cancelTimer();
         static qint64 stopTimerAndGetElapsedTime();
 
     private:

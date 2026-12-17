@@ -53,25 +53,55 @@ namespace Core::Internal {
         }, Qt::SingleShotConnection);
     }
 
-    static qint64 m_msecsSinceEpoch = -1;
+    static bool m_started = false;
+    static qint64 m_segmentStartMsecs = 0;
+    static qint64 m_elapsedMsecs = 0;
+    static int m_pauseDepth = 0;
 
     void ProjectStartupTimerAddOn::startTimer() {
-        m_msecsSinceEpoch = QDateTime::currentMSecsSinceEpoch();
-        qCInfo(lcProjectStartupTimerAddOn) << "Project startup timer started at" << m_msecsSinceEpoch;
+        m_started = true;
+        m_segmentStartMsecs = QDateTime::currentMSecsSinceEpoch();
+        m_elapsedMsecs = 0;
+        m_pauseDepth = 0;
+        qCInfo(lcProjectStartupTimerAddOn) << "Project startup timer started at" << m_segmentStartMsecs;
     }
     void ProjectStartupTimerAddOn::startTimerIfNotStarted() {
-        if (m_msecsSinceEpoch != -1)
+        if (m_started)
             return;
         startTimer();
     }
+    void ProjectStartupTimerAddOn::pauseTimer() {
+        if (!m_started)
+            return;
+        if (m_pauseDepth++ > 0)
+            return;
+        m_elapsedMsecs += QDateTime::currentMSecsSinceEpoch() - m_segmentStartMsecs;
+    }
+    void ProjectStartupTimerAddOn::resumeTimer() {
+        if (!m_started || m_pauseDepth == 0)
+            return;
+        if (--m_pauseDepth == 0)
+            m_segmentStartMsecs = QDateTime::currentMSecsSinceEpoch();
+    }
+    void ProjectStartupTimerAddOn::cancelTimer() {
+        if (!m_started)
+            return;
+        m_started = false;
+        m_elapsedMsecs = 0;
+        m_pauseDepth = 0;
+    }
     qint64 ProjectStartupTimerAddOn::stopTimerAndGetElapsedTime() {
-        if (m_msecsSinceEpoch == -1) {
+        if (!m_started) {
             qCWarning(lcProjectStartupTimerAddOn) << "Project startup timer not started";
             return -1;
         }
-        auto ret = QDateTime::currentMSecsSinceEpoch() - m_msecsSinceEpoch;
+        if (m_pauseDepth == 0)
+            m_elapsedMsecs += QDateTime::currentMSecsSinceEpoch() - m_segmentStartMsecs;
+        auto ret = m_elapsedMsecs;
         qCInfo(lcProjectStartupTimerAddOn) << "Project startup timer stopped in" << ret << "ms";
-        m_msecsSinceEpoch = -1;
+        m_started = false;
+        m_elapsedMsecs = 0;
+        m_pauseDepth = 0;
         return ret;
     }
 }

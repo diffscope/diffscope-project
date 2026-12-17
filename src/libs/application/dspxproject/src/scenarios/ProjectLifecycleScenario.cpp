@@ -33,6 +33,7 @@ namespace DspxProject {
     Q_STATIC_LOGGING_CATEGORY(lcProjectLifecycle, "diffscope.dspxproject.projectlifecycle")
 
     static ProjectLifecycleScenario::Status reportFailure(ProjectLifecycleStrategy *strategy, const ProjectFileError &error, QWindow *parent) {
+        strategy->projectStartupCancelled();
         qCWarning(lcProjectLifecycle) << "Project operation failed" << error.code << error.path << error.detail;
         strategy->reportError(error, parent);
         return ProjectLifecycleScenario::Status::Failed;
@@ -54,6 +55,7 @@ namespace DspxProject {
 
     ProjectDocumentContext *ProjectLifecycleScenario::newProject(const QString &name, QWindow *parent) {
         Q_D(ProjectLifecycleScenario);
+        d->strategy->projectStartupStarted();
         auto context = createUntitledProject(true, false, name);
         if (!context) {
             reportFailure(d->strategy, {ProjectFileError::Load}, parent);
@@ -217,6 +219,7 @@ namespace DspxProject {
                 fileOperationPaths.remove(fileKey);
         });
 
+        strategy->projectStartupStarted();
         const auto options = strategy->projectLifecycleOptions();
         auto candidate = ProjectDocumentContextPrivate::readProjectFile(fileKey, !asTemplate && options.keepOpenedFileLocked);
         if (candidate.error.code != ProjectFileError::None) {
@@ -233,7 +236,11 @@ namespace DspxProject {
                 .detail = checkWarning.detail,
                 .cancelOnDestroyed = currentProject,
             };
-            if (!strategy->confirmWarning(warning, parentWindow) || (current && (!currentProject || !parentWindow))) {
+            strategy->projectStartupPaused();
+            const bool confirmed = strategy->confirmWarning(warning, parentWindow);
+            strategy->projectStartupResumed();
+            if (!confirmed || (current && (!currentProject || !parentWindow))) {
+                strategy->projectStartupCancelled();
                 return nullptr;
             }
         }
@@ -259,10 +266,15 @@ namespace DspxProject {
         if (current) {
             const QPointer<ProjectDocumentContext> currentProject(current);
             const QPointer<QWindow> parentWindow(parent);
+            strategy->projectStartupPaused();
             const auto destination = strategy->chooseOpenDestination(parentWindow);
-            if (!currentProject || !parentWindow || destination == ProjectLifecycleStrategy::OpenDestination::Cancel)
+            strategy->projectStartupResumed();
+            if (!currentProject || !parentWindow || destination == ProjectLifecycleStrategy::OpenDestination::Cancel) {
+                strategy->projectStartupCancelled();
                 return nullptr;
+            }
             if (destination == ProjectLifecycleStrategy::OpenDestination::CurrentWindow) {
+                strategy->projectStartupCancelled();
                 if (busyProjects.contains(current)) {
                     reportFailure(strategy, {ProjectFileError::Busy, sourcePath}, parentWindow);
                     return nullptr;

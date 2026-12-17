@@ -117,6 +117,14 @@ namespace DspxProject {
          * @post The returned checker is non-null and remains valid for the operation.
          */
         virtual ProjectLifecycleOptions projectLifecycleOptions() const = 0;
+        /** Notifies the strategy that a project startup operation is starting. */
+        virtual void projectStartupStarted() {}
+        /** Notifies the strategy that project startup timing is paused. */
+        virtual void projectStartupPaused() {}
+        /** Notifies the strategy that project startup timing is resumed. */
+        virtual void projectStartupResumed() {}
+        /** Notifies the strategy that the project startup operation is cancelled. */
+        virtual void projectStartupCancelled() {}
         /** Returns the borrowed open context for canonicalPath, or nullptr if absent. */
         virtual ProjectDocumentContext *findOpenProject(const QString &canonicalPath) const = 0;
 
