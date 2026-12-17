@@ -576,7 +576,7 @@ namespace Synth::Internal::ProjectInput {
         for (const auto &id : parameterIds) {
             SynthesisParameter parameter;
             parameter.sampleRate = parameterSampleRate;
-            const double fallback = pipeline.architecture.parameters().value(id).toObject().value(QStringLiteral("defaultValue")).toDouble();
+            const double fallback = pipeline.architecture.parameter(id).value(QStringLiteral("defaultValue")).toDouble();
             const SynthesisParameterEvaluator evaluator(clip->parameters()->item(id), *minimumTick, *maximumTick);
             for (const int relativeTick : parameterTicks) {
                 const double defaultValue = id == QStringLiteral("pitch")

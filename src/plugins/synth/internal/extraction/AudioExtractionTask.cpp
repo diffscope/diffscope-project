@@ -316,8 +316,6 @@ namespace Synth::Internal {
             Api::V1::SeparationExtractionRequest separation;
             separation.extractor = extractor.info.id;
             separation.input.audioUrl = audioUrl;
-            // An empty format list accepts any server output format; transport is explicit.
-            separation.acceptableSchemes = {QStringLiteral("data"), QStringLiteral("http"), QStringLiteral("https")};
             watch(m_client.extractSeparation(extractor.service, separation, update), [this](const auto &result) {
                 if (result.hasError()) {
                     fail(result.error().message);

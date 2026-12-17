@@ -9,6 +9,7 @@
 #include <QJsonObject>
 #include <QLocale>
 #include <QQmlComponent>
+#include <QStringList>
 
 #include <CoreApi/runtimeinterface.h>
 
@@ -26,8 +27,8 @@ namespace Audio::Internal {
         SingerCatalog::ArchitectureInfo info;
         info.setName(tr("Waveform"));
 
-        SingerCatalog::ArchitectureInfo::ParameterMap parameters;
-        parameters.insert(QStringLiteral("energy"), {
+        info.setParameters({{
+            .id = QStringLiteral("energy"),
             .displayName = tr("Energy"),
             .defaultValue = 1.0,
             .baselineValue = 1.0,
@@ -46,15 +47,18 @@ namespace Audio::Internal {
                     return QStringLiteral("−∞") + tr(" dB");
                 return QLocale().toString(20.0 * std::log10(value), 'f', 3) + tr(" dB");
             }
-        });
-        info.setParameters(parameters);
+        }});
         return info;
     }
 
     SingerCatalog::SingerInfo WaveformSingerMetadata::singerInfo() {
         SingerCatalog::SingerInfo info;
         info.setName(tr("Waveform Synthesizer"));
-        info.setSupportedParameters(architectureInfo().parameters().keys());
+        QStringList supportedParameters;
+        const auto parameters = architectureInfo().parameters();
+        for (const auto &parameter : parameters)
+            supportedParameters.append(parameter.id);
+        info.setSupportedParameters(supportedParameters);
         info.setMixGroup(QStringLiteral("waveform"));
         info.setAvatarUrl(QUrl(QStringLiteral("qrc:/diffscope/audio/singeravatar/waveform.svg")));
         info.setBackgroundUrl(QUrl(QStringLiteral("qrc:/diffscope/audio/singeravatar/waveform_portrait.svg")));

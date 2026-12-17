@@ -24,42 +24,56 @@ namespace Synth::Internal::Api::V1 {
     struct ApplicationApiVersion {
         Q_GADGET
     public:
-        double major{};
-        double minor{};
+        int major{};
+        int minor{};
 
         SYNTH_DSSP_JSON_MEMBERS(ApplicationApiVersion);
     };
 
-    struct ApplicationInfo {
+    struct ServerCapabilities {
         Q_GADGET
     public:
-        ApplicationApiVersion apiVersion;
+        bool synthesis{};
+        bool extraction{};
+        bool streaming{};
+        QJsonValue media{QJsonValue::Undefined};
 
-        SYNTH_DSSP_JSON_MEMBERS(ApplicationInfo);
+        SYNTH_DSSP_JSON_MEMBERS(ServerCapabilities);
     };
 
     struct ApplicationInfoResponse {
         Q_GADGET
     public:
-        ApplicationInfo dssp;
+        ApplicationApiVersion apiVersion;
+        ServerCapabilities capabilities;
+        QJsonValue server{QJsonValue::Undefined};
 
         SYNTH_DSSP_JSON_MEMBERS(ApplicationInfoResponse);
+    };
+
+    struct ParameterPresentation {
+        Q_GADGET
+    public:
+        bool showBaseline{};
+        std::optional<double> baselineValue;
+        QString fillMode{QStringLiteral("no")};
+        bool fallbackOnDefaultValue{};
+        QJsonValue displayValueMappingExpression{QJsonValue::Undefined};
+        QJsonValue displayValueInverseMappingExpression{QJsonValue::Undefined};
+        QString displayValuePrefix;
+        QString displayValueSuffix;
+        int displayValueDecimalPlaces{2};
+
+        SYNTH_DSSP_JSON_MEMBERS(ParameterPresentation);
     };
 
     struct ParameterDefinition {
         Q_GADGET
     public:
+        QString id;
         QString name;
         double defaultValue{};
-        bool showBaseline{};
-        double baselineValue{};
-        QString fillMode;
-        bool fallbackOnDefaultValue{};
-        QJsonValue displayValueMappingExpression;
-        QJsonValue displayValueInverseMappingExpression;
-        QString displayValuePrefix;
-        QString displayValueSuffix;
-        int displayValueDecimalPlaces{};
+        ParameterPresentation presentation;
 
         SYNTH_DSSP_JSON_MEMBERS(ParameterDefinition);
     };
@@ -82,8 +96,9 @@ namespace Synth::Internal::Api::V1 {
     public:
         QString id;
         QString name;
-        QMap<QString, ParameterDefinition> parameters;
+        QList<ParameterDefinition> parameters;
         QJsonValue defaultArchExtra;
+        QJsonValue archExtraSchema{QJsonValue::Undefined};
 
         SYNTH_DSSP_JSON_MEMBERS(ArchitectureMetadata);
     };
@@ -117,6 +132,7 @@ namespace Synth::Internal::Api::V1 {
         QMap<QString, ParameterPipelineMetadata> parameterPipeline;
         QStringList audioDependencies;
         bool mixable{};
+        QJsonValue outputAudio{QJsonValue::Undefined};
         QJsonValue archSpecificInfo;
 
         SYNTH_DSSP_JSON_MEMBERS(GroupMetadata);
@@ -140,6 +156,7 @@ namespace Synth::Internal::Api::V1 {
         QString defaultLanguage;
         QJsonValue archSpecificInfo;
         QJsonValue defaultExtra;
+        QJsonValue extraSchema{QJsonValue::Undefined};
 
         SYNTH_DSSP_JSON_MEMBERS(SingerInfo);
     };
@@ -189,7 +206,7 @@ namespace Synth::Internal::Api::V1 {
         Q_GADGET
     public:
         QString id;
-        QJsonValue extra;
+        QJsonValue extra{QJsonValue::Undefined};
 
         SYNTH_DSSP_JSON_MEMBERS(Singer);
     };
@@ -198,7 +215,7 @@ namespace Synth::Internal::Api::V1 {
         Q_GADGET
     public:
         QString arch;
-        QJsonValue archExtra;
+        QJsonValue archExtra{QJsonValue::Undefined};
         Singer singer;
 
         SYNTH_DSSP_JSON_MEMBERS(SingleSingerContext);
@@ -208,7 +225,7 @@ namespace Synth::Internal::Api::V1 {
         Q_GADGET
     public:
         QString arch;
-        QJsonValue archExtra;
+        QJsonValue archExtra{QJsonValue::Undefined};
         QList<Singer> singers;
 
         SYNTH_DSSP_JSON_MEMBERS(MultiSingerContext);
@@ -222,10 +239,18 @@ namespace Synth::Internal::Api::V1 {
         SYNTH_DSSP_JSON_MEMBERS(EnvTagRequest);
     };
 
-    struct EnvTagResponse {
+    struct EnvTagOutput {
         Q_GADGET
     public:
         QString envTag;
+
+        SYNTH_DSSP_JSON_MEMBERS(EnvTagOutput);
+    };
+
+    struct EnvTagResponse {
+        Q_GADGET
+    public:
+        EnvTagOutput output;
 
         SYNTH_DSSP_JSON_MEMBERS(EnvTagResponse);
     };
@@ -316,12 +341,13 @@ namespace Synth::Internal::Api::V1 {
         SYNTH_DSSP_JSON_MEMBERS(DurationNote);
     };
 
-    struct Mix {
+    struct MixInput {
         Q_GADGET
     public:
-        QList<QList<double>> rows;
+        QList<QList<double>> weights;
+        double sampleRate{};
 
-        SYNTH_DSSP_JSON_MEMBERS(Mix);
+        SYNTH_DSSP_JSON_MEMBERS(MixInput);
     };
 
     struct DurationInput {
@@ -329,8 +355,7 @@ namespace Synth::Internal::Api::V1 {
     public:
         double pieceDuration{};
         QList<DurationNote> notes;
-        Mix mix;
-        double mixSampleRate{};
+        MixInput mix;
 
         SYNTH_DSSP_JSON_MEMBERS(DurationInput);
     };
@@ -417,8 +442,7 @@ namespace Synth::Internal::Api::V1 {
     public:
         double pieceDuration{};
         QList<ParameterNote> notes;
-        Mix mix;
-        double mixSampleRate{};
+        MixInput mix;
         ParameterMap parameters;
 
         SYNTH_DSSP_JSON_MEMBERS(ParameterInput);
@@ -438,11 +462,21 @@ namespace Synth::Internal::Api::V1 {
     public:
         double pieceDuration{};
         QList<ParameterNote> notes;
-        Mix mix;
-        double mixSampleRate{};
+        MixInput mix;
         AudioParameterMap parameters;
 
         SYNTH_DSSP_JSON_MEMBERS(AudioInput);
+    };
+
+    struct AudioOutputPreferences {
+        Q_GADGET
+    public:
+        QStringList acceptableFormats;
+        QStringList acceptableSchemes;
+        QList<int> acceptableSampleRates;
+        QList<int> acceptableChannelCounts;
+
+        SYNTH_DSSP_JSON_MEMBERS(AudioOutputPreferences);
     };
 
     struct AudioRequest {
@@ -450,8 +484,7 @@ namespace Synth::Internal::Api::V1 {
     public:
         MultiSingerContext context;
         AudioInput input;
-        QStringList acceptableFormats;
-        QStringList acceptableSchemes{QStringLiteral("data"), QStringLiteral("http"), QStringLiteral("https")};
+        AudioOutputPreferences outputAudio{.acceptableSchemes = {QStringLiteral("data"), QStringLiteral("http"), QStringLiteral("https")}};
 
         SYNTH_DSSP_JSON_MEMBERS(AudioRequest);
     };
@@ -587,15 +620,26 @@ namespace Synth::Internal::Api::V1 {
         SYNTH_DSSP_JSON_MEMBERS(AudioResponse);
     };
 
+    struct AudioInputCapabilities {
+        Q_GADGET
+    public:
+        int preferredSampleRate{};
+        std::optional<int> preferredChannelCount;
+        QStringList acceptableFormats;
+        QStringList acceptableSchemes;
+        QList<int> acceptableSampleRates;
+        QList<int> acceptableChannelCounts;
+        std::optional<double> maxDuration;
+
+        SYNTH_DSSP_JSON_MEMBERS(AudioInputCapabilities);
+    };
+
     struct ExtractorInfo {
         Q_GADGET
     public:
         QString id;
         QString name;
-        int preferredAudioSampleRate{};
-        QStringList acceptableFormats;
-        QStringList acceptableSchemes;
-        QList<int> acceptableAudioSampleRates;
+        AudioInputCapabilities inputAudio;
 
         SYNTH_DSSP_JSON_MEMBERS(ExtractorInfo);
     };
@@ -612,6 +656,7 @@ namespace Synth::Internal::Api::V1 {
         Q_GADGET
     public:
         QList<SeparationTrackInfo> tracks;
+        QJsonValue outputAudio{QJsonValue::Undefined};
 
         SYNTH_DSSP_JSON_MEMBERS(SeparationExtractorInfo);
     };
@@ -653,8 +698,7 @@ namespace Synth::Internal::Api::V1 {
     public:
         QString extractor;
         ExtractionInput input;
-        QStringList acceptableFormats;
-        QStringList acceptableSchemes{QStringLiteral("data"), QStringLiteral("http"), QStringLiteral("https")};
+        AudioOutputPreferences outputAudio{.acceptableSchemes = {QStringLiteral("data"), QStringLiteral("http"), QStringLiteral("https")}};
 
         SYNTH_DSSP_JSON_MEMBERS(SeparationExtractionRequest);
     };

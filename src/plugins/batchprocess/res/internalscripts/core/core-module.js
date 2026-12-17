@@ -648,7 +648,14 @@
     };
     const singers = freeze({
         architectures() { const ids = result(bridge.service("architectures", [])); return freeze(mapped(ids, id => singers.architecture(id))); },
-        architecture(id) { V.string(id); const value = result(bridge.service("architecture", [id])); if (value === null) return null; value.defaultExtra = V.copy(value.defaultExtra); value.parameters = freeze(mapped(value.parameters, parameterDescriptor)); return deepFreeze(value); },
+        architecture(architectureId) {
+            V.string(architectureId);
+            const value = result(bridge.service("architecture", [architectureId]));
+            if (value === null) return null;
+            value.parameters = mapped(value.parameters, parameterDescriptor);
+            value.defaultExtra = V.copy(value.defaultExtra);
+            return deepFreeze(value);
+        },
         singers(architectureId) { V.string(architectureId); return freeze(mapped(result(bridge.service("singers", [architectureId])), id => singers.singer(architectureId, id))); },
         singer(architectureId, id) { V.string(architectureId); V.string(id); return deepFreeze(V.copy(result(bridge.service("singer", [architectureId, id])))); },
         defaultSources() { return deepFreeze(V.copy(result(bridge.service("defaultSingerSources", [])))); },

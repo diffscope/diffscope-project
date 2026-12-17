@@ -20,11 +20,9 @@ namespace SingerCatalog {
             newExists = true;
             newInfo = transform ? transformParameterInfo() : pitchParameterInfo();
         } else if (registry && registry->containsArchitecture(architectureId)) {
-            const auto parameters = registry->architectureInfo(architectureId).parameters();
-            const auto it = parameters.constFind(parameterId);
-            if (it != parameters.cend()) {
+            if (const auto parameter = registry->architectureInfo(architectureId).parameter(parameterId)) {
                 newExists = true;
-                newInfo = transform ? transformParameterInfo() : it.value();
+                newInfo = transform ? transformParameterInfo() : *parameter;
             }
         }
         if (info != newInfo) {

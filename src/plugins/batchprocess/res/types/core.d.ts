@@ -151,7 +151,7 @@ declare module "diffscope:core" {
         /** Matches Sources.category. */
         readonly id: string;
         readonly name: string;
-        /** Registered architecture parameters are sorted by ID. Built-in pitch is resolved separately. */
+        /** Contains parameter descriptors in the architecture's registered order. Built-in pitch is available through parameter lookup. */
         readonly parameters: readonly ParameterDescriptor[];
         /** The value contains architecture metadata. Sources has no corresponding extra field. */
         readonly defaultExtra: JsonValue;
@@ -167,7 +167,7 @@ declare module "diffscope:core" {
         readonly defaultLanguage: string;
         /** The registered languages are sorted by ID without synthetic fallback entries. */
         readonly languages: readonly SingerLanguageDescriptor[];
-        /** The list contains singer-specific parameter IDs. Built-in pitch support is independent. */
+        /** Contains the singer's supported parameter IDs in registered order. Built-in pitch support is independent. */
         readonly supportedParameters: readonly string[];
         /** A common non-empty group is required for the application's singer mixing workflow. */
         readonly mixGroup: string;

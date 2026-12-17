@@ -110,7 +110,7 @@ namespace Synth {
         Q_GADGET
         Q_PROPERTY(QString id READ id WRITE setId)
         Q_PROPERTY(QString name READ name WRITE setName)
-        Q_PROPERTY(QJsonObject parameters READ parameters WRITE setParameters)
+        Q_PROPERTY(QJsonArray parameters READ parameters WRITE setParameters)
         Q_PROPERTY(QJsonValue defaultArchExtra READ defaultArchExtra WRITE setDefaultArchExtra)
 
     public:
@@ -125,8 +125,9 @@ namespace Synth {
         void setId(const QString &id);
         QString name() const;
         void setName(const QString &name);
-        QJsonObject parameters() const;
-        void setParameters(const QJsonObject &parameters);
+        QJsonArray parameters() const;
+        void setParameters(const QJsonArray &parameters);
+        QJsonObject parameter(const QString &id) const;
         QJsonValue defaultArchExtra() const;
         void setDefaultArchExtra(const QJsonValue &extra);
 
@@ -137,6 +138,7 @@ namespace Synth {
         bool operator!=(const ArchitectureMetadata &other) const;
 
     private:
+        friend struct Internal::SynthesisMetadataAccess;
         QSharedDataPointer<ArchitectureMetadataData> d;
     };
 

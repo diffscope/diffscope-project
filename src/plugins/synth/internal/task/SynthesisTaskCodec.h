@@ -24,7 +24,6 @@ namespace Synth::Internal::TaskCodec {
     Api::V1::MultiSingerContext multiContext(const SynthesisContext &context);
     Api::V1::SingleSingerContext singleContext(const SynthesisContext &context);
     QList<Api::V1::ParameterNote> parameterNotes(const SynthesisScore &score);
-    Api::V1::Mix mixToDto(const QList<QList<double>> &mix);
 
 }
 

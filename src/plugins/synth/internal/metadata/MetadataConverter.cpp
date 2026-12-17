@@ -3,6 +3,7 @@
 
 #include "MetadataConverter.h"
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QUrl>
 
@@ -14,12 +15,17 @@ namespace Synth::Internal::MetadataConverter {
         ArchitectureMetadata target;
         target.setId(source.id);
         target.setName(source.name);
-        target.setParameters(source.toJson().toObject().value(QStringLiteral("parameters")).toObject());
+        QJsonArray parameters;
+        for (const auto &parameter : source.parameters)
+            parameters.append(parameter.toJson());
+        target.setParameters(parameters);
         target.setDefaultArchExtra(source.defaultArchExtra);
+        SynthesisMetadataAccess::setExtraSchema(target, source.archExtraSchema);
         return target;
     }
 
-    SingerMetadata singer(const Api::V1::SingerInfo &source, const Api::V1::GroupMetadata &group, const QUuid &serviceId) {
+    SingerMetadata singer(const Api::V1::SingerInfo &source, const Api::V1::GroupMetadata &group,
+                          const ArchitectureMetadata &architecture, const QUuid &serviceId) {
         SingerMetadata target;
         target.setId(source.id);
         target.setArchitectureId(source.arch);
@@ -31,7 +37,7 @@ namespace Synth::Internal::MetadataConverter {
         }
         target.setMixGroup(mixGroup);
         SynthesisMetadataAccess::setGroupId(target, group.id);
-        target.setSupportedParameters(group.parameterPipeline.keys());
+        target.setSupportedParameters(SynthesisMetadataAccess::supportedParameters(architecture, group));
         SingerMetadata::LanguageMap languages;
         for (auto it = group.languages.cbegin(); it != group.languages.cend(); ++it) {
             SingerLanguageMetadata language;
@@ -43,6 +49,7 @@ namespace Synth::Internal::MetadataConverter {
         target.setDefaultLanguage(source.defaultLanguage);
         target.setArchitectureSpecificInfo(source.archSpecificInfo);
         target.setDefaultExtra(source.defaultExtra);
+        SynthesisMetadataAccess::setExtraSchema(target, source.extraSchema);
         return target;
     }
 

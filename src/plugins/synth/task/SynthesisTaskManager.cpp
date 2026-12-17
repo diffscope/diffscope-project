@@ -647,7 +647,7 @@ namespace Synth {
                 return;
             }
 
-            const auto tag = result.value().envTag;
+            const auto tag = result.value().output.envTag;
             if (validTasks.isEmpty()) {
                 return;
             }
@@ -778,8 +778,7 @@ namespace Synth {
         V1::DurationRequest request;
         request.context = multiContext(task->request().context);
         request.input.pieceDuration = task->request().score.pieceDuration;
-        request.input.mix = mixToDto(task->request().score.mix);
-        request.input.mixSampleRate = task->request().score.mixSampleRate;
+        request.input.mix = {task->request().score.mix, task->request().score.mixSampleRate};
         for (const auto &note : task->request().score.notes) {
             V1::DurationNote converted;
             converted.position = {note.gap, note.duration};
@@ -899,8 +898,7 @@ namespace Synth {
         request.context = multiContext(requestModel.context);
         request.input.pieceDuration = requestModel.score.pieceDuration;
         request.input.notes = parameterNotes(requestModel.score);
-        request.input.mix = mixToDto(requestModel.score.mix);
-        request.input.mixSampleRate = requestModel.score.mixSampleRate;
+        request.input.mix = {requestModel.score.mix, requestModel.score.mixSampleRate};
         for (auto it = requestModel.score.parameters.cbegin(); it != requestModel.score.parameters.cend(); ++it) {
             V1::Parameter parameter;
             parameter.values = it->values;
@@ -949,8 +947,7 @@ namespace Synth {
         request.context = multiContext(task->request().context);
         request.input.pieceDuration = task->request().score.pieceDuration;
         request.input.notes = parameterNotes(task->request().score);
-        request.input.mix = mixToDto(task->request().score.mix);
-        request.input.mixSampleRate = task->request().score.mixSampleRate;
+        request.input.mix = {task->request().score.mix, task->request().score.mixSampleRate};
         for (auto it = task->request().score.parameters.cbegin(); it != task->request().score.parameters.cend(); ++it) {
             V1::AudioParameter parameter;
             parameter.values = it->values;

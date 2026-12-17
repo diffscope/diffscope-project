@@ -8,6 +8,7 @@
 #include <utility>
 
 #include <QCoreApplication>
+#include <QSet>
 
 namespace Synth::Internal::Api::V1 {
 namespace {
@@ -145,6 +146,57 @@ namespace {
         return requiredValue(object, key, json, errorMessage) && T::fromJson(json, value, errorMessage);
     }
 
+    template<typename T, typename Reader>
+    bool readOptional(const QJsonObject &object, const char *key, T &value, Reader reader, QString *errorMessage) {
+        return !object.contains(QLatin1StringView(key)) || reader(object, key, value, errorMessage);
+    }
+
+    template<typename T, typename Reader>
+    bool readOptional(const QJsonObject &object, const char *key, std::optional<T> &value, Reader reader, QString *errorMessage) {
+        if (!object.contains(QLatin1StringView(key)))
+            return true;
+        T result{};
+        if (!reader(object, key, result, errorMessage))
+            return false;
+        value = result;
+        return true;
+    }
+
+    bool readObjectValue(const QJsonObject &object, const char *key, QJsonValue &value, QString *errorMessage) {
+        return requiredValue(object, key, value, errorMessage)
+            && (value.isObject() || fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Expected a JSON object"))));
+    }
+
+    bool readPositiveInteger(const QJsonObject &object, const char *key, int &value, QString *errorMessage) {
+        return readInteger(object, key, value, errorMessage)
+            && (value > 0 || fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Field '%1' must be positive")).arg(QLatin1StringView(key))));
+    }
+
+    bool readPositiveIntegerList(const QJsonObject &object, const char *key, QList<int> &values, QString *errorMessage) {
+        QJsonValue json;
+        if (!requiredValue(object, key, json, errorMessage))
+            return false;
+        const auto invalid = [&] {
+            return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Expected an array of numbers")));
+        };
+        if (!json.isArray())
+            return invalid();
+        for (const auto &item : json.toArray()) {
+            const int value = item.toInt();
+            if (value <= 0)
+                return invalid();
+            values.append(value);
+        }
+        return true;
+    }
+
+    QJsonArray integerListToJson(const QList<int> &values) {
+        QJsonArray result;
+        for (int value : values)
+            result.append(value);
+        return result;
+    }
+
     template<typename T>
     bool readDtoListValue(const QJsonValue &json, QList<T> &values, QString *errorMessage) {
         if (!json.isArray())
@@ -228,11 +280,13 @@ namespace {
         return object;
     }
 
-    bool validateMix(const MultiSingerContext &context, const Mix &mix,
+    bool validateMix(const MultiSingerContext &context, const MixInput &mix,
                      QString *errorMessage) {
         const qsizetype expectedColumns = context.singers.size() - 1;
-        for (qsizetype rowIndex = 0; rowIndex < mix.rows.size(); ++rowIndex) {
-            const auto &row = mix.rows.at(rowIndex);
+        if (expectedColumns > 0 && mix.weights.isEmpty())
+            return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Mix must be an array of arrays")));
+        for (qsizetype rowIndex = 0; rowIndex < mix.weights.size(); ++rowIndex) {
+            const auto &row = mix.weights.at(rowIndex);
             if (row.size() != expectedColumns) {
                 return fail(errorMessage,
                             translateError(QT_TRANSLATE_N_NOOP("Synth::Internal::Api::Dtos", "Mix row %L1 must contain exactly %Ln value(s)"), nullptr, static_cast<int>(expectedColumns))
@@ -260,76 +314,107 @@ bool ApplicationApiVersion::fromJson(const QJsonValue &json, ApplicationApiVersi
     QJsonObject object;
     ApplicationApiVersion result;
     if (!readObject(json, object, errorMessage)
-        || !readNumber(object, "major", result.major, errorMessage)
-        || !readNumber(object, "minor", result.minor, errorMessage))
+        || !readInteger(object, "major", result.major, errorMessage)
+        || !readInteger(object, "minor", result.minor, errorMessage))
         return false;
     value = result;
     return true;
 }
 
-QJsonValue ApplicationInfo::toJson() const {
-    return QJsonObject{{QStringLiteral("apiVersion"), apiVersion.toJson()}};
+QJsonValue ServerCapabilities::toJson() const {
+    QJsonObject object{{QStringLiteral("synthesis"), synthesis},
+                       {QStringLiteral("extraction"), extraction},
+                       {QStringLiteral("streaming"), streaming}};
+    object.insert(QStringLiteral("media"), media);
+    return object;
 }
 
-bool ApplicationInfo::fromJson(const QJsonValue &json, ApplicationInfo &value, QString *errorMessage) {
+bool ServerCapabilities::fromJson(const QJsonValue &json, ServerCapabilities &value, QString *errorMessage) {
     QJsonObject object;
-    ApplicationInfo result;
+    ServerCapabilities result;
     if (!readObject(json, object, errorMessage)
-        || !readDto(object, "apiVersion", result.apiVersion, errorMessage))
+        || !readBool(object, "synthesis", result.synthesis, errorMessage)
+        || !readBool(object, "extraction", result.extraction, errorMessage)
+        || !readBool(object, "streaming", result.streaming, errorMessage)
+        || !readOptional(object, "media", result.media, readObjectValue, errorMessage))
         return false;
-    value = result;
+    value = std::move(result);
     return true;
 }
 
 QJsonValue ApplicationInfoResponse::toJson() const {
-    return QJsonObject{{QStringLiteral("dssp"), dssp.toJson()}};
+    QJsonObject object{{QStringLiteral("apiVersion"), apiVersion.toJson()},
+                       {QStringLiteral("capabilities"), capabilities.toJson()}};
+    object.insert(QStringLiteral("server"), server);
+    return object;
 }
 
 bool ApplicationInfoResponse::fromJson(const QJsonValue &json, ApplicationInfoResponse &value,
                                        QString *errorMessage) {
     QJsonObject object;
     ApplicationInfoResponse result;
-    if (!readObject(json, object, errorMessage) || !readDto(object, "dssp", result.dssp, errorMessage))
+    if (!readObject(json, object, errorMessage)
+        || !readDto(object, "apiVersion", result.apiVersion, errorMessage)
+        || !readDto(object, "capabilities", result.capabilities, errorMessage)
+        || !readOptional(object, "server", result.server, readObjectValue, errorMessage))
         return false;
-    value = result;
+    value = std::move(result);
+    return true;
+}
+
+QJsonValue ParameterPresentation::toJson() const {
+    QJsonObject object{{QStringLiteral("showBaseline"), showBaseline},
+                       {QStringLiteral("fillMode"), fillMode},
+                       {QStringLiteral("fallbackOnDefaultValue"), fallbackOnDefaultValue},
+                       {QStringLiteral("displayValuePrefix"), displayValuePrefix},
+                       {QStringLiteral("displayValueSuffix"), displayValueSuffix},
+                       {QStringLiteral("displayValueDecimalPlaces"), displayValueDecimalPlaces}};
+    if (baselineValue)
+        object.insert(QStringLiteral("baselineValue"), *baselineValue);
+    object.insert(QStringLiteral("displayValueMappingExpression"), displayValueMappingExpression);
+    object.insert(QStringLiteral("displayValueInverseMappingExpression"), displayValueInverseMappingExpression);
+    return object;
+}
+
+bool ParameterPresentation::fromJson(const QJsonValue &json, ParameterPresentation &value, QString *errorMessage) {
+    QJsonObject object;
+    ParameterPresentation result;
+    if (!readObject(json, object, errorMessage)
+        || !readOptional(object, "showBaseline", result.showBaseline, readBool, errorMessage)
+        || !readOptional(object, "baselineValue", result.baselineValue, readNumber, errorMessage)
+        || !readOptional(object, "fillMode", result.fillMode, readString, errorMessage)
+        || !readOptional(object, "fallbackOnDefaultValue", result.fallbackOnDefaultValue, readBool, errorMessage)
+        || !readOptional(object, "displayValueMappingExpression", result.displayValueMappingExpression, readAny, errorMessage)
+        || !readOptional(object, "displayValueInverseMappingExpression", result.displayValueInverseMappingExpression, readAny, errorMessage)
+        || !readOptional(object, "displayValuePrefix", result.displayValuePrefix, readString, errorMessage)
+        || !readOptional(object, "displayValueSuffix", result.displayValueSuffix, readString, errorMessage)
+        || !readOptional(object, "displayValueDecimalPlaces", result.displayValueDecimalPlaces, readInteger, errorMessage))
+        return false;
+    if ((result.baselineValue && (*result.baselineValue < 0 || *result.baselineValue > 1))
+        || result.displayValueDecimalPlaces < 0
+        || !QStringList{QStringLiteral("no"), QStringLiteral("top"), QStringLiteral("bottom"), QStringLiteral("baseline")}.contains(result.fillMode))
+        return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Invalid parameter display metadata")));
+    value = std::move(result);
     return true;
 }
 
 QJsonValue ParameterDefinition::toJson() const {
-    return QJsonObject{
-        {QStringLiteral("name"), name},
-        {QStringLiteral("defaultValue"), defaultValue},
-        {QStringLiteral("showBaseline"), showBaseline},
-        {QStringLiteral("baselineValue"), baselineValue},
-        {QStringLiteral("fillMode"), fillMode},
-        {QStringLiteral("fallbackOnDefaultValue"), fallbackOnDefaultValue},
-        {QStringLiteral("displayValueMappingExpression"), displayValueMappingExpression},
-        {QStringLiteral("displayValueInverseMappingExpression"), displayValueInverseMappingExpression},
-        {QStringLiteral("displayValuePrefix"), displayValuePrefix},
-        {QStringLiteral("displayValueSuffix"), displayValueSuffix},
-        {QStringLiteral("displayValueDecimalPlaces"), displayValueDecimalPlaces},
-    };
+    return QJsonObject{{QStringLiteral("id"), id},
+                       {QStringLiteral("name"), name},
+                       {QStringLiteral("defaultValue"), defaultValue},
+                       {QStringLiteral("presentation"), presentation.toJson()}};
 }
 
 bool ParameterDefinition::fromJson(const QJsonValue &json, ParameterDefinition &value, QString *errorMessage) {
     QJsonObject object;
     ParameterDefinition result;
     if (!readObject(json, object, errorMessage)
+        || !readString(object, "id", result.id, errorMessage)
         || !readString(object, "name", result.name, errorMessage)
         || !readNumber(object, "defaultValue", result.defaultValue, errorMessage)
-        || !readBool(object, "showBaseline", result.showBaseline, errorMessage)
-        || !readNumber(object, "baselineValue", result.baselineValue, errorMessage)
-        || !readString(object, "fillMode", result.fillMode, errorMessage)
-        || !readBool(object, "fallbackOnDefaultValue", result.fallbackOnDefaultValue, errorMessage)
-        || !readAny(object, "displayValueMappingExpression", result.displayValueMappingExpression, errorMessage)
-        || !readAny(object, "displayValueInverseMappingExpression", result.displayValueInverseMappingExpression, errorMessage)
-        || !readString(object, "displayValuePrefix", result.displayValuePrefix, errorMessage)
-        || !readString(object, "displayValueSuffix", result.displayValueSuffix, errorMessage)
-        || !readInteger(object, "displayValueDecimalPlaces", result.displayValueDecimalPlaces, errorMessage))
+        || !readOptional(object, "presentation", result.presentation, readDto<ParameterPresentation>, errorMessage))
         return false;
-    if (result.defaultValue < 0 || result.defaultValue > 1 || result.baselineValue < 0 || result.baselineValue > 1
-        || result.displayValueDecimalPlaces < 0
-        || !QStringList{QStringLiteral("no"), QStringLiteral("top"), QStringLiteral("bottom"), QStringLiteral("baseline")}.contains(result.fillMode))
+    if (result.id.isEmpty() || result.defaultValue < 0 || result.defaultValue > 1)
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Invalid parameter display metadata")));
     value = std::move(result);
     return true;
@@ -365,9 +450,11 @@ bool ParameterPipelineMetadata::fromJson(const QJsonValue &json, ParameterPipeli
 }
 
 QJsonValue ArchitectureMetadata::toJson() const {
-    return QJsonObject{{QStringLiteral("id"), id}, {QStringLiteral("name"), name},
-                       {QStringLiteral("parameters"), dtoMapToJson(parameters)},
+    QJsonObject object{{QStringLiteral("id"), id}, {QStringLiteral("name"), name},
+                       {QStringLiteral("parameters"), dtoListToJson(parameters)},
                        {QStringLiteral("defaultArchExtra"), defaultArchExtra}};
+    object.insert(QStringLiteral("archExtraSchema"), archExtraSchema);
+    return object;
 }
 
 bool ArchitectureMetadata::fromJson(const QJsonValue &json, ArchitectureMetadata &value, QString *errorMessage) {
@@ -375,17 +462,25 @@ bool ArchitectureMetadata::fromJson(const QJsonValue &json, ArchitectureMetadata
     ArchitectureMetadata result;
     if (!readObject(json, object, errorMessage) || !readString(object, "id", result.id, errorMessage)
         || !readString(object, "name", result.name, errorMessage)
-        || !readDtoMap(object, "parameters", result.parameters, errorMessage)
-        || !readAny(object, "defaultArchExtra", result.defaultArchExtra, errorMessage))
+        || !readDtoList(object, "parameters", result.parameters, errorMessage)
+        || !readAny(object, "defaultArchExtra", result.defaultArchExtra, errorMessage)
+        || !readOptional(object, "archExtraSchema", result.archExtraSchema, readObjectValue, errorMessage))
         return false;
+    QSet<QString> ids;
+    for (const auto &parameter : std::as_const(result.parameters)) {
+        if (ids.contains(parameter.id))
+            return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Invalid parameter display metadata")));
+        ids.insert(parameter.id);
+    }
     value = std::move(result);
     return true;
 }
 
-QJsonValue ArchitectureMetadataList::toJson() const { return dtoListToJson(items); }
+QJsonValue ArchitectureMetadataList::toJson() const { return QJsonObject{{QStringLiteral("items"), dtoListToJson(items)}}; }
 
 bool ArchitectureMetadataList::fromJson(const QJsonValue &json, ArchitectureMetadataList &value, QString *errorMessage) {
-    return readDtoListValue(json, value.items, errorMessage);
+    QJsonObject object;
+    return readObject(json, object, errorMessage) && readDtoList(object, "items", value.items, errorMessage);
 }
 
 QJsonValue GroupLanguageInfo::toJson() const {
@@ -409,11 +504,13 @@ bool GroupLanguageInfo::fromJson(const QJsonValue &json, GroupLanguageInfo &valu
 }
 
 QJsonValue GroupMetadata::toJson() const {
-    return QJsonObject{{QStringLiteral("id"), id}, {QStringLiteral("arch"), arch},
+    QJsonObject object{{QStringLiteral("id"), id}, {QStringLiteral("arch"), arch},
                        {QStringLiteral("languages"), dtoMapToJson(languages)}, {QStringLiteral("durationMode"), durationMode},
                        {QStringLiteral("parameterPipeline"), dtoMapToJson(parameterPipeline)},
                        {QStringLiteral("audioDependencies"), stringListToJson(audioDependencies)},
                        {QStringLiteral("mixable"), mixable}, {QStringLiteral("archSpecificInfo"), archSpecificInfo}};
+    object.insert(QStringLiteral("outputAudio"), outputAudio);
+    return object;
 }
 
 bool GroupMetadata::fromJson(const QJsonValue &json, GroupMetadata &value, QString *errorMessage) {
@@ -426,7 +523,8 @@ bool GroupMetadata::fromJson(const QJsonValue &json, GroupMetadata &value, QStri
         || !readDtoMap(object, "parameterPipeline", result.parameterPipeline, errorMessage)
         || !readStringList(object, "audioDependencies", result.audioDependencies, errorMessage)
         || !readBool(object, "mixable", result.mixable, errorMessage)
-        || !readAny(object, "archSpecificInfo", result.archSpecificInfo, errorMessage))
+        || !readAny(object, "archSpecificInfo", result.archSpecificInfo, errorMessage)
+        || !readOptional(object, "outputAudio", result.outputAudio, readObjectValue, errorMessage))
         return false;
     if (result.durationMode != QStringLiteral("full") && result.durationMode != QStringLiteral("skip"))
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Invalid duration mode")));
@@ -434,20 +532,23 @@ bool GroupMetadata::fromJson(const QJsonValue &json, GroupMetadata &value, QStri
     return true;
 }
 
-QJsonValue GroupMetadataList::toJson() const { return dtoListToJson(items); }
+QJsonValue GroupMetadataList::toJson() const { return QJsonObject{{QStringLiteral("items"), dtoListToJson(items)}}; }
 
 bool GroupMetadataList::fromJson(const QJsonValue &json, GroupMetadataList &value, QString *errorMessage) {
-    return readDtoListValue(json, value.items, errorMessage);
+    QJsonObject object;
+    return readObject(json, object, errorMessage) && readDtoList(object, "items", value.items, errorMessage);
 }
 
 QJsonValue SingerInfo::toJson() const {
-    return QJsonObject{{QStringLiteral("id"), id},
+    QJsonObject object{{QStringLiteral("id"), id},
                        {QStringLiteral("name"), name},
                        {QStringLiteral("arch"), arch},
                        {QStringLiteral("group"), group},
                        {QStringLiteral("defaultLanguage"), defaultLanguage},
                        {QStringLiteral("archSpecificInfo"), archSpecificInfo},
                        {QStringLiteral("defaultExtra"), defaultExtra}};
+    object.insert(QStringLiteral("extraSchema"), extraSchema);
+    return object;
 }
 
 bool SingerInfo::fromJson(const QJsonValue &json, SingerInfo &value, QString *errorMessage) {
@@ -459,20 +560,18 @@ bool SingerInfo::fromJson(const QJsonValue &json, SingerInfo &value, QString *er
         || !readString(object, "group", result.group, errorMessage)
         || !readString(object, "defaultLanguage", result.defaultLanguage, errorMessage)
         || !readAny(object, "archSpecificInfo", result.archSpecificInfo, errorMessage)
-        || !readAny(object, "defaultExtra", result.defaultExtra, errorMessage))
+        || !readAny(object, "defaultExtra", result.defaultExtra, errorMessage)
+        || !readOptional(object, "extraSchema", result.extraSchema, readObjectValue, errorMessage))
         return false;
     value = std::move(result);
     return true;
 }
 
-QJsonValue SingerInfoList::toJson() const { return dtoListToJson(items); }
+QJsonValue SingerInfoList::toJson() const { return QJsonObject{{QStringLiteral("items"), dtoListToJson(items)}}; }
 
 bool SingerInfoList::fromJson(const QJsonValue &json, SingerInfoList &value, QString *errorMessage) {
-    SingerInfoList result;
-    if (!readDtoListValue(json, result.items, errorMessage))
-        return false;
-    value = std::move(result);
-    return true;
+    QJsonObject object;
+    return readObject(json, object, errorMessage) && readDtoList(object, "items", value.items, errorMessage);
 }
 
 #define SYNTH_SIMPLE_STRING_DTO(Type, Member, Key)                                                                      \
@@ -487,12 +586,49 @@ bool SingerInfoList::fromJson(const QJsonValue &json, SingerInfoList &value, QSt
         return true;                                                                                                    \
     }
 
-SYNTH_SIMPLE_STRING_DTO(SingerAvatarResponse, avatarUrl, "avatarUrl")
-SYNTH_SIMPLE_STRING_DTO(SingerBackgroundResponse, backgroundUrl, "backgroundUrl")
-SYNTH_SIMPLE_STRING_DTO(EnvTagResponse, envTag, "envTag")
+SYNTH_SIMPLE_STRING_DTO(EnvTagOutput, envTag, "envTag")
 SYNTH_SIMPLE_STRING_DTO(AudioOutput, audioUrl, "audioUrl")
 
 #undef SYNTH_SIMPLE_STRING_DTO
+
+QJsonValue SingerAvatarResponse::toJson() const {
+    return QJsonObject{{QStringLiteral("avatarUrl"), avatarUrl.isEmpty() ? QJsonValue() : QJsonValue(avatarUrl)}};
+}
+
+bool SingerAvatarResponse::fromJson(const QJsonValue &json, SingerAvatarResponse &value, QString *errorMessage) {
+    QJsonObject object;
+    if (!readObject(json, object, errorMessage))
+        return false;
+    if (object.value(QStringLiteral("avatarUrl")).isNull()) {
+        value = {};
+        return true;
+    }
+    return readString(object, "avatarUrl", value.avatarUrl, errorMessage);
+}
+
+QJsonValue SingerBackgroundResponse::toJson() const {
+    return QJsonObject{{QStringLiteral("backgroundUrl"), backgroundUrl.isEmpty() ? QJsonValue() : QJsonValue(backgroundUrl)}};
+}
+
+bool SingerBackgroundResponse::fromJson(const QJsonValue &json, SingerBackgroundResponse &value, QString *errorMessage) {
+    QJsonObject object;
+    if (!readObject(json, object, errorMessage))
+        return false;
+    if (object.value(QStringLiteral("backgroundUrl")).isNull()) {
+        value = {};
+        return true;
+    }
+    return readString(object, "backgroundUrl", value.backgroundUrl, errorMessage);
+}
+
+QJsonValue EnvTagResponse::toJson() const {
+    return QJsonObject{{QStringLiteral("output"), output.toJson()}};
+}
+
+bool EnvTagResponse::fromJson(const QJsonValue &json, EnvTagResponse &value, QString *errorMessage) {
+    QJsonObject object;
+    return readObject(json, object, errorMessage) && readDto(object, "output", value.output, errorMessage);
+}
 
 QJsonValue SingerDemoAudio::toJson() const {
     return QJsonObject{{QStringLiteral("name"), name}, {QStringLiteral("audioUrl"), audioUrl}};
@@ -509,35 +645,35 @@ bool SingerDemoAudio::fromJson(const QJsonValue &json, SingerDemoAudio &value,
     return true;
 }
 
-QJsonValue SingerDemoAudioList::toJson() const { return dtoListToJson(items); }
+QJsonValue SingerDemoAudioList::toJson() const { return QJsonObject{{QStringLiteral("items"), dtoListToJson(items)}}; }
 
 bool SingerDemoAudioList::fromJson(const QJsonValue &json, SingerDemoAudioList &value,
                                    QString *errorMessage) {
-    SingerDemoAudioList result;
-    if (!readDtoListValue(json, result.items, errorMessage))
-        return false;
-    value = std::move(result);
-    return true;
+    QJsonObject object;
+    return readObject(json, object, errorMessage) && readDtoList(object, "items", value.items, errorMessage);
 }
 
 QJsonValue Singer::toJson() const {
-    return QJsonObject{{QStringLiteral("id"), id}, {QStringLiteral("extra"), extra}};
+    QJsonObject object{{QStringLiteral("id"), id}};
+    object.insert(QStringLiteral("extra"), extra);
+    return object;
 }
 
 bool Singer::fromJson(const QJsonValue &json, Singer &value, QString *errorMessage) {
     QJsonObject object;
     Singer result;
-    if (!readObject(json, object, errorMessage) || !readString(object, "id", result.id, errorMessage)
-        || !readAny(object, "extra", result.extra, errorMessage))
+    if (!readObject(json, object, errorMessage) || !readString(object, "id", result.id, errorMessage))
         return false;
+    result.extra = object.value(QStringLiteral("extra"));
     value = std::move(result);
     return true;
 }
 
 QJsonValue SingleSingerContext::toJson() const {
-    return QJsonObject{{QStringLiteral("arch"), arch},
-                       {QStringLiteral("archExtra"), archExtra},
+    QJsonObject object{{QStringLiteral("arch"), arch},
                        {QStringLiteral("singer"), singer.toJson()}};
+    object.insert(QStringLiteral("archExtra"), archExtra);
+    return object;
 }
 
 bool SingleSingerContext::fromJson(const QJsonValue &json, SingleSingerContext &value,
@@ -545,17 +681,18 @@ bool SingleSingerContext::fromJson(const QJsonValue &json, SingleSingerContext &
     QJsonObject object;
     SingleSingerContext result;
     if (!readObject(json, object, errorMessage) || !readString(object, "arch", result.arch, errorMessage)
-        || !readAny(object, "archExtra", result.archExtra, errorMessage)
         || !readDto(object, "singer", result.singer, errorMessage))
         return false;
+    result.archExtra = object.value(QStringLiteral("archExtra"));
     value = std::move(result);
     return true;
 }
 
 QJsonValue MultiSingerContext::toJson() const {
-    return QJsonObject{{QStringLiteral("arch"), arch},
-                       {QStringLiteral("archExtra"), archExtra},
+    QJsonObject object{{QStringLiteral("arch"), arch},
                        {QStringLiteral("singers"), dtoListToJson(singers)}};
+    object.insert(QStringLiteral("archExtra"), archExtra);
+    return object;
 }
 
 bool MultiSingerContext::fromJson(const QJsonValue &json, MultiSingerContext &value,
@@ -563,11 +700,11 @@ bool MultiSingerContext::fromJson(const QJsonValue &json, MultiSingerContext &va
     QJsonObject object;
     MultiSingerContext result;
     if (!readObject(json, object, errorMessage) || !readString(object, "arch", result.arch, errorMessage)
-        || !readAny(object, "archExtra", result.archExtra, errorMessage)
         || !readDtoList(object, "singers", result.singers, errorMessage))
         return false;
     if (result.singers.isEmpty())
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Field 'singers' must contain at least one item")));
+    result.archExtra = object.value(QStringLiteral("archExtra"));
     value = std::move(result);
     return true;
 }
@@ -751,18 +888,26 @@ bool DurationNote::fromJson(const QJsonValue &json, DurationNote &value, QString
     return true;
 }
 
-QJsonValue Mix::toJson() const {
+QJsonValue MixInput::toJson() const {
     QJsonArray result;
-    for (const auto &row : rows)
+    for (const auto &row : weights)
         result.append(doubleListToJson(row));
-    return result;
+    return QJsonObject{{QStringLiteral("weights"), result}, {QStringLiteral("sampleRate"), sampleRate}};
 }
 
-bool Mix::fromJson(const QJsonValue &json, Mix &value, QString *errorMessage) {
-    if (!json.isArray())
+bool MixInput::fromJson(const QJsonValue &json, MixInput &value, QString *errorMessage) {
+    QJsonObject object;
+    QJsonValue weights;
+    MixInput result;
+    if (!readObject(json, object, errorMessage)
+        || !requiredValue(object, "weights", weights, errorMessage)
+        || !readNumber(object, "sampleRate", result.sampleRate, errorMessage))
+        return false;
+    if (!weights.isArray())
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Mix must be an array of arrays")));
-    Mix result;
-    for (const auto &rowValue : json.toArray()) {
+    if (result.sampleRate <= 0)
+        return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Field '%1' must be positive")).arg(QStringLiteral("sampleRate")));
+    for (const auto &rowValue : weights.toArray()) {
         QList<double> row;
         if (!readDoubleListValue(rowValue, row, errorMessage))
             return false;
@@ -770,7 +915,7 @@ bool Mix::fromJson(const QJsonValue &json, Mix &value, QString *errorMessage) {
             if (item < 0 || item > 1)
                 return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Mix values must be in [0, 1]")));
         }
-        result.rows.append(std::move(row));
+        result.weights.append(std::move(row));
     }
     value = std::move(result);
     return true;
@@ -779,8 +924,7 @@ bool Mix::fromJson(const QJsonValue &json, Mix &value, QString *errorMessage) {
 QJsonValue DurationInput::toJson() const {
     return QJsonObject{{QStringLiteral("pieceDuration"), pieceDuration},
                        {QStringLiteral("notes"), dtoListToJson(notes)},
-                       {QStringLiteral("mix"), mix.toJson()},
-                       {QStringLiteral("mixSampleRate"), mixSampleRate}};
+                       {QStringLiteral("mix"), mix.toJson()}};
 }
 
 bool DurationInput::fromJson(const QJsonValue &json, DurationInput &value, QString *errorMessage) {
@@ -789,10 +933,9 @@ bool DurationInput::fromJson(const QJsonValue &json, DurationInput &value, QStri
     if (!readObject(json, object, errorMessage)
         || !readNumber(object, "pieceDuration", result.pieceDuration, errorMessage)
         || !readDtoList(object, "notes", result.notes, errorMessage)
-        || !readDto(object, "mix", result.mix, errorMessage)
-        || !readNumber(object, "mixSampleRate", result.mixSampleRate, errorMessage))
+        || !readDto(object, "mix", result.mix, errorMessage))
         return false;
-    if (result.pieceDuration < 0 || result.mixSampleRate <= 0)
+    if (result.pieceDuration < 0)
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Duration and sample-rate constraints were violated")));
     value = std::move(result);
     return true;
@@ -962,7 +1105,6 @@ QJsonValue ParameterInput::toJson() const {
     return QJsonObject{{QStringLiteral("pieceDuration"), pieceDuration},
                        {QStringLiteral("notes"), dtoListToJson(notes)},
                        {QStringLiteral("mix"), mix.toJson()},
-                       {QStringLiteral("mixSampleRate"), mixSampleRate},
                        {QStringLiteral("parameters"), parameters.toJson()}};
 }
 
@@ -974,10 +1116,9 @@ bool ParameterInput::fromJson(const QJsonValue &json, ParameterInput &value,
         || !readNumber(object, "pieceDuration", result.pieceDuration, errorMessage)
         || !readDtoList(object, "notes", result.notes, errorMessage)
         || !readDto(object, "mix", result.mix, errorMessage)
-        || !readNumber(object, "mixSampleRate", result.mixSampleRate, errorMessage)
         || !readDto(object, "parameters", result.parameters, errorMessage))
         return false;
-    if (result.pieceDuration < 0 || result.mixSampleRate <= 0)
+    if (result.pieceDuration < 0)
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Parameter input constraints were violated")));
     value = std::move(result);
     return true;
@@ -1005,7 +1146,6 @@ QJsonValue AudioInput::toJson() const {
     return QJsonObject{{QStringLiteral("pieceDuration"), pieceDuration},
                        {QStringLiteral("notes"), dtoListToJson(notes)},
                        {QStringLiteral("mix"), mix.toJson()},
-                       {QStringLiteral("mixSampleRate"), mixSampleRate},
                        {QStringLiteral("parameters"), parameters.toJson()}};
 }
 
@@ -1016,11 +1156,36 @@ bool AudioInput::fromJson(const QJsonValue &json, AudioInput &value, QString *er
         || !readNumber(object, "pieceDuration", result.pieceDuration, errorMessage)
         || !readDtoList(object, "notes", result.notes, errorMessage)
         || !readDto(object, "mix", result.mix, errorMessage)
-        || !readNumber(object, "mixSampleRate", result.mixSampleRate, errorMessage)
         || !readDto(object, "parameters", result.parameters, errorMessage))
         return false;
-    if (result.pieceDuration < 0 || result.mixSampleRate <= 0)
+    if (result.pieceDuration < 0)
         return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Audio input constraints were violated")));
+    value = std::move(result);
+    return true;
+}
+
+QJsonValue AudioOutputPreferences::toJson() const {
+    QJsonObject object;
+    if (!acceptableFormats.isEmpty())
+        object.insert(QStringLiteral("acceptableFormats"), stringListToJson(acceptableFormats));
+    if (!acceptableSchemes.isEmpty())
+        object.insert(QStringLiteral("acceptableSchemes"), stringListToJson(acceptableSchemes));
+    if (!acceptableSampleRates.isEmpty())
+        object.insert(QStringLiteral("acceptableSampleRates"), integerListToJson(acceptableSampleRates));
+    if (!acceptableChannelCounts.isEmpty())
+        object.insert(QStringLiteral("acceptableChannelCounts"), integerListToJson(acceptableChannelCounts));
+    return object;
+}
+
+bool AudioOutputPreferences::fromJson(const QJsonValue &json, AudioOutputPreferences &value, QString *errorMessage) {
+    QJsonObject object;
+    AudioOutputPreferences result;
+    if (!readObject(json, object, errorMessage)
+        || !readOptional(object, "acceptableFormats", result.acceptableFormats, readStringList, errorMessage)
+        || !readOptional(object, "acceptableSchemes", result.acceptableSchemes, readStringList, errorMessage)
+        || !readOptional(object, "acceptableSampleRates", result.acceptableSampleRates, readPositiveIntegerList, errorMessage)
+        || !readOptional(object, "acceptableChannelCounts", result.acceptableChannelCounts, readPositiveIntegerList, errorMessage))
+        return false;
     value = std::move(result);
     return true;
 }
@@ -1028,23 +1193,20 @@ bool AudioInput::fromJson(const QJsonValue &json, AudioInput &value, QString *er
 QJsonValue AudioRequest::toJson() const {
     return QJsonObject{{QStringLiteral("context"), context.toJson()},
                        {QStringLiteral("input"), input.toJson()},
-                       {QStringLiteral("acceptableFormats"), stringListToJson(acceptableFormats)},
-                       {QStringLiteral("acceptableSchemes"), stringListToJson(acceptableSchemes)}};
+                       {QStringLiteral("outputAudio"), outputAudio.toJson()}};
 }
 
 bool AudioRequest::fromJson(const QJsonValue &json, AudioRequest &value,
                             QString *errorMessage) {
     QJsonObject object;
     AudioRequest result;
+    result.outputAudio = {};
     if (!readObject(json, object, errorMessage)
         || !readDto(object, "context", result.context, errorMessage)
         || !readDto(object, "input", result.input, errorMessage)
-        || !validateMix(result.context, result.input.mix, errorMessage))
+        || !validateMix(result.context, result.input.mix, errorMessage)
+        || !readOptional(object, "outputAudio", result.outputAudio, readDto<AudioOutputPreferences>, errorMessage))
         return false;
-    for (const auto &[key, target] : {std::pair{"acceptableFormats", &result.acceptableFormats}, std::pair{"acceptableSchemes", &result.acceptableSchemes}}) {
-        if (object.contains(QLatin1StringView(key)) && !readStringList(object, key, *target, errorMessage))
-            return false;
-    }
     value = std::move(result);
     return true;
 }
@@ -1274,16 +1436,44 @@ bool AudioResponse::fromJson(const QJsonValue &json, AudioResponse &value,
     return true;
 }
 
+QJsonValue AudioInputCapabilities::toJson() const {
+    QJsonObject object{{QStringLiteral("preferredSampleRate"), preferredSampleRate}};
+    if (preferredChannelCount)
+        object.insert(QStringLiteral("preferredChannelCount"), *preferredChannelCount);
+    if (!acceptableFormats.isEmpty())
+        object.insert(QStringLiteral("acceptableFormats"), stringListToJson(acceptableFormats));
+    if (!acceptableSchemes.isEmpty())
+        object.insert(QStringLiteral("acceptableSchemes"), stringListToJson(acceptableSchemes));
+    if (!acceptableSampleRates.isEmpty())
+        object.insert(QStringLiteral("acceptableSampleRates"), integerListToJson(acceptableSampleRates));
+    if (!acceptableChannelCounts.isEmpty())
+        object.insert(QStringLiteral("acceptableChannelCounts"), integerListToJson(acceptableChannelCounts));
+    if (maxDuration)
+        object.insert(QStringLiteral("maxDuration"), *maxDuration);
+    return object;
+}
+
+bool AudioInputCapabilities::fromJson(const QJsonValue &json, AudioInputCapabilities &value, QString *errorMessage) {
+    QJsonObject object;
+    AudioInputCapabilities result;
+    if (!readObject(json, object, errorMessage)
+        || !readPositiveInteger(object, "preferredSampleRate", result.preferredSampleRate, errorMessage)
+        || !readOptional(object, "preferredChannelCount", result.preferredChannelCount, readPositiveInteger, errorMessage)
+        || !readOptional(object, "acceptableFormats", result.acceptableFormats, readStringList, errorMessage)
+        || !readOptional(object, "acceptableSchemes", result.acceptableSchemes, readStringList, errorMessage)
+        || !readOptional(object, "acceptableSampleRates", result.acceptableSampleRates, readPositiveIntegerList, errorMessage)
+        || !readOptional(object, "acceptableChannelCounts", result.acceptableChannelCounts, readPositiveIntegerList, errorMessage)
+        || !readOptional(object, "maxDuration", result.maxDuration, readNumber, errorMessage))
+        return false;
+    if (result.maxDuration && *result.maxDuration <= 0)
+        return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Field '%1' must be positive")).arg(QStringLiteral("maxDuration")));
+    value = std::move(result);
+    return true;
+}
+
 QJsonValue ExtractorInfo::toJson() const {
-    QJsonArray sampleRates;
-    for (int sampleRate : acceptableAudioSampleRates)
-        sampleRates.append(sampleRate);
-    return QJsonObject{{QStringLiteral("id"), id},
-                       {QStringLiteral("name"), name},
-                       {QStringLiteral("preferredAudioSampleRate"), preferredAudioSampleRate},
-                       {QStringLiteral("acceptableFormats"), stringListToJson(acceptableFormats)},
-                       {QStringLiteral("acceptableSchemes"), stringListToJson(acceptableSchemes)},
-                       {QStringLiteral("acceptableAudioSampleRates"), sampleRates}};
+    return QJsonObject{{QStringLiteral("id"), id}, {QStringLiteral("name"), name},
+                       {QStringLiteral("inputAudio"), inputAudio.toJson()}};
 }
 
 bool ExtractorInfo::fromJson(const QJsonValue &json, ExtractorInfo &value, QString *errorMessage) {
@@ -1292,25 +1482,8 @@ bool ExtractorInfo::fromJson(const QJsonValue &json, ExtractorInfo &value, QStri
     if (!readObject(json, object, errorMessage)
         || !readString(object, "id", result.id, errorMessage)
         || !readString(object, "name", result.name, errorMessage)
-        || !readInteger(object, "preferredAudioSampleRate", result.preferredAudioSampleRate, errorMessage))
+        || !readDto(object, "inputAudio", result.inputAudio, errorMessage))
         return false;
-    if (result.preferredAudioSampleRate <= 0)
-        return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Field '%1' must be positive")).arg(QStringLiteral("preferredAudioSampleRate")));
-    for (const auto &[key, target] : {std::pair{"acceptableFormats", &result.acceptableFormats}, std::pair{"acceptableSchemes", &result.acceptableSchemes}}) {
-        if (object.contains(QLatin1StringView(key)) && !readStringList(object, key, *target, errorMessage))
-            return false;
-    }
-    if (const auto it = object.constFind(QStringLiteral("acceptableAudioSampleRates")); it != object.constEnd()) {
-        if (!it->isArray())
-            return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Expected a JSON array")));
-        for (const auto &item : it->toArray()) {
-            const double sampleRate = item.toDouble();
-            if (!item.isDouble() || !std::isfinite(sampleRate) || sampleRate <= 0
-                || std::trunc(sampleRate) != sampleRate || sampleRate > std::numeric_limits<int>::max())
-                return fail(errorMessage, translateError(QT_TRANSLATE_NOOP("Synth::Internal::Api::Dtos", "Array item must be a positive integer")));
-            result.acceptableAudioSampleRates.append(static_cast<int>(sampleRate));
-        }
-    }
     value = std::move(result);
     return true;
 }
@@ -1332,6 +1505,7 @@ bool SeparationTrackInfo::fromJson(const QJsonValue &json, SeparationTrackInfo &
 QJsonValue SeparationExtractorInfo::toJson() const {
     auto object = ExtractorInfo::toJson().toObject();
     object.insert(QStringLiteral("tracks"), dtoListToJson(tracks));
+    object.insert(QStringLiteral("outputAudio"), outputAudio);
     return object;
 }
 
@@ -1340,7 +1514,8 @@ bool SeparationExtractorInfo::fromJson(const QJsonValue &json, SeparationExtract
     SeparationExtractorInfo result;
     if (!readObject(json, object, errorMessage)
         || !ExtractorInfo::fromJson(json, result, errorMessage)
-        || !readDtoList(object, "tracks", result.tracks, errorMessage))
+        || !readDtoList(object, "tracks", result.tracks, errorMessage)
+        || !readOptional(object, "outputAudio", result.outputAudio, readObjectValue, errorMessage))
         return false;
     value = std::move(result);
     return true;
@@ -1397,21 +1572,18 @@ bool ExtractionRequest::fromJson(const QJsonValue &json, ExtractionRequest &valu
 QJsonValue SeparationExtractionRequest::toJson() const {
     return QJsonObject{{QStringLiteral("extractor"), extractor},
                        {QStringLiteral("input"), input.toJson()},
-                       {QStringLiteral("acceptableFormats"), stringListToJson(acceptableFormats)},
-                       {QStringLiteral("acceptableSchemes"), stringListToJson(acceptableSchemes)}};
+                       {QStringLiteral("outputAudio"), outputAudio.toJson()}};
 }
 
 bool SeparationExtractionRequest::fromJson(const QJsonValue &json, SeparationExtractionRequest &value, QString *errorMessage) {
     QJsonObject object;
     SeparationExtractionRequest result;
+    result.outputAudio = {};
     if (!readObject(json, object, errorMessage)
         || !readString(object, "extractor", result.extractor, errorMessage)
-        || !readDto(object, "input", result.input, errorMessage))
+        || !readDto(object, "input", result.input, errorMessage)
+        || !readOptional(object, "outputAudio", result.outputAudio, readDto<AudioOutputPreferences>, errorMessage))
         return false;
-    for (const auto &[key, target] : {std::pair{"acceptableFormats", &result.acceptableFormats}, std::pair{"acceptableSchemes", &result.acceptableSchemes}}) {
-        if (object.contains(QLatin1StringView(key)) && !readStringList(object, key, *target, errorMessage))
-            return false;
-    }
     value = std::move(result);
     return true;
 }

@@ -82,7 +82,7 @@ namespace Synth::Internal {
         QString parameterName(const SynthesisPipeline &pipeline, const QString &id) {
             if (id == QStringLiteral("pitch"))
                 return OtherSingersScenario::tr("Pitch");
-            const auto name = pipeline.architecture.parameters().value(id).toObject().value(QStringLiteral("name")).toString();
+            const auto name = pipeline.architecture.parameter(id).value(QStringLiteral("name")).toString();
             return name.isEmpty() ? OtherSingersScenario::tr("Unnamed parameter") : name;
         }
 
@@ -165,6 +165,7 @@ namespace Synth::Internal {
 
     QVariantMap OtherSingersScenario::prepare(const QVariantList &stages, const QVariantMap &mappings, QList<Plan> &plans) {
         QMap<QString, QVariantMap> rows;
+        QStringList rowOrder;
         QMap<QString, QStringList> clipNames;
         QMap<QString, int> labelCounts;
         QStringList warnings;
@@ -257,9 +258,9 @@ namespace Synth::Internal {
                 continue;
             QMap<QString, QPair<int, QString>> pending;
             QSet<QString> unavailable;
-            for (auto it = pipeline.group.parameterPipeline.cbegin(); it != pipeline.group.parameterPipeline.cend(); ++it) {
-                const auto id = it.key();
-                const bool indirect = it->type == ParameterMetadata::Indirect;
+            const auto supported = SynthesisMetadataAccess::supportedParameters(pipeline.architecture, pipeline.group);
+            for (const auto &id : supported) {
+                const bool indirect = predictable(pipeline, id);
                 const QString key = pipeline.architecture.id() + u'\x1f' + pipeline.group.id + u'\x1f' + id;
                 const auto mapping = mappings.value(key).toMap();
                 const bool checked = mapping.value("checked").toBool();
@@ -289,12 +290,14 @@ namespace Synth::Internal {
                 QStringList ids;
                 QStringList names;
                 if (checked) {
-                    for (const auto &param : sourcePipeline.group.parameterPipeline.keys()) {
+                    const auto supported = SynthesisMetadataAccess::supportedParameters(sourcePipeline.architecture, sourcePipeline.group);
+                    for (const auto &param : supported) {
                         ids.append(param);
                         names.append(predictable(sourcePipeline, param) ? parameterName(sourcePipeline, param)
                                                                       : tr("%1 (cannot predict)").arg(parameterName(sourcePipeline, param)));
                     }
                 }
+                rowOrder.append(key);
                 rows.insert(key, {{"key", key}, {"label", label}, {"indirect", indirect}, {"source", selected}, {"checked", checked},
                                   {"ids", ids}, {"names", names}, {"input", input}});
             }
@@ -351,15 +354,11 @@ namespace Synth::Internal {
             warnings.append(tr("Edits to %1 will be replaced.").arg(parameterList(editedParameters)));
         warnings.removeDuplicates();
         QVariantList parameters;
-        for (bool indirect : {true, false}) {
-            for (auto it = rows.cbegin(); it != rows.cend(); ++it) {
-                if (it->value("indirect").toBool() != indirect)
-                    continue;
-                auto row = it.value();
-                if (multiple && labelCounts.value(row.value("label").toString()) > 1)
-                    row.insert("clips", QLocale().createSeparatedList(clipNames.value(it.key())));
-                parameters.append(row);
-            }
+        for (const auto &key : std::as_const(rowOrder)) {
+            auto row = rows.value(key);
+            if (multiple && labelCounts.value(row.value("label").toString()) > 1)
+                row.insert("clips", QLocale().createSeparatedList(clipNames.value(key)));
+            parameters.append(row);
         }
         return {{"rows", parameters}, {"warnings", warnings.join('\n')}, {"error", error}, {"multiple", multiple}, {"ready", runnable && error.isEmpty()}};
     }

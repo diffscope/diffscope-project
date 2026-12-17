@@ -348,7 +348,7 @@ namespace Synth::Internal {
                     return;
                 state->details.setLastHealthCheck(QDateTime::currentDateTimeUtc());
                 const auto negotiatedVersion = result && result->hasValue()
-                    ? Api::negotiateApiVersion(result->value().dssp.apiVersion.major)
+                    ? Api::negotiateApiVersion(result->value().apiVersion.major)
                     : std::nullopt;
                 if (!result || result->hasError() || !negotiatedVersion) {
                     QString message;
@@ -380,7 +380,7 @@ namespace Synth::Internal {
                     return;
                 }
 
-                const auto maximumVersion = result->value().dssp.apiVersion;
+                const auto maximumVersion = result->value().apiVersion;
                 if (includeMetadata) {
                     qCInfo(lcMetadataRefreshController)
                         << "DSSP health check succeeded"
@@ -408,7 +408,15 @@ namespace Synth::Internal {
                     finish(state);
                     return;
                 }
-                beginMetadata(state, generation);
+                if (result->value().capabilities.synthesis) {
+                    beginMetadata(state, generation);
+                } else {
+                    state->refreshedArchitectures.clear();
+                    state->refreshedGroups.clear();
+                    state->refreshedSingers.clear();
+                    state->assetErrors.clear();
+                    commitMetadata(state, generation);
+                }
             });
         }
 
@@ -519,7 +527,7 @@ namespace Synth::Internal {
                         return true;
                     const auto parameter = group.parameterPipeline.constFind(id);
                     if (parameter == group.parameterPipeline.cend() || architecture == state->refreshedArchitectures.end()
-                        || !architecture->parameters().contains(id))
+                        || architecture->parameter(id).isEmpty())
                         return false;
                     visits.insert(id, 1);
                     for (const auto &dependency : parameter->dependsOn) {
@@ -556,7 +564,8 @@ namespace Synth::Internal {
                         finish(state);
                     return;
                 }
-                auto converted = MetadataConverter::singer(item, *group, state->configuration.id());
+                const auto architecture = std::ranges::find(state->refreshedArchitectures, item.arch, &ArchitectureMetadata::id);
+                auto converted = MetadataConverter::singer(item, *group, *architecture, state->configuration.id());
                 const auto previous = previousSingers.constFind(singerKey(item.arch, item.id));
                 if (previous != previousSingers.cend()) {
                     converted.setAvatarUrl(previous->avatarUrl());

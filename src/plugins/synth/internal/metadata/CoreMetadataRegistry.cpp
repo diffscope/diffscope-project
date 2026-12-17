@@ -3,8 +3,10 @@
 
 #include "CoreMetadataRegistry.h"
 
+#include <algorithm>
 #include <utility>
 
+#include <QJsonArray>
 #include <QLoggingCategory>
 #include <QMap>
 #include <QQmlComponent>
@@ -27,7 +29,7 @@ namespace Synth::Internal {
 
         struct DesiredArchitecture {
             QString name;
-            QJsonObject parameters;
+            QJsonArray parameters;
         };
 
         struct DesiredMetadata {
@@ -57,9 +59,14 @@ namespace Synth::Internal {
                         it = result.architectures.insert(architecture.id(), desired);
                     }
                     const auto parameters = architecture.parameters();
-                    for (auto parameter = parameters.begin(); parameter != parameters.end(); ++parameter) {
-                        if (!it->parameters.contains(parameter.key()))
-                            it->parameters.insert(parameter.key(), parameter.value());
+                    for (const auto &parameter : parameters) {
+                        const auto id = parameter.toObject().value(QStringLiteral("id")).toString();
+                        const auto &existing = it->parameters;
+                        const auto duplicate = std::any_of(existing.cbegin(), existing.cend(), [&id](const QJsonValue &item) {
+                            return item.toObject().value(QStringLiteral("id")).toString() == id;
+                        });
+                        if (!duplicate)
+                            it->parameters.append(parameter);
                     }
                 }
                 for (const auto &singer : metadata.singers()) {
@@ -76,19 +83,20 @@ namespace Synth::Internal {
         SingerCatalog::ArchitectureInfo architectureInfo(const DesiredArchitecture &desired) {
             SingerCatalog::ArchitectureInfo info;
             info.setName(desired.name);
-            SingerCatalog::ArchitectureInfo::ParameterMap parameters;
-            for (auto parameter = desired.parameters.begin(); parameter != desired.parameters.end(); ++parameter) {
-                if (parameter.key() == QStringLiteral("pitch"))
+            SingerCatalog::ArchitectureInfo::ParameterList parameters;
+            for (const auto &parameter : desired.parameters) {
+                const auto id = parameter.toObject().value(QStringLiteral("id")).toString();
+                if (id == QStringLiteral("pitch"))
                     continue;
                 Api::V1::ParameterDefinition definition;
                 SingerCatalog::ParameterInfo parameterInfo;
                 QString errorMessage;
-                if (!Api::V1::ParameterDefinition::fromJson(parameter.value(), definition, &errorMessage)
+                if (!Api::V1::ParameterDefinition::fromJson(parameter, definition, &errorMessage)
                     || !ParameterRuntimeRegistry::instance().parameterInfo(definition, &parameterInfo, &errorMessage)) {
-                    qCWarning(lcCoreMetadataRegistry) << "Could not create runtime metadata for parameter" << parameter.key() << errorMessage;
+                    qCWarning(lcCoreMetadataRegistry) << "Could not create runtime metadata for parameter" << id << errorMessage;
                     continue;
                 }
-                parameters.insert(parameter.key(), parameterInfo);
+                parameters.append(parameterInfo);
             }
             info.setParameters(parameters);
             return info;
@@ -320,7 +328,7 @@ namespace Synth::Internal {
                 it = m_ownedArchitectures.erase(it);
             } else {
                 auto neutralInfo = registry->architectureInfo(id);
-                neutralInfo.setParameters(SingerCatalog::ArchitectureInfo::ParameterMap{});
+                neutralInfo.setParameters(SingerCatalog::ArchitectureInfo::ParameterList{});
                 neutralInfo.setControlPanelComponent(nullptr);
                 mutateRegistry([&] { return registry->updateArchitecture(id, neutralInfo); });
                 qCWarning(lcCoreMetadataRegistry)
@@ -372,7 +380,7 @@ namespace Synth::Internal {
                 mutateRegistry([&] { return registry->removeArchitecture(architectureId); });
             else {
                 auto neutralInfo = registry->architectureInfo(architectureId);
-                neutralInfo.setParameters(SingerCatalog::ArchitectureInfo::ParameterMap{});
+                neutralInfo.setParameters(SingerCatalog::ArchitectureInfo::ParameterList{});
                 neutralInfo.setControlPanelComponent(nullptr);
                 mutateRegistry([&] {
                     return registry->updateArchitecture(architectureId, neutralInfo);

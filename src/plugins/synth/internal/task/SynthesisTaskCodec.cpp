@@ -258,9 +258,10 @@ namespace Synth::Internal::TaskCodec {
     Api::V1::MultiSingerContext multiContext(const SynthesisContext &context) {
         Api::V1::MultiSingerContext result;
         result.arch = context.architectureId;
-        result.archExtra = context.architectureExtra;
+        if (!context.architectureExtra.isNull())
+            result.archExtra = context.architectureExtra;
         for (const auto &singer : context.singers) {
-            result.singers.append({singer.id, singer.extra});
+            result.singers.append({singer.id, singer.extra.isNull() ? QJsonValue(QJsonValue::Undefined) : singer.extra});
         }
         return result;
     }
@@ -268,9 +269,11 @@ namespace Synth::Internal::TaskCodec {
     Api::V1::SingleSingerContext singleContext(const SynthesisContext &context) {
         Api::V1::SingleSingerContext result;
         result.arch = context.architectureId;
-        result.archExtra = context.architectureExtra;
+        if (!context.architectureExtra.isNull())
+            result.archExtra = context.architectureExtra;
         if (!context.singers.isEmpty()) {
-            result.singer = {context.singers.first().id, context.singers.first().extra};
+            const auto &singer = context.singers.first();
+            result.singer = {singer.id, singer.extra.isNull() ? QJsonValue(QJsonValue::Undefined) : singer.extra};
         }
         return result;
     }
@@ -289,12 +292,6 @@ namespace Synth::Internal::TaskCodec {
             }
             result.append(converted);
         }
-        return result;
-    }
-
-    Api::V1::Mix mixToDto(const QList<QList<double>> &mix) {
-        Api::V1::Mix result;
-        result.rows = mix;
         return result;
     }
 

@@ -344,8 +344,16 @@ namespace Synth {
     void ArchitectureMetadata::setId(const QString &id) { d->id = id; }
     QString ArchitectureMetadata::name() const { return d->name; }
     void ArchitectureMetadata::setName(const QString &name) { d->name = name; }
-    QJsonObject ArchitectureMetadata::parameters() const { return d->parameters; }
-    void ArchitectureMetadata::setParameters(const QJsonObject &parameters) { d->parameters = parameters; }
+    QJsonArray ArchitectureMetadata::parameters() const { return d->parameters; }
+    void ArchitectureMetadata::setParameters(const QJsonArray &parameters) { d->parameters = parameters; }
+    QJsonObject ArchitectureMetadata::parameter(const QString &id) const {
+        for (const auto &item : d->parameters) {
+            const auto parameter = item.toObject();
+            if (parameter.value(QStringLiteral("id")).toString() == id)
+                return parameter;
+        }
+        return {};
+    }
     QJsonValue ArchitectureMetadata::defaultArchExtra() const { return d->defaultArchExtra; }
     void ArchitectureMetadata::setDefaultArchExtra(const QJsonValue &extra) { d->defaultArchExtra = extra; }
     QJsonObject ArchitectureMetadata::toJson() const {
@@ -361,12 +369,16 @@ namespace Synth {
         ArchitectureMetadata value;
         value.d->id = source.id;
         value.d->name = source.name;
-        value.d->parameters = object.value(QStringLiteral("parameters")).toObject();
+        value.d->parameters = object.value(QStringLiteral("parameters")).toArray();
+        value.d->archExtraSchema = source.archExtraSchema;
         value.d->defaultArchExtra = source.defaultArchExtra;
         *result = std::move(value);
         return true;
     }
-    bool ArchitectureMetadata::operator==(const ArchitectureMetadata &other) const { return d.constData() == other.d.constData() || toJson() == other.toJson(); }
+    bool ArchitectureMetadata::operator==(const ArchitectureMetadata &other) const {
+        return d.constData() == other.d.constData()
+            || (d->archExtraSchema == other.d->archExtraSchema && toJson() == other.toJson());
+    }
     bool ArchitectureMetadata::operator!=(const ArchitectureMetadata &other) const { return !(*this == other); }
 
     QJsonObject SingerLanguageMetadata::toJson() const {
@@ -479,7 +491,10 @@ namespace Synth {
         *result = std::move(value);
         return true;
     }
-    bool SingerMetadata::operator==(const SingerMetadata &other) const { return d.constData() == other.d.constData() || toJson() == other.toJson(); }
+    bool SingerMetadata::operator==(const SingerMetadata &other) const {
+        return d.constData() == other.d.constData()
+            || (d->extraSchema == other.d->extraSchema && toJson() == other.toJson());
+    }
     bool SingerMetadata::operator!=(const SingerMetadata &other) const { return !(*this == other); }
 
     ServiceMetadata::ServiceMetadata() : d(new ServiceMetadataData) {}

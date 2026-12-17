@@ -119,11 +119,9 @@ namespace {
     QString encodedQuery(const RequestQuery &query) {
         QStringList items;
         for (const auto &item : query) {
-            QStringList values;
+            const auto name = QString::fromLatin1(QUrl::toPercentEncoding(item.name));
             for (const auto &value : item.values)
-                values.append(QString::fromLatin1(QUrl::toPercentEncoding(value)));
-            // Encode array elements independently; only the OpenAPI separators remain literal.
-            items.append(QString::fromLatin1(QUrl::toPercentEncoding(item.name)) + u'=' + values.join(u','));
+                items.append(name + u'=' + QString::fromLatin1(QUrl::toPercentEncoding(value)));
         }
         return items.join(u'&');
     }
@@ -519,10 +517,6 @@ namespace {
                 const auto object = json.toObject();
                 const auto event = object.value(QStringLiteral("event")).toString();
                 const auto data = object.value(QStringLiteral("data"));
-                if (object.size() != (data.isUndefined() ? 1 : 2)) {
-                    rejectStream(active);
-                    break;
-                }
                 if (event == QStringLiteral("queue")) {
                     if (active.processing || !data.isUndefined()) {
                         rejectStream(active);
@@ -533,7 +527,7 @@ namespace {
                     double value = 0;
                     if (!data.isUndefined()) {
                         const auto progress = data.toObject().value(QStringLiteral("value"));
-                        if (!data.isObject() || data.toObject().size() != 1 || !progress.isDouble()) {
+                        if (!data.isObject() || !progress.isDouble()) {
                             rejectStream(active);
                             break;
                         }
@@ -959,79 +953,77 @@ ApiClient::getInfo(const ServiceInstanceConfiguration &service) {
 
 QFuture<ApiResult<V1::ArchitectureMetadataList>>
 ApiClient::getArchitectures(const ServiceInstanceConfiguration &service) {
-    RequestQuery query;
     return d->request<V1::ArchitectureMetadataList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch")}, query, {}, RequestCategory::None);
+        {QStringLiteral("architectures")}, {}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::ArchitectureMetadata>>
 ApiClient::getArchitecture(const ServiceInstanceConfiguration &service, const QString &architectureId) {
-    RequestQuery query;
     return d->request<V1::ArchitectureMetadata>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId}, query, {}, RequestCategory::None);
+        {QStringLiteral("architecture")}, {{QStringLiteral("id"), {architectureId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::GroupMetadataList>>
 ApiClient::getArchitectureGroups(const ServiceInstanceConfiguration &service, const QString &architectureId) {
-    RequestQuery query;
     return d->request<V1::GroupMetadataList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("group")}, query, {}, RequestCategory::None);
+        {QStringLiteral("groups")}, {{QStringLiteral("arch"), {architectureId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::GroupMetadata>>
 ApiClient::getGroup(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &groupId) {
-    RequestQuery query;
     return d->request<V1::GroupMetadata>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("group"), groupId}, query, {}, RequestCategory::None);
+        {QStringLiteral("group")}, {{QStringLiteral("arch"), {architectureId}}, {QStringLiteral("id"), {groupId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerInfoList>>
 ApiClient::getGroupSingers(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &groupId) {
-    RequestQuery query;
     return d->request<V1::SingerInfoList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("group"), groupId, QStringLiteral("singer")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singers")}, {{QStringLiteral("arch"), {architectureId}}, {QStringLiteral("group"), {groupId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerInfoList>>
 ApiClient::getSingers(const ServiceInstanceConfiguration &service) {
-    RequestQuery query;
     return d->request<V1::SingerInfoList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("singer")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singers")}, {}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerInfoList>>
 ApiClient::getArchitectureSingers(const ServiceInstanceConfiguration &service, const QString &architectureId) {
-    RequestQuery query;
     return d->request<V1::SingerInfoList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("singer")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singers")}, {{QStringLiteral("arch"), {architectureId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerInfo>>
 ApiClient::getSinger(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &singerId) {
-    RequestQuery query;
     return d->request<V1::SingerInfo>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("singer"), singerId}, query, {}, RequestCategory::None);
+        {QStringLiteral("singer")}, {{QStringLiteral("arch"), {architectureId}}, {QStringLiteral("id"), {singerId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerAvatarResponse>>
 ApiClient::getSingerAvatar(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &singerId) {
-    const auto query = mediaQuery(QImageReader::supportedMimeTypes());
+    auto query = mediaQuery(QImageReader::supportedMimeTypes());
+    query.append({QStringLiteral("arch"), {architectureId}});
+    query.append({QStringLiteral("id"), {singerId}});
     return d->request<V1::SingerAvatarResponse>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("singer"), singerId, QStringLiteral("avatar")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singer"), QStringLiteral("avatar")}, query, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerBackgroundResponse>>
 ApiClient::getSingerBackground(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &singerId) {
-    const auto query = mediaQuery(QImageReader::supportedMimeTypes());
+    auto query = mediaQuery(QImageReader::supportedMimeTypes());
+    query.append({QStringLiteral("arch"), {architectureId}});
+    query.append({QStringLiteral("id"), {singerId}});
     return d->request<V1::SingerBackgroundResponse>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("singer"), singerId, QStringLiteral("background")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singer"), QStringLiteral("background")}, query, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SingerDemoAudioList>>
 ApiClient::getSingerDemoAudio(const ServiceInstanceConfiguration &service, const QString &architectureId, const QString &singerId) {
-    const auto query = mediaQuery();
+    auto query = mediaQuery();
+    query.append({QStringLiteral("arch"), {architectureId}});
+    query.append({QStringLiteral("id"), {singerId}});
     return d->request<V1::SingerDemoAudioList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("arch"), architectureId, QStringLiteral("singer"), singerId, QStringLiteral("demo-audio")}, query, {}, RequestCategory::None);
+        {QStringLiteral("singer"), QStringLiteral("demo-audio")}, query, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::EnvTagResponse>>
@@ -1085,31 +1077,31 @@ ApiClient::synthesizeAudio(const ServiceInstanceConfiguration &service,
 QFuture<ApiResult<V1::ExtractorList>>
 ApiClient::getExtractors(const ServiceInstanceConfiguration &service) {
     return d->request<V1::ExtractorList>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("extractor")}, {}, {}, RequestCategory::None);
+        {QStringLiteral("extractors")}, {}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::ExtractorInfo>>
 ApiClient::getNoteExtractor(const ServiceInstanceConfiguration &service, const QString &extractorId) {
     return d->request<V1::ExtractorInfo>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("extractor"), QStringLiteral("note"), extractorId}, {}, {}, RequestCategory::None);
+        {QStringLiteral("extractor"), QStringLiteral("note")}, {{QStringLiteral("id"), {extractorId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::ExtractorInfo>>
 ApiClient::getTempoExtractor(const ServiceInstanceConfiguration &service, const QString &extractorId) {
     return d->request<V1::ExtractorInfo>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("extractor"), QStringLiteral("tempo"), extractorId}, {}, {}, RequestCategory::None);
+        {QStringLiteral("extractor"), QStringLiteral("tempo")}, {{QStringLiteral("id"), {extractorId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::ExtractorInfo>>
 ApiClient::getPitchExtractor(const ServiceInstanceConfiguration &service, const QString &extractorId) {
     return d->request<V1::ExtractorInfo>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("extractor"), QStringLiteral("pitch"), extractorId}, {}, {}, RequestCategory::None);
+        {QStringLiteral("extractor"), QStringLiteral("pitch")}, {{QStringLiteral("id"), {extractorId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::SeparationExtractorInfo>>
 ApiClient::getSeparationExtractor(const ServiceInstanceConfiguration &service, const QString &extractorId) {
     return d->request<V1::SeparationExtractorInfo>(service, QByteArrayLiteral("GET"),
-        {QStringLiteral("extractor"), QStringLiteral("separation"), extractorId}, {}, {}, RequestCategory::None);
+        {QStringLiteral("extractor"), QStringLiteral("separation")}, {{QStringLiteral("id"), {extractorId}}}, {}, RequestCategory::None);
 }
 
 QFuture<ApiResult<V1::NoteExtractionResponse>>

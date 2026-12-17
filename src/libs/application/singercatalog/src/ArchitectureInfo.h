@@ -4,8 +4,10 @@
 #ifndef DIFFSCOPE_SINGERCATALOG_ARCHITECTUREINFO_H
 #define DIFFSCOPE_SINGERCATALOG_ARCHITECTUREINFO_H
 
+#include <optional>
+
 #include <QJsonValue>
-#include <QMap>
+#include <QList>
 #include <QMetaType>
 #include <QQmlComponent>
 #include <QSharedDataPointer>
@@ -25,6 +27,7 @@ namespace SingerCatalog {
      */
     struct SINGERCATALOG_EXPORT ParameterInfo {
         Q_GADGET
+        Q_PROPERTY(QString id MEMBER id)
         Q_PROPERTY(QString displayName MEMBER displayName)
         Q_PROPERTY(double defaultValue MEMBER defaultValue)
         Q_PROPERTY(double baselineValue MEMBER baselineValue)
@@ -48,6 +51,7 @@ namespace SingerCatalog {
         };
         Q_ENUM(ValueType)
 
+        QString id;
         QString displayName; ///< Contains the user-visible parameter name.
         double defaultValue{0.0}; ///< Specifies the normalized fallback for missing or invalid values.
         double baselineValue{0.0}; ///< Specifies the normalized reference line and curve-fill baseline.
@@ -110,13 +114,13 @@ namespace SingerCatalog {
     class SINGERCATALOG_EXPORT ArchitectureInfo {
         Q_GADGET
         Q_PROPERTY(QString name READ name WRITE setName)
-        Q_PROPERTY(ParameterMap parameters READ parameters WRITE setParameters)
+        Q_PROPERTY(ParameterList parameters READ parameters WRITE setParameters)
         Q_PROPERTY(QJsonValue defaultExtra READ defaultExtra WRITE setDefaultExtra)
         Q_PROPERTY(QQmlComponent *controlPanelComponent READ controlPanelComponent WRITE setControlPanelComponent)
     public:
 
-        /** @brief Maps parameter identifiers to their metadata. */
-        using ParameterMap = QMap<QString, ParameterInfo>;
+        /** @brief Stores parameter metadata in display order. */
+        using ParameterList = QList<ParameterInfo>;
 
         /** @brief Constructs empty metadata with no control panel component. */
         ArchitectureInfo();
@@ -136,10 +140,12 @@ namespace SingerCatalog {
         /** @brief Sets the user-visible architecture name. */
         void setName(const QString &name);
 
-        /** @brief Returns the supported parameter metadata indexed by parameter identifier. */
-        ParameterMap parameters() const;
-        /** @brief Sets the supported parameter metadata indexed by parameter identifier. */
-        void setParameters(const ParameterMap &parameters);
+        /** @brief Returns the parameter metadata in display order. */
+        ParameterList parameters() const;
+        /** @brief Sets the parameter metadata and its display order. */
+        void setParameters(const ParameterList &parameters);
+        /** @brief Returns the metadata for @p id, or std::nullopt if absent. */
+        std::optional<ParameterInfo> parameter(const QString &id) const;
 
         /** @brief Returns the default architecture-specific extra data. */
         QJsonValue defaultExtra() const;
@@ -167,7 +173,7 @@ namespace SingerCatalog {
 }
 
 Q_DECLARE_METATYPE(SingerCatalog::ParameterInfo)
-Q_DECLARE_METATYPE(SingerCatalog::ArchitectureInfo::ParameterMap)
+Q_DECLARE_METATYPE(SingerCatalog::ArchitectureInfo::ParameterList)
 Q_DECLARE_METATYPE(SingerCatalog::ArchitectureInfo)
 
 #endif // DIFFSCOPE_SINGERCATALOG_ARCHITECTUREINFO_H

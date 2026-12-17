@@ -1359,7 +1359,7 @@ namespace VisualEditor {
         singerIdProvider->setSources(singingClip ? singingClip->sources() : nullptr);
     }
 
-    QSet<QString> ParameterEditorContextPrivate::supportedParameters() const {
+    QStringList ParameterEditorContextPrivate::supportedParameters() const {
         const auto firstSingerId = [](const auto &self, const QVariantList &tree) -> QString {
             for (const auto &node : tree) {
                 const auto id = node.metaType().id() == QMetaType::QVariantList
@@ -1370,8 +1370,7 @@ namespace VisualEditor {
             return {};
         };
         const auto singerId = firstSingerId(firstSingerId, singerIdProvider->singerTree());
-        const auto parameters = registry->singerInfo(singerIdProvider->architectureId(), singerId).supportedParameters();
-        return QSet<QString>(parameters.cbegin(), parameters.cend());
+        return registry->singerInfo(singerIdProvider->architectureId(), singerId).supportedParameters();
     }
 
     QList<ParameterEditorContextPrivate::ParameterSelection> ParameterEditorContextPrivate::rowParameterSelections() const {
@@ -1404,12 +1403,12 @@ namespace VisualEditor {
         included.insert(QStringLiteral("pitch"));
         if (registry->containsArchitecture(architectureId)) {
             const auto parameters = registry->architectureInfo(architectureId).parameters();
-            for (auto it = parameters.cbegin(); it != parameters.cend(); ++it) {
-                if (it.key() == QStringLiteral("pitch"))
+            for (const auto &parameter : parameters) {
+                if (parameter.id == QStringLiteral("pitch"))
                     continue;
-                entries.append({it.key(), it.value().displayName.isEmpty() ? it.key() : it.value().displayName,
-                                it.value(), supported.contains(it.key()), false});
-                included.insert(it.key());
+                entries.append({parameter.id, parameter.displayName.isEmpty() ? parameter.id : parameter.displayName,
+                                parameter, supported.contains(parameter.id), false});
+                included.insert(parameter.id);
             }
         }
         const auto appendFallback = [&](const QString &key) {
@@ -1420,9 +1419,7 @@ namespace VisualEditor {
             entries.append({key, key, info, supported.contains(key), false});
             included.insert(key);
         };
-        auto supportedIds = supported.values();
-        std::sort(supportedIds.begin(), supportedIds.end());
-        for (const auto &key : supportedIds)
+        for (const auto &key : supported)
             appendFallback(key);
         if (singingClip) {
             for (const auto &key : singingClip->parameters()->keys()) {

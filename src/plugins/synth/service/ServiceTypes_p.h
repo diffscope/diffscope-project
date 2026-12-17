@@ -38,8 +38,9 @@ namespace Synth {
     public:
         QString id;
         QString name;
-        QJsonObject parameters;
+        QJsonArray parameters;
         QJsonValue defaultArchExtra;
+        QJsonValue archExtraSchema{QJsonValue::Undefined};
     };
 
     class SingerMetadataData : public QSharedData {
@@ -54,6 +55,7 @@ namespace Synth {
         QString defaultLanguage;
         QJsonValue architectureSpecificInfo;
         QJsonValue defaultExtra;
+        QJsonValue extraSchema{QJsonValue::Undefined};
         QUrl avatarUrl;
         QUrl backgroundUrl;
         QJsonArray demos;

@@ -17,6 +17,7 @@
 #include <QMetaObject>
 #include <QPointer>
 #include <QSet>
+#include <QStringList>
 #include <QVector>
 
 #include <ScopicFlowCore/ParameterAnchorViewModel.h>
@@ -282,7 +283,7 @@ namespace VisualEditor {
         void setSingingClip(dspx::SingingClip *clip);
         void reconnectClip();
         void reconnectSources();
-        QSet<QString> supportedParameters() const;
+        QStringList supportedParameters() const;
         QList<ParameterSelection> rowParameterSelections() const;
         void refreshParameters();
         void applyParameterSelections(QList<ParameterSelection> selections);

@@ -13,7 +13,7 @@ namespace SingerCatalog {
     class ArchitectureInfoData : public QSharedData {
     public:
         QString name;
-        ArchitectureInfo::ParameterMap parameters;
+        ArchitectureInfo::ParameterList parameters;
         QJsonValue defaultExtra;
         QQmlComponent *controlPanelComponent{};
     };

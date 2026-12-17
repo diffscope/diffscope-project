@@ -21,6 +21,8 @@ namespace Synth::Internal {
     namespace {
 
         bool validateExpression(const QJsonValue &expression, int depth = 0) {
+            if (depth == 0 && expression.isUndefined())
+                return true;
             if (depth > 64)
                 return false;
             if (expression.isDouble())
@@ -55,6 +57,8 @@ namespace Synth::Internal {
         }
 
         double evaluateExpression(const QJsonValue &expression, double x) {
+            if (expression.isUndefined())
+                return x;
             if (expression.isDouble())
                 return expression.toDouble();
             const auto object = expression.toObject();
@@ -172,8 +176,9 @@ namespace Synth::Internal {
     ParameterRuntimeRegistry::~ParameterRuntimeRegistry() = default;
 
     bool ParameterRuntimeRegistry::parameterInfo(const Api::V1::ParameterDefinition &definition, SingerCatalog::ParameterInfo *result, QString *errorMessage) {
-        if (!result || !validateExpression(definition.displayValueMappingExpression)
-            || !validateExpression(definition.displayValueInverseMappingExpression)) {
+        const auto &presentation = definition.presentation;
+        if (!result || !validateExpression(presentation.displayValueMappingExpression)
+            || !validateExpression(presentation.displayValueInverseMappingExpression)) {
             if (errorMessage)
                 *errorMessage = QCoreApplication::translate("Synth::Internal::ParameterRuntimeRegistry", "Invalid parameter display expression");
             return false;
@@ -187,16 +192,17 @@ namespace Synth::Internal {
                 m_contexts.insert(handle, std::make_shared<Context>(Context{definition}));
         }
         SingerCatalog::ParameterInfo info;
+        info.id = definition.id;
         info.displayName = definition.name;
         info.defaultValue = definition.defaultValue;
-        info.baselineValue = definition.baselineValue;
-        info.showDefaultValue = definition.showBaseline;
-        info.valueType = definition.fallbackOnDefaultValue ? SingerCatalog::ParameterInfo::Relative : SingerCatalog::ParameterInfo::Absolute;
-        if (definition.fillMode == QStringLiteral("top"))
+        info.baselineValue = presentation.baselineValue.value_or(definition.defaultValue);
+        info.showDefaultValue = presentation.showBaseline;
+        info.valueType = presentation.fallbackOnDefaultValue ? SingerCatalog::ParameterInfo::Relative : SingerCatalog::ParameterInfo::Absolute;
+        if (presentation.fillMode == QStringLiteral("top"))
             info.fillMode = SingerCatalog::ParameterInfo::TopFill;
-        else if (definition.fillMode == QStringLiteral("bottom"))
+        else if (presentation.fillMode == QStringLiteral("bottom"))
             info.fillMode = SingerCatalog::ParameterInfo::BottomFill;
-        else if (definition.fillMode == QStringLiteral("baseline"))
+        else if (presentation.fillMode == QStringLiteral("baseline"))
             info.fillMode = SingerCatalog::ParameterInfo::BaselineFill;
         info.userData = handle;
         info.toDisplayValue = &ParameterRuntimeRegistry::toDisplayValue;
@@ -218,13 +224,13 @@ namespace Synth::Internal {
 
     double ParameterRuntimeRegistry::toDisplayValue(const SingerCatalog::ParameterInfo &self, double value) {
         const auto runtime = instance().context(self.userData.toByteArray());
-        const double result = runtime ? evaluateExpression(runtime->definition.displayValueMappingExpression, value) : value;
+        const double result = runtime ? evaluateExpression(runtime->definition.presentation.displayValueMappingExpression, value) : value;
         return std::isfinite(result) ? result : value;
     }
 
     double ParameterRuntimeRegistry::fromDisplayValue(const SingerCatalog::ParameterInfo &self, double value) {
         const auto runtime = instance().context(self.userData.toByteArray());
-        const double result = runtime ? evaluateExpression(runtime->definition.displayValueInverseMappingExpression, value) : value;
+        const double result = runtime ? evaluateExpression(runtime->definition.presentation.displayValueInverseMappingExpression, value) : value;
         return std::clamp(std::isfinite(result) ? result : self.defaultValue, 0.0, 1.0);
     }
 
@@ -232,8 +238,8 @@ namespace Synth::Internal {
         const auto runtime = instance().context(self.userData.toByteArray());
         if (!runtime)
             return QLocale().toString(value);
-        const auto &definition = runtime->definition;
-        return definition.displayValuePrefix + QLocale().toString(toDisplayValue(self, value), 'f', definition.displayValueDecimalPlaces) + definition.displayValueSuffix;
+        const auto &presentation = runtime->definition.presentation;
+        return presentation.displayValuePrefix + QLocale().toString(toDisplayValue(self, value), 'f', presentation.displayValueDecimalPlaces) + presentation.displayValueSuffix;
     }
 
 }

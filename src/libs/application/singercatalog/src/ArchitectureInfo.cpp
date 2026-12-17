@@ -75,12 +75,20 @@ namespace SingerCatalog {
         d->name = name;
     }
 
-    ArchitectureInfo::ParameterMap ArchitectureInfo::parameters() const {
+    ArchitectureInfo::ParameterList ArchitectureInfo::parameters() const {
         return d->parameters;
     }
 
-    void ArchitectureInfo::setParameters(const ParameterMap &parameters) {
+    void ArchitectureInfo::setParameters(const ParameterList &parameters) {
         d->parameters = parameters;
+    }
+
+    std::optional<ParameterInfo> ArchitectureInfo::parameter(const QString &id) const {
+        const auto &parameters = d->parameters;
+        const auto it = std::ranges::find(parameters, id, &ParameterInfo::id);
+        if (it == parameters.cend())
+            return std::nullopt;
+        return *it;
     }
 
     QJsonValue ArchitectureInfo::defaultExtra() const {

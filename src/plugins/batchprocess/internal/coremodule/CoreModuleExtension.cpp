@@ -783,7 +783,8 @@ namespace BatchProcess::Internal {
             const auto parameters = info.parameters();
             auto items = array(static_cast<uint>(parameters.size()));
             uint index = 0;
-            for (auto it = parameters.begin(); it != parameters.end(); ++it) items.setProperty(index++, parameter(it.value(), it.key(), false));
+            for (const auto &definition : parameters)
+                items.setProperty(index++, parameter(definition, definition.id, false));
             result.setProperty(QStringLiteral("parameters"), items);
             return success(result);
         }
@@ -804,9 +805,11 @@ namespace BatchProcess::Internal {
         if (operation == QStringLiteral("parameter")) {
             const auto id = args.property(1).toString();
             const auto transform = args.property(2).toBool();
-            const auto parameters = registry->architectureInfo(architectureId).parameters();
-            if (id != QStringLiteral("pitch") && (!registry->containsArchitecture(architectureId) || !parameters.contains(id))) return success(QJSValue(QJSValue::NullValue));
-            return success(parameter(transform ? SingerCatalog::transformParameterInfo() : id == QStringLiteral("pitch") ? SingerCatalog::pitchParameterInfo() : parameters.value(id), id, transform));
+            const auto info = id == QStringLiteral("pitch")
+                ? std::optional(SingerCatalog::pitchParameterInfo())
+                : registry->architectureInfo(architectureId).parameter(id);
+            if (!info) return success(QJSValue(QJSValue::NullValue));
+            return success(parameter(transform ? SingerCatalog::transformParameterInfo() : *info, id, transform));
         }
         return failure(QStringLiteral("unsupportedOperation"), operation);
     }

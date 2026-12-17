@@ -6,6 +6,9 @@
 #include <algorithm>
 #include <ranges>
 
+#include <QJsonArray>
+#include <QJsonObject>
+
 #include <synth/private/ServiceTypes_p.h>
 
 namespace Synth::Internal {
@@ -18,12 +21,31 @@ namespace Synth::Internal {
         metadata.d->groups = groups;
     }
 
+    QStringList SynthesisMetadataAccess::supportedParameters(const ArchitectureMetadata &architecture, const Api::V1::GroupMetadata &group) {
+        QStringList supported;
+        const auto parameters = architecture.parameters();
+        for (const auto &parameter : parameters) {
+            const auto id = parameter.toObject().value(QStringLiteral("id")).toString();
+            if (group.parameterPipeline.contains(id))
+                supported.append(id);
+        }
+        return supported;
+    }
+
     QString SynthesisMetadataAccess::groupId(const SingerMetadata &singer) {
         return singer.d->groupId;
     }
 
     void SynthesisMetadataAccess::setGroupId(SingerMetadata &singer, const QString &groupId) {
         singer.d->groupId = groupId;
+    }
+
+    void SynthesisMetadataAccess::setExtraSchema(ArchitectureMetadata &architecture, const QJsonValue &schema) {
+        architecture.d->archExtraSchema = schema;
+    }
+
+    void SynthesisMetadataAccess::setExtraSchema(SingerMetadata &singer, const QJsonValue &schema) {
+        singer.d->extraSchema = schema;
     }
 
     std::optional<SynthesisPipeline> SynthesisMetadataAccess::resolve(const ServiceMetadata &metadata, const SynthesisContext &context) {
