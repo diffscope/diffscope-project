@@ -4,6 +4,8 @@
 #ifndef DIFFSCOPE_DSPXPROJECT_DOCUMENT_H
 #define DIFFSCOPE_DSPXPROJECT_DOCUMENT_H
 
+#include <concepts>
+#include <functional>
 #include <optional>
 
 #include <QFlags>
@@ -81,6 +83,54 @@ namespace DspxProject {
         dspx::SelectionModel *selectionModel() const;
         /** Returns the non-null owned transaction controller. */
         Core::TransactionController *transactionController() const;
+
+        enum class BatchId {
+            Invalid = 0,
+        };
+        Q_ENUM(BatchId)
+
+        /** Opens a nested batch in the active model transaction. Returns Invalid on failure.
+         * Writes are deferred until the outermost batch is applied. Model reads and signals
+         * reflect only applied writes. Consecutive property writes and compatible
+         * membership changes may be merged, and listeners observe the final state
+         * of each applied group. Batch IDs are valid only for their owning document
+         * and the innermost batch must be closed first.
+         */
+        Q_INVOKABLE BatchId beginBatch();
+        /** Applies the innermost batch. An inner batch is retained by its parent.
+         * Returns false for an invalid ID or failed application. On application failure,
+         * the owning transaction must be aborted.
+         */
+        Q_INVOKABLE bool applyBatch(BatchId id);
+        /** Discards the innermost batch and its nested operations. */
+        Q_INVOKABLE bool discardBatch(BatchId id);
+
+        /** Returns true if the callback and application succeed. */
+        template <typename Callback>
+        requires requires (Callback callback) {
+            { callback() } -> std::convertible_to<bool>;
+        }
+        bool beginScopedBatch(Callback callback) {
+            const auto id = beginBatch();
+            if (id == BatchId::Invalid)
+                return false;
+            try {
+                if (callback())
+                    return applyBatch(id);
+                discardBatch(id);
+                return false;
+            } catch (...) {
+                discardBatch(id);
+                throw;
+            }
+        }
+
+        /** Includes non-undoable model transactions. */
+        bool hasActiveModelTransaction() const;
+        /** Runs a non-undoable edit under the caller's exclusive write access. */
+        bool withNonUndoableTransaction(const std::function<bool()> &callback);
+        /** Replaces the baseline under exclusive write access and resets undo history. */
+        bool replaceBaseline(const std::function<void()> &replace);
         /** Returns the non-null owned problem manager. */
         DocumentProblemManager *problemManager() const;
 

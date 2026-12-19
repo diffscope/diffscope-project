@@ -780,16 +780,23 @@ namespace VisualEditor {
         if (!lengthChanged) {
             document->transactionController()->abortTransaction(adjustTransactionId);
         } else {
-            for (auto viewItem : lengthUpdatedClips) {
-                auto documentItem = clipDocumentItemMap.value(viewItem);
-                if (!documentItem) {
-                    continue;
+            const auto writeAdjustments = [&] {
+                for (auto viewItem : lengthUpdatedClips) {
+                    auto documentItem = clipDocumentItemMap.value(viewItem);
+                    if (!documentItem)
+                        continue;
+                    if (documentItem->position() != viewItem->position())
+                        documentItem->setPosition(viewItem->position());
+                    if (documentItem->clipLength() != viewItem->length())
+                        documentItem->setClipLength(viewItem->length());
+                    if (documentItem->clipStart() != viewItem->clipStart())
+                        documentItem->setClipStart(viewItem->clipStart());
                 }
-                documentItem->setPosition(viewItem->position());
-                documentItem->setClipLength(viewItem->length());
-                documentItem->setClipStart(viewItem->clipStart());
-            }
-            document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting clip length"));
+                return true;
+            };
+            const auto written = lengthUpdatedClips.size() > 1 ? document->beginScopedBatch(writeAdjustments) : writeAdjustments();
+            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting clip length")))
+                document->transactionController()->abortTransaction(adjustTransactionId);
         }
         adjustTransactionId = {};
         lengthChanged = false;

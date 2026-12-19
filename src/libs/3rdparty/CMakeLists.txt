@@ -43,6 +43,10 @@ set(TALCS_WIDGETS ON)
 set(TALCS_ASIO ${WIN32})
 add_subdirectory(talcs)
 
-add_subdirectory(dspxmodel)
+if(DSPXMODEL_SOURCE_DIR)
+    add_subdirectory("${DSPXMODEL_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/dspxmodel")
+else()
+    add_subdirectory(dspxmodel)
+endif()
 
 add_subdirectory(qjsengine-polyfills)

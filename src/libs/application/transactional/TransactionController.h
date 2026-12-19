@@ -38,6 +38,7 @@ namespace Core {
         TransactionalStrategy *strategy() const;
 
         bool isTransactionActive() const;
+        bool isTransitioning() const;
         bool hasReadLocks() const;
         bool canBeginTransaction() const;
         bool canAcquireReadLock() const;
@@ -99,14 +100,18 @@ namespace Core {
             if (transactionId == TransactionId::Invalid) {
                 return false;
             }
-            bool ok;
-            if (!callback()) {
-                ok = abortTransaction(transactionId);
-            } else {
-                ok = commitTransaction(transactionId, name);
+            try {
+                if (!callback()) {
+                    return abortTransaction(transactionId);
+                }
+                if (commitTransaction(transactionId, name))
+                    return true;
+                abortTransaction(transactionId);
+                return false;
+            } catch (...) {
+                abortTransaction(transactionId);
+                throw;
             }
-            Q_ASSERT(ok);
-            return true;
         }
 
         template <typename Callback, typename CallbackIfFails>

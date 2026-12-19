@@ -923,13 +923,21 @@ namespace VisualEditor {
         if (!lengthChanged) {
             document->transactionController()->abortTransaction(adjustTransactionId);
         } else {
-            for (auto viewItem : lengthUpdatedNotes) {
-                auto documentItem = noteDocumentItemMap.value(viewItem);
-                documentItem->setLength(viewItem->length());
-                documentItem->setPosition(viewItem->position());
-                documentItem->setKeyNumber(viewItem->key());
-            }
-            document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting note length"));
+            const auto writeAdjustments = [&] {
+                for (auto viewItem : lengthUpdatedNotes) {
+                    auto documentItem = noteDocumentItemMap.value(viewItem);
+                    if (documentItem->length() != viewItem->length())
+                        documentItem->setLength(viewItem->length());
+                    if (documentItem->position() != viewItem->position())
+                        documentItem->setPosition(viewItem->position());
+                    if (documentItem->keyNumber() != viewItem->key())
+                        documentItem->setKeyNumber(viewItem->key());
+                }
+                return true;
+            };
+            const auto written = lengthUpdatedNotes.size() > 1 ? document->beginScopedBatch(writeAdjustments) : writeAdjustments();
+            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting note length")))
+                document->transactionController()->abortTransaction(adjustTransactionId);
         }
         adjustTransactionId = {};
         lengthChanged = false;

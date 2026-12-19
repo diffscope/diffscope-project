@@ -21,6 +21,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 # Build Options
 # ----------------------------------
 option(APPLICATION_BUILD_TESTS "Build test cases" OFF)
+if(APPLICATION_BUILD_TESTS)
+    enable_testing()
+endif()
 option(APPLICATION_INSTALL "Install this project" ON)
 option(APPLICATION_ENABLE_DEVEL "Install developer files" OFF)
 option(APPLICATION_CONFIGURE_INSTALLER "Configure installer" OFF)

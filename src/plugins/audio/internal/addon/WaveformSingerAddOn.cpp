@@ -600,10 +600,16 @@ namespace Audio::Internal {
             connect(m_clip, &dspx::Clip::panChanged, m_activeWatcher, [this] { syncControl(); });
             connect(m_clip, &dspx::Clip::muteChanged, m_activeWatcher, [this] { syncControl(); });
             connect(m_addOn->m_audioContext, &ProjectAudioContext::playbackSuppressedClipChanged, m_activeWatcher, [this] { syncControl(); });
-            connect(m_clip->notes(), &dspx::NoteSequence::itemInserted, m_activeWatcher,
-                    [this](dspx::Note *note) { addNote(note); });
-            connect(m_clip->notes(), &dspx::NoteSequence::itemRemoved, m_activeWatcher,
-                    [this](dspx::Note *note) { removeNote(note); });
+            connect(m_clip->notes(), &dspx::NoteSequence::itemsInserted, m_activeWatcher,
+                    [this](const QList<dspx::Note *> &notes) {
+                        for (auto *note : notes) addNote(note, false);
+                        refreshRanges();
+                    });
+            connect(m_clip->notes(), &dspx::NoteSequence::itemsRemoved, m_activeWatcher,
+                    [this](const QList<dspx::Note *> &notes) {
+                        for (auto *note : notes) removeNote(note, false);
+                        refreshRanges();
+                    });
 
             syncGeometry();
             syncParameters();
@@ -629,7 +635,7 @@ namespace Audio::Internal {
             }
         }
 
-        void removeNote(dspx::Note *note) {
+        void removeNote(dspx::Note *note, bool refresh = true) {
             const auto binding = m_notes.take(note);
             if (!binding) {
                 return;
@@ -638,7 +644,7 @@ namespace Audio::Internal {
                 m_backend->removeNote(binding->source());
             }
             delete binding;
-            refreshRanges();
+            if (refresh) refreshRanges();
         }
 
         WaveformSingerAddOn *m_addOn;

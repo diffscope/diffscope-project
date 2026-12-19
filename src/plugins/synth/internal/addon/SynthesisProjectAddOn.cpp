@@ -5,6 +5,7 @@
 #include "SynthesisProjectAddOn_p.h"
 
 #include <algorithm>
+#include <exception>
 #include <limits>
 #include <memory>
 #include <optional>
@@ -59,7 +60,6 @@
 #include <audio/GlobalAudioContext.h>
 #include <audio/ProjectAudioContext.h>
 #include <dini/engine.h>
-#include <dini/transaction.h>
 #include <dspxmodelCore/Document.h>
 #include <dspxmodelORM/Clip.h>
 #include <dspxmodelORM/ClipSequence.h>
@@ -899,9 +899,7 @@ namespace Synth::Internal {
         auto document = window && window->projectDocumentContext()
                             ? window->projectDocumentContext()->document()
                             : nullptr;
-        auto modelDocument = document && document->model() ? document->model()->document() : nullptr;
-        auto transaction = modelDocument ? modelDocument->transaction() : nullptr;
-        return transaction && transaction->state() == dini::TransactionState::Active;
+        return document && document->hasActiveModelTransaction();
     }
 
     void SynthesisProjectAddOn::schedulePendingWork() {
@@ -1009,8 +1007,9 @@ namespace Synth::Internal {
         if (!runtime || !runtime->clip || parameterIds.isEmpty())
             return true;
         auto model = runtime->clip->model();
-        auto document = model ? model->document() : nullptr;
-        if (!document || document->transaction())
+        auto window = windowHandle() ? windowHandle()->cast<Core::ProjectWindowInterface>() : nullptr;
+        auto document = window && window->projectDocumentContext() ? window->projectDocumentContext()->document() : nullptr;
+        if (!document || document->model() != model || document->hasActiveModelTransaction())
             return false;
         QStringList missing;
         for (const auto &id : parameterIds) {
@@ -1021,29 +1020,24 @@ namespace Synth::Internal {
         if (missing.isEmpty())
             return true;
 
-        auto transaction = document->engine()->beginTransaction({.undoable = false});
-        document->setTransaction(&transaction);
         m_internalCommit = true;
-        bool succeeded = true;
+        bool succeeded = false;
         try {
-            for (const auto &id : missing) {
-                auto parameter = model->createParameter();
-                if (!runtime->clip->parameters()->insertItem(id, parameter)) {
-                    model->destroyItem(parameter);
-                    succeeded = false;
-                    break;
+            succeeded = document->withNonUndoableTransaction([&] {
+                for (const auto &id : missing) {
+                    auto *parameter = model->createParameter();
+                    if (!runtime->clip->parameters()->insertItem(id, parameter)) {
+                        model->destroyItem(parameter);
+                        return false;
+                    }
                 }
-            }
-            if (succeeded)
-                transaction.commit();
-            else
-                transaction.rollback();
+                return true;
+            });
+        } catch (const std::exception &error) {
+            qCWarning(lcSynthesisScheduler) << error.what();
         } catch (...) {
-            if (transaction.state() == dini::TransactionState::Active)
-                transaction.rollback();
-            succeeded = false;
+            qCWarning(lcSynthesisScheduler) << "Failed to create parameter nodes";
         }
-        document->setTransaction(nullptr);
         m_internalCommit = false;
         if (!succeeded) {
             qCWarning(lcSynthesisScheduler) << "Failed to create document parameter nodes for synthesis output";

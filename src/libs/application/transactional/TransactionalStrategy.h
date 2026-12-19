@@ -14,11 +14,17 @@ namespace Core {
         explicit TransactionalStrategy(QObject *parent = nullptr);
         ~TransactionalStrategy() override;
 
+        virtual bool canBeginTransaction() const { return true; }
+        virtual bool canCommitTransaction() const { return true; }
+        virtual bool canAbortTransaction() const { return true; }
         virtual bool beginTransaction() = 0;
         virtual void abortTransaction() = 0;
         // Returns whether the commit created an undo step.
         virtual bool commitTransaction() = 0;
         virtual void moveCurrentStepBy(int count) = 0;
+
+    Q_SIGNALS:
+        void transactionReadinessChanged();
 
     };
 

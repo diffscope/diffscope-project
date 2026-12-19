@@ -1135,9 +1135,13 @@ namespace VisualEditor {
         for (auto &entry : entries) {
             if (!entry.documentItem)
                 entry.documentItem = model->createAnchorNode();
-            entry.documentItem->setX(entry.position);
-            entry.documentItem->setY(SingerCatalog::ParameterInfo::toDspxModelValue(entry.value));
-            entry.documentItem->setInterpolationMode(entry.interpolation);
+            const auto value = SingerCatalog::ParameterInfo::toDspxModelValue(entry.value);
+            if (entry.documentItem->x() != entry.position)
+                entry.documentItem->setX(entry.position);
+            if (entry.documentItem->y() != value)
+                entry.documentItem->setY(value);
+            if (entry.documentItem->interpolationMode() != entry.interpolation)
+                entry.documentItem->setInterpolationMode(entry.interpolation);
             if (!sequence->insertItem(entry.documentItem)) {
                 if (!movingDocumentItems.contains(entry.documentItem))
                     model->destroyItem(entry.documentItem);

@@ -35,6 +35,7 @@ namespace Core {
 
         TransactionId currentTransactionId = TransactionId::Invalid;
         bool autoCommit = false;
+        bool autoCommitPending = false;
         bool transitioning = false;
         int *readLockIdCounter = nullptr;
         QSet<TransactionController::ReadLockId> readLocks;

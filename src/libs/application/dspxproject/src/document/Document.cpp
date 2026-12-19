@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <exception>
 #include <functional>
 #include <limits>
@@ -17,6 +18,7 @@
 #include <QHash>
 #include <QLoggingCategory>
 #include <QMap>
+#include <QScopedValueRollback>
 #include <QSet>
 #include <QVariant>
 
@@ -187,9 +189,15 @@ namespace DspxProject {
             return data;
         }
 
+        enum class SequencePasteMode {
+            Insert,
+            ReplaceOverlaps,
+            BatchInsert,
+        };
+
         template<typename Data, typename Sequence, typename Factory>
-        bool pasteSequenceData(QList<Data> values, Sequence *sequence, dspx::Model *model,
-                               DocumentPrivate::PasteContext &context, Factory createItem, bool replaceOverlaps) {
+        bool pasteSequenceData(QList<Data> values, Sequence *sequence, Document *document,
+                               DocumentPrivate::PasteContext &context, Factory createItem, SequencePasteMode mode) {
             if (values.isEmpty())
                 return false;
             int minimumPosition = std::numeric_limits<int>::max();
@@ -203,10 +211,32 @@ namespace DspxProject {
                 setItemPosition(value, static_cast<int>(position));
             }
             std::stable_sort(values.begin(), values.end(), itemPrecedes<Data>);
+            auto *model = document->model();
+            if (mode == SequencePasteMode::BatchInsert && values.size() > 1) {
+                using Item = std::remove_pointer_t<std::invoke_result_t<Factory>>;
+                QList<Item *> items;
+                items.reserve(values.size());
+                for (const auto &value : values) {
+                    auto *item = createItem();
+                    item->fromOpenDSPX(value);
+                    items.append(item);
+                }
+                if (!document->beginScopedBatch([&] {
+                        for (auto *item : std::as_const(items)) {
+                            if (!sequence->insertItem(item))
+                                return false;
+                        }
+                        return true;
+                    }))
+                    return false;
+                for (auto *item : std::as_const(items))
+                    context.items.append(item);
+                return !items.isEmpty();
+            }
             bool inserted = false;
             for (qsizetype index = 0; index < values.size(); ++index) {
                 const auto &value = values.at(index);
-                if (replaceOverlaps) {
+                if (mode == SequencePasteMode::ReplaceOverlaps) {
                     if (index + 1 < values.size() && itemPosition(values.at(index + 1)) == itemPosition(value))
                         continue;
                     for (auto *overlap : sequence->slice(itemPosition(value), 1)) {
@@ -622,26 +652,90 @@ namespace DspxProject {
             : Core::TransactionalStrategy(parent), m_document(document) {
         }
 
+        bool canBeginTransaction() const override {
+            return !m_busy && !m_transaction && !m_document->transaction();
+        }
+        bool canCommitTransaction() const override {
+            return !m_busy && m_batches.isEmpty() && m_transaction &&
+                   m_transaction->state() == dini::TransactionState::Active;
+        }
+        bool canAbortTransaction() const override {
+            return !m_busy;
+        }
         bool beginTransaction() override {
-            if (m_transaction || m_document->transaction())
+            return beginModelTransaction(true);
+        }
+        bool beginModelTransaction(bool undoable) {
+            if (!canBeginTransaction())
                 return false;
-            m_transaction.emplace(m_document->engine()->beginTransaction());
+            m_transaction.emplace(m_document->engine()->beginTransaction({.undoable = undoable}));
             m_document->setTransaction(&*m_transaction);
+            Q_EMIT transactionReadinessChanged();
+            return true;
+        }
+        bool hasTransaction() const {
+            return m_transaction.has_value();
+        }
+        Document::BatchId beginBatch() {
+            if (m_busy || !m_transaction || m_transaction->state() != dini::TransactionState::Active)
+                return Document::BatchId::Invalid;
+            static std::atomic<quint64> nextId{0};
+            const auto value = ++nextId;
+            if (value > std::numeric_limits<int>::max())
+                return Document::BatchId::Invalid;
+            const auto id = static_cast<Document::BatchId>(value);
+            try {
+                m_batches.reserve(m_batches.size() + 1);
+                m_transaction->beginBatch(dini::Transaction::BatchMode::Coalesced);
+                m_batches.append(id);
+            } catch (const std::exception &error) {
+                qCWarning(lcDocument) << "Failed to begin model batch:" << error.what();
+                return Document::BatchId::Invalid;
+            }
+            Q_EMIT transactionReadinessChanged();
+            return id;
+        }
+        bool closeBatch(Document::BatchId id, bool apply) {
+            if (m_busy || m_batches.isEmpty() || m_batches.last() != id)
+                return false;
+            const QScopedValueRollback guard(m_busy, true);
+            try {
+                if (apply)
+                    m_transaction->applyBatch();
+                else
+                    m_transaction->discardBatch();
+                m_batches.removeLast();
+            } catch (const std::exception &error) {
+                qCWarning(lcDocument) << "Failed to close model batch:" << error.what();
+                m_batches.clear();
+                Q_EMIT transactionReadinessChanged();
+                return false;
+            } catch (...) {
+                m_batches.clear();
+                Q_EMIT transactionReadinessChanged();
+                throw;
+            }
+            Q_EMIT transactionReadinessChanged();
             return true;
         }
         void abortTransaction() override {
             if (!m_transaction)
                 return;
+            const QScopedValueRollback guard(m_busy, true);
+            m_batches.clear();
             m_document->setTransaction(nullptr);
             m_transaction->rollback();
             m_transaction.reset();
+            Q_EMIT transactionReadinessChanged();
         }
         bool commitTransaction() override {
             if (!m_transaction)
                 return false;
+            const QScopedValueRollback guard(m_busy, true);
             const bool undoStepCreated = m_transaction->commit().createdUndoStep;
             m_document->setTransaction(nullptr);
             m_transaction.reset();
+            Q_EMIT transactionReadinessChanged();
             return undoStepCreated;
         }
         void moveCurrentStepBy(int count) override {
@@ -658,6 +752,8 @@ namespace DspxProject {
     private:
         dspx::Document *m_document;
         std::optional<dini::Transaction> m_transaction;
+        QList<Document::BatchId> m_batches;
+        bool m_busy = false;
 
     };
 
@@ -1049,20 +1145,20 @@ namespace DspxProject {
     }
 
     bool DocumentPrivate::pasteTempos(const ClipboardData &data, PasteContext &context) {
-        return pasteSequenceData(data.tempos(), model->tempos(), model, context, [this] { return model->createTempo(); }, true);
+        return pasteSequenceData(data.tempos(), model->tempos(), q_ptr, context, [this] { return model->createTempo(); }, SequencePasteMode::ReplaceOverlaps);
     }
 
     bool DocumentPrivate::pasteLabels(const ClipboardData &data, PasteContext &context) {
-        return pasteSequenceData(data.labels(), model->labels(), model, context, [this] { return model->createLabel(); }, false);
+        return pasteSequenceData(data.labels(), model->labels(), q_ptr, context, [this] { return model->createLabel(); }, SequencePasteMode::Insert);
     }
 
     bool DocumentPrivate::pasteKeySignatures(const ClipboardData &data, PasteContext &context) {
-        return pasteSequenceData(data.keySignatures(), model->keySignatures(), model, context, [this] { return model->createKeySignature(); }, true);
+        return pasteSequenceData(data.keySignatures(), model->keySignatures(), q_ptr, context, [this] { return model->createKeySignature(); }, SequencePasteMode::ReplaceOverlaps);
     }
 
     bool DocumentPrivate::pasteNotes(const ClipboardData &data, PasteContext &context) {
         auto *sequence = context.target.m_clip->notes();
-        return pasteSequenceData(data.notes(), sequence, model, context, [this] { return model->createNote(); }, false);
+        return pasteSequenceData(data.notes(), sequence, q_ptr, context, [this] { return model->createNote(); }, SequencePasteMode::BatchInsert);
     }
 
     bool DocumentPrivate::pasteDynamicMixingAnchors(const ClipboardData &data, PasteContext &context) {
@@ -1071,7 +1167,7 @@ namespace DspxProject {
         auto anchors = data.dynamicMixingAnchors();
         for (auto &anchor : anchors)
             anchor.ratio.resize(static_cast<std::size_t>(singerCount - 1), 0.0);
-        return pasteSequenceData(std::move(anchors), sources->dynamicMixingAnchors(), model, context, [this] { return model->createDynamicMixingAnchor(); }, true);
+        return pasteSequenceData(std::move(anchors), sources->dynamicMixingAnchors(), q_ptr, context, [this] { return model->createDynamicMixingAnchor(); }, SequencePasteMode::ReplaceOverlaps);
     }
 
     dspx::Parameter *DocumentPrivate::pasteParameter(const Document::PasteTarget &target, bool createIfMissing) {
@@ -1097,7 +1193,7 @@ namespace DspxProject {
             return false;
         auto *sequence = context.target.m_parameterRole == dspx::FreeValueDataArray::Transform
             ? parameter->anchorTransform() : parameter->anchorEdited();
-        return pasteSequenceData(std::move(nodes), sequence, model, context, [this] { return model->createAnchorNode(); }, true);
+        return pasteSequenceData(std::move(nodes), sequence, q_ptr, context, [this] { return model->createAnchorNode(); }, SequencePasteMode::ReplaceOverlaps);
     }
 
     bool DocumentPrivate::pasteTracks(const ClipboardData &data, PasteContext &context) {
@@ -1367,23 +1463,19 @@ namespace DspxProject {
     }
 
     int DocumentPrivate::deleteClips() {
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : selectionModel->clipSelectionModel()->selectedItems()) {
-            if (item->clipSequence() && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (item->clipSequence()) items.append(item);
         }
-        return removedCount;
+        return model->destroyItems(items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteNotes() {
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : selectionModel->noteSelectionModel()->selectedItems()) {
-            if (item->noteSequence() && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (item->noteSequence()) items.append(item);
         }
-        return removedCount;
+        return model->destroyItems(items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteAnchorNodes() {
@@ -1509,9 +1601,9 @@ namespace DspxProject {
         d->dspxDocument = new dspx::Document(this);
         d->model = new dspx::Model(d->dspxDocument, this);
         d->selectionModel = new dspx::SelectionModel(d->model, this);
-        auto transactionalStrategy = new TransactionalModelStrategy(d->dspxDocument);
-        d->transactionController = new Core::TransactionController(transactionalStrategy, this);
-        transactionalStrategy->setParent(d->transactionController);
+        d->transactionalStrategy = new TransactionalModelStrategy(d->dspxDocument);
+        d->transactionController = new Core::TransactionController(d->transactionalStrategy, this);
+        d->transactionalStrategy->setParent(d->transactionController);
         d->problemManager = new DocumentProblemManager(this);
 
         d->initConnections();
@@ -1519,6 +1611,7 @@ namespace DspxProject {
 
     Document::~Document() {
         Q_D(Document);
+        d->transactionalStrategy->abortTransaction();
         delete d->problemManager;
     }
 
@@ -1535,6 +1628,61 @@ namespace DspxProject {
     Core::TransactionController *Document::transactionController() const {
         Q_D(const Document);
         return d->transactionController;
+    }
+
+    Document::BatchId Document::beginBatch() {
+        Q_D(Document);
+        auto *controller = d->transactionController;
+        if (controller->isTransactionActive() && controller->isTransitioning())
+            return BatchId::Invalid;
+        return d->transactionalStrategy->beginBatch();
+    }
+
+    bool Document::applyBatch(BatchId id) {
+        Q_D(Document);
+        auto *controller = d->transactionController;
+        if (controller->isTransactionActive() && controller->isTransitioning())
+            return false;
+        return d->transactionalStrategy->closeBatch(id, true);
+    }
+
+    bool Document::discardBatch(BatchId id) {
+        Q_D(Document);
+        auto *controller = d->transactionController;
+        if (controller->isTransactionActive() && controller->isTransitioning())
+            return false;
+        return d->transactionalStrategy->closeBatch(id, false);
+    }
+
+    bool Document::hasActiveModelTransaction() const {
+        Q_D(const Document);
+        return d->transactionalStrategy->hasTransaction();
+    }
+
+    bool Document::withNonUndoableTransaction(const std::function<bool()> &callback) {
+        Q_D(Document);
+        auto *strategy = d->transactionalStrategy;
+        if (d->transactionController->hasReadLocks() || !strategy->beginModelTransaction(false))
+            return false;
+        try {
+            if (!callback() || !strategy->canCommitTransaction()) {
+                strategy->abortTransaction();
+                return false;
+            }
+            strategy->commitTransaction();
+            return true;
+        } catch (...) {
+            strategy->abortTransaction();
+            throw;
+        }
+    }
+
+    bool Document::replaceBaseline(const std::function<void()> &replace) {
+        Q_D(Document);
+        return d->transactionController->replaceBaseline([&] {
+            replace();
+            d->dspxDocument->engine()->clearUndoHistory();
+        });
     }
 
     DocumentProblemManager *Document::problemManager() const {
@@ -1841,25 +1989,41 @@ namespace DspxProject {
 
         const auto patches = followEditedPitch ? noteMovePitchPatches(d->model, resolved, mode) : QList<EditedPitchPatch>{};
         try {
+            const auto writeMoves = [&] {
+                for (const auto &clipMoves : std::as_const(resolved)) {
+                    for (const auto &move : clipMoves) {
+                        auto *note = move.note;
+                        if (mode == NoteMoveMode::CopyAndMove) {
+                            auto *copy = d->model->createNote();
+                            copy->fromOpenDSPX(note->toOpenDSPX());
+                            if (!note->noteSequence()->insertItem(copy))
+                                return false;
+                        }
+                        const int originalLength = note->length();
+                        if (move.length < originalLength)
+                            note->setLength(move.length);
+                        if (move.position != note->position())
+                            note->setPosition(move.position);
+                        if (move.keyNumber != note->keyNumber())
+                            note->setKeyNumber(move.keyNumber);
+                        if (move.length > originalLength)
+                            note->setLength(move.length);
+                    }
+                }
+                return true;
+            };
+            int propertyChanges = 0;
             for (const auto &clipMoves : std::as_const(resolved)) {
                 for (const auto &move : clipMoves) {
-                    auto *note = move.note;
-                    if (mode == NoteMoveMode::CopyAndMove) {
-                        auto *copy = d->model->createNote();
-                        copy->fromOpenDSPX(note->toOpenDSPX());
-                        if (!note->noteSequence()->insertItem(copy))
-                            return NoteMoveResult::WriteFailed;
-                    }
-                    if (move.length < note->length())
-                        note->setLength(move.length);
-                    if (move.position != note->position())
-                        note->setPosition(move.position);
-                    if (move.keyNumber != note->keyNumber())
-                        note->setKeyNumber(move.keyNumber);
-                    if (move.length > note->length())
-                        note->setLength(move.length);
+                    propertyChanges += (move.position != move.note->position()) +
+                                       (move.length != move.note->length()) +
+                                       (move.keyNumber != move.note->keyNumber());
                 }
             }
+            const bool written = mode == NoteMoveMode::CopyAndMove || propertyChanges <= 1
+                ? writeMoves() : beginScopedBatch(writeMoves);
+            if (!written)
+                return NoteMoveResult::WriteFailed;
             return applyEditedPitchMove(patches) ? NoteMoveResult::Changed : NoteMoveResult::WriteFailed;
         } catch (const std::exception &error) {
             qCWarning(lcDocument) << error.what();

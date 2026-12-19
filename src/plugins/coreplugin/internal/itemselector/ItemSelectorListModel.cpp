@@ -900,9 +900,9 @@ namespace Core::Internal {
             if (!sequence) {
                 return;
             }
-            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemInserted,
+            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemsInserted,
                                                   this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemRemoved,
+            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemsRemoved,
                                                   this, [this] { synchronize(); }));
         }
 
@@ -910,9 +910,9 @@ namespace Core::Internal {
             if (!sequence) {
                 return;
             }
-            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemInserted,
+            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemsInserted,
                                                   this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemRemoved,
+            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemsRemoved,
                                                   this, [this] { synchronize(); }));
         }
 

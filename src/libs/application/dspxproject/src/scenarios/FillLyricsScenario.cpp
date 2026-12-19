@@ -84,16 +84,19 @@ namespace DspxProject {
                 return false;
             }
             bool changed = false;
-            for (qsizetype index = 0; index < count; ++index) {
-                auto note = targets.at(index);
-                const auto &lyric = result->lyrics.at(index);
-                if (note->lyric() != lyric) {
-                    note->setLyric(lyric);
-                    changed = true;
+            const auto writeLyrics = [&] {
+                for (qsizetype index = 0; index < count; ++index) {
+                    auto note = targets.at(index);
+                    const auto &lyric = result->lyrics.at(index);
+                    if (note->lyric() != lyric) {
+                        note->setLyric(lyric);
+                        changed = true;
+                    }
                 }
-            }
-            applied = true;
-            return changed;
+                return true;
+            };
+            applied = count > 1 ? document->beginScopedBatch(writeLyrics) : writeLyrics();
+            return applied && changed;
         }, [strategy = d->strategy] {
             qCWarning(lcFillLyricsScenario) << "The fill lyrics transaction could not be started.";
             strategy->reportOperationConflict();

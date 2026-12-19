@@ -22,6 +22,7 @@ namespace dspx {
 }
 
 namespace DspxProject {
+    class TransactionalModelStrategy;
     class DocumentPrivate {
         Q_DECLARE_PUBLIC(Document)
     public:
@@ -104,6 +105,7 @@ namespace DspxProject {
         dspx::Model *model = nullptr;
         dspx::SelectionModel *selectionModel = nullptr;
         Core::TransactionController *transactionController = nullptr;
+        TransactionalModelStrategy *transactionalStrategy = nullptr;
         DocumentProblemManager *problemManager = nullptr;
         bool editScopeFocused{false};
         int endOfAllClips{0};

@@ -68,10 +68,29 @@ ColumnLayout {
         const started = continuous ? transactionId !== 0 : beginTransaction()
         if (!started)
             return false
-        if (moveNotesOnCommit)
+        if (moveNotesOnCommit) {
             pendingNotePlacement = v
-        else
+        } else if (propertyMapper?.selectionModel?.selectedCount > 1) {
+            const document = d.windowHandle.projectDocumentContext.document
+            const batchId = document.beginBatch()
+            if (!batchId) {
+                abortTransaction()
+                return false
+            }
+            try {
+                propertyMapper[key] = v
+            } catch (error) {
+                document.discardBatch(batchId)
+                abortTransaction()
+                throw error
+            }
+            if (!document.applyBatch(batchId)) {
+                abortTransaction()
+                return false
+            }
+        } else {
             propertyMapper[key] = v
+        }
         if (!continuous)
             return commitTransaction()
         return true

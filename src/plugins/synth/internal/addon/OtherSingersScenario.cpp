@@ -25,14 +25,13 @@
 #include <opendspx/singingclip.h>
 #include <SVSCraftQuick/MessageBox.h>
 
+#include <dspxproject/Document.h>
 #include <dspxproject/SingerComparison.h>
+#include <transactional/TransactionController.h>
 #include <coreplugin/ProjectWindowInterface.h>
 #include <coreplugin/SourcesPicker.h>
 #include <coreplugin/SourcesPickerModel.h>
 
-#include <dini/engine.h>
-#include <dini/transaction.h>
-#include <dspxmodelCore/Document.h>
 #include <dspxmodelORM/Model.h>
 #include <dspxmodelORM/Note.h>
 #include <dspxmodelORM/NoteSequence.h>
@@ -63,19 +62,17 @@ namespace Synth::Internal {
         }
 
         struct Draft {
-            dspx::Document document;
-            dspx::Model model{&document};
-            dini::Transaction transaction{document.engine()->beginTransaction({.undoable = false})};
+            DspxProject::Document document;
+            dspx::Model &model = *document.model();
+            Core::TransactionController::TransactionId transaction = document.transactionController()->beginTransaction();
             dspx::SingingClip *clip{};
 
             Draft() {
-                document.setTransaction(&transaction);
                 clip = model.createSingingClip();
             }
 
             ~Draft() {
-                transaction.rollback();
-                document.setTransaction(nullptr);
+                document.transactionController()->abortTransaction(transaction);
             }
         };
 

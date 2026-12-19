@@ -8,6 +8,7 @@
 #include <filesystem>
 #include <memory>
 #include <sstream>
+#include <stdexcept>
 #include <utility>
 #include <vector>
 
@@ -33,9 +34,6 @@
 #include <opendspx/singer.h>
 #include <opendspx/singingclip.h>
 #include <opendspx/singlesinger.h>
-
-#include <dini/engine.h>
-#include <dini/transaction.h>
 
 #include <dspxmodelCore/Document.h>
 #include <dspxmodelORM/Model.h>
@@ -519,12 +517,11 @@ namespace DspxProject {
                 detachSharedModelItems(projectModel);
                 hook->beforeLoadModel(*q, projectModel, recoverySourceDirectory);
             }
-            auto storage = newDocument->model()->document();
-            auto transaction = storage->engine()->beginTransaction({.undoable = false});
-            storage->setTransaction(&transaction);
-            const auto clearTransaction = qScopeGuard([storage] { storage->setTransaction(nullptr); });
-            newDocument->loadModel(projectModel);
-            transaction.commit();
+            if (!newDocument->withNonUndoableTransaction([&] {
+                    newDocument->loadModel(projectModel);
+                    return true;
+                }))
+                return {ProjectFileError::InvalidState};
         } catch (const std::exception &error) {
             return {ProjectFileError::Load, {}, QString::fromUtf8(error.what())};
         }
@@ -615,20 +612,18 @@ namespace DspxProject {
                 return {ProjectFileError::TooLarge};
         }
         try {
-            if (!document->transactionController()->replaceBaseline([&] {
+            if (!document->replaceBaseline([&] {
                     if (options.persistenceHook)
                         options.persistenceHook->prepareReplacement(*q, staged);
                     const auto model = staged.document()->model()->toOpenDSPX();
                     Q_EMIT q->aboutToReload();
-                    auto *storage = document->model()->document();
-                    auto transaction = storage->engine()->beginTransaction({.undoable = false});
-                    storage->setTransaction(&transaction);
-                    const auto clearTransaction = qScopeGuard([storage] { storage->setTransaction(nullptr); });
                     const QScopedValueRollback fileAssociation(fileLocker, candidate.locker.get());
                     const QScopedValueRollback referencePath(retainedReferenceFilePath, candidate.referenceFilePath);
-                    document->loadModel(model);
-                    transaction.commit();
-                    storage->engine()->clearUndoHistory();
+                    if (!document->withNonUndoableTransaction([&] {
+                            document->loadModel(model);
+                            return true;
+                        }))
+                        throw std::runtime_error("Failed to replace the project model");
                 }))
                 return {ProjectFileError::Busy};
         } catch (const std::exception &error) {

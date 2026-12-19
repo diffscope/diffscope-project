@@ -28,11 +28,20 @@ namespace Core {
         d->autoCommitTimer = new QTimer(this);
         d->autoCommitTimer->setSingleShot(true);
         connect(d->autoCommitTimer, &QTimer::timeout, this, [d] {
-            if (d->transitioning || !d->autoCommit)
+            if (!d->autoCommit)
                 return;
+            if (d->transitioning || !d->strategy->canCommitTransaction()) {
+                d->autoCommitPending = true;
+                return;
+            }
             const TransactionControllerPrivate::WriteTransition transition(d);
             d->autoCommitTransaction();
         });
+        connect(strategy, &TransactionalStrategy::transactionReadinessChanged, this, [this, d] {
+            Q_EMIT accessStateChanged();
+            if (d->autoCommitPending && d->autoCommit && d->strategy->canCommitTransaction())
+                d->autoCommitTimer->start(0);
+        }, Qt::QueuedConnection);
     }
 
     TransactionController::~TransactionController() = default;
@@ -47,6 +56,11 @@ namespace Core {
         return d->currentTransactionId != TransactionId::Invalid;
     }
 
+    bool TransactionController::isTransitioning() const {
+        Q_D(const TransactionController);
+        return d->transitioning;
+    }
+
     bool TransactionController::hasReadLocks() const {
         Q_D(const TransactionController);
         return !d->readLocks.isEmpty();
@@ -54,12 +68,13 @@ namespace Core {
 
     bool TransactionController::canBeginTransaction() const {
         Q_D(const TransactionController);
-        return !d->transitioning && !hasReadLocks() && (!isTransactionActive() || d->autoCommit);
+        return !d->transitioning && !hasReadLocks() &&
+               (isTransactionActive() ? d->autoCommit && d->strategy->canCommitTransaction() : d->strategy->canBeginTransaction());
     }
 
     bool TransactionController::canAcquireReadLock() const {
         Q_D(const TransactionController);
-        return !d->transitioning && !isTransactionActive();
+        return !d->transitioning && !isTransactionActive() && d->strategy->canBeginTransaction();
     }
 
     bool TransactionController::canMoveCurrentStep() const {
@@ -211,6 +226,8 @@ namespace Core {
         if (d->transitioning || transactionId == TransactionId::Invalid || d->currentTransactionId != transactionId)
             return false;
 
+        if (!d->strategy->canAbortTransaction())
+            return false;
         const TransactionControllerPrivate::WriteTransition transition(d);
         d->abortCurrentTransaction();
         return true;
@@ -221,6 +238,8 @@ namespace Core {
         if (d->transitioning || transactionId == TransactionId::Invalid || d->currentTransactionId != transactionId)
             return false;
 
+        if (!d->strategy->canCommitTransaction())
+            return false;
         const TransactionControllerPrivate::WriteTransition transition(d);
         d->commitCurrentTransaction(name);
         return true;
@@ -237,6 +256,7 @@ namespace Core {
             return;
         if (!name.isEmpty())
             d->pendingTransactionName = name;
+        d->autoCommitPending = false;
         d->autoCommitTimer->start(timeoutMs);
     }
 
@@ -250,6 +270,8 @@ namespace Core {
         m_controller->transitioning = false;
         auto *controller = m_controller->q_ptr;
         if (m_controller->autoCommit) {
+            if (m_controller->autoCommitPending && m_controller->strategy->canCommitTransaction())
+                m_controller->autoCommitTimer->start(0);
             // Defer notification until the caller can receive the transaction identifier.
             QMetaObject::invokeMethod(controller, &TransactionController::accessStateChanged, Qt::QueuedConnection);
         } else {
@@ -333,6 +355,7 @@ namespace Core {
         autoCommitTimer->stop();
         currentTransactionId = TransactionId::Invalid;
         autoCommit = false;
+        autoCommitPending = false;
         pendingTransactionName.clear();
         Q_EMIT q->transactionActiveChanged(false);
     }
