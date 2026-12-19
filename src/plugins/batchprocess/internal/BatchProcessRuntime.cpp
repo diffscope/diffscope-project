@@ -688,6 +688,25 @@ namespace BatchProcess::Internal {
         return !rootPath.isEmpty() && isWithinDirectory(rootPath, canonicalPath);
     }
 
+    QString BatchProcessRuntime::resolvePanelComponent(const Script *script, const QString &component) {
+        if (!script || component.contains(QChar::Null)) {
+            return {};
+        }
+        if (component.startsWith(QLatin1String(":/"))) {
+            if (!script->isBuiltin()) {
+                return {};
+            }
+            const auto path = canonicalFilePath(component);
+            return path.startsWith(QLatin1String(":/")) ? path : QString();
+        }
+        const auto rootPath = script->rootPath();
+        if (rootPath.isEmpty()) {
+            return {};
+        }
+        const auto path = canonicalFilePath(QDir(rootPath).absoluteFilePath(component));
+        return !path.isEmpty() && isFileAllowed(script, path) ? path : QString();
+    }
+
     bool BatchProcessRuntime::resolveFile(const Script *script, const QString &currentPath, const QString &specifier, QString *resolvedPath, QString *errorMessage) const {
         QString basePath;
         if (QDir::isAbsolutePath(specifier)) {
@@ -916,7 +935,6 @@ namespace BatchProcess::Internal {
                 return throwDefinitionError(BatchProcessInterface::tr("Script property %1 must be an array.").arg(quoted(QStringLiteral("panels"))));
             }
 
-            const auto rootPath = script->rootPath();
             QSet<QString> panelNames;
             const auto panelCount = panels.property(QStringLiteral("length")).toUInt();
             record.panels.reserve(static_cast<qsizetype>(panelCount));
@@ -938,8 +956,8 @@ namespace BatchProcess::Internal {
                 }
                 panelNames.insert(panelDefinition.name);
 
-                const auto componentPath = rootPath.isEmpty() || component.contains(QChar::Null) ? QString() : canonicalFilePath(QDir(rootPath).absoluteFilePath(component));
-                if (componentPath.isEmpty() || !isFileAllowed(script, componentPath)) {
+                const auto componentPath = resolvePanelComponent(script, component);
+                if (componentPath.isEmpty()) {
                     return throwDefinitionError(BatchProcessInterface::tr("Panel component %1 does not resolve to a file the script can access.").arg(quoted(component)));
                 }
                 panelDefinition.component = nativeScriptPath(componentPath);
@@ -1159,8 +1177,8 @@ namespace BatchProcess::Internal {
             auto component = new QQmlComponent(Core::RuntimeInterface::qmlEngine(), script);
             panel.qmlComponent = component;
 
-            const auto path = canonicalFilePath(panel.component);
-            if (path.isEmpty() || !isFileAllowed(script, path)) {
+            const auto path = resolvePanelComponent(script, panel.component);
+            if (path.isEmpty()) {
                 ScriptPanel::reportError(scriptId, panel.name, JavaScriptEngineHelper::filePathToSourceUrl(panel.component),
                                          BatchProcessInterface::tr("Panel component %1 does not resolve to a file the script can access.").arg(quoted(panel.component)));
                 continue;

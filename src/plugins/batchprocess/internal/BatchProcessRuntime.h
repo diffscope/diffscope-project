@@ -103,6 +103,7 @@ namespace BatchProcess {
             bool applyEngineExtensions();
             void installBuiltinRequire();
             static bool isFileAllowed(const Script *script, const QString &canonicalPath);
+            static QString resolvePanelComponent(const Script *script, const QString &component);
             bool resolveFile(const Script *script, const QString &currentPath, const QString &specifier, QString *resolvedPath, QString *errorMessage) const;
             void setCurrentScript(Script *script);
             void rejectScript(Script *script, const ErrorInfo &errorInfo);

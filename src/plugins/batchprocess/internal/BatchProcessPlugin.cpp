@@ -33,6 +33,7 @@
 #include <batchprocess/internal/JavaScriptConsoleAddOn.h>
 #include <batchprocess/internal/JavaScriptConsoleExtension.h>
 #include <batchprocess/internal/RuntimeModuleExtension.h>
+#include <batchprocess/internal/ScriptExecutionBuiltinScript.h>
 #include <batchprocess/internal/ShellModuleExtension.h>
 #include <batchprocess/internal/StorageModuleExtension.h>
 
@@ -67,6 +68,7 @@ namespace BatchProcess::Internal {
         new StorageModuleExtension(batchProcessInterface, storageInterface, this);
         new CoreModuleExtension(batchProcessInterface, documentInterface, this);
         new RuntimeModuleExtension(batchProcessInterface, this);
+        new ScriptExecutionBuiltinScript(batchProcessInterface, this);
 
         const QDir builtinDirectory(pluginSpec()->location() + QStringLiteral("/builtin"));
         const auto builtinProjects = builtinDirectory.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
