@@ -9,7 +9,6 @@
 #include <memory>
 #include <variant>
 
-#include <QMutex>
 #include <QPointer>
 #include <QString>
 #include <QVector>
@@ -19,6 +18,7 @@ namespace BatchProcess {
     namespace Internal {
         class BatchProcessRuntime;
         class ScriptActionModel;
+        class ScriptWatchdog;
     }
 
     class BatchProcessInterfacePrivate {
@@ -58,8 +58,10 @@ namespace BatchProcess {
         void removeOwner(QObject *owner);
         void refreshActionModel();
         void beginExecution(QJSEngine *engine);
-        void endExecution(QJSEngine *engine);
+        bool endExecution(QJSEngine *engine);
         void interruptCurrentExecution();
+        void pauseWatchdog();
+        void resumeWatchdog();
 
         BatchProcessInterface *q_ptr;
         QVector<BuiltinScriptRegistration> builtinScriptRegistrations;
@@ -69,8 +71,7 @@ namespace BatchProcess {
         QVector<ExecutionCallbackRegistration> executionStartedCallbacks;
         QVector<ExecutionCallbackRegistration> executionFinishedCallbacks;
         QList<QPointer<QObject>> watchedOwners;
-        QMutex interruptionMutex;
-        QJSEngine *executingEngine{};
+        std::unique_ptr<Internal::ScriptWatchdog> watchdog;
         std::unique_ptr<Internal::BatchProcessRuntime> runtime;
         Internal::BatchProcessRuntime *loadingRuntime{};
         Internal::ScriptActionModel *actionModel{};

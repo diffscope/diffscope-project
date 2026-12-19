@@ -819,19 +819,27 @@ namespace BatchProcess::Internal {
         if (doc->transactionController()->isTransactionActive()) return failure(QStringLiteral("transactionConflict"), operation);
         if (operation == QStringLiteral("close")) {
             QPointer<DspxProject::Document> guard(doc);
-            const auto closed = project->window()->close();
+            bool closed{};
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                closed = project->window()->close();
+            }
             if (closed && guard) m_documents->unregisterDocument(guard);
             return success(closed);
         }
         if (operation == QStringLiteral("triggerAction")) {
             if (!m_edits.isEmpty()) return failure(QStringLiteral("transactionConflict"), operation);
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
             return success(project->triggerAction(args.property(0).toString()));
         }
         auto *scenario = Core::CoreInterface::projectLifecycleScenario();
         auto *context = project->projectDocumentContext();
         auto *parent = project->window();
         using Status = DspxProject::ProjectLifecycleScenario::Status;
-        if (operation == QStringLiteral("save")) return success(scenario->saveProject(context, parent) == Status::Success);
+        if (operation == QStringLiteral("save")) {
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+            return success(scenario->saveProject(context, parent) == Status::Success);
+        }
         const auto target = args.property(0);
         QString path;
         if (!target.isUndefined()) {
@@ -841,7 +849,11 @@ namespace BatchProcess::Internal {
             if (!files->fromJavaScriptValue(m_context, target, &handle, FileSystemHandle::File, &error) || !files->validateHandle(m_context, handle, FileAccessMode::Write, FileSystemHandle::File, &error)) return failure(QStringLiteral("invalidData"), operation, error.message);
             path = handle.path();
         }
-        const auto status = operation == QStringLiteral("saveAs") ? scenario->saveProjectAs(context, path, parent) : scenario->saveProjectCopy(context, path, parent);
+        Status status;
+        {
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+            status = operation == QStringLiteral("saveAs") ? scenario->saveProjectAs(context, path, parent) : scenario->saveProjectCopy(context, path, parent);
+        }
         return success(status == Status::Success);
     }
 
@@ -884,14 +896,22 @@ namespace BatchProcess::Internal {
                     return failure(QStringLiteral("invalidData"), operation);
                 }
                 auto *parent = m_context->windowInterface() ? m_context->windowInterface()->window() : nullptr;
-                auto *context = Core::CoreInterface::projectLifecycleScenario()->newProjectFromModel(native, args.property(1).toString(), parent);
+                DspxProject::ProjectDocumentContext *context{};
+                {
+                    const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                    context = Core::CoreInterface::projectLifecycleScenario()->newProjectFromModel(native, args.property(1).toString(), parent);
+                }
                 auto *project = context ? qobject_cast<Core::ProjectWindowInterface *>(context->parent()) : nullptr;
                 registerProject(project);
                 return success(raw(project));
             }
             if (operation == QStringLiteral("newProject")) {
                 auto *parent = m_context->windowInterface() ? m_context->windowInterface()->window() : nullptr;
-                auto *context = Core::CoreInterface::projectLifecycleScenario()->newProject(args.property(0).toString(), parent);
+                DspxProject::ProjectDocumentContext *context{};
+                {
+                    const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                    context = Core::CoreInterface::projectLifecycleScenario()->newProject(args.property(0).toString(), parent);
+                }
                 auto *project = context ? qobject_cast<Core::ProjectWindowInterface *>(context->parent()) : nullptr;
                 registerProject(project);
                 return success(raw(project));
@@ -907,7 +927,11 @@ namespace BatchProcess::Internal {
                 }
                 auto *parent = m_context->windowInterface() ? m_context->windowInterface()->window() : nullptr;
                 auto *scenario = Core::CoreInterface::projectLifecycleScenario();
-                auto *context = operation == QStringLiteral("openProject") ? scenario->openProject(path, parent) : scenario->newProjectFromTemplate(path, parent, args.property(1).toString());
+                DspxProject::ProjectDocumentContext *context{};
+                {
+                    const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                    context = operation == QStringLiteral("openProject") ? scenario->openProject(path, parent) : scenario->newProjectFromTemplate(path, parent, args.property(1).toString());
+                }
                 auto *project = context ? qobject_cast<Core::ProjectWindowInterface *>(context->parent()) : nullptr;
                 registerProject(project);
                 return success(raw(project));
@@ -1051,6 +1075,7 @@ namespace BatchProcess::Internal {
             if (resample.isUndefined()) {
                 for (auto *project : m_projects) {
                     if (!project->isEffectivelyClosed() && project->projectDocumentContext()->document() == doc) {
+                        const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
                         project->clipboardEditScenario()->paste(reference, mode, qobject_cast<QQuickWindow *>(project->window()));
                         return success();
                     }

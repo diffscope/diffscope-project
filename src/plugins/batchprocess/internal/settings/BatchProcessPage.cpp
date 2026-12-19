@@ -56,6 +56,7 @@ namespace BatchProcess::Internal {
         m_widget->setProperty("scriptDirectory", m_initialScriptDirectory);
         m_widget->setProperty("scriptDataDirectory", BatchProcessSettings::scriptDataDirectory());
         m_widget->setProperty("maximumConsoleMessageCount", BatchProcessSettings::maximumConsoleMessageCount());
+        m_widget->setProperty("scriptTimeoutMilliseconds", BatchProcessSettings::scriptTimeoutMilliseconds());
         m_widget->setProperty("started", true);
         Core::ISettingPage::beginSetting();
     }
@@ -65,6 +66,7 @@ namespace BatchProcess::Internal {
         BatchProcessSettings::setScriptDirectory(scriptDirectory);
         BatchProcessSettings::setScriptDataDirectory(m_widget->property("scriptDataDirectory").toString());
         BatchProcessSettings::setMaximumConsoleMessageCount(m_widget->property("maximumConsoleMessageCount").toInt());
+        BatchProcessSettings::setScriptTimeoutMilliseconds(m_widget->property("scriptTimeoutMilliseconds").toInt());
         BatchProcessSettings::instance()->save();
         if (BatchProcessSettings::scriptDirectory() != m_initialScriptDirectory) {
             qCInfo(lcBatchProcessPage) << "Script directory changed; reloading scripts";

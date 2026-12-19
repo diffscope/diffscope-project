@@ -65,10 +65,10 @@ namespace BatchProcess::Internal {
         new IntlExtension(batchProcessInterface, this);
         new FileSystemModuleExtension(batchProcessInterface, fileSystemAccessInterface, this);
         new ShellModuleExtension(batchProcessInterface, shellInterface, fileSystemAccessInterface, this);
-        new StorageModuleExtension(batchProcessInterface, storageInterface, this);
+        auto storageModuleExtension = new StorageModuleExtension(batchProcessInterface, storageInterface, this);
         new CoreModuleExtension(batchProcessInterface, documentInterface, this);
         new RuntimeModuleExtension(batchProcessInterface, this);
-        new ScriptExecutionBuiltinScript(batchProcessInterface, this);
+        new ScriptExecutionBuiltinScript(batchProcessInterface, storageModuleExtension, this);
 
         const QDir builtinDirectory(pluginSpec()->location() + QStringLiteral("/builtin"));
         const auto builtinProjects = builtinDirectory.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);

@@ -17,6 +17,9 @@ namespace BatchProcess::Internal {
         static constexpr int DefaultMaximumConsoleMessageCount = 4096;
         static constexpr int MinimumConsoleMessageCount = 1;
         static constexpr int MaximumConsoleMessageCount = 1048576;
+        static constexpr int DefaultScriptTimeoutMilliseconds = 5000;
+        static constexpr int MinimumScriptTimeoutMilliseconds = 0;
+        static constexpr int MaximumScriptTimeoutMilliseconds = 30000;
 
         ~BatchProcessSettings() override;
 
@@ -29,6 +32,8 @@ namespace BatchProcess::Internal {
         static QString defaultScriptDataDirectory();
         static int maximumConsoleMessageCount();
         static void setMaximumConsoleMessageCount(int maximumMessageCount);
+        static int scriptTimeoutMilliseconds();
+        static void setScriptTimeoutMilliseconds(int timeoutMilliseconds);
 
         void load();
         void save() const;
@@ -40,6 +45,7 @@ namespace BatchProcess::Internal {
         QString m_customScriptDirectory;
         QString m_customScriptDataDirectory;
         int m_maximumConsoleMessageCount{DefaultMaximumConsoleMessageCount};
+        int m_scriptTimeoutMilliseconds{DefaultScriptTimeoutMilliseconds};
     };
 
 }

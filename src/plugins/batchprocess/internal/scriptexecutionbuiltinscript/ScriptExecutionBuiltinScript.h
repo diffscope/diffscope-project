@@ -5,6 +5,7 @@
 #define DIFFSCOPE_BATCHPROCESS_SCRIPTEXECUTIONBUILTINSCRIPT_H
 
 #include <QObject>
+#include <QPointer>
 
 class QJSValue;
 
@@ -15,14 +16,18 @@ namespace BatchProcess {
 
 namespace BatchProcess::Internal {
 
+    class StorageModuleExtension;
+
     class ScriptExecutionBuiltinScript : public QObject {
         Q_OBJECT
     public:
-        explicit ScriptExecutionBuiltinScript(BatchProcessInterface *batchProcessInterface, QObject *parent = nullptr);
+        ScriptExecutionBuiltinScript(BatchProcessInterface *batchProcessInterface, StorageModuleExtension *storageModuleExtension, QObject *parent = nullptr);
         ~ScriptExecutionBuiltinScript() override;
 
     private:
         QJSValue createScript(ScriptExecutionContext *context);
+
+        QPointer<StorageModuleExtension> m_storageModuleExtension;
     };
 
 }

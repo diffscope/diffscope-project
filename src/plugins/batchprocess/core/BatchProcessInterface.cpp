@@ -11,13 +11,13 @@
 #include <QFileInfo>
 #include <QJSEngine>
 #include <QLoggingCategory>
-#include <QMutexLocker>
 #include <QThread>
 
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/internal/BatchProcessRuntime.h>
 #include <batchprocess/internal/BatchProcessSettings.h>
+#include <batchprocess/internal/ScriptWatchdog.h>
 
 namespace BatchProcess {
 
@@ -35,6 +35,7 @@ namespace BatchProcess {
 
     BatchProcessInterfacePrivate::BatchProcessInterfacePrivate(BatchProcessInterface *q) : q_ptr(q) {
         actionModel = new Internal::ScriptActionModel(q);
+        watchdog = std::make_unique<Internal::ScriptWatchdog>();
     }
 
     BatchProcessInterfacePrivate::~BatchProcessInterfacePrivate() = default;
@@ -79,29 +80,26 @@ namespace BatchProcess {
     }
 
     void BatchProcessInterfacePrivate::beginExecution(QJSEngine *engine) {
-        QMutexLocker locker(&interruptionMutex);
-        Q_ASSERT(engine);
-        Q_ASSERT(!executingEngine);
-        engine->setInterrupted(false);
-        executingEngine = engine;
+        const auto timeoutMilliseconds = Internal::BatchProcessSettings::instance()
+                                             ? Internal::BatchProcessSettings::scriptTimeoutMilliseconds()
+                                             : Internal::BatchProcessSettings::DefaultScriptTimeoutMilliseconds;
+        watchdog->beginExecution(engine, timeoutMilliseconds);
     }
 
-    void BatchProcessInterfacePrivate::endExecution(QJSEngine *engine) {
-        QMutexLocker locker(&interruptionMutex);
-        Q_ASSERT(engine);
-        Q_ASSERT(executingEngine == engine);
-        executingEngine = nullptr;
-        engine->setInterrupted(false);
+    bool BatchProcessInterfacePrivate::endExecution(QJSEngine *engine) {
+        return watchdog->endExecution(engine);
     }
 
     void BatchProcessInterfacePrivate::interruptCurrentExecution() {
-        QMutexLocker locker(&interruptionMutex);
-        if (executingEngine) {
-            executingEngine->setInterrupted(true);
-            qCInfo(lcBatchProcessInterface) << "Requested interruption of the current script execution";
-        } else {
-            qCDebug(lcBatchProcessInterface) << "Ignored script interruption request because no script is executing";
-        }
+        watchdog->interruptCurrentExecution();
+    }
+
+    void BatchProcessInterfacePrivate::pauseWatchdog() {
+        watchdog->pause();
+    }
+
+    void BatchProcessInterfacePrivate::resumeWatchdog() {
+        watchdog->resume();
     }
 
     BatchProcessInterface::BatchProcessInterface(QObject *parent)
@@ -281,6 +279,58 @@ namespace BatchProcess {
     void BatchProcessInterface::interruptCurrentExecution() {
         Q_D(BatchProcessInterface);
         d->interruptCurrentExecution();
+    }
+
+    BatchProcessInterface::ScopedWatchdogPause::ScopedWatchdogPause()
+        : ScopedWatchdogPause(BatchProcessInterface::instance()) {
+    }
+
+    BatchProcessInterface::ScopedWatchdogPause::ScopedWatchdogPause(BatchProcessInterface *batchProcessInterface)
+        : m_interface(batchProcessInterface) {
+        if (m_interface) {
+            m_interface->pauseWatchdog();
+            m_active = true;
+        }
+    }
+
+    BatchProcessInterface::ScopedWatchdogPause::~ScopedWatchdogPause() {
+        resume();
+    }
+
+    BatchProcessInterface::ScopedWatchdogPause::ScopedWatchdogPause(ScopedWatchdogPause &&other) noexcept
+        : m_interface(other.m_interface), m_active(std::exchange(other.m_active, false)) {
+        other.m_interface = nullptr;
+    }
+
+    BatchProcessInterface::ScopedWatchdogPause &BatchProcessInterface::ScopedWatchdogPause::operator=(ScopedWatchdogPause &&other) noexcept {
+        if (this != &other) {
+            resume();
+            m_interface = other.m_interface;
+            m_active = std::exchange(other.m_active, false);
+            other.m_interface = nullptr;
+        }
+        return *this;
+    }
+
+    void BatchProcessInterface::ScopedWatchdogPause::resume() {
+        if (!m_active) {
+            return;
+        }
+        m_active = false;
+        if (m_interface) {
+            m_interface->resumeWatchdog();
+        }
+        m_interface = nullptr;
+    }
+
+    void BatchProcessInterface::pauseWatchdog() {
+        Q_D(BatchProcessInterface);
+        d->pauseWatchdog();
+    }
+
+    void BatchProcessInterface::resumeWatchdog() {
+        Q_D(BatchProcessInterface);
+        d->resumeWatchdog();
     }
 
     ScriptMethodResult BatchProcessInterface::executeMethod(ScriptMethod *method, const QJsonObject &params, Core::ActionWindowInterfaceBase *windowInterface) {

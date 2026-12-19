@@ -35,6 +35,8 @@ namespace BatchProcess::Internal {
 
         QJSValue wrapStorage(ScriptExecutionContext *context, Storage *storage, StorageError *error) const;
         bool unwrapStorage(ScriptExecutionContext *context, const QJSValue &value, Storage **storage, StorageError *error) const;
+        Storage *sessionStorage(const QString &id, StorageError *error = nullptr);
+        Storage *persistentStorage(const QString &id, StorageError *error = nullptr);
 
     private:
         friend class StorageModuleBridge;
@@ -43,8 +45,6 @@ namespace BatchProcess::Internal {
         QJSValue createModule(ScriptExecutionContext *context) const;
         QJSValue helper(ScriptExecutionContext *context, const QString &name, StorageError *error) const;
 
-        Storage *sessionStorage(const QString &id, StorageError *error);
-        Storage *persistentStorage(const QString &id, StorageError *error);
         bool commitPersistentStorage(const QString &id, const StorageItems &items, StorageError *error);
         void loadPersistentStorage();
         bool writePersistentStorage(const QMap<QString, StorageItems> &storages, StorageError *error) const;

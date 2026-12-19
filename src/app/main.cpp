@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: Apache-2.0
 
+#include <cstdlib>
+
 #include <QtCore/QDebug>
 #include <QtCore/QDir>
 #include <QtCore/QLocale>
@@ -12,6 +14,8 @@
 #include <QtGui/QWindow>
 #include <QtNetwork/QNetworkProxyFactory>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QAbstractButton>
+#include <QtWidgets/QMessageBox>
 #include <QtWidgets/QStyleFactory>
 #include <QtQml/QQmlEngine>
 #include <QtQml/QQmlComponent>
@@ -69,6 +73,7 @@ static void createApplicationDirectories() {
 static QQmlEngine *engine{};
 
 static constexpr char kNoWarningLastInitialization[] = "--no-warning-last-initialization";
+static constexpr char kShowScriptWatchdogDialog[] = "--show-script-watchdog-dialog";
 
 class MyLoaderSpec : public Loader::LoaderSpec {
 public:
@@ -92,6 +97,11 @@ public:
             {kNoWarningLastInitialization},
             {},
             QStringLiteral("Suppress warning about 'Last initialization was aborted abnormally'")
+        };
+        extraArguments << Argument{
+            {kShowScriptWatchdogDialog},
+            {},
+            QStringLiteral("For internal use only")
         };
     }
 
@@ -118,7 +128,16 @@ public:
 
     void splashWillShow(QSplashScreen *screen) override {
         Q_UNUSED(screen);
-        // Do nothing
+        if (!QApplication::arguments().contains(kShowScriptWatchdogDialog)) {
+            return;
+        }
+        QMessageBox box;
+        box.setIcon(QMessageBox::Question);
+        box.setStandardButtons(QMessageBox::Abort | QMessageBox::Ignore);
+        box.setText(QApplication::translate("Application", "The script has been running longer than expected."));
+        box.setInformativeText(QApplication::translate("Application","Choose %1 to stop it now, or %2 to keep letting it run.")
+                        .arg(box.button(QMessageBox::Abort)->text(), box.button(QMessageBox::Ignore)->text()));
+        std::exit(box.exec() == QMessageBox::Abort ? 1 : 0);
     }
 
     void splashShown(QSplashScreen *screen) override {

@@ -1015,7 +1015,16 @@ namespace BatchProcess::Internal {
         setCurrentScript(script.get());
 
         ErrorInfo error;
+        m_interfacePrivate->beginExecution(m_engine.get());
         const auto entryExports = loadFileModule(script.get(), candidate.entryPath, &error);
+        const auto wasInterrupted = m_engine->isInterrupted();
+        const auto terminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
+        if (terminatedByWatchdog && (wasInterrupted || !error.isEmpty())) {
+            if (m_engine->hasError()) {
+                m_engine->catchError();
+            }
+            error = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
+        }
         if (!error.isEmpty()) {
             rejectScript(script.get(), error);
             return false;
@@ -1034,8 +1043,16 @@ namespace BatchProcess::Internal {
             return record.definition.strictlyEquals(exportedDefinition);
         });
         if (selected == definitions.end()) {
+            m_interfacePrivate->beginExecution(m_engine.get());
             exportedDefinition = entryExports.property(QStringLiteral("default"));
-            if (m_engine->hasError()) {
+            const auto defaultWasInterrupted = m_engine->isInterrupted();
+            const auto defaultTerminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
+            if (defaultTerminatedByWatchdog && (defaultWasInterrupted || m_engine->hasError())) {
+                if (m_engine->hasError()) {
+                    m_engine->catchError();
+                }
+                error = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
+            } else if (m_engine->hasError()) {
                 error = errorInfo(m_engine->catchError(), candidate.entryPath);
             } else {
                 selected = std::ranges::find_if(definitions, [&exportedDefinition](const DefinitionRecord &record) {
@@ -1262,8 +1279,15 @@ namespace BatchProcess::Internal {
         ErrorInfo error;
         m_interfacePrivate->beginExecution(m_engine.get());
         const auto result = m_runtimeHelpers.property(QStringLiteral("invokeAction")).call({action->executeFunction()});
-        m_interfacePrivate->endExecution(m_engine.get());
-        if (result.isError()) {
+        const auto wasInterrupted = m_engine->isInterrupted();
+        const auto terminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
+        if (terminatedByWatchdog && (wasInterrupted || result.isError() || !result.property(QStringLiteral("ok")).toBool())) {
+            if (m_engine->hasError()) {
+                m_engine->catchError();
+            }
+            succeeded = false;
+            error = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
+        } else if (result.isError()) {
             succeeded = false;
             error = errorInfo(result);
         } else if (!result.property(QStringLiteral("ok")).toBool()) {
@@ -1272,8 +1296,17 @@ namespace BatchProcess::Internal {
         } else {
             const auto returnValue = result.property(QStringLiteral("value"));
             if (returnValue.isObject() || returnValue.isCallable()) {
+                m_interfacePrivate->beginExecution(m_engine.get());
                 const auto then = returnValue.property(QStringLiteral("then"));
-                if (m_engine->hasError()) {
+                const auto thenWasInterrupted = m_engine->isInterrupted();
+                const auto thenTerminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
+                if (thenTerminatedByWatchdog && (thenWasInterrupted || m_engine->hasError())) {
+                    if (m_engine->hasError()) {
+                        m_engine->catchError();
+                    }
+                    succeeded = false;
+                    error = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
+                } else if (m_engine->hasError()) {
                     succeeded = false;
                     error = errorInfo(m_engine->catchError());
                 } else if (then.isCallable()) {
@@ -1336,10 +1369,16 @@ namespace BatchProcess::Internal {
             m_engine->toScriptValue(params.toVariantMap()),
             runtimeModule.property(QStringLiteral("MethodLogicError")),
         });
-        m_interfacePrivate->endExecution(m_engine.get());
+        const auto wasInterrupted = m_engine->isInterrupted();
+        const auto terminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
 
         ScriptMethodResult result;
-        if (m_engine->hasError() || invocation.isError()) {
+        if (terminatedByWatchdog && (wasInterrupted || m_engine->hasError() || invocation.isError() || !invocation.property(QStringLiteral("ok")).toBool())) {
+            if (m_engine->hasError()) {
+                m_engine->catchError();
+            }
+            result = ScriptMethodResult::internalError(QStringLiteral("Error"), BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout."));
+        } else if (m_engine->hasError() || invocation.isError()) {
             const auto error = m_engine->hasError() ? m_engine->catchError() : invocation;
             const auto name = error.property(QStringLiteral("name")).toString();
             const auto message = error.property(QStringLiteral("message")).toString();

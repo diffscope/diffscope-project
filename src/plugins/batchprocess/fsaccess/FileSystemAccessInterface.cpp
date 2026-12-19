@@ -22,6 +22,7 @@
 
 #include <coreplugin/ActionWindowInterfaceBase.h>
 
+#include <batchprocess/BatchProcessInterface.h>
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/internal/BatchProcessSettings.h>
@@ -518,7 +519,10 @@ namespace BatchProcess {
         const auto script = context->script();
         auto parentWidget = context->windowInterface() ? context->windowInterface()->invisibleCentralWidget() : nullptr;
         Internal::FileSystemPermissionDialog dialog(script->metadata().name(), script->metadata().id(), nativePath(pattern), request.access, request.reason.trimmed(), parentWidget);
-        dialog.exec();
+        {
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+            dialog.exec();
+        }
         switch (dialog.decision()) {
             case Internal::FileSystemPermissionDialog::AllowOnce:
                 execution->grants.append({pattern, request.access});

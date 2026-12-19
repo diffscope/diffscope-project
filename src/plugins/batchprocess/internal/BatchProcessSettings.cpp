@@ -42,6 +42,10 @@ namespace BatchProcess::Internal {
             return std::clamp(maximumMessageCount, BatchProcessSettings::MinimumConsoleMessageCount, BatchProcessSettings::MaximumConsoleMessageCount);
         }
 
+        int boundedScriptTimeoutMilliseconds(int timeoutMilliseconds) {
+            return std::clamp(timeoutMilliseconds, BatchProcessSettings::MinimumScriptTimeoutMilliseconds, BatchProcessSettings::MaximumScriptTimeoutMilliseconds);
+        }
+
     }
 
     BatchProcessSettings::BatchProcessSettings(QObject *parent) : QObject(parent) {
@@ -109,6 +113,21 @@ namespace BatchProcess::Internal {
         }
     }
 
+    int BatchProcessSettings::scriptTimeoutMilliseconds() {
+        Q_ASSERT(m_instance);
+        return m_instance->m_scriptTimeoutMilliseconds;
+    }
+
+    void BatchProcessSettings::setScriptTimeoutMilliseconds(int timeoutMilliseconds) {
+        Q_ASSERT(m_instance);
+        const auto boundedValue = boundedScriptTimeoutMilliseconds(timeoutMilliseconds);
+        if (m_instance->m_scriptTimeoutMilliseconds == boundedValue) {
+            return;
+        }
+        m_instance->m_scriptTimeoutMilliseconds = boundedValue;
+        qCInfo(lcBatchProcessSettings) << "Changed script execution timeout to" << boundedValue << "ms";
+    }
+
     void BatchProcessSettings::load() {
         auto settings = Core::RuntimeInterface::settings();
         settings->beginGroup(QStringLiteral("org.diffscope.batchprocess.preference"));
@@ -117,8 +136,11 @@ namespace BatchProcess::Internal {
         bool ok = false;
         const auto storedMaximumMessageCount = settings->value(QStringLiteral("maximumConsoleMessageCount"), DefaultMaximumConsoleMessageCount).toInt(&ok);
         m_maximumConsoleMessageCount = boundedMaximumConsoleMessageCount(ok ? storedMaximumMessageCount : DefaultMaximumConsoleMessageCount);
+        bool timeoutOk = false;
+        const auto storedScriptTimeout = settings->value(QStringLiteral("scriptTimeoutMilliseconds"), DefaultScriptTimeoutMilliseconds).toInt(&timeoutOk);
+        m_scriptTimeoutMilliseconds = boundedScriptTimeoutMilliseconds(timeoutOk ? storedScriptTimeout : DefaultScriptTimeoutMilliseconds);
         settings->endGroup();
-        qCDebug(lcBatchProcessSettings) << "Loaded Batch Process settings" << m_customScriptDirectory << m_customScriptDataDirectory << m_maximumConsoleMessageCount;
+        qCDebug(lcBatchProcessSettings) << "Loaded Batch Process settings" << m_customScriptDirectory << m_customScriptDataDirectory << m_maximumConsoleMessageCount << m_scriptTimeoutMilliseconds;
     }
 
     void BatchProcessSettings::save() const {
@@ -127,6 +149,7 @@ namespace BatchProcess::Internal {
         settings->setValue(QStringLiteral("scriptDirectory"), m_customScriptDirectory);
         settings->setValue(QStringLiteral("scriptDataDirectory"), m_customScriptDataDirectory);
         settings->setValue(QStringLiteral("maximumConsoleMessageCount"), m_maximumConsoleMessageCount);
+        settings->setValue(QStringLiteral("scriptTimeoutMilliseconds"), m_scriptTimeoutMilliseconds);
         settings->endGroup();
     }
 

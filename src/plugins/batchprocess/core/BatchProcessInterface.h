@@ -10,6 +10,7 @@
 #include <QJsonObject>
 #include <QList>
 #include <QObject>
+#include <QPointer>
 #include <QString>
 
 #include <batchprocess/ScriptMethodResult.h>
@@ -84,6 +85,29 @@ namespace BatchProcess {
         ScriptMethodResult executeMethod(ScriptMethod *method, const QJsonObject &params, Core::ActionWindowInterfaceBase *windowInterface = nullptr);
         /** Requests a one-shot interruption of the currently executing script. This method may be called from another thread. */
         void interruptCurrentExecution();
+
+        class BATCH_PROCESS_EXPORT ScopedWatchdogPause {
+        public:
+            ScopedWatchdogPause();
+            explicit ScopedWatchdogPause(BatchProcessInterface *batchProcessInterface);
+            ~ScopedWatchdogPause();
+
+            ScopedWatchdogPause(const ScopedWatchdogPause &) = delete;
+            ScopedWatchdogPause &operator=(const ScopedWatchdogPause &) = delete;
+            ScopedWatchdogPause(ScopedWatchdogPause &&other) noexcept;
+            ScopedWatchdogPause &operator=(ScopedWatchdogPause &&other) noexcept;
+
+            void resume();
+
+        private:
+            QPointer<BatchProcessInterface> m_interface;
+            bool m_active{};
+        };
+
+        /** Pauses script watchdog timing until a matching resumeWatchdog() call. Calls may nest and may be made from any thread. */
+        void pauseWatchdog();
+        /** Resumes script watchdog timing after a matching pauseWatchdog() call. */
+        void resumeWatchdog();
 
     Q_SIGNALS:
         void scriptsReloaded();

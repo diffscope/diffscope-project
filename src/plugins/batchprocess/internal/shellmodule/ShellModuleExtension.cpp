@@ -380,10 +380,12 @@ namespace BatchProcess::Internal {
                     }
                 });
                 qCInfo(lcShellModule) << "Showing script message dialog";
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
                 const auto result = SVS::MessageBox::customExec(dialog.get());
                 return success(result.isValid() ? QJSValue(result.toString()) : QJSValue(QJSValue::NullValue));
             }
             qCInfo(lcShellModule) << "Showing script message dialog";
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
             const auto result = SVS::MessageBox::customExec(dialog.get());
             return success(result.isValid() ? QJSValue(result.toString()) : QJSValue(QJSValue::NullValue));
         }
@@ -414,6 +416,7 @@ namespace BatchProcess::Internal {
                     updateValidation();
                 });
                 updateValidation();
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
                 const auto result = input.exec();
                 return success(result.isValid() ? QJSValue(result.toString()) : QJSValue(QJSValue::NullValue));
             }
@@ -480,6 +483,7 @@ namespace BatchProcess::Internal {
             quickPick.setPlaceholderText(placeholder.isEmpty() ? title : QStringLiteral("%1 — %2").arg(title, placeholder));
             quickPick.setFilterText(initialFilter);
             quickPick.setCurrentIndex(initialIndex >= 0 ? initialIndex : firstEnabledIndex);
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
             const auto index = quickPick.exec();
             if (index < 0 || index >= model.rowCount() || !(model.item(index)->flags() & Qt::ItemIsEnabled)) {
                 return success(QJSValue(QJSValue::NullValue));
@@ -559,9 +563,13 @@ namespace BatchProcess::Internal {
             }
             const auto dialogTitle = title.isEmpty() ? ShellInterface::tr("Open File") : title;
             const auto filterText = fileDialogFilters(filters);
-            const auto selectedPaths = multiple
-                ? QFileDialog::getOpenFileNames(windowInterface->invisibleCentralWidget(), dialogTitle, initialPath, filterText)
-                : QStringList{QFileDialog::getOpenFileName(windowInterface->invisibleCentralWidget(), dialogTitle, initialPath, filterText)};
+            QStringList selectedPaths;
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                selectedPaths = multiple
+                    ? QFileDialog::getOpenFileNames(windowInterface->invisibleCentralWidget(), dialogTitle, initialPath, filterText)
+                    : QStringList{QFileDialog::getOpenFileName(windowInterface->invisibleCentralWidget(), dialogTitle, initialPath, filterText)};
+            }
             if (selectedPaths.isEmpty() || selectedPaths.constFirst().isEmpty()) {
                 return success(QJSValue(QJSValue::NullValue));
             }
@@ -592,12 +600,16 @@ namespace BatchProcess::Internal {
                     selectedInitialPath = QDir(selectedInitialPath).filePath(suggestedName);
                 }
             }
-            const auto path = QFileDialog::getSaveFileName(
-                windowInterface->invisibleCentralWidget(),
-                title.isEmpty() ? ShellInterface::tr("Save File") : title,
-                selectedInitialPath,
-                fileDialogFilters(filters)
-            );
+            QString path;
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                path = QFileDialog::getSaveFileName(
+                    windowInterface->invisibleCentralWidget(),
+                    title.isEmpty() ? ShellInterface::tr("Save File") : title,
+                    selectedInitialPath,
+                    fileDialogFilters(filters)
+                );
+            }
             if (path.isEmpty()) {
                 return success(QJSValue(QJSValue::NullValue));
             }
@@ -616,11 +628,15 @@ namespace BatchProcess::Internal {
             if (!windowInterface) {
                 return error;
             }
-            const auto path = QFileDialog::getExistingDirectory(
-                windowInterface->invisibleCentralWidget(),
-                title.isEmpty() ? ShellInterface::tr("Select Directory") : title,
-                initialPath
-            );
+            QString path;
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                path = QFileDialog::getExistingDirectory(
+                    windowInterface->invisibleCentralWidget(),
+                    title.isEmpty() ? ShellInterface::tr("Select Directory") : title,
+                    initialPath
+                );
+            }
             if (path.isEmpty()) {
                 return success(QJSValue(QJSValue::NullValue));
             }
@@ -657,6 +673,7 @@ namespace BatchProcess::Internal {
 
     private:
         static bool execDialog(QObject *dialog) {
+            const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
             QEventLoop eventLoop;
             connect(dialog, SIGNAL(accepted()), &eventLoop, SLOT(quit()));
             connect(dialog, SIGNAL(rejected()), &eventLoop, SLOT(quit()));

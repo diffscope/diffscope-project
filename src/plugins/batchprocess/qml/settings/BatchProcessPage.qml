@@ -18,10 +18,12 @@ ScrollView {
     property string scriptDirectory: ""
     property string scriptDataDirectory: ""
     property int maximumConsoleMessageCount: 4096
+    property int scriptTimeoutMilliseconds: 5000
 
     onScriptDirectoryChanged: if (started) pageHandle.markDirty()
     onScriptDataDirectoryChanged: if (started) pageHandle.markDirty()
     onMaximumConsoleMessageCountChanged: if (started) pageHandle.markDirty()
+    onScriptTimeoutMillisecondsChanged: if (started) pageHandle.markDirty()
 
     anchors.fill: parent
     contentWidth: availableWidth
@@ -55,37 +57,67 @@ ScrollView {
                 Layout.fillWidth: true
                 TextMatcherItem on title { matcher: page.matcher }
 
-                GridLayout {
+                ColumnLayout {
                     anchors.fill: parent
-                    columns: 4
+
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Label {
+                            text: qsTr("Script directory")
+                            TextMatcherItem on text { matcher: page.matcher }
+                        }
+                        TextField {
+                            Layout.fillWidth: true
+                            readOnly: true
+                            text: page.scriptDirectory
+                        }
+                        ToolButton {
+                            text: qsTr("Restore Default Directory")
+                            icon.source: "image://fluent-system-icons/arrow_reset"
+                            display: AbstractButton.IconOnly
+                            onClicked: page.scriptDirectory = page.pageHandle.defaultScriptDirectory()
+                        }
+                        ToolButton {
+                            text: qsTr("Browse")
+                            icon.source: "image://fluent-system-icons/folder_open"
+                            display: AbstractButton.IconOnly
+                            onClicked: scriptDirectoryDialog.open()
+                        }
+                    }
 
                     Label {
-                        text: qsTr("Script directory")
-                        TextMatcherItem on text { matcher: page.matcher }
-                    }
-                    TextField {
                         Layout.fillWidth: true
-                        readOnly: true
-                        text: page.scriptDirectory
-                    }
-                    ToolButton {
-                        text: qsTr("Restore Default Directory")
-                        icon.source: "image://fluent-system-icons/arrow_reset"
-                        display: AbstractButton.IconOnly
-                        onClicked: page.scriptDirectory = page.pageHandle.defaultScriptDirectory()
-                    }
-                    ToolButton {
-                        text: qsTr("Browse")
-                        icon.source: "image://fluent-system-icons/folder_open"
-                        display: AbstractButton.IconOnly
-                        onClicked: scriptDirectoryDialog.open()
-                    }
-
-                    Label {
-                        Layout.fillWidth: true
-                        Layout.columnSpan: 4
                         ThemedItem.foregroundLevel: SVS.FL_Secondary
+                        wrapMode: Text.Wrap
                         text: qsTr("Scripts may perform harmful actions. Make sure you trust a script before adding it.")
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Label {
+                            id: scriptTimeoutLabel
+                            Layout.fillWidth: true
+                            text: qsTr("Script execution timeout (ms)")
+                            TextMatcherItem on text { matcher: page.matcher }
+                        }
+                        SpinBox {
+                            from: 0
+                            to: 30000
+                            stepSize: 500
+                            value: page.scriptTimeoutMilliseconds
+                            Accessible.labelledBy: scriptTimeoutLabel
+                            Accessible.name: scriptTimeoutLabel.text
+                            onValueModified: page.scriptTimeoutMilliseconds = value
+                        }
+                    }
+
+                    Label {
+                        Layout.fillWidth: true
+                        ThemedItem.foregroundLevel: SVS.FL_Secondary
+                        wrapMode: Text.Wrap
+                        text: qsTr("Set to 0 to disable the script timeout.")
                     }
                 }
             }
