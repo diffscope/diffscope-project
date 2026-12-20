@@ -196,15 +196,10 @@ namespace Audio::Internal {
         }
 
         void watchAnchorNodes(dspx::AnchorNodeSequence *sequence, QObject *context,
-                              const std::function<void()> &changed,
-                              const std::function<void()> &structureChanged) {
-            QObject::connect(sequence, &dspx::AnchorNodeSequence::itemInserted, context, structureChanged);
-            QObject::connect(sequence, &dspx::AnchorNodeSequence::itemRemoved, context, structureChanged);
-            for (const auto node : sequence->asRange()) {
-                QObject::connect(node, &dspx::AnchorNode::xChanged, context, changed);
-                QObject::connect(node, &dspx::AnchorNode::yChanged, context, changed);
-                QObject::connect(node, &dspx::AnchorNode::interpolationModeChanged, context, changed);
-            }
+                              const std::function<void()> &changed) {
+            QObject::connect(sequence, &dspx::AnchorNodeSequence::itemsInserted, context, changed);
+            QObject::connect(sequence, &dspx::AnchorNodeSequence::itemsRemoved, context, changed);
+            QObject::connect(sequence, &dspx::AnchorNodeSequence::itemsUpdated, context, changed);
         }
 
         std::vector<opendspx::ControlPoint> controlPoints(const dspx::VibratoPointDataArray *array) {
@@ -263,7 +258,7 @@ namespace Audio::Internal {
             NoteBinding(ClipBinding *clipBinding, dspx::Note *note)
                 : QObject(clipBinding), m_clipBinding(clipBinding), m_note(note),
                   m_model(std::make_shared<WaveformSingerNoteModel>()) {
-                const auto changed = [this] { rebuild(); };
+                const auto changed = [this] { m_dirty = true; };
                 connect(note, &dspx::Note::positionChanged, this, changed);
                 connect(note, &dspx::Note::lengthChanged, this, changed);
                 connect(note, &dspx::Note::keyNumberChanged, this, changed);
@@ -275,15 +270,22 @@ namespace Audio::Internal {
                 connect(note, &dspx::Note::vibratoPhaseChanged, this, changed);
                 connect(note, &dspx::Note::vibratoStartChanged, this, changed);
                 connect(note->vibratoAmplitudeControlPoints(), &dspx::VibratoPointDataArray::itemsChanged,
-                        this, changed);
+                        this, [this] { rebuild(); });
                 connect(note->vibratoFrequencyControlPoints(), &dspx::VibratoPointDataArray::itemsChanged,
-                        this, changed);
+                        this, [this] { rebuild(); });
                 rebuild();
             }
 
             ~NoteBinding() override = default;
 
+            void updateIfDirty() {
+                if (m_dirty) {
+                    rebuild();
+                }
+            }
+
             void rebuild(bool refreshRange = true) {
+                m_dirty = false;
                 const auto clip = m_clipBinding->m_model->snapshot();
                 const auto tempo = m_clipBinding->m_addOn->m_tempoModel->snapshot();
                 if (!clip || !tempo) {
@@ -336,6 +338,7 @@ namespace Audio::Internal {
             dspx::Note *m_note;
             std::shared_ptr<WaveformSingerNoteModel> m_model;
             WaveformSingerNoteAudioSource *m_source{};
+            bool m_dirty = false;
         };
 
         ClipBinding(WaveformSingerAddOn *addOn, TrackBinding *trackBinding, dspx::SingingClip *clip)
@@ -407,8 +410,8 @@ namespace Audio::Internal {
             }
             m_parameterWatcher = new QObject(this);
             const auto map = m_clip->parameters();
-            connect(map, &dspx::ParameterMap::itemInserted, m_parameterWatcher, [this] { syncParameters(); });
-            connect(map, &dspx::ParameterMap::itemRemoved, m_parameterWatcher, [this] { syncParameters(); });
+            connect(map, &dspx::ParameterMap::itemsInserted, m_parameterWatcher, [this] { syncParameters(); });
+            connect(map, &dspx::ParameterMap::itemsRemoved, m_parameterWatcher, [this] { syncParameters(); });
             watchParameter(pitchKey, map->item(pitchKey));
             watchParameter(energyKey, map->item(energyKey));
 
@@ -423,12 +426,11 @@ namespace Audio::Internal {
                 return;
             }
             const auto changed = [this, key] { rebuildParameter(key); };
-            const auto structureChanged = [this] { syncParameters(); };
             watchFreeCurve(key, FreeLayer::Original, parameter->original());
             watchFreeCurve(key, FreeLayer::Edited, parameter->freeEdited());
             watchFreeCurve(key, FreeLayer::Transform, parameter->freeTransform());
-            watchAnchorNodes(parameter->anchorEdited(), m_parameterWatcher, changed, structureChanged);
-            watchAnchorNodes(parameter->anchorTransform(), m_parameterWatcher, changed, structureChanged);
+            watchAnchorNodes(parameter->anchorEdited(), m_parameterWatcher, changed);
+            watchAnchorNodes(parameter->anchorTransform(), m_parameterWatcher, changed);
         }
 
         void watchFreeCurve(const QString &key, FreeLayer layer, dspx::FreeValueDataArray *array) {
@@ -500,8 +502,8 @@ namespace Audio::Internal {
         }
 
         void watchSingerList(dspx::SingerList *list) {
-            connect(list, &dspx::SingerList::itemInserted, m_sourceWatcher, [this] { syncSources(); });
-            connect(list, &dspx::SingerList::itemRemoved, m_sourceWatcher, [this] { syncSources(); });
+            connect(list, &dspx::SingerList::itemsInserted, m_sourceWatcher, [this] { syncSources(); });
+            connect(list, &dspx::SingerList::itemsRemoved, m_sourceWatcher, [this] { syncSources(); });
             connect(list, &dspx::SingerList::rotated, m_sourceWatcher, [this] { syncSources(); });
             for (const auto singer : list->items()) {
                 connect(singer, &dspx::Singer::extraChanged, m_sourceWatcher, [this] { syncSources(); });
@@ -544,15 +546,13 @@ namespace Audio::Internal {
                 voices->roots.push_back(root);
             }
             const auto dynamicAnchors = sources->dynamicMixingAnchors();
-            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemInserted,
+            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemsInserted,
                     m_sourceWatcher, [this] { syncSources(); });
-            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemRemoved,
+            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemsRemoved,
+                    m_sourceWatcher, [this] { syncSources(); });
+            connect(dynamicAnchors, &dspx::DynamicMixingAnchorSequence::itemsUpdated,
                     m_sourceWatcher, [this] { syncSources(); });
             for (const auto anchor : dynamicAnchors->asRange()) {
-                connect(anchor, &dspx::DynamicMixingAnchor::positionChanged,
-                        m_sourceWatcher, [this] { syncSources(); });
-                connect(anchor, &dspx::DynamicMixingAnchor::ratioChanged,
-                        m_sourceWatcher, [this] { syncSources(); });
                 voices->anchors.push_back({
                     anchor->position(),
                     logicalWeights(anchor->ratio(), rootSingers.size()),
@@ -609,6 +609,14 @@ namespace Audio::Internal {
                     [this](const QList<dspx::Note *> &notes) {
                         for (auto *note : notes) removeNote(note, false);
                         refreshRanges();
+                    });
+            connect(m_clip->notes(), &dspx::NoteSequence::itemsUpdated, m_activeWatcher,
+                    [this](const QList<dspx::Note *> &notes) {
+                        for (auto *note : notes) {
+                            if (auto *binding = m_notes.value(note)) {
+                                binding->updateIfDirty();
+                            }
+                        }
                     });
 
             syncGeometry();

@@ -634,10 +634,12 @@ namespace VisualEditor {
 
         if (singingClip && !parameterId.isEmpty()) {
             auto *parameterMap = singingClip->parameters();
-            targetConnections.append(connect(parameterMap, &dspx::ParameterMap::itemInserted, this,
-                [this](const QString &key, dspx::Parameter *item) {
-                    if (key != parameterId)
+            targetConnections.append(connect(parameterMap, &dspx::ParameterMap::itemsInserted, this,
+                [this](const QStringList &keys, const QList<dspx::Parameter *> &items) {
+                    const auto index = keys.indexOf(parameterId);
+                    if (index < 0)
                         return;
+                    auto *item = items.at(index);
                     if (creatingParameter) {
                         parameter = item;
                         Q_EMIT q_ptr->parameterChanged();
@@ -646,9 +648,10 @@ namespace VisualEditor {
                         bindParameter(item);
                     }
                 }));
-            targetConnections.append(connect(parameterMap, &dspx::ParameterMap::itemRemoved, this,
-                [this](const QString &key, dspx::Parameter *item) {
-                    if (key == parameterId && parameter == item) {
+            targetConnections.append(connect(parameterMap, &dspx::ParameterMap::itemsRemoved, this,
+                [this](const QStringList &keys, const QList<dspx::Parameter *> &items) {
+                    const auto index = keys.indexOf(parameterId);
+                    if (index >= 0 && parameter == items.at(index)) {
                         abortActiveEdit();
                         bindParameter(nullptr);
                     }
@@ -795,62 +798,55 @@ namespace VisualEditor {
                                                                bool edited) {
         for (auto *item : sequence->asRange())
             bindAnchor(item, viewModel, edited);
-        parameterConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemInserted, this,
-            [this, viewModel, edited](dspx::AnchorNode *item) {
-                if (!updatingDocument)
-                    bindAnchor(item, viewModel, edited);
+        parameterConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemsInserted, this,
+            [this, viewModel, edited](const QList<dspx::AnchorNode *> &items) {
+                if (updatingDocument) return;
+                for (auto *item : items) bindAnchor(item, viewModel, edited);
             }));
-        parameterConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemRemoved, this,
-            [this, viewModel, edited](dspx::AnchorNode *item) {
-                if (!updatingDocument)
-                    unbindAnchor(item, viewModel, edited);
+        parameterConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemsRemoved, this,
+            [this, viewModel, edited](const QList<dspx::AnchorNode *> &items) {
+                if (updatingDocument) return;
+                for (auto *item : items) unbindAnchor(item, viewModel, edited);
             }));
-
+        parameterConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemsUpdated, this,
+            [this, viewModel, edited](const QList<dspx::AnchorNode *> &items) {
+                if (updatingDocument) return;
+                const QScopedValueRollback guard(updatingView, true);
+                const auto &viewMap = edited ? anchorViewItems : transformAnchorViewItems;
+                // Release all old positions before assigning the new ones. A
+                // coalesced coordinate exchange can otherwise hit an occupied
+                // position in the view model, including during undo and redo.
+                for (auto *item : items) {
+                    if (auto *viewItem = viewMap.value(item); viewItem && viewItem->position() != item->x())
+                        viewModel->removeItem(viewItem);
+                }
+                for (auto *item : items) {
+                    if (auto *viewItem = viewMap.value(item)) {
+                        viewItem->setPosition(item->x());
+                        viewItem->setValue(SingerCatalog::ParameterInfo::fromDspxModelValue(item->y()));
+                        viewItem->setInterpolationMode(toViewInterpolation(item->interpolationMode()));
+                        if (viewItem->anchorParameterViewModel() != viewModel) viewModel->insertItem(viewItem);
+                    }
+                }
+            }));
     }
 
     void ParameterViewModelBindingPrivate::bindAnchor(dspx::AnchorNode *item,
                                                        sflow::AnchorParameterViewModel *viewModel,
-                                                       bool edited,
-                                                       sflow::ParameterAnchorViewModel *existingViewItem) {
+                                                       bool edited) {
         auto &viewMap = edited ? anchorViewItems : transformAnchorViewItems;
         auto &documentMap = edited ? anchorDocumentItems : transformAnchorDocumentItems;
         if (viewMap.contains(item))
             return;
-        auto *viewItem = existingViewItem ? existingViewItem : new sflow::ParameterAnchorViewModel(viewModel);
-        updatingView = true;
+        auto *viewItem = new sflow::ParameterAnchorViewModel(viewModel);
+        const QScopedValueRollback guard(updatingView, true);
         viewItem->setPosition(item->x());
         viewItem->setValue(SingerCatalog::ParameterInfo::fromDspxModelValue(item->y()));
         viewItem->setInterpolationMode(toViewInterpolation(item->interpolationMode()));
         viewItem->setSelected(selectionModel->anchorNodeSelectionModel()->isItemSelected(item));
-        if (!existingViewItem)
-            viewModel->insertItem(viewItem);
-        updatingView = false;
+        viewModel->insertItem(viewItem);
         viewMap.insert(item, viewItem);
         documentMap.insert(viewItem, item);
-
-        parameterConnections.append(connect(item, &dspx::AnchorNode::xChanged, viewItem, [this, item, viewItem, viewModel] {
-            if (updatingDocument || viewItem->position() == item->x())
-                return;
-            updatingView = true;
-            viewModel->moveItem(viewItem, item->x());
-            updatingView = false;
-        }));
-        parameterConnections.append(connect(item, &dspx::AnchorNode::yChanged, viewItem,
-            [this, item, viewItem, edited] {
-            if (updatingDocument)
-                return;
-            updatingView = true;
-            viewItem->setValue(SingerCatalog::ParameterInfo::fromDspxModelValue(item->y()));
-            updatingView = false;
-        }));
-        parameterConnections.append(connect(item, &dspx::AnchorNode::interpolationModeChanged, viewItem,
-            [this, item, viewItem] {
-                if (updatingDocument)
-                    return;
-                updatingView = true;
-                viewItem->setInterpolationMode(toViewInterpolation(item->interpolationMode()));
-                updatingView = false;
-            }));
     }
 
     void ParameterViewModelBindingPrivate::unbindAnchor(dspx::AnchorNode *item,
@@ -862,10 +858,8 @@ namespace VisualEditor {
         if (!viewItem)
             return;
         documentMap.remove(viewItem);
-        updatingView = true;
+        const QScopedValueRollback guard(updatingView, true);
         viewModel->removeItem(viewItem);
-        updatingView = false;
-        disconnect(item, nullptr, viewItem, nullptr);
         viewItem->deleteLater();
     }
 
@@ -1024,10 +1018,9 @@ namespace VisualEditor {
         const bool creating = !parameter;
         if (creating && !createParameter())
             return false;
-        updatingDocument = true;
+        const QScopedValueRollback documentUpdate(updatingDocument, true);
         const bool freeChanged = commitFreeChanges();
         const bool anchorChanged = commitAnchorChanges();
-        updatingDocument = false;
         const bool changed = freeChanged || anchorChanged;
         resetDirtyState();
         return changed;
@@ -1107,46 +1100,55 @@ namespace VisualEditor {
             });
         }
 
+        QSet<dspx::AnchorNode *> toRemove = removedAnchors;
         for (const auto &entry : std::as_const(entries)) {
             for (auto *overlap : sequence->slice(entry.position, 1)) {
-                if (movingDocumentItems.contains(overlap))
-                    continue;
-                sequence->removeItem(overlap);
+                if (movingDocumentItems.contains(overlap)) continue;
+                toRemove.insert(overlap);
                 if (auto *overlapView = viewItems.take(overlap)) {
                     documentItems.remove(overlapView);
-                    updatingView = true;
+                    const QScopedValueRollback viewUpdate(updatingView, true);
                     if (overlapView->anchorParameterViewModel() == viewModel)
                         viewModel->removeItem(overlapView);
-                    updatingView = false;
                     overlapView->deleteLater();
                 }
-                removedAnchors.remove(overlap);
-                model->destroyItem(overlap);
             }
         }
-        for (auto *item : std::as_const(movingDocumentItems))
-            sequence->removeItem(item);
-        for (auto *item : std::as_const(removedAnchors)) {
-            if (sequence->contains(item))
-                sequence->removeItem(item);
-            model->destroyItem(item);
+        QList<dspx::EntityObject *> removed;
+        for (auto *item : std::as_const(toRemove)) {
+            if (!movingDocumentItems.contains(item)) removed.append(item);
         }
+        if (!document->beginScopedBatch([&] {
+                for (auto *item : std::as_const(removed)) {
+                    if (!model->destroyItem(item))
+                        return false;
+                }
+                return true;
+            })) return false;
 
+        QList<dspx::AnchorNode *> inserted;
         for (auto &entry : entries) {
-            if (!entry.documentItem)
-                entry.documentItem = model->createAnchorNode();
-            const auto value = SingerCatalog::ParameterInfo::toDspxModelValue(entry.value);
-            if (entry.documentItem->x() != entry.position)
-                entry.documentItem->setX(entry.position);
-            if (entry.documentItem->y() != value)
-                entry.documentItem->setY(value);
-            if (entry.documentItem->interpolationMode() != entry.interpolation)
-                entry.documentItem->setInterpolationMode(entry.interpolation);
-            if (!sequence->insertItem(entry.documentItem)) {
-                if (!movingDocumentItems.contains(entry.documentItem))
-                    model->destroyItem(entry.documentItem);
-                continue;
+            if (!entry.documentItem) entry.documentItem = model->createAnchorNode();
+            if (!sequence->contains(entry.documentItem)) inserted.append(entry.documentItem);
+        }
+        const auto writeProperties = [&] {
+            for (const auto &entry : std::as_const(entries)) {
+                const auto value = SingerCatalog::ParameterInfo::toDspxModelValue(entry.value);
+                if (entry.documentItem->x() != entry.position) entry.documentItem->setX(entry.position);
+                if (entry.documentItem->y() != value) entry.documentItem->setY(value);
+                if (entry.documentItem->interpolationMode() != entry.interpolation)
+                    entry.documentItem->setInterpolationMode(entry.interpolation);
             }
+            return true;
+        };
+        if (!document->beginScopedBatch(writeProperties)) return false;
+        const auto insertNodes = [&] {
+            for (auto *item : inserted) if (!sequence->insertItem(item)) return false;
+            return true;
+        };
+        if (!document->beginScopedBatch(insertNodes)) return false;
+
+        for (const auto &entry : std::as_const(entries)) {
             documentItems.insert(entry.viewItem, entry.documentItem);
             viewItems.insert(entry.documentItem, entry.viewItem);
             dspx::SelectionModel::SelectionCommand selectionCommand;
@@ -1162,7 +1164,7 @@ namespace VisualEditor {
             entry.viewItem->setValue(entry.value);
             updatingView = false;
         }
-        return !entries.isEmpty() || !removedAnchors.isEmpty();
+        return !entries.isEmpty() || !removed.isEmpty();
     }
 
     bool ParameterViewModelBindingPrivate::hasChanges() const {
@@ -1349,9 +1351,9 @@ namespace VisualEditor {
             }));
         auto *parameters = singingClip->parameters();
         const auto refresh = [this] { refreshParameters(); };
-        clipConnections.append(QObject::connect(parameters, &dspx::ParameterMap::itemInserted,
+        clipConnections.append(QObject::connect(parameters, &dspx::ParameterMap::itemsInserted,
                                                 q_ptr, refresh));
-        clipConnections.append(QObject::connect(parameters, &dspx::ParameterMap::itemRemoved,
+        clipConnections.append(QObject::connect(parameters, &dspx::ParameterMap::itemsRemoved,
                                                 q_ptr, refresh));
         clipConnections.append(QObject::connect(singingClip, &QObject::destroyed, q_ptr, [this] {
             setSingingClip(nullptr);

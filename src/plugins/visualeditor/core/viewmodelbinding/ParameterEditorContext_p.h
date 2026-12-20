@@ -191,8 +191,7 @@ namespace VisualEditor {
         void bindFreeArray(dspx::FreeValueDataArray *array, sflow::FreeParameterViewModel *viewModel);
         void bindAnchorSequence(dspx::AnchorNodeSequence *sequence,
                                 sflow::AnchorParameterViewModel *viewModel, bool edited);
-        void bindAnchor(dspx::AnchorNode *item, sflow::AnchorParameterViewModel *viewModel, bool edited,
-                        sflow::ParameterAnchorViewModel *existingViewItem = nullptr);
+        void bindAnchor(dspx::AnchorNode *item, sflow::AnchorParameterViewModel *viewModel, bool edited);
         void unbindAnchor(dspx::AnchorNode *item, sflow::AnchorParameterViewModel *viewModel, bool edited);
 
         SingerCatalog::ParameterInfo conversionInfo(bool transform) const;

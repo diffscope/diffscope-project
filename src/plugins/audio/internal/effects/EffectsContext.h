@@ -74,7 +74,7 @@ namespace Audio::Internal {
         Entry *entryAt(int row) const;
         int indexOf(dspx::AudioDSP *item) const;
         void insertEntry(int index, dspx::AudioDSP *item);
-        void removeEntry(int index);
+        void removeEntries(int index, int count);
         void recreateUnit(Entry &entry);
         void createUnit(Entry &entry, EffectsUnit *existingUnit = nullptr);
         void updateAudioChain();

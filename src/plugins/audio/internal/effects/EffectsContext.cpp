@@ -163,23 +163,23 @@ namespace Audio::Internal {
         }
         updateAudioChain();
 
-        connect(m_audioDSPList, &dspx::AudioDSPList::itemAboutToInsert, this,
-                [this](int index, dspx::AudioDSP *) {
-                    beginInsertRows({}, index, index);
+        connect(m_audioDSPList, &dspx::AudioDSPList::itemsAboutToInsert, this,
+                [this](int index, const QList<dspx::AudioDSP *> &items) {
+                    beginInsertRows({}, index, index + static_cast<int>(items.size()) - 1);
                 });
-        connect(m_audioDSPList, &dspx::AudioDSPList::itemInserted, this,
-                [this](int index, dspx::AudioDSP *item) {
-                    insertEntry(index, item);
+        connect(m_audioDSPList, &dspx::AudioDSPList::itemsInserted, this,
+                [this](int index, const QList<dspx::AudioDSP *> &items) {
+                    for (auto *item : items) insertEntry(index++, item);
                     endInsertRows();
                     updateAudioChain();
                 });
-        connect(m_audioDSPList, &dspx::AudioDSPList::itemAboutToRemove, this,
-                [this](int index, dspx::AudioDSP *) {
-                    beginRemoveRows({}, index, index);
+        connect(m_audioDSPList, &dspx::AudioDSPList::itemsAboutToRemove, this,
+                [this](int index, const QList<dspx::AudioDSP *> &items) {
+                    beginRemoveRows({}, index, index + static_cast<int>(items.size()) - 1);
                 });
-        connect(m_audioDSPList, &dspx::AudioDSPList::itemRemoved, this,
-                [this](int index, dspx::AudioDSP *) {
-                    removeEntry(index);
+        connect(m_audioDSPList, &dspx::AudioDSPList::itemsRemoved, this,
+                [this](int index, const QList<dspx::AudioDSP *> &items) {
+                    removeEntries(index, static_cast<int>(items.size()));
                     endRemoveRows();
                 });
         connect(m_audioDSPList, &dspx::AudioDSPList::aboutToRotate, this,
@@ -448,17 +448,20 @@ namespace Audio::Internal {
         });
     }
 
-    void EffectsContext::removeEntry(int index) {
-        if (index < 0 || index >= static_cast<int>(m_entries.size())) {
-            return;
+    void EffectsContext::removeEntries(int index, int count) {
+        if (index < 0 || count < 0 || index > static_cast<int>(m_entries.size()) ||
+            count > static_cast<int>(m_entries.size()) - index) return;
+        std::vector<EffectsUnit *> units;
+        units.reserve(count);
+        auto first = m_entries.begin() + index;
+        auto last = first + count;
+        for (auto it = first; it != last; ++it) {
+            disconnect((*it)->item, nullptr, this, nullptr);
+            units.push_back(std::exchange((*it)->unit, nullptr));
         }
-        auto entry = std::move(m_entries.at(index));
-        m_entries.erase(m_entries.begin() + index);
-        disconnect(entry->item, nullptr, this, nullptr);
-        auto unit = entry->unit;
-        entry->unit = nullptr;
+        m_entries.erase(first, last);
         updateAudioChain();
-        delete unit;
+        for (auto *unit : units) delete unit;
     }
 
     void EffectsContext::recreateUnit(Entry &entry) {

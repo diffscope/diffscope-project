@@ -935,7 +935,7 @@ namespace VisualEditor {
                 }
                 return true;
             };
-            const auto written = lengthUpdatedNotes.size() > 1 ? document->beginScopedBatch(writeAdjustments) : writeAdjustments();
+            const auto written = document->beginScopedBatch(writeAdjustments);
             if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting note length")))
                 document->transactionController()->abortTransaction(adjustTransactionId);
         }

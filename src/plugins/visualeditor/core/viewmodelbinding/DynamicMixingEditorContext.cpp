@@ -9,6 +9,7 @@
 #include <utility>
 
 #include <QLoggingCategory>
+#include <QScopedValueRollback>
 #include <QState>
 #include <QStateMachine>
 
@@ -256,26 +257,39 @@ namespace VisualEditor {
         }
         if (sequence) {
             targetConnections.append(QObject::connect(
-                sequence, &dspx::DynamicMixingAnchorSequence::itemInserted, q,
-                [this](dspx::DynamicMixingAnchor *item) {
-                    if (suppressDocumentSync)
-                        return;
+                sequence, &dspx::DynamicMixingAnchorSequence::itemsInserted, q,
+                [this](const QList<dspx::DynamicMixingAnchor *> &items) {
+                    if (suppressDocumentSync) return;
                     if (operation != Idle) {
                         rebuildPending = true;
                         return;
                     }
-                    bindDocumentItem(item);
+                    for (auto *item : items) bindDocumentItem(item);
                 }));
             targetConnections.append(QObject::connect(
-                sequence, &dspx::DynamicMixingAnchorSequence::itemRemoved, q,
-                [this](dspx::DynamicMixingAnchor *item) {
-                    if (suppressDocumentSync)
-                        return;
+                sequence, &dspx::DynamicMixingAnchorSequence::itemsRemoved, q,
+                [this](const QList<dspx::DynamicMixingAnchor *> &items) {
+                    if (suppressDocumentSync) return;
                     if (operation != Idle) {
                         rebuildPending = true;
                         return;
                     }
-                    unbindDocumentItem(item);
+                    for (auto *item : items) unbindDocumentItem(item);
+                }));
+            targetConnections.append(QObject::connect(
+                sequence, &dspx::DynamicMixingAnchorSequence::itemsUpdated, q,
+                [this](const QList<dspx::DynamicMixingAnchor *> &items) {
+                    if (suppressDocumentSync) return;
+                    if (operation != Idle) {
+                        rebuildPending = true;
+                        return;
+                    }
+                    for (auto *item : items) {
+                        if (auto *viewItem = viewItemMap.value(item)) {
+                            if (viewItem->position() != item->position()) viewModel->moveItem(viewItem, item->position());
+                            if (viewItem->ratio() != item->ratio()) viewItem->setRatio(item->ratio());
+                        }
+                    }
                 }));
         }
         rebuild();
@@ -284,7 +298,6 @@ namespace VisualEditor {
     void DynamicMixingEditorContextPrivate::clearViewItems() {
         const auto items = viewModel->items();
         for (auto it = viewItemMap.cbegin(); it != viewItemMap.cend(); ++it) {
-            QObject::disconnect(it.key(), nullptr, it.value(), nullptr);
             QObject::disconnect(it.value(), nullptr, q_ptr, nullptr);
         }
         viewItemMap.clear();
@@ -328,28 +341,6 @@ namespace VisualEditor {
             viewModel->insertItem(viewItem);
         viewItem->setSelected(dynamicSelectionModel->isItemSelected(item));
 
-        QObject::connect(item, &dspx::DynamicMixingAnchor::positionChanged,
-                         viewItem, [this, item, viewItem] {
-            if (suppressDocumentSync)
-                return;
-            if (operation != Idle) {
-                rebuildPending = true;
-                return;
-            }
-            if (viewItem->position() != item->position())
-                viewModel->moveItem(viewItem, item->position());
-        });
-        QObject::connect(item, &dspx::DynamicMixingAnchor::ratioChanged,
-                         viewItem, [this, item, viewItem] {
-            if (suppressDocumentSync)
-                return;
-            if (operation != Idle) {
-                rebuildPending = true;
-                return;
-            }
-            if (viewItem->ratio() != item->ratio())
-                viewItem->setRatio(item->ratio());
-        });
         QObject::connect(viewItem, &sflow::DynamicMixingAnchorViewModel::positionChanged,
                          q, [this, item, viewItem] {
             if (operation == Idle && viewItem->position() != item->position())
@@ -366,7 +357,6 @@ namespace VisualEditor {
         dspx::DynamicMixingAnchor *item) {
         if (auto *viewItem = viewItemMap.take(item)) {
             documentItemMap.remove(viewItem);
-            QObject::disconnect(item, nullptr, viewItem, nullptr);
             QObject::disconnect(viewItem, nullptr, q_ptr, nullptr);
             viewModel->removeItem(viewItem);
             viewItem->deleteLater();
@@ -544,28 +534,30 @@ namespace VisualEditor {
             }
         }
 
-        suppressDocumentSync = true;
-        for (auto *item : std::as_const(overlaps)) {
-            sequence->removeItem(item);
-            unbindDocumentItem(item);
-            document->model()->destroyItem(item);
-        }
-        for (const auto &entry : std::as_const(entries)) {
-            if (entry.documentItem->position() != entry.position)
-                sequence->removeItem(entry.documentItem);
-        }
-        for (const auto &entry : std::as_const(entries)) {
-            entry.documentItem->setRatio(entry.ratio);
-            if (entry.documentItem->position() != entry.position) {
-                entry.documentItem->setPosition(entry.position);
-                if (!sequence->insertItem(entry.documentItem)) {
-                    suppressDocumentSync = false;
-                    abortOperation();
-                    return;
-                }
+        bool applied = false;
+        {
+            const QScopedValueRollback suppress(suppressDocumentSync, true);
+            QList<dspx::EntityObject *> removed;
+            for (auto *item : std::as_const(overlaps)) {
+                unbindDocumentItem(item);
+                removed.append(item);
             }
+            applied = document->beginScopedBatch([&] {
+                for (auto *item : std::as_const(removed)) {
+                    if (!document->model()->destroyItem(item))
+                        return false;
+                }
+                for (const auto &entry : std::as_const(entries)) {
+                    if (entry.documentItem->ratio() != entry.ratio) entry.documentItem->setRatio(entry.ratio);
+                    if (entry.documentItem->position() != entry.position) entry.documentItem->setPosition(entry.position);
+                }
+                return true;
+            });
         }
-        suppressDocumentSync = false;
+        if (!applied) {
+            abortOperation();
+            return;
+        }
         restoreOperationSelection();
         document->transactionController()->commitTransaction(
             transactionId, VisualEditor::DynamicMixingEditorContext::tr("Editing voice blending"));
@@ -579,15 +571,27 @@ namespace VisualEditor {
             abortOperation();
             return;
         }
-        suppressDocumentSync = true;
-        for (auto *item : std::as_const(deletionItems)) {
-            if (!sequence || !sequence->contains(item))
-                continue;
-            sequence->removeItem(item);
-            unbindDocumentItem(item);
-            document->model()->destroyItem(item);
+        bool removed = false;
+        {
+            const QScopedValueRollback suppress(suppressDocumentSync, true);
+            QList<dspx::EntityObject *> items;
+            for (auto *item : std::as_const(deletionItems)) {
+                if (!sequence || !sequence->contains(item)) continue;
+                unbindDocumentItem(item);
+                items.append(item);
+            }
+            removed = document->beginScopedBatch([&] {
+                for (auto *item : std::as_const(items)) {
+                    if (!document->model()->destroyItem(item))
+                        return false;
+                }
+                return true;
+            });
         }
-        suppressDocumentSync = false;
+        if (!removed) {
+            abortOperation();
+            return;
+        }
         document->transactionController()->commitTransaction(
             transactionId, VisualEditor::DynamicMixingEditorContext::tr("Deleting voice blending anchor"));
         transactionId = {};

@@ -13,6 +13,7 @@
 #include <QMap>
 #include <QMetaType>
 #include <QPointer>
+#include <QSet>
 #include <QVariantMap>
 
 #include <SVSCraftCore/Decibels.h>
@@ -832,27 +833,27 @@ namespace Core::Internal {
                     break;
                 case ListKind::Tracks: {
                     auto *model = qobject_cast<dspx::Model *>(m_context.data());
-                    bindTrackList(model ? model->tracks() : nullptr);
+                    bindContainer(model ? model->tracks() : nullptr);
                     break;
                 }
                 case ListKind::Clips: {
                     auto *track = qobject_cast<dspx::Track *>(m_context.data());
-                    bindClipSequence(track ? track->clips() : nullptr);
+                    bindContainer(track ? track->clips() : nullptr);
                     break;
                 }
                 case ListKind::Notes: {
                     auto *clip = qobject_cast<dspx::SingingClip *>(m_context.data());
-                    bindNoteSequence(clip ? clip->notes() : nullptr);
+                    bindContainer(clip ? clip->notes() : nullptr);
                     break;
                 }
                 case ListKind::Parameters: {
                     auto *clip = qobject_cast<dspx::SingingClip *>(m_context.data());
-                    bindParameterMap(clip ? clip->parameters() : nullptr);
+                    bindContainer(clip ? clip->parameters() : nullptr);
                     bindParameterArchitecture();
                     break;
                 }
                 case ListKind::Anchors:
-                    bindAnchorSequence(qobject_cast<dspx::AnchorNodeSequence *>(m_context.data()));
+                    bindContainer(qobject_cast<dspx::AnchorNodeSequence *>(m_context.data()));
                     bindAnchorArchitecture();
                     break;
                 case ListKind::DynamicAnchors: {
@@ -861,120 +862,55 @@ namespace Core::Internal {
                         m_ownerConnections.append(connect(clip, &dspx::SingingClip::sourcesChanged,
                                                           this, &ItemSelectorListModel::switchDynamicContainer));
                     }
-                    bindDynamicSequence(clip && clip->sources()
+                    bindContainer(clip && clip->sources()
                                             ? clip->sources()->dynamicMixingAnchors()
                                             : nullptr);
                     break;
                 }
                 case ListKind::Labels: {
                     auto *model = qobject_cast<dspx::Model *>(m_context.data());
-                    bindLabelSequence(model ? model->labels() : nullptr);
+                    bindContainer(model ? model->labels() : nullptr);
                     break;
                 }
                 case ListKind::Tempos: {
                     auto *model = qobject_cast<dspx::Model *>(m_context.data());
-                    bindTempoSequence(model ? model->tempos() : nullptr);
+                    bindContainer(model ? model->tempos() : nullptr);
                     break;
                 }
                 case ListKind::KeySignatures: {
                     auto *model = qobject_cast<dspx::Model *>(m_context.data());
-                    bindKeySignatureSequence(model ? model->keySignatures() : nullptr);
+                    bindContainer(model ? model->keySignatures() : nullptr);
                     break;
                 }
             }
         }
 
-    void ItemSelectorListModel::bindTrackList(dspx::TrackList *list) {
-            if (!list) {
-                return;
-            }
-            m_containerConnections.append(connect(list, &dspx::TrackList::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(list, &dspx::TrackList::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(list, &dspx::TrackList::rotated,
-                                                  this, [this] { synchronize(); }));
+    template <typename Container>
+    void ItemSelectorListModel::bindContainer(Container *container) {
+        if (!container) {
+            return;
         }
-
-    void ItemSelectorListModel::bindClipSequence(dspx::ClipSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemsInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::ClipSequence::itemsRemoved,
-                                                  this, [this] { synchronize(); }));
+        const auto membershipChanged = [this] { synchronize(); };
+        m_containerConnections.append(connect(container, &Container::itemsInserted, this, membershipChanged));
+        m_containerConnections.append(connect(container, &Container::itemsRemoved, this, membershipChanged));
+        if constexpr (requires { &Container::rotated; }) {
+            m_containerConnections.append(connect(container, &Container::rotated, this, membershipChanged));
         }
-
-    void ItemSelectorListModel::bindNoteSequence(dspx::NoteSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemsInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::NoteSequence::itemsRemoved,
-                                                  this, [this] { synchronize(); }));
+        if constexpr (requires { &Container::itemsUpdated; }) {
+            m_containerConnections.append(connect(container, &Container::itemsUpdated, this, [this](const auto &items) {
+                if (std::exchange(m_reorderPending, false)) {
+                    synchronize();
+                }
+                const QSet<QObject *> changed(items.cbegin(), items.cend());
+                const auto roles = rolesIncludingDescription({Qt::DisplayRole});
+                for (int row = 0; row < m_entries.size(); ++row) {
+                    if (changed.contains(m_entries.at(row).object.data())) {
+                        Q_EMIT dataChanged(index(row), index(row), roles);
+                    }
+                }
+            }));
         }
-
-    void ItemSelectorListModel::bindParameterMap(dspx::ParameterMap *map) {
-            if (!map) {
-                return;
-            }
-            m_containerConnections.append(connect(map, &dspx::ParameterMap::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(map, &dspx::ParameterMap::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
-
-    void ItemSelectorListModel::bindAnchorSequence(dspx::AnchorNodeSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::AnchorNodeSequence::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
-
-    void ItemSelectorListModel::bindDynamicSequence(dspx::DynamicMixingAnchorSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::DynamicMixingAnchorSequence::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::DynamicMixingAnchorSequence::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
-
-    void ItemSelectorListModel::bindLabelSequence(dspx::LabelSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::LabelSequence::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::LabelSequence::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
-
-    void ItemSelectorListModel::bindTempoSequence(dspx::TempoSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::TempoSequence::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::TempoSequence::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
-
-    void ItemSelectorListModel::bindKeySignatureSequence(dspx::KeySignatureSequence *sequence) {
-            if (!sequence) {
-                return;
-            }
-            m_containerConnections.append(connect(sequence, &dspx::KeySignatureSequence::itemInserted,
-                                                  this, [this] { synchronize(); }));
-            m_containerConnections.append(connect(sequence, &dspx::KeySignatureSequence::itemRemoved,
-                                                  this, [this] { synchronize(); }));
-        }
+    }
 
     void ItemSelectorListModel::switchDynamicContainer() {
             for (const auto &connection : std::as_const(m_containerConnections)) {
@@ -985,7 +921,7 @@ namespace Core::Internal {
             beginResetModel();
             clearObjectBindings();
             auto *clip = qobject_cast<dspx::SingingClip *>(m_context.data());
-            bindDynamicSequence(clip && clip->sources()
+            bindContainer(clip && clip->sources()
                                     ? clip->sources()->dynamicMixingAnchors()
                                     : nullptr);
             m_entries = sourceEntries();
@@ -1053,51 +989,30 @@ namespace Core::Internal {
             }
 
             const auto refresh = [this, object] {
-                refreshObject(object, false);
+                refreshObject(object);
             };
-            const auto refreshAndSort = [this, object] {
-                refreshObject(object, true);
-            };
+            const auto markOrderChanged = [this] { m_reorderPending = true; };
 
             QList<QMetaObject::Connection> connections;
             switch (entry.kind) {
                 case NodeKind::Track: {
                     auto *track = static_cast<dspx::Track *>(object);
-                    connections.append(connect(track, &dspx::Track::nameChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::colorIdChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::heightChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::gainChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::panChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::muteChanged, this, refresh));
-                    connections.append(connect(track, &dspx::Track::soloChanged, this, refresh));
                     connections.append(connect(track->clips(), &dspx::ClipSequence::sizeChanged, this, refresh));
                     break;
                 }
                 case NodeKind::Clip: {
                     auto *clip = static_cast<dspx::Clip *>(object);
-                    connections.append(connect(clip, &dspx::Clip::nameChanged, this, refresh));
-                    connections.append(connect(clip, &dspx::Clip::positionChanged, this, refreshAndSort));
-                    connections.append(connect(clip, &dspx::Clip::clipStartChanged, this, refresh));
-                    connections.append(connect(clip, &dspx::Clip::clipLengthChanged, this, refresh));
+                    connections.append(connect(clip, &dspx::Clip::positionChanged, this, markOrderChanged));
                     if (clip->kind() == dspx::Clip::Singing) {
                         auto *resolver = new SingerNameResolver(static_cast<dspx::SingingClip *>(clip), this);
                         connections.append(connect(resolver, &SingerNameResolver::changed, this, refresh));
                         m_singerResolvers.insert(object, resolver);
-                    } else {
-                        connections.append(connect(static_cast<dspx::AudioClip *>(clip),
-                                                   &dspx::AudioClip::pathChanged, this, refresh));
                     }
                     break;
                 }
                 case NodeKind::Note: {
                     auto *note = static_cast<dspx::Note *>(object);
-                    connections.append(connect(note, &dspx::Note::lyricChanged, this, refresh));
-                    connections.append(connect(note, &dspx::Note::keyNumberChanged, this, refresh));
-                    connections.append(connect(note, &dspx::Note::languageChanged, this, refresh));
-                    connections.append(connect(note, &dspx::Note::positionChanged, this, refreshAndSort));
-                    connections.append(connect(note, &dspx::Note::lengthChanged, this, refresh));
-                    connections.append(connect(note, &dspx::Note::originalPronunciationChanged, this, refresh));
-                    connections.append(connect(note, &dspx::Note::editedPronunciationChanged, this, refresh));
+                    connections.append(connect(note, &dspx::Note::positionChanged, this, markOrderChanged));
                     break;
                 }
                 case NodeKind::Parameter: {
@@ -1117,38 +1032,29 @@ namespace Core::Internal {
                 }
                 case NodeKind::Anchor: {
                     auto *anchor = static_cast<dspx::AnchorNode *>(object);
-                    connections.append(connect(anchor, &dspx::AnchorNode::xChanged, this, refreshAndSort));
-                    connections.append(connect(anchor, &dspx::AnchorNode::yChanged, this, refresh));
-                    connections.append(connect(anchor, &dspx::AnchorNode::interpolationModeChanged, this, refresh));
+                    connections.append(connect(anchor, &dspx::AnchorNode::xChanged, this, markOrderChanged));
                     break;
                 }
                 case NodeKind::DynamicAnchor: {
                     auto *anchor = static_cast<dspx::DynamicMixingAnchor *>(object);
                     connections.append(connect(anchor, &dspx::DynamicMixingAnchor::positionChanged,
-                                               this, refreshAndSort));
-                    connections.append(connect(anchor, &dspx::DynamicMixingAnchor::ratioChanged, this, refresh));
+                                               this, markOrderChanged));
                     break;
                 }
                 case NodeKind::Label: {
                     auto *label = static_cast<dspx::Label *>(object);
-                    connections.append(connect(label, &dspx::Label::positionChanged, this, refreshAndSort));
-                    connections.append(connect(label, &dspx::Label::textChanged, this, refresh));
+                    connections.append(connect(label, &dspx::Label::positionChanged, this, markOrderChanged));
                     break;
                 }
                 case NodeKind::Tempo: {
                     auto *tempo = static_cast<dspx::Tempo *>(object);
-                    connections.append(connect(tempo, &dspx::Tempo::positionChanged, this, refreshAndSort));
-                    connections.append(connect(tempo, &dspx::Tempo::valueChanged, this, refresh));
+                    connections.append(connect(tempo, &dspx::Tempo::positionChanged, this, markOrderChanged));
                     break;
                 }
                 case NodeKind::KeySignature: {
                     auto *keySignature = static_cast<dspx::KeySignature *>(object);
                     connections.append(connect(keySignature, &dspx::KeySignature::positionChanged,
-                                               this, refreshAndSort));
-                    connections.append(connect(keySignature, &dspx::KeySignature::modeChanged, this, refresh));
-                    connections.append(connect(keySignature, &dspx::KeySignature::tonalityChanged, this, refresh));
-                    connections.append(connect(keySignature, &dspx::KeySignature::accidentalTypeChanged,
-                                               this, refresh));
+                                               this, markOrderChanged));
                     break;
                 }
                 default:
@@ -1169,10 +1075,7 @@ namespace Core::Internal {
             delete m_parameterProviders.take(object);
         }
 
-    void ItemSelectorListModel::refreshObject(QObject *object, bool reorder) {
-            if (reorder) {
-                synchronize();
-            }
+    void ItemSelectorListModel::refreshObject(QObject *object) {
             const int row = rowForObject(object);
             if (row >= 0) {
                 Q_EMIT dataChanged(index(row), index(row),
@@ -1293,6 +1196,7 @@ namespace Core::Internal {
                 }
             }
             m_objectConnections.clear();
+            m_reorderPending = false;
             qDeleteAll(m_singerResolvers);
             m_singerResolvers.clear();
             qDeleteAll(m_parameterProviders);

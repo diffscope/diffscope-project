@@ -794,7 +794,7 @@ namespace VisualEditor {
                 }
                 return true;
             };
-            const auto written = lengthUpdatedClips.size() > 1 ? document->beginScopedBatch(writeAdjustments) : writeAdjustments();
+            const auto written = document->beginScopedBatch(writeAdjustments);
             if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting clip length")))
                 document->transactionController()->abortTransaction(adjustTransactionId);
         }

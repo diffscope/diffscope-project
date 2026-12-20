@@ -8,6 +8,11 @@
 
 #include <dspxmodelORM/Model.h>
 #include <dspxmodelORM/Note.h>
+#include <dspxmodelORM/NoteSequence.h>
+#include <dspxmodelORM/ClipSequence.h>
+#include <dspxmodelORM/SingingClip.h>
+#include <dspxmodelORM/Track.h>
+#include <dspxmodelORM/TrackList.h>
 #include <dspxproject/Document.h>
 #include <transactional/TransactionController.h>
 
@@ -140,6 +145,51 @@ private Q_SLOTS:
         QCOMPARE(note->lyric(), QStringLiteral("a"));
     }
 
+    void singleNoteMoveAndCopyUseBatch() {
+        using DspxProject::NoteMoveMode;
+        using DspxProject::NoteMoveResult;
+        Document document;
+        auto *controller = document.transactionController();
+        auto *model = document.model();
+        auto transaction = controller->beginTransaction();
+        QVERIFY(transaction != TransactionController::TransactionId::Invalid);
+        auto *track = model->createTrack();
+        QVERIFY(model->tracks()->insertItem(0, track));
+        auto *clip = model->createSingingClip();
+        clip->setClipLength(4800);
+        QVERIFY(track->clips()->insertItem(clip));
+        auto *note = model->createNote();
+        note->setPosition(0);
+        note->setLength(240);
+        note->setKeyNumber(60);
+        QVERIFY(clip->notes()->insertItem(note));
+        QVERIFY(controller->commitTransaction(transaction, QStringLiteral("initialize")));
+
+        int moves = 0;
+        const auto connection = connect(note, &dspx::Note::positionChanged, this, [&] {
+            QCOMPARE(document.beginBatch(), Document::BatchId::Invalid);
+            ++moves;
+        });
+        transaction = controller->beginTransaction();
+        QCOMPARE(document.moveNotes({{.note = note, .position = 480}}, NoteMoveMode::Move, false), NoteMoveResult::Changed);
+        QCOMPARE(note->position(), 480);
+        QCOMPARE(moves, 1);
+        QVERIFY(controller->commitTransaction(transaction, QStringLiteral("move")));
+
+        transaction = controller->beginTransaction();
+        QCOMPARE(document.moveNotes({{.note = note, .position = 960, .keyNumber = 61}}, NoteMoveMode::CopyAndMove, false), NoteMoveResult::Changed);
+        QCOMPARE(moves, 2);
+        QCOMPARE(clip->notes()->size(), 2);
+        QCOMPARE(note->position(), 960);
+        QCOMPARE(note->keyNumber(), 61);
+        auto *copy = clip->notes()->firstItem();
+        QVERIFY(copy != note);
+        QCOMPARE(copy->position(), 480);
+        QCOMPARE(copy->length(), 240);
+        QCOMPARE(copy->keyNumber(), 60);
+        QVERIFY(controller->commitTransaction(transaction, QStringLiteral("copy and move")));
+        disconnect(connection);
+    }
     void nonUndoableBatch() {
         Document document;
         auto *controller = document.transactionController();

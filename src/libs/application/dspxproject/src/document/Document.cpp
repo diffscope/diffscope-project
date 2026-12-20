@@ -189,10 +189,19 @@ namespace DspxProject {
             return data;
         }
 
+        bool deleteItems(Document *document, const QList<dspx::EntityObject *> &items) {
+            return document->beginScopedBatch([&] {
+                for (auto *item : items) {
+                    if (!document->model()->destroyItem(item))
+                        return false;
+                }
+                return true;
+            });
+        }
+
         enum class SequencePasteMode {
             Insert,
             ReplaceOverlaps,
-            BatchInsert,
         };
 
         template<typename Data, typename Sequence, typename Factory>
@@ -211,49 +220,36 @@ namespace DspxProject {
                 setItemPosition(value, static_cast<int>(position));
             }
             std::stable_sort(values.begin(), values.end(), itemPrecedes<Data>);
-            auto *model = document->model();
-            if (mode == SequencePasteMode::BatchInsert && values.size() > 1) {
-                using Item = std::remove_pointer_t<std::invoke_result_t<Factory>>;
-                QList<Item *> items;
-                items.reserve(values.size());
-                for (const auto &value : values) {
-                    auto *item = createItem();
-                    item->fromOpenDSPX(value);
-                    items.append(item);
-                }
-                if (!document->beginScopedBatch([&] {
-                        for (auto *item : std::as_const(items)) {
-                            if (!sequence->insertItem(item))
-                                return false;
-                        }
-                        return true;
-                    }))
-                    return false;
-                for (auto *item : std::as_const(items))
-                    context.items.append(item);
-                return !items.isEmpty();
-            }
-            bool inserted = false;
+            using Item = std::remove_pointer_t<std::invoke_result_t<Factory>>;
+            QList<Item *> items;
+            QList<dspx::EntityObject *> replaced;
+            QSet<dspx::EntityObject *> seen;
+            items.reserve(values.size());
             for (qsizetype index = 0; index < values.size(); ++index) {
                 const auto &value = values.at(index);
                 if (mode == SequencePasteMode::ReplaceOverlaps) {
                     if (index + 1 < values.size() && itemPosition(values.at(index + 1)) == itemPosition(value))
                         continue;
                     for (auto *overlap : sequence->slice(itemPosition(value), 1)) {
-                        sequence->removeItem(overlap);
-                        model->destroyItem(overlap);
+                        if (!seen.contains(overlap)) {
+                            seen.insert(overlap);
+                            replaced.append(overlap);
+                        }
                     }
                 }
                 auto *item = createItem();
                 item->fromOpenDSPX(value);
-                if (!sequence->insertItem(item)) {
-                    model->destroyItem(item);
-                    return false;
-                }
-                context.items.append(item);
-                inserted = true;
+                items.append(item);
             }
-            return inserted;
+            if (!deleteItems(document, replaced)) return false;
+            if (!document->beginScopedBatch([&] {
+                    for (auto *item : std::as_const(items)) {
+                        if (!sequence->insertItem(item)) return false;
+                    }
+                    return true;
+                })) return false;
+            for (auto *item : std::as_const(items)) context.items.append(item);
+            return !items.isEmpty();
         }
 
         struct BounceInfo {
@@ -1158,7 +1154,7 @@ namespace DspxProject {
 
     bool DocumentPrivate::pasteNotes(const ClipboardData &data, PasteContext &context) {
         auto *sequence = context.target.m_clip->notes();
-        return pasteSequenceData(data.notes(), sequence, q_ptr, context, [this] { return model->createNote(); }, SequencePasteMode::BatchInsert);
+        return pasteSequenceData(data.notes(), sequence, q_ptr, context, [this] { return model->createNote(); }, SequencePasteMode::Insert);
     }
 
     bool DocumentPrivate::pasteDynamicMixingAnchors(const ClipboardData &data, PasteContext &context) {
@@ -1201,15 +1197,20 @@ namespace DspxProject {
         int insertionIndex = list->size();
         if (context.target.m_track)
             insertionIndex = list->items().indexOf(context.target.m_track->data()) + 1;
+        QList<dspx::Track *> items;
         for (const auto &value : data.tracks()) {
             auto *track = model->createTrack();
             track->fromOpenDSPX(value);
-            if (!list->insertItem(insertionIndex++, track)) {
-                model->destroyItem(track);
-                return false;
-            }
-            context.items.append(track);
+            items.append(track);
         }
+        const auto insertTracks = [&] {
+            for (auto *track : items) {
+                if (!list->insertItem(insertionIndex++, track)) return false;
+            }
+            return true;
+        };
+        if (!q_ptr->beginScopedBatch(insertTracks)) return false;
+        for (auto *track : items) context.items.append(track);
         return !context.items.isEmpty();
     }
 
@@ -1226,14 +1227,22 @@ namespace DspxProject {
         if (firstTrack < 0 || clips.size() > std::numeric_limits<int>::max() - firstTrack)
             return false;
         const int requiredTrackCount = firstTrack + static_cast<int>(clips.size());
-        while (tracks->size() < requiredTrackCount) {
+        QList<dspx::Track *> newTracks;
+        const auto initialTrackCount = tracks->size();
+        for (int i = initialTrackCount; i < requiredTrackCount; ++i) {
             auto *track = model->createTrack();
             track->fromOpenDSPX(opendspx::Track {});
-            if (!tracks->insertItem(tracks->size(), track)) {
-                model->destroyItem(track);
-                return false;
-            }
+            newTracks.append(track);
         }
+        const auto insertTracks = [&] {
+            int index = initialTrackCount;
+            for (auto *track : newTracks) {
+                if (!tracks->insertItem(index++, track)) return false;
+            }
+            return true;
+        };
+        if (!q_ptr->beginScopedBatch(insertTracks)) return false;
+        QList<QPair<dspx::ClipSequence *, dspx::Clip *>> newClips;
         for (int index = 0; index < clips.size(); ++index) {
             auto *sequence = tracks->item(firstTrack + index)->clips();
             for (const auto &value : clips.at(index)) {
@@ -1251,13 +1260,17 @@ namespace DspxProject {
                 }
                 clip->fromOpenDSPX(value);
                 clip->setPosition(static_cast<int>(position));
-                if (!sequence->insertItem(clip)) {
-                    model->destroyItem(clip);
-                    return false;
-                }
-                context.items.append(clip);
+                newClips.append({sequence, clip});
             }
         }
+        const auto insertClips = [&] {
+            for (const auto &[sequence, clip] : std::as_const(newClips)) {
+                if (!sequence->insertItem(clip)) return false;
+            }
+            return true;
+        };
+        if (!q_ptr->beginScopedBatch(insertClips)) return false;
+        for (const auto &[sequence, clip] : std::as_const(newClips)) context.items.append(clip);
         return !context.items.isEmpty();
     }
 
@@ -1407,7 +1420,7 @@ namespace DspxProject {
 
     int DocumentPrivate::deleteTempos() {
         auto *tempoSequence = model->tempos();
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : selectionModel->tempoSelectionModel()->selectedItems()) {
             // Protect the initial tempo at position 0 when it is the only one.
             if (item->position() == 0) {
@@ -1416,34 +1429,27 @@ namespace DspxProject {
                     continue;
             }
 
-            if (tempoSequence->contains(item) && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (tempoSequence->contains(item)) items.append(item);
         }
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteLabels() {
         auto *labelSequence = model->labels();
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : selectionModel->labelSelectionModel()->selectedItems()) {
-            if (labelSequence->contains(item) && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (labelSequence->contains(item)) items.append(item);
         }
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteKeySignatures() {
         auto *keySignatureSequence = model->keySignatures();
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : selectionModel->keySignatureSelectionModel()->selectedItems()) {
-            // Note: KeySignature allows deletion at position 0, unlike Tempo
-            if (keySignatureSequence->contains(item) && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (keySignatureSequence->contains(item)) items.append(item);
         }
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteTracks() {
@@ -1451,15 +1457,11 @@ namespace DspxProject {
         const auto selection = selectionModel->trackSelectionModel()->selectedItems();
         const QSet<dspx::Track *> selectedTracks(selection.cbegin(), selection.cend());
 
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto it = allTracks.crbegin(); it != allTracks.crend(); ++it) {
-            auto *track = *it;
-            if (selectedTracks.contains(track) && model->destroyItem(track)) {
-                ++removedCount;
-            }
+            if (selectedTracks.contains(*it)) items.append(*it);
         }
-
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteClips() {
@@ -1467,7 +1469,7 @@ namespace DspxProject {
         for (auto *item : selectionModel->clipSelectionModel()->selectedItems()) {
             if (item->clipSequence()) items.append(item);
         }
-        return model->destroyItems(items) ? static_cast<int>(items.size()) : 0;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteNotes() {
@@ -1475,31 +1477,27 @@ namespace DspxProject {
         for (auto *item : selectionModel->noteSelectionModel()->selectedItems()) {
             if (item->noteSequence()) items.append(item);
         }
-        return model->destroyItems(items) ? static_cast<int>(items.size()) : 0;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteAnchorNodes() {
         auto *anchorSelectionModel = selectionModel->anchorNodeSelectionModel();
         auto *anchorSequence = anchorSelectionModel->anchorNodeSequenceWithSelectedItems();
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : anchorSelectionModel->selectedItems()) {
-            if (anchorSequence && anchorSequence->contains(item) && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (anchorSequence && anchorSequence->contains(item)) items.append(item);
         }
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     int DocumentPrivate::deleteDynamicMixingAnchors() {
         auto *dynamicSelection = selectionModel->dynamicMixingAnchorSelectionModel();
         auto *sequence = dynamicSelection->dynamicMixingAnchorSequenceWithSelectedItems();
-        int removedCount = 0;
+        QList<dspx::EntityObject *> items;
         for (auto *item : dynamicSelection->selectedItems()) {
-            if (sequence && sequence->contains(item) && model->destroyItem(item)) {
-                ++removedCount;
-            }
+            if (sequence && sequence->contains(item)) items.append(item);
         }
-        return removedCount;
+        return deleteItems(q_ptr, items) ? static_cast<int>(items.size()) : 0;
     }
 
     bool DocumentPrivate::deleteFreeParameterSelection() {
@@ -1989,39 +1987,31 @@ namespace DspxProject {
 
         const auto patches = followEditedPitch ? noteMovePitchPatches(d->model, resolved, mode) : QList<EditedPitchPatch>{};
         try {
+            QList<QPair<dspx::NoteSequence *, dspx::Note *>> copies;
+            if (mode == NoteMoveMode::CopyAndMove) {
+                for (const auto &clipMoves : std::as_const(resolved)) {
+                    for (const auto &move : clipMoves) {
+                        auto *copy = d->model->createNote();
+                        copy->fromOpenDSPX(move.note->toOpenDSPX());
+                        copies.append({move.note->noteSequence(), copy});
+                    }
+                }
+            }
             const auto writeMoves = [&] {
+                for (const auto &[sequence, copy] : std::as_const(copies)) {
+                    if (!sequence->insertItem(copy)) return false;
+                }
                 for (const auto &clipMoves : std::as_const(resolved)) {
                     for (const auto &move : clipMoves) {
                         auto *note = move.note;
-                        if (mode == NoteMoveMode::CopyAndMove) {
-                            auto *copy = d->model->createNote();
-                            copy->fromOpenDSPX(note->toOpenDSPX());
-                            if (!note->noteSequence()->insertItem(copy))
-                                return false;
-                        }
-                        const int originalLength = note->length();
-                        if (move.length < originalLength)
-                            note->setLength(move.length);
-                        if (move.position != note->position())
-                            note->setPosition(move.position);
-                        if (move.keyNumber != note->keyNumber())
-                            note->setKeyNumber(move.keyNumber);
-                        if (move.length > originalLength)
-                            note->setLength(move.length);
+                        if (move.length != note->length()) note->setLength(move.length);
+                        if (move.position != note->position()) note->setPosition(move.position);
+                        if (move.keyNumber != note->keyNumber()) note->setKeyNumber(move.keyNumber);
                     }
                 }
                 return true;
             };
-            int propertyChanges = 0;
-            for (const auto &clipMoves : std::as_const(resolved)) {
-                for (const auto &move : clipMoves) {
-                    propertyChanges += (move.position != move.note->position()) +
-                                       (move.length != move.note->length()) +
-                                       (move.keyNumber != move.note->keyNumber());
-                }
-            }
-            const bool written = mode == NoteMoveMode::CopyAndMove || propertyChanges <= 1
-                ? writeMoves() : beginScopedBatch(writeMoves);
+            const bool written = beginScopedBatch(writeMoves);
             if (!written)
                 return NoteMoveResult::WriteFailed;
             return applyEditedPitchMove(patches) ? NoteMoveResult::Changed : NoteMoveResult::WriteFailed;

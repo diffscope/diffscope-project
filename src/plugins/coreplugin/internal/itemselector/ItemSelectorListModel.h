@@ -138,20 +138,13 @@ namespace Core::Internal {
         QList<ItemSelectorEntry> sourceEntries() const;
 
         void bindContainer();
-        void bindTrackList(dspx::TrackList *list);
-        void bindClipSequence(dspx::ClipSequence *sequence);
-        void bindNoteSequence(dspx::NoteSequence *sequence);
-        void bindParameterMap(dspx::ParameterMap *map);
-        void bindAnchorSequence(dspx::AnchorNodeSequence *sequence);
-        void bindDynamicSequence(dspx::DynamicMixingAnchorSequence *sequence);
-        void bindLabelSequence(dspx::LabelSequence *sequence);
-        void bindTempoSequence(dspx::TempoSequence *sequence);
-        void bindKeySignatureSequence(dspx::KeySignatureSequence *sequence);
+        template <typename Container>
+        void bindContainer(Container *container);
         void switchDynamicContainer();
         void synchronize();
         void attachObject(const ItemSelectorEntry &entry);
         void detachObject(QObject *object);
-        void refreshObject(QObject *object, bool reorder);
+        void refreshObject(QObject *object);
         int rowForObject(QObject *object) const;
         void refreshAll(const QList<int> &roles);
 
@@ -171,6 +164,7 @@ namespace Core::Internal {
         dspx::SelectionModel *m_selectionModel;
         SVS::MusicTimeline *m_musicTimeline;
         QList<ItemSelectorEntry> m_entries;
+        bool m_reorderPending = false;
         QList<QMetaObject::Connection> m_ownerConnections;
         QList<QMetaObject::Connection> m_containerConnections;
         QList<QMetaObject::Connection> m_metadataConnections;

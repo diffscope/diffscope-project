@@ -95,7 +95,7 @@ namespace DspxProject {
                 }
                 return true;
             };
-            applied = count > 1 ? document->beginScopedBatch(writeLyrics) : writeLyrics();
+            applied = writeLyrics();
             return applied && changed;
         }, [strategy = d->strategy] {
             qCWarning(lcFillLyricsScenario) << "The fill lyrics transaction could not be started.";
