@@ -114,6 +114,14 @@ namespace BatchProcess::Internal {
             return m_extension->createScriptRuntime(m_context.data(), m_engine);
         }
 
+        Q_INVOKABLE QJSValue docLinks() const {
+            if (!m_extension) {
+                m_engine->throwError(QJSValue::GenericError, BatchProcessInterface::tr("The runtime module is no longer available."));
+                return QJSValue(QJSValue::UndefinedValue);
+            }
+            return m_extension->docLinks(m_engine);
+        }
+
         Q_INVOKABLE void abort() const {
             if (!m_extension) {
                 m_engine->throwError(QJSValue::GenericError, BatchProcessInterface::tr("The runtime module is no longer available."));
@@ -423,6 +431,20 @@ namespace BatchProcess::Internal {
             runtime.setProperty(QStringLiteral("methodIndex"), static_cast<int>(methodIndex));
         }
         return runtime;
+    }
+
+    QJSValue RuntimeModuleExtension::docLinks(QJSEngine *engine) const {
+        const auto links = m_batchProcessInterface->docLinks();
+        auto array = engine->newArray(static_cast<quint32>(links.size()));
+        for (qsizetype index = 0; index < links.size(); ++index) {
+            const auto &link = links.at(index);
+            auto object = engine->newObject();
+            object.setProperty(QStringLiteral("name"), link.name);
+            object.setProperty(QStringLiteral("description"), link.description);
+            object.setProperty(QStringLiteral("url"), link.url);
+            array.setProperty(static_cast<quint32>(index), object);
+        }
+        return array;
     }
 
     void RuntimeModuleExtension::abort(ScriptExecutionContext *context, QJSEngine *engine) const {

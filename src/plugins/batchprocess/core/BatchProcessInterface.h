@@ -37,6 +37,12 @@ namespace BatchProcess {
     class ScriptExecutionContext;
     class ScriptMethod;
 
+    struct BATCH_PROCESS_EXPORT DocLink {
+        QString name;
+        QString description;
+        QString url;
+    };
+
     class BATCH_PROCESS_EXPORT BatchProcessInterface : public QObject {
         Q_OBJECT
         Q_DECLARE_PRIVATE(BatchProcessInterface)
@@ -68,6 +74,13 @@ namespace BatchProcess {
         bool registerExecutionStartedCallback(QObject *owner, ExecutionCallback callback);
         /** Registers a cleanup callback for action and method execution, including failed calls. */
         bool registerExecutionFinishedCallback(QObject *owner, ExecutionCallback callback);
+        /**
+         * Records a documentation link associated with owner.
+         * The entry is returned by docLinks() in registration order and is removed when owner is destroyed.
+         */
+        bool registerDocLink(QObject *owner, const QString &name, const QString &description, const QString &url);
+        /** Returns the registered documentation links in registration order. */
+        QList<DocLink> docLinks() const;
 
         /** Returned objects remain valid only until the next successful reload. */
         QList<Script *> scripts() const;

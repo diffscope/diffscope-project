@@ -134,6 +134,9 @@
             MethodLogicError,
             script,
             abort,
+            get docLinks() {
+                return freezeTree(bridge.docLinks());
+            },
             loadI18n,
             t,
         }),

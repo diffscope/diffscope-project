@@ -69,6 +69,7 @@ namespace BatchProcess {
         erase_if(engineExtensionRegistrations, belongsToOwner);
         erase_if(executionStartedCallbacks, belongsToOwner);
         erase_if(executionFinishedCallbacks, belongsToOwner);
+        erase_if(docLinkRegistrations, belongsToOwner);
         erase_if(watchedOwners, [owner](const QPointer<QObject> &item) {
             return !item || item.data() == owner;
         });
@@ -217,6 +218,28 @@ namespace BatchProcess {
         d->watchOwner(owner);
         qCDebug(lcBatchProcessInterface) << "Registered execution-finished callback";
         return true;
+    }
+
+    bool BatchProcessInterface::registerDocLink(QObject *owner, const QString &name, const QString &description, const QString &url) {
+        Q_D(BatchProcessInterface);
+        if (!owner) {
+            qCWarning(lcBatchProcessInterface) << "Rejected doc link registration";
+            return false;
+        }
+        d->docLinkRegistrations.append({owner, name, description, url});
+        d->watchOwner(owner);
+        qCDebug(lcBatchProcessInterface) << "Registered doc link" << name;
+        return true;
+    }
+
+    QList<DocLink> BatchProcessInterface::docLinks() const {
+        Q_D(const BatchProcessInterface);
+        QList<DocLink> result;
+        result.reserve(d->docLinkRegistrations.size());
+        for (const auto &registration : d->docLinkRegistrations) {
+            result.append({registration.name, registration.description, registration.url});
+        }
+        return result;
     }
 
     QList<Script *> BatchProcessInterface::scripts() const {

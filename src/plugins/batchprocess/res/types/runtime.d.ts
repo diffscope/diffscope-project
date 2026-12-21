@@ -197,6 +197,17 @@ declare module "diffscope:runtime" {
      */
     export const environment: Environment;
 
+    export interface DocLink {
+        readonly name: string;
+
+        readonly description: string;
+
+        readonly url: string;
+    }
+
+    /** The registered documentation links in registration order. Each read returns a frozen snapshot. */
+    export const docLinks: readonly DocLink[];
+
     export type ScriptActionMetadata = Omit<ScriptAction, "execute">;
 
     export type ScriptMethodMetadata = Omit<ScriptMethod, "execute" | "internal"> & {

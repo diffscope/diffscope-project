@@ -51,6 +51,13 @@ namespace BatchProcess {
             BatchProcessInterface::ExecutionCallback callback;
         };
 
+        struct DocLinkRegistration {
+            QPointer<QObject> owner;
+            QString name;
+            QString description;
+            QString url;
+        };
+
         explicit BatchProcessInterfacePrivate(BatchProcessInterface *q);
         ~BatchProcessInterfacePrivate();
 
@@ -70,6 +77,7 @@ namespace BatchProcess {
         QVector<EngineExtensionRegistration> engineExtensionRegistrations;
         QVector<ExecutionCallbackRegistration> executionStartedCallbacks;
         QVector<ExecutionCallbackRegistration> executionFinishedCallbacks;
+        QVector<DocLinkRegistration> docLinkRegistrations;
         QList<QPointer<QObject>> watchedOwners;
         std::unique_ptr<Internal::ScriptWatchdog> watchdog;
         std::unique_ptr<Internal::BatchProcessRuntime> runtime;

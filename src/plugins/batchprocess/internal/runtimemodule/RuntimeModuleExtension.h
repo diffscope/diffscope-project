@@ -32,6 +32,7 @@ namespace BatchProcess::Internal {
 
         QJSValue createModule(ScriptExecutionContext *context);
         QJSValue createScriptRuntime(ScriptExecutionContext *context, QJSEngine *engine) const;
+        QJSValue docLinks(QJSEngine *engine) const;
         void abort(ScriptExecutionContext *context, QJSEngine *engine) const;
 
         BatchProcessInterface *m_batchProcessInterface;
