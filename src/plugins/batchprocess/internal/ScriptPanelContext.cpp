@@ -14,6 +14,7 @@
 #include <coreplugin/ProjectWindowInterface.h>
 
 #include <batchprocess/BatchProcessInterface.h>
+#include <batchprocess/ErrorInfo.h>
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptMethod.h>
 #include <batchprocess/ScriptMethodResult.h>
@@ -34,9 +35,45 @@ namespace BatchProcess::Internal {
             return json.isString() ? QJsonValue::fromJson(json.toString().toUtf8()) : QJsonValue(QJsonValue::Undefined);
         }
 
-        QJSValue throwCallError(QJSEngine *engine, const QString &message, const QJSValue &cause) {
+        QJSValue stackTraceValue(QJSEngine *engine, const QList<ErrorStackFrame> &stackTrace) {
+            auto array = engine->newArray(static_cast<quint32>(stackTrace.size()));
+            for (qsizetype index = 0; index < stackTrace.size(); ++index) {
+                const auto &frame = stackTrace.at(index);
+                auto object = engine->newObject();
+                object.setProperty(QStringLiteral("functionName"), frame.functionName);
+                object.setProperty(QStringLiteral("fileUrl"), frame.fileUrl.toString());
+                object.setProperty(QStringLiteral("line"), frame.line);
+                object.setProperty(QStringLiteral("column"), frame.column);
+                array.setProperty(static_cast<quint32>(index), object);
+            }
+            return array;
+        }
+
+        void applyErrorInfo(QJSEngine *engine, QJSValue &error, const ErrorInfo &info) {
+            if (info.isEmpty()) {
+                return;
+            }
+            if (!info.fileUrl.isEmpty()) {
+                error.setProperty(QStringLiteral("fileName"), info.fileUrl.toString());
+            }
+            if (info.line > 0) {
+                error.setProperty(QStringLiteral("lineNumber"), info.line);
+            }
+            if (info.column > 0) {
+                error.setProperty(QStringLiteral("columnNumber"), info.column);
+            }
+            if (!info.diagnosticText.isEmpty()) {
+                error.setProperty(QStringLiteral("diagnosticText"), info.diagnosticText);
+            }
+            if (!info.stackTrace.isEmpty()) {
+                error.setProperty(QStringLiteral("stackTrace"), stackTraceValue(engine, info.stackTrace));
+            }
+        }
+
+        QJSValue throwCallError(QJSEngine *engine, const QString &message, const QJSValue &cause, const ErrorInfo &errorInfo = ErrorInfo()) {
             auto error = engine->newErrorObject(QJSValue::GenericError, message);
             error.setProperty(QStringLiteral("cause"), cause);
+            applyErrorInfo(engine, error, errorInfo);
             engine->throwError(error);
             return {};
         }
@@ -52,6 +89,7 @@ namespace BatchProcess::Internal {
             if (result.status() == ScriptMethodResult::Success) {
                 return jsonToScriptValue(engine, result.value());
             }
+            const auto details = result.errorInfo();
             auto cause = engine->newErrorObject(QJSValue::GenericError, result.errorMessage());
             cause.setProperty(QStringLiteral("name"), result.errorName());
             if (result.status() == ScriptMethodResult::LogicError) {
@@ -61,7 +99,8 @@ namespace BatchProcess::Internal {
                     cause.setProperty(QStringLiteral("data"), jsonToScriptValue(engine, data));
                 }
             }
-            return throwCallError(engine, message + QLatin1Char('\n') + result.errorMessage(), cause);
+            applyErrorInfo(engine, cause, details);
+            return throwCallError(engine, message + QLatin1Char('\n') + result.errorMessage(), cause, details);
         }
 
         ScriptMethodResult inactivePanelError() {

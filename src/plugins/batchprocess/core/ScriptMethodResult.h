@@ -8,6 +8,7 @@
 #include <QSharedDataPointer>
 #include <QString>
 
+#include <batchprocess/ErrorInfo.h>
 #include <batchprocess/batchprocessglobal.h>
 
 namespace BatchProcess {
@@ -44,6 +45,10 @@ namespace BatchProcess {
         QString errorMessage() const;
         /** Returns the logic error data, or an undefined value if absent, not serializable as JSON, or for other statuses. */
         QJsonValue errorData() const;
+        /** Returns the detailed error information, or an empty value on success. */
+        ErrorInfo errorInfo() const;
+        /** Returns the private data object used by host components to attach error details. */
+        static ScriptMethodResultData *privateData(ScriptMethodResult &result);
 
     private:
         QSharedDataPointer<ScriptMethodResultData> d;

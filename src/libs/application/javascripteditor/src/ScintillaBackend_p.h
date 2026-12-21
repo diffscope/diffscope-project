@@ -96,6 +96,7 @@ namespace JavaScriptEditor {
 
         void paint();
         void resize();
+        void invalidateHorizontalWidths();
         void focusChanged(bool focused);
         bool acceptsShortcutOverride(const QKeyEvent *event) const;
         bool handleKeyPress(QKeyEvent *event);
@@ -112,7 +113,7 @@ namespace JavaScriptEditor {
     Q_SIGNALS:
         void horizontalScrolled(int value);
         void verticalScrolled(int value);
-        void horizontalRangeChanged(int maximum, int page);
+        void horizontalRangeChanged(int maximum, int page, int textAreaLeft);
         void verticalRangeChanged(int maximum, int page);
         void notifyParent(Scintilla::NotificationData notification);
         void notifyChange();
@@ -123,6 +124,9 @@ namespace JavaScriptEditor {
         void selectionChanged();
         void CopyToModeClipboard(const Scintilla::Internal::SelectionText &selectedText, QClipboard::Mode clipboardMode);
         bool ChangeIdle(bool on);
+        void invalidateHorizontalWidths(Sci::Position start, Sci::Position end);
+        void scheduleHorizontalWidthUpdate();
+        void updateHorizontalWidth();
 
         void Finalise() override;
         bool DragThreshold(Scintilla::Internal::Point ptStart, Scintilla::Internal::Point ptNow) override;
@@ -140,6 +144,7 @@ namespace JavaScriptEditor {
         void NotifyChange() override;
         void NotifyFocus(bool focus) override;
         void NotifyParent(Scintilla::NotificationData notification) override;
+        void NotifyModified(Scintilla::Internal::Document *document, Scintilla::Internal::DocModification modification, void *userData) override;
         void NotifyURIDropped(const char *uri);
         bool FineTickerRunning(TickReason reason) override;
         void FineTickerStart(TickReason reason, int millis, int tolerance) override;
@@ -175,6 +180,10 @@ namespace JavaScriptEditor {
         int m_hMax = 0;
         int m_vPage = 0;
         int m_hPage = 0;
+        int m_textAreaLeft = 0;
+        int m_contentWidth = 1;
+        std::vector<int> m_lineWidths;
+        bool m_horizontalWidthUpdatePending = false;
         bool m_haveMouseCapture = false;
         bool m_dragWasDropped = false;
         int m_rectangularSelectionModifier = SCMOD_ALT;

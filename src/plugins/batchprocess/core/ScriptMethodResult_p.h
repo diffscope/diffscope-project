@@ -17,6 +17,11 @@ namespace BatchProcess {
         QString errorName;
         QString errorMessage;
         QJsonValue errorData{QJsonValue::Undefined};
+        ErrorInfo errorInfo;
+
+        void setErrorInfo(const ErrorInfo &value) {
+            errorInfo = value;
+        }
     };
 
 }

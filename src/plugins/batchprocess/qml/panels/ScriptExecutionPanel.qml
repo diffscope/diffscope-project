@@ -106,19 +106,83 @@ ScriptPanel {
                 }
             }
 
+            function formatErrorText(error) {
+                if (!error)
+                    return String(error)
+                if (typeof error.diagnosticText === "string" && error.diagnosticText.length > 0)
+                    return error.diagnosticText
+                if (error.cause && typeof error.cause.diagnosticText === "string" && error.cause.diagnosticText.length > 0)
+                    return error.cause.diagnosticText
+
+                const target = error.cause || error
+                const name = typeof target.name === "string" ? target.name : ""
+                let message = typeof target.message === "string" ? target.message : String(target)
+                if (name && name !== "Error")
+                    message = message.length > 0 ? `${name}: ${message}` : name
+                if (!message)
+                    message = typeof error.message === "string" ? error.message : String(error)
+
+                const parts = [message]
+                const fileUrl = target.fileName ?? error.fileName ?? ""
+                const lineNumber = Number(target.lineNumber ?? error.lineNumber ?? 0)
+                let location = ""
+                if (fileUrl)
+                    location = lineNumber > 0 ? `${fileUrl}:${lineNumber}` : String(fileUrl)
+                else if (lineNumber > 0)
+                    location = `<anonymous>:${lineNumber}`
+                if (location && !message.includes(location))
+                    parts.push(qsTr("Location: %1").arg(location))
+
+                const stackTrace = Array.isArray(target.stackTrace) ? target.stackTrace : (Array.isArray(error.stackTrace) ? error.stackTrace : [])
+                if (stackTrace.length > 0) {
+                    for (const frame of stackTrace) {
+                        const functionName = typeof frame.functionName === "string" ? frame.functionName : ""
+                        const source = typeof frame.fileUrl === "string" && frame.fileUrl.length > 0 ? frame.fileUrl : "<anonymous>"
+                        let text = `${functionName}@${source}`
+                        if (frame.line > 0)
+                            text += `:${frame.line}`
+                        parts.push(text)
+                    }
+                } else {
+                    const stack = typeof target.stack === "string" ? target.stack : (typeof error.stack === "string" ? error.stack : "")
+                    if (stack && stack !== message)
+                        parts.push(stack)
+                }
+                return parts.join("\n")
+            }
+
+            function errorLineFromError(error) {
+                const stackTrace = Array.isArray(error?.stackTrace)
+                    ? error.stackTrace
+                    : (Array.isArray(error?.cause?.stackTrace) ? error.cause.stackTrace : [])
+                for (const frame of stackTrace) {
+                    if (!frame.functionName && !frame.fileUrl) {
+                        const line = Number(frame.line)
+                        return Number.isSafeInteger(line) && line > 0 ? line - 1 : -1
+                    }
+                }
+                return -1
+            }
+
             function executeScript() {
                 try {
                     const response = scriptPanel.scriptContext.invokeMethod("execute", {
                         script: scriptEditor.text
                     })
+                    resultEditor.mode = EditorItem.Json
                     if (response === undefined || response === null || !("result" in response) || response.result === undefined) {
                         resultEditor.text = "undefined"
                     } else {
                         resultEditor.text = JSON.stringify(response.result, null, 2) ?? "undefined"
                     }
+                    scriptEditor.errorLines = []
                     pane.setResultVisible(true)
                 } catch (error) {
-                    resultEditor.text = ""
+                    resultEditor.mode = EditorItem.PlainText
+                    resultEditor.text = formatErrorText(error)
+                    const errorLine = errorLineFromError(error)
+                    scriptEditor.errorLines = errorLine >= 0 ? [errorLine] : []
+                    pane.setResultVisible(true)
                     const cause = error?.cause
                     const details = cause
                         ? (cause.name && cause.message ? `${cause.name}: ${cause.message}` : (cause.message || cause.name || error.message))
@@ -370,7 +434,10 @@ ScriptPanel {
                                     text: qsTr("Clear Result")
                                     display: AbstractButton.IconOnly
                                     enabled: resultEditor.text.length > 0
-                                    onClicked: resultEditor.text = ""
+                                    onClicked: {
+                                        resultEditor.text = ""
+                                        scriptEditor.errorLines = []
+                                    }
                                 }
 
                                 ToolButton {

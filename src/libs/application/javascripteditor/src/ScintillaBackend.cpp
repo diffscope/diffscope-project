@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstring>
 #include <iterator>
+#include <limits>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -252,6 +253,8 @@ namespace JavaScriptEditor {
         wMain = host;
         imeInteraction = IMEInteraction::Inline;
         view.bufferedDraw = false;
+        scrollWidth = 1;
+        trackLineWidth = false;
         m_clock.start();
         std::fill(m_timers.begin(), m_timers.end(), 0);
 
@@ -469,7 +472,62 @@ namespace JavaScriptEditor {
     }
 
     void ScintillaBackend::SetHorizontalScrollPos() {
+        if (!m_horizontalWidthUpdatePending) {
+            xOffset = std::clamp(xOffset, 0, m_hMax);
+        }
         Q_EMIT horizontalScrolled(xOffset);
+    }
+
+    void ScintillaBackend::invalidateHorizontalWidths() {
+        m_lineWidths.clear();
+        scheduleHorizontalWidthUpdate();
+    }
+
+    void ScintillaBackend::invalidateHorizontalWidths(Sci::Position start, Sci::Position end) {
+        if (m_lineWidths.size() == static_cast<size_t>(pdoc->LinesTotal())) {
+            const auto firstLine = pdoc->SciLineFromPosition(std::max<Sci::Position>(0, start));
+            const auto lastLine = pdoc->SciLineFromPosition(std::min(pdoc->Length(), end));
+            std::fill(m_lineWidths.begin() + firstLine, m_lineWidths.begin() + lastLine + 1, -1);
+        } else {
+            m_lineWidths.clear();
+        }
+        scheduleHorizontalWidthUpdate();
+    }
+
+    void ScintillaBackend::scheduleHorizontalWidthUpdate() {
+        if (m_horizontalWidthUpdatePending) {
+            return;
+        }
+        m_horizontalWidthUpdatePending = true;
+        QMetaObject::invokeMethod(this, [this] {
+            updateHorizontalWidth();
+        }, Qt::QueuedConnection);
+    }
+
+    void ScintillaBackend::updateHorizontalWidth() {
+        int contentWidth = 1;
+        if (!Wrapping()) {
+            pdoc->EnsureStyledTo(pdoc->Length());
+            RefreshStyleData();
+            AutoSurface surface(this);
+            if (surface) {
+                m_lineWidths.resize(pdoc->LinesTotal(), -1);
+                for (Sci::Line line = 0; line < pdoc->LinesTotal(); ++line) {
+                    auto &width = m_lineWidths[line];
+                    if (width < 0) {
+                        const auto layout = view.RetrieveLineLayout(line, *this);
+                        view.LayoutLine(*this, surface, vs, layout.get(), LineLayout::wrapWidthInfinite);
+                        const auto lineWidth = std::min<XYPOSITION>(layout->GetPosition(layout->numCharsInLine), std::numeric_limits<int>::max());
+                        width = static_cast<int>(std::ceil(lineWidth));
+                    }
+                    contentWidth = std::max(contentWidth, width);
+                }
+            }
+        }
+        m_contentWidth = contentWidth;
+        m_horizontalWidthUpdatePending = false;
+        scrollWidth = m_contentWidth;
+        SetScrollBars();
     }
 
     bool ScintillaBackend::ModifyScrollBars(Sci::Line nMax, Sci::Line nPage) {
@@ -483,13 +541,26 @@ namespace JavaScriptEditor {
             Q_EMIT verticalRangeChanged(m_vMax, m_vPage);
         }
 
-        const int newHorizontalPage = static_cast<int>(GetTextRectangle().Width());
-        const int newHorizontalMaximum = scrollWidth > newHorizontalPage ? scrollWidth - newHorizontalPage : 0;
-        if (m_hMax != newHorizontalMaximum || m_hPage != newHorizontalPage) {
+        if (!m_horizontalWidthUpdatePending) {
+            scrollWidth = m_contentWidth;
+        }
+        const auto textRectangle = GetTextRectangle();
+        const int newTextAreaLeft = static_cast<int>(textRectangle.left);
+        const int newHorizontalPage = std::max(0, static_cast<int>(textRectangle.Width()));
+        const int newHorizontalMaximum = newHorizontalPage > 0 ? std::max(0, scrollWidth - newHorizontalPage) : 0;
+        if (m_hMax != newHorizontalMaximum || m_hPage != newHorizontalPage || m_textAreaLeft != newTextAreaLeft) {
             m_hMax = newHorizontalMaximum;
             m_hPage = newHorizontalPage;
+            m_textAreaLeft = newTextAreaLeft;
             modified = true;
-            Q_EMIT horizontalRangeChanged(m_hMax, m_hPage);
+            Q_EMIT horizontalRangeChanged(m_hMax, m_hPage, m_textAreaLeft);
+        }
+        const int clampedOffset = std::clamp(xOffset, 0, m_hMax);
+        if (!m_horizontalWidthUpdatePending && xOffset != clampedOffset) {
+            xOffset = clampedOffset;
+            ContainerNeedsUpdate(Update::HScroll);
+            SetHorizontalScrollPos();
+            modified = true;
         }
         return modified;
     }
@@ -568,6 +639,23 @@ namespace JavaScriptEditor {
         notification.nmhdr.hwndFrom = wMain.GetID();
         notification.nmhdr.idFrom = GetCtrlID();
         Q_EMIT notifyParent(notification);
+    }
+
+    void ScintillaBackend::NotifyModified(Document *document, DocModification modification, void *userData) {
+        const auto type = modification.modificationType;
+        if (FlagSet(type, ModificationFlags::InsertText | ModificationFlags::DeleteText)) {
+            if (modification.linesAdded != 0) {
+                invalidateHorizontalWidths();
+            } else {
+                const auto insertedLength = FlagSet(type, ModificationFlags::InsertText) ? modification.length : 0;
+                invalidateHorizontalWidths(modification.position - 1, modification.position + insertedLength + 1);
+            }
+        } else if (FlagSet(type, ModificationFlags::ChangeStyle)) {
+            invalidateHorizontalWidths(modification.position, modification.position + modification.length);
+        } else if (FlagSet(type, ModificationFlags::ChangeTabStops)) {
+            invalidateHorizontalWidths();
+        }
+        Editor::NotifyModified(document, modification, userData);
     }
 
     void ScintillaBackend::NotifyURIDropped(const char *uri) {
@@ -742,10 +830,39 @@ namespace JavaScriptEditor {
                     return m_rectangularSelectionModifier;
                 case Message::SetScaleTechnique:
                     m_scaleTechnique = static_cast<ScaleTechnique>(wParam);
+                    invalidateHorizontalWidths();
                     InvalidateStyleRedraw();
                     break;
                 case Message::GetScaleTechnique:
                     return static_cast<sptr_t>(m_scaleTechnique);
+                case Message::SetILexer:
+                case Message::SetDocPointer:
+                case Message::SetCodePage:
+                case Message::SetFontLocale:
+                case Message::StyleClearAll:
+                case Message::StyleResetDefault:
+                case Message::StyleSetFont:
+                case Message::StyleSetSize:
+                case Message::StyleSetSizeFractional:
+                case Message::StyleSetBold:
+                case Message::StyleSetWeight:
+                case Message::StyleSetItalic:
+                case Message::StyleSetStretch:
+                case Message::StyleSetCase:
+                case Message::StyleSetVisible:
+                case Message::StyleSetCharacterSet:
+                case Message::SetTabWidth:
+                case Message::SetWrapMode:
+                case Message::SetViewEOL:
+                case Message::SetControlCharSymbol:
+                case Message::SetRepresentation:
+                case Message::ClearRepresentation:
+                case Message::ClearAllRepresentations:
+                case Message::SetZoom:
+                case Message::ZoomIn:
+                case Message::ZoomOut:
+                    invalidateHorizontalWidths();
+                    return ScintillaBase::WndProc(message, wParam, lParam);
                 default:
                     return ScintillaBase::WndProc(message, wParam, lParam);
             }

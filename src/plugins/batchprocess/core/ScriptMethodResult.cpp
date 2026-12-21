@@ -60,4 +60,15 @@ namespace BatchProcess {
         return d ? d->errorData : QJsonValue(QJsonValue::Undefined);
     }
 
+    ErrorInfo ScriptMethodResult::errorInfo() const {
+        return d ? d->errorInfo : ErrorInfo();
+    }
+
+    ScriptMethodResultData *ScriptMethodResult::privateData(ScriptMethodResult &result) {
+        if (!result.d) {
+            result.d = new ScriptMethodResultData;
+        }
+        return result.d.data();
+    }
+
 }

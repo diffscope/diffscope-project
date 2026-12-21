@@ -16,8 +16,8 @@ namespace BatchProcess::Internal {
 
     namespace {
 
-        QList<JavaScriptStackFrame> convertStackTrace(const QV4::StackTrace &stackTrace) {
-            QList<JavaScriptStackFrame> result;
+        QList<ErrorStackFrame> convertStackTrace(const QV4::StackTrace &stackTrace) {
+            QList<ErrorStackFrame> result;
             result.reserve(stackTrace.size());
             for (const auto &frame : stackTrace) {
                 const auto line = frame.line > 0 ? frame.line : -1;
@@ -26,7 +26,7 @@ namespace BatchProcess::Internal {
             return result;
         }
 
-        QV4::StackTrace convertStackTrace(const QList<JavaScriptStackFrame> &stackTrace) {
+        QV4::StackTrace convertStackTrace(const QList<ErrorStackFrame> &stackTrace) {
             QV4::StackTrace result;
             result.reserve(stackTrace.size());
             for (const auto &frame : stackTrace) {
@@ -54,7 +54,7 @@ namespace BatchProcess::Internal {
         return fileUrl.isLocalFile() ? QDir::toNativeSeparators(fileUrl.toLocalFile()) : fileUrl.toDisplayString();
     }
 
-    QString JavaScriptEngineHelper::formatStackTrace(const QList<JavaScriptStackFrame> &stackTrace) {
+    QString JavaScriptEngineHelper::formatStackTrace(const QList<ErrorStackFrame> &stackTrace) {
         QStringList lines;
         lines.reserve(stackTrace.size());
         for (const auto &frame : stackTrace) {
@@ -67,7 +67,7 @@ namespace BatchProcess::Internal {
         return lines.join(QLatin1Char('\n'));
     }
 
-    QList<JavaScriptStackFrame> JavaScriptEngineHelper::stackTrace(QJSEngine *engine, int frameLimit) {
+    QList<ErrorStackFrame> JavaScriptEngineHelper::stackTrace(QJSEngine *engine, int frameLimit) {
         if (!engine || !engine->handle()) {
             return {};
         }
@@ -75,7 +75,7 @@ namespace BatchProcess::Internal {
         return convertStackTrace(engine->handle()->stackTrace(frameLimit));
     }
 
-    QList<JavaScriptStackFrame> JavaScriptEngineHelper::stackTrace(const QJSValue &error) {
+    QList<ErrorStackFrame> JavaScriptEngineHelper::stackTrace(const QJSValue &error) {
         const auto errorObject = QJSValuePrivate::asManagedType<QV4::ErrorObject>(&error);
         if (!errorObject || !errorObject->d()->stackTrace) {
             return {};
@@ -83,7 +83,7 @@ namespace BatchProcess::Internal {
         return convertStackTrace(*errorObject->d()->stackTrace);
     }
 
-    QList<JavaScriptStackFrame> JavaScriptEngineHelper::takeExceptionStackTrace(QJSEngine *engine) {
+    QList<ErrorStackFrame> JavaScriptEngineHelper::takeExceptionStackTrace(QJSEngine *engine) {
         if (!engine || !engine->handle()) {
             return {};
         }
@@ -92,7 +92,7 @@ namespace BatchProcess::Internal {
         return result;
     }
 
-    void JavaScriptEngineHelper::throwError(QJSEngine *engine, const QJSValue &error, const QList<JavaScriptStackFrame> &stackTrace) {
+    void JavaScriptEngineHelper::throwError(QJSEngine *engine, const QJSValue &error, const QList<ErrorStackFrame> &stackTrace) {
         if (!engine || !engine->handle()) {
             return;
         }

@@ -57,6 +57,7 @@ namespace JavaScriptEditor {
         Q_PROPERTY(int horizontalScrollPosition READ horizontalScrollPosition WRITE setHorizontalScrollPosition NOTIFY horizontalScrollPositionChanged)
         Q_PROPERTY(int horizontalScrollMaximum READ horizontalScrollMaximum NOTIFY horizontalScrollRangeChanged)
         Q_PROPERTY(int horizontalScrollPageSize READ horizontalScrollPageSize NOTIFY horizontalScrollRangeChanged)
+        Q_PROPERTY(int textAreaLeft READ textAreaLeft NOTIFY horizontalScrollRangeChanged)
         Q_PROPERTY(int cursorPosition READ cursorPosition NOTIFY cursorPositionChanged)
         Q_PROPERTY(int cursorLine READ cursorLine NOTIFY cursorPositionChanged)
         Q_PROPERTY(int cursorColumn READ cursorColumn NOTIFY cursorPositionChanged)
@@ -157,6 +158,7 @@ namespace JavaScriptEditor {
 
         int horizontalScrollMaximum() const;
         int horizontalScrollPageSize() const;
+        int textAreaLeft() const;
 
         int cursorPosition() const;
         int cursorLine() const;
@@ -219,6 +221,7 @@ namespace JavaScriptEditor {
     protected:
         bool event(QEvent *event) override;
         void paint(QPainter *painter) override;
+        void itemChange(ItemChange change, const ItemChangeData &value) override;
         void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
         void focusInEvent(QFocusEvent *event) override;
         void focusOutEvent(QFocusEvent *event) override;

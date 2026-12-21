@@ -13,11 +13,13 @@
 #include <QLoggingCategory>
 #include <QThread>
 
+#include <batchprocess/ErrorInfo.h>
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/internal/BatchProcessRuntime.h>
 #include <batchprocess/internal/BatchProcessSettings.h>
 #include <batchprocess/internal/ScriptWatchdog.h>
+#include <batchprocess/private/ScriptMethodResult_p.h>
 
 namespace BatchProcess {
 
@@ -358,11 +360,18 @@ namespace BatchProcess {
 
     ScriptMethodResult BatchProcessInterface::executeMethod(ScriptMethod *method, const QJsonObject &params, Core::ActionWindowInterfaceBase *windowInterface) {
         Q_D(BatchProcessInterface);
+        const auto failure = [](const QString &name, const QString &message) {
+            auto result = ScriptMethodResult::internalError(name, message);
+            ErrorInfo info(message);
+            info.name = name;
+            ScriptMethodResult::privateData(result)->setErrorInfo(info);
+            return result;
+        };
         if (QThread::currentThread() != thread()) {
-            return ScriptMethodResult::internalError(QStringLiteral("Error"), QStringLiteral("Script methods must be called on the interface thread."));
+            return failure(QStringLiteral("Error"), QStringLiteral("Script methods must be called on the interface thread."));
         }
         if (d->reloading || !d->runtime) {
-            return ScriptMethodResult::internalError(QStringLiteral("Error"), QStringLiteral("No script runtime is available."));
+            return failure(QStringLiteral("Error"), QStringLiteral("No script runtime is available."));
         }
         return d->runtime->executeMethod(method, params, windowInterface);
     }

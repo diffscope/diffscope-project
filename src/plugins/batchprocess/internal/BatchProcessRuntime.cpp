@@ -33,6 +33,7 @@
 #include <dspxproject/ProjectDocumentContext.h>
 #include <coreplugin/ProjectWindowInterface.h>
 
+#include <batchprocess/ErrorInfo.h>
 #include <batchprocess/JavaScriptConsoleInterface.h>
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptAction.h>
@@ -44,6 +45,7 @@
 #include <batchprocess/private/BatchProcessInterface_p.h>
 #include <batchprocess/private/ScriptAction_p.h>
 #include <batchprocess/private/ScriptExecutionContext_p.h>
+#include <batchprocess/private/ScriptMethodResult_p.h>
 #include <batchprocess/private/ScriptMethod_p.h>
 #include <batchprocess/private/Script_p.h>
 
@@ -105,7 +107,7 @@ namespace BatchProcess::Internal {
             return path.startsWith(QLatin1String(":/")) ? path : QDir::toNativeSeparators(path);
         }
 
-        QList<JavaScriptConsoleStackFrame> consoleStackTrace(const QList<JavaScriptStackFrame> &stackTrace) {
+        QList<JavaScriptConsoleStackFrame> consoleStackTrace(const QList<ErrorStackFrame> &stackTrace) {
             QList<JavaScriptConsoleStackFrame> result;
             result.reserve(stackTrace.size());
             for (const auto &frame : stackTrace) {
@@ -114,10 +116,10 @@ namespace BatchProcess::Internal {
             return result;
         }
 
-        const JavaScriptStackFrame *consoleSourceFrame(const QList<JavaScriptStackFrame> &stackTrace) {
-            const JavaScriptStackFrame *firstFallbackFrame{};
-            const JavaScriptStackFrame *firstLocatedFrame{};
-            const JavaScriptStackFrame *firstSourceFrame{};
+        const ErrorStackFrame *consoleSourceFrame(const QList<ErrorStackFrame> &stackTrace) {
+            const ErrorStackFrame *firstFallbackFrame{};
+            const ErrorStackFrame *firstLocatedFrame{};
+            const ErrorStackFrame *firstSourceFrame{};
             for (const auto &frame : stackTrace) {
                 const auto hasSource = !frame.fileUrl.isEmpty();
                 if (hasSource && !firstSourceFrame) {
@@ -138,7 +140,7 @@ namespace BatchProcess::Internal {
             return firstFallbackFrame ? firstFallbackFrame : (firstLocatedFrame ? firstLocatedFrame : firstSourceFrame);
         }
 
-        void appendConsoleError(const QString &message, const QList<JavaScriptStackFrame> &stackTrace) {
+        void appendConsoleError(const QString &message, const QList<ErrorStackFrame> &stackTrace) {
             const auto console = JavaScriptConsoleInterface::instance();
             if (!console) {
                 return;
@@ -269,30 +271,21 @@ namespace BatchProcess::Internal {
         QPointer<QObject> owner;
     };
 
-    struct BatchProcessRuntime::ErrorInfo {
-        ErrorInfo() = default;
+    struct BatchProcessRuntime::CapturedError : ErrorInfo {
+        CapturedError() = default;
 
-        explicit ErrorInfo(QString text) : message(text), diagnosticText(std::move(text)) {
+        explicit CapturedError(const QString &text) : ErrorInfo(text) {
         }
 
-        ErrorInfo &operator=(QString text) {
-            message = text;
-            diagnosticText = std::move(text);
+        CapturedError &operator=(const QString &text) {
+            ErrorInfo::operator=(text);
             errorValue = {};
             hasErrorValue = false;
-            stackTrace.clear();
             return *this;
         }
 
-        bool isEmpty() const {
-            return diagnosticText.isEmpty();
-        }
-
-        QString message;
-        QString diagnosticText;
         QJSValue errorValue;
         bool hasErrorValue{};
-        QList<JavaScriptStackFrame> stackTrace;
     };
 
     ScriptActionModel::ScriptActionModel(QObject *parent) : QAbstractListModel(parent) {
@@ -604,7 +597,7 @@ namespace BatchProcess::Internal {
             m_engine->throwError(QJSValue::TypeError, resolveError);
             return QJSValue(QJSValue::UndefinedValue);
         }
-        ErrorInfo error;
+        CapturedError error;
         const auto value = loadFileModule(script, resolvedPath, &error);
         if (!error.isEmpty()) {
             if (error.hasErrorValue) {
@@ -746,7 +739,7 @@ namespace BatchProcess::Internal {
         return false;
     }
 
-    QJSValue BatchProcessRuntime::loadFileModule(Script *script, const QString &filePath, ErrorInfo *errorMessage) {
+    QJSValue BatchProcessRuntime::loadFileModule(Script *script, const QString &filePath, CapturedError *errorMessage) {
         auto &scriptModules = m_fileModules[script];
         const auto cached = scriptModules.constFind(filePath);
         if (cached != scriptModules.cend()) {
@@ -1012,7 +1005,7 @@ namespace BatchProcess::Internal {
         script->d_func()->singleFile = candidate.singleFile;
         setCurrentScript(script.get());
 
-        ErrorInfo error;
+        CapturedError error;
         m_interfacePrivate->beginExecution(m_engine.get());
         const auto entryExports = loadFileModule(script.get(), candidate.entryPath, &error);
         const auto wasInterrupted = m_engine->isInterrupted();
@@ -1329,8 +1322,15 @@ namespace BatchProcess::Internal {
     }
 
     ScriptMethodResult BatchProcessRuntime::executeMethod(ScriptMethod *method, const QJsonObject &params, Core::ActionWindowInterfaceBase *windowInterface) {
+        const auto failure = [](const QString &name, const QString &message) {
+            auto result = ScriptMethodResult::internalError(name, message);
+            ErrorInfo info(message);
+            info.name = name;
+            ScriptMethodResult::privateData(result)->setErrorInfo(info);
+            return result;
+        };
         if (m_executing || currentScript()) {
-            return ScriptMethodResult::internalError(QStringLiteral("Error"), QStringLiteral("A script is already loading or executing."));
+            return failure(QStringLiteral("Error"), QStringLiteral("A script is already loading or executing."));
         }
         Script *script{};
         for (const auto candidate : std::as_const(m_scripts)) {
@@ -1340,13 +1340,13 @@ namespace BatchProcess::Internal {
             }
         }
         if (!script) {
-            return ScriptMethodResult::internalError(QStringLiteral("TypeError"), QStringLiteral("The method does not belong to the active runtime."));
+            return failure(QStringLiteral("TypeError"), QStringLiteral("The method does not belong to the active runtime."));
         }
 
         QString moduleError;
         const auto runtimeModule = loadRegisteredModule(QStringLiteral("diffscope:runtime"), &moduleError);
         if (!moduleError.isEmpty()) {
-            return ScriptMethodResult::internalError(QStringLiteral("Error"), moduleError);
+            return failure(QStringLiteral("Error"), moduleError);
         }
 
         m_engine->setInterrupted(false);
@@ -1379,6 +1379,7 @@ namespace BatchProcess::Internal {
             const auto message = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
             result = ScriptMethodResult::internalError(QStringLiteral("Error"), message);
             error = message;
+            error.name = QStringLiteral("Error");
         } else if (m_engine->hasError() || invocation.isError()) {
             const auto errorValue = m_engine->hasError() ? m_engine->catchError() : invocation;
             const auto name = errorValue.property(QStringLiteral("name")).toString();
@@ -1395,6 +1396,7 @@ namespace BatchProcess::Internal {
                 const auto message = QStringLiteral("Failed to parse the method result as JSON (error %1 at offset %2).").arg(static_cast<int>(parseError.error)).arg(parseError.offset);
                 result = ScriptMethodResult::internalError(QStringLiteral("TypeError"), message);
                 error = message;
+                error.name = QStringLiteral("TypeError");
             }
         } else {
             const auto name = invocation.property(QStringLiteral("name")).toString();
@@ -1411,6 +1413,7 @@ namespace BatchProcess::Internal {
         JavaScriptEngineHelper::takeExceptionStackTrace(m_engine.get());
         runExecutionCallbacks(false);
         if (result.status() != ScriptMethodResult::Success) {
+            ScriptMethodResult::privateData(result)->setErrorInfo(error);
             qCCritical(lcBatchProcessRuntime) << "Script method failed" << script->metadata().id() << method->name() << error.diagnosticText;
             appendConsoleError(error.message, error.stackTrace);
         }
@@ -1540,84 +1543,12 @@ namespace BatchProcess::Internal {
         );
     }
 
-    BatchProcessRuntime::ErrorInfo BatchProcessRuntime::errorInfo(const QJSValue &error, const QString &fallbackFilePath) const {
-        auto javaScriptStackTrace = JavaScriptEngineHelper::stackTrace(error);
+    BatchProcessRuntime::CapturedError BatchProcessRuntime::errorInfo(const QJSValue &error, const QString &fallbackFilePath) const {
+        CapturedError result;
         const auto exceptionStackTrace = JavaScriptEngineHelper::takeExceptionStackTrace(m_engine.get());
-        if (javaScriptStackTrace.isEmpty()) {
-            javaScriptStackTrace = exceptionStackTrace;
-        }
-
-        QString message;
-        QString fileName;
-        auto stack = JavaScriptEngineHelper::formatStackTrace(javaScriptStackTrace);
-        auto lineNumber = 0;
-
-        if (error.isError()) {
-            const auto name = error.property(QStringLiteral("name")).toString();
-            message = error.property(QStringLiteral("message")).toString();
-            if (!name.isEmpty() && name != QStringLiteral("Error")) {
-                message = message.isEmpty() ? name : QStringLiteral("%1: %2").arg(name, message);
-            }
-            fileName = error.property(QStringLiteral("fileName")).toString();
-            lineNumber = error.property(QStringLiteral("lineNumber")).toInt();
-            if (stack.isEmpty()) {
-                stack = error.property(QStringLiteral("stack")).toString();
-            }
-        } else if (error.isString() || error.isNumber() || error.isBool() || error.isNull() || error.isUndefined()) {
-            message = error.toString();
-        } else if (error.isCallable()) {
-            message = BatchProcessInterface::tr("The script threw a function value.");
-        } else if (error.isObject()) {
-            message = BatchProcessInterface::tr("The script threw a non-Error object.");
-        } else {
-            message = error.toString();
-        }
-        if (message.isEmpty()) {
-            message = BatchProcessInterface::tr("The script threw an unidentified value.");
-        }
-        const auto hasErrorFileName = !fileName.isEmpty();
-        const auto fileUrl = hasErrorFileName ? QUrl(fileName) : JavaScriptEngineHelper::filePathToSourceUrl(fallbackFilePath);
-
-        QString location;
-        if (!fileUrl.isEmpty()) {
-            const auto displayPath = JavaScriptEngineHelper::sourceDisplayPath(fileUrl);
-            location = lineNumber > 0 ? QStringLiteral("%1:%2").arg(displayPath).arg(lineNumber) : displayPath;
-        } else if (lineNumber > 0) {
-            location = QStringLiteral("<anonymous>:%1").arg(lineNumber);
-        }
-
-        QStringList parts;
-        parts.append(message);
-        if (!location.isEmpty() && !message.contains(location)) {
-            parts.append(BatchProcessInterface::tr("Location: %1").arg(location));
-        }
-        if (!stack.isEmpty() && stack != message) {
-            parts.append(stack);
-        }
-
-        ErrorInfo result;
-        result.message = message;
-        result.diagnosticText = parts.join(QLatin1Char('\n'));
+        static_cast<::BatchProcess::ErrorInfo &>(result) = ::BatchProcess::errorInfo(error, fallbackFilePath, exceptionStackTrace);
         result.errorValue = error;
         result.hasErrorValue = true;
-        result.stackTrace = std::move(javaScriptStackTrace);
-        if (!fileUrl.isEmpty()) {
-            auto matchingFrame = std::ranges::find_if(result.stackTrace, [&fileUrl](const JavaScriptStackFrame &frame) {
-                if (frame.fileUrl.isLocalFile() && fileUrl.isLocalFile()) {
-                    return pathsEqual(frame.fileUrl.toLocalFile(), fileUrl.toLocalFile());
-                }
-                return frame.fileUrl == fileUrl;
-            });
-            if (matchingFrame != result.stackTrace.end()) {
-                if (matchingFrame->line < 1 && lineNumber > 0) {
-                    matchingFrame->line = lineNumber;
-                }
-            } else if (result.stackTrace.isEmpty() || hasErrorFileName) {
-                result.stackTrace.prepend({{}, fileUrl, lineNumber, -1});
-            }
-        } else if (result.stackTrace.isEmpty() && lineNumber > 0) {
-            result.stackTrace.prepend({{}, {}, lineNumber, -1});
-        }
         return result;
     }
 

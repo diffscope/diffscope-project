@@ -166,9 +166,12 @@ FocusScope {
         anchors.right: vbar.visible ? vbar.left : parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 2
+        anchors.leftMargin: editor.textAreaLeft
         visible: editor.horizontalScrollBarPolicy === Qt.ScrollBarAlwaysOn
                  || (editor.horizontalScrollBarPolicy === Qt.ScrollBarAsNeeded && editor.horizontalScrollMaximum > 0)
-        size: Math.min(1, editor.horizontalScrollPageSize / Math.max(editor.horizontalScrollMaximum + editor.horizontalScrollPageSize, 1))
+        size: editor.horizontalScrollMaximum > 0
+              ? editor.horizontalScrollPageSize / (editor.horizontalScrollMaximum + editor.horizontalScrollPageSize)
+              : 1
         onPositionChanged: {
             if (pressed) {
                 const total = editor.horizontalScrollMaximum + editor.horizontalScrollPageSize

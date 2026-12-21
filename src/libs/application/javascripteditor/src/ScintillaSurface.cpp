@@ -440,8 +440,12 @@ namespace JavaScriptEditor {
         if (!pixelsImage || width <= 0 || height <= 0)
             return;
         const QImage image(pixelsImage, width, height, width * 4, QImage::Format_RGBA8888);
-        if (QPainter *painter = getPainter())
-            painter->drawImage(QPointF(rc.left, rc.top), image);
+        if (QPainter *painter = getPainter()) {
+            const bool smoothTransformation = painter->testRenderHint(QPainter::SmoothPixmapTransform);
+            painter->setRenderHint(QPainter::SmoothPixmapTransform, true);
+            painter->drawImage(qtRect(rc), image);
+            painter->setRenderHint(QPainter::SmoothPixmapTransform, smoothTransformation);
+        }
     }
 
     void ScintillaSurface::Ellipse(PRectangle rc, FillStroke fillStroke) {

@@ -58,6 +58,7 @@ namespace JavaScriptEditor {
         void applyStyleFlags(int style, bool bold, bool italic, bool underline);
         void updateLineNumberMargin();
         void updateMarkerMargin();
+        void updateErrorMarkerImage(qreal devicePixelRatio = 0);
         void applyErrorMarkers();
         void updateModified();
         void updateEditState();
@@ -95,6 +96,7 @@ namespace JavaScriptEditor {
         int horizontalScrollPosition = 0;
         int horizontalScrollMaximum = 0;
         int horizontalScrollPageSize = 0;
+        int textAreaLeft = 0;
 
         int cursorPosition = 0;
         int cursorLine = 0;

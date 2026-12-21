@@ -83,7 +83,7 @@ namespace BatchProcess {
             struct DefinitionRecord;
             struct ModuleRecord;
             struct ScriptCandidate;
-            struct ErrorInfo;
+            struct CapturedError;
 
             friend class RequireBridge;
             friend class BuiltinRequireBridge;
@@ -92,7 +92,7 @@ namespace BatchProcess {
             QJSValue require(Script *script, const QString &currentPath, const QString &specifier);
             QJSValue requireBuiltin(const QString &specifier);
             QJSValue defineScript(Script *script, const QJSValue &definition);
-            QJSValue loadFileModule(Script *script, const QString &filePath, ErrorInfo *errorInfo);
+            QJSValue loadFileModule(Script *script, const QString &filePath, CapturedError *errorInfo);
             QJSValue loadRegisteredModule(const QString &name, QString *errorMessage);
 
             bool resolveCandidate(const QString &path, const QString &scriptDirectory, ScriptCandidate *candidate, ErrorInfo *errorInfo) const;
@@ -111,7 +111,7 @@ namespace BatchProcess {
             void reportLoadError(const QString &scriptPath, const ErrorInfo &errorInfo, bool builtin = false) const;
             void reportRuntimeError(const QString &component, const ErrorInfo &errorInfo) const;
             void reportExecutionError(ScriptAction *action, Core::ActionWindowInterfaceBase *windowInterface, const ErrorInfo &errorInfo) const;
-            ErrorInfo errorInfo(const QJSValue &error, const QString &fallbackFilePath = {}) const;
+            CapturedError errorInfo(const QJSValue &error, const QString &fallbackFilePath = {}) const;
             QString errorText(const QJSValue &error, const QString &fallbackFilePath = {}) const;
             void clearExecutionContext();
             void runExecutionCallbacks(bool starting);

@@ -12,6 +12,7 @@ ck_add_library(${PROJECT_NAME} SHARED AUTOGEN)
 
 qm_configure_target(${PROJECT_NAME}
     SOURCES ${_src}
+    LINKS_PRIVATE svscraft::FluentSystemIcons
     QT_LINKS Core Gui Qml Quick QuickControls2
     INCLUDE_PRIVATE *
     PREFIX JAVASCRIPTEDITOR

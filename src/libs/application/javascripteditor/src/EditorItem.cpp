@@ -19,14 +19,20 @@
 #include <QEvent>
 #include <QFontDatabase>
 #include <QGuiApplication>
+#include <QImage>
 #include <QInputMethodEvent>
 #include <QKeyEvent>
 #include <QMetaObject>
 #include <QMimeData>
 #include <QMouseEvent>
+#include <QPainter>
+#include <QPixmap>
+#include <QQuickWindow>
 #include <QStyleHints>
 #include <QThread>
 #include <QWheelEvent>
+
+#include <SVSCraftFluentSystemIcons/FluentSystemIcons.h>
 
 #include <ILexer.h>
 #include <Lexilla.h>
@@ -59,6 +65,7 @@ namespace {
     constexpr int kErrorMarker = 0;
     constexpr int kMarkerMargin = 1;
     constexpr int kMarkerMarginWidth = 18;
+    constexpr int kErrorMarkerExtent = 16;
 
     constexpr char kJavaScriptKeywords[] =
         "async await break case catch class const continue debugger default delete do else export extends "
@@ -152,11 +159,12 @@ namespace JavaScriptEditor {
             horizontalScrollPosition = value;
             Q_EMIT q_ptr->horizontalScrollPositionChanged();
         });
-        QObject::connect(backend.get(), &ScintillaBackend::horizontalRangeChanged, q_ptr, [this](int maximum, int page) {
-            if (horizontalScrollMaximum == maximum && horizontalScrollPageSize == page)
+        QObject::connect(backend.get(), &ScintillaBackend::horizontalRangeChanged, q_ptr, [this](int maximum, int page, int left) {
+            if (horizontalScrollMaximum == maximum && horizontalScrollPageSize == page && textAreaLeft == left)
                 return;
             horizontalScrollMaximum = maximum;
             horizontalScrollPageSize = page;
+            textAreaLeft = left;
             Q_EMIT q_ptr->horizontalScrollRangeChanged();
         });
 
@@ -228,15 +236,11 @@ namespace JavaScriptEditor {
         send(Message::SetMarginSensitiveN, kMarkerMargin, 0);
         send(Message::SetMarginLeft, 0, 4);
         send(Message::SetMarginRight, 0, 4);
-        send(Message::SetScrollWidthTracking, 1, 0);
         send(Message::SetTabWidth, tabWidth);
         send(Message::SetIndent, tabWidth);
         send(Message::SetUseTabs, indentWithSpaces ? 0 : 1);
 
-        send(Message::MarkerDefine, kErrorMarker, SC_MARK_CIRCLE);
-        send(Message::MarkerSetFore, kErrorMarker, scintillaColor(errorMarkerColor));
-        send(Message::MarkerSetBack, kErrorMarker, scintillaColor(errorMarkerColor));
-        send(Message::MarkerSetAlpha, kErrorMarker, 255);
+        send(Message::MarkerDefine, kErrorMarker, SC_MARK_EMPTY);
 
         send(Message::StyleClearAll);
         applyFont();
@@ -306,6 +310,7 @@ namespace JavaScriptEditor {
         }
 
         applyTheme();
+        updateErrorMarkerImage();
         send(Message::Colourise, 0, -1);
         q_ptr->update();
     }
@@ -444,6 +449,32 @@ namespace JavaScriptEditor {
 
     void EditorItemPrivate::updateMarkerMargin() {
         send(Message::SetMarginWidthN, kMarkerMargin, errorLines.isEmpty() ? 0 : kMarkerMarginWidth);
+    }
+
+    void EditorItemPrivate::updateErrorMarkerImage(qreal devicePixelRatio) {
+        if (devicePixelRatio <= 0) {
+            devicePixelRatio = q_ptr->window() ? q_ptr->window()->effectiveDevicePixelRatio() : 1.0;
+        }
+        const int extent = std::clamp(static_cast<int>(send(Message::TextHeight)) - 2, 1, kErrorMarkerExtent);
+        const int pixelExtent = qMax(extent, qRound(extent * devicePixelRatio));
+        using Icons = SVS::FluentSystemIcons;
+        const auto icon = Icons::getIcon(QStringLiteral("error_circle"), Icons::Auto, kErrorMarkerExtent, Icons::Filled, Icons::NoMirror, Icons::NoRotate, pixelExtent);
+        if (icon.isNull()) {
+            return;
+        }
+
+        auto image = icon.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        image.setDevicePixelRatio(1.0);
+        {
+            QPainter painter(&image);
+            painter.setCompositionMode(QPainter::CompositionMode_SourceIn);
+            painter.fillRect(image.rect(), errorMarkerColor);
+        }
+        image = image.convertToFormat(QImage::Format_RGBA8888);
+        send(Message::RGBAImageSetWidth, image.width());
+        send(Message::RGBAImageSetHeight, image.height());
+        send(Message::RGBAImageSetScale, qRound(100.0 * pixelExtent / extent));
+        send(Message::MarkerDefineRGBAImage, kErrorMarker, reinterpret_cast<sptr_t>(image.constBits()));
     }
 
     void EditorItemPrivate::applyErrorMarkers() {
@@ -623,6 +654,7 @@ namespace JavaScriptEditor {
             return;
         d_ptr->font = font;
         d_ptr->applyFont();
+        d_ptr->updateErrorMarkerImage();
         d_ptr->send(Message::Colourise, 0, -1);
         updateInputMethod(Qt::ImQueryInput);
         Q_EMIT fontChanged();
@@ -744,8 +776,7 @@ namespace JavaScriptEditor {
         if (!color.isValid() || d_ptr->errorMarkerColor == color)
             return;
         d_ptr->errorMarkerColor = color;
-        d_ptr->send(Message::MarkerSetFore, kErrorMarker, scintillaColor(color));
-        d_ptr->send(Message::MarkerSetBack, kErrorMarker, scintillaColor(color));
+        d_ptr->updateErrorMarkerImage();
         Q_EMIT errorMarkerColorChanged();
         update();
     }
@@ -838,6 +869,10 @@ namespace JavaScriptEditor {
 
     int EditorItem::horizontalScrollPageSize() const {
         return d_ptr->horizontalScrollPageSize;
+    }
+
+    int EditorItem::textAreaLeft() const {
+        return d_ptr->textAreaLeft;
     }
 
     int EditorItem::cursorPosition() const {
@@ -1002,6 +1037,20 @@ namespace JavaScriptEditor {
 
     void EditorItem::paint(QPainter *painter) {
         d_ptr->paint(painter);
+    }
+
+    void EditorItem::itemChange(ItemChange change, const ItemChangeData &value) {
+        QQuickPaintedItem::itemChange(change, value);
+        if (d_ptr.isNull()) {
+            return;
+        }
+        if (change == ItemDevicePixelRatioHasChanged) {
+            d_ptr->backend->invalidateHorizontalWidths();
+            d_ptr->updateErrorMarkerImage(value.realValue);
+        } else if (change == ItemSceneChange && value.window) {
+            d_ptr->backend->invalidateHorizontalWidths();
+            d_ptr->updateErrorMarkerImage(value.window->effectiveDevicePixelRatio());
+        }
     }
 
     void EditorItem::geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) {
