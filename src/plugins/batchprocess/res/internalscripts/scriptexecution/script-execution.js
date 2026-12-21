@@ -13,6 +13,7 @@
         methods: [
             {
                 name: "execute",
+                description: "Executes an ad hoc JavaScript script in DiffScope and returns its evaluation result. Before writing and executing a script, call `get_doc_links` and consult the relevant TypeScript declarations, documentation, and examples.",
                 internal: false,
                 params: [
                     {
