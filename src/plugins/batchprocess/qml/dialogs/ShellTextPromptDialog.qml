@@ -85,7 +85,6 @@ Dialog {
             placeholderText: dialog.placeholderText
             ThemedItem.controlType: dialog.attempted && !dialog.inputValid ? SVS.CT_Error : SVS.CT_Normal
             onTextEdited: dialog.inputText = text
-            Keys.onReturnPressed: dialog.submit()
         }
     }
 

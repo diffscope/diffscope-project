@@ -196,7 +196,6 @@ Dialog {
                     text: textEditorRoot.field ? textEditorRoot.field.value : ""
                     placeholderText: textEditorRoot.field ? textEditorRoot.field.placeholder : ""
                     ThemedItem.controlType: textEditorRoot.attempted && !textEditorRoot.valid ? SVS.CT_Error : SVS.CT_Normal
-                    Keys.onReturnPressed: dialog.submit()
                 }
             }
 

@@ -66,7 +66,7 @@ Frame {
                     id: customizePronunciationEdit
                     Accessible.description: customizePronunciationLabel.text
                     Layout.fillWidth: true
-                    Keys.onReturnPressed: customizePronunciationSubmitButton.animateClick()
+                    onAccepted: customizePronunciationSubmitButton.animateClick()
                 }
                 Button {
                     id: customizePronunciationSubmitButton
@@ -103,7 +103,7 @@ Frame {
                 rightPadding: 6
                 background.implicitWidth: 0
                 Accessible.description: qsTr("Edit lyric")
-                Keys.onReturnPressed: modifyLyricPopup.close()
+                onAccepted: modifyLyricPopup.close()
                 Keys.onEscapePressed: () => {
                     modifyLyricPopup.escapePressed = true
                     modifyLyricPopup.close

@@ -171,7 +171,6 @@ Dialog {
                 Layout.fillWidth: true
                 text: saveAsDialog.presetName
                 onTextEdited: saveAsDialog.presetName = text
-                Keys.onReturnPressed: saveAsOkButton.animateClick()
             }
             Label {
                 Layout.fillWidth: true

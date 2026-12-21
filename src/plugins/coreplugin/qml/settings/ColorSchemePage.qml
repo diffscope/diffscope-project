@@ -260,7 +260,7 @@ Item {
             TextField {
                 id: presetNameTextField
                 Layout.fillWidth: true
-                Keys.onReturnPressed: savePresetOkButton.animateClick()
+                onAccepted: savePresetOkButton.animateClick()
             }
             Label {
                 text: qsTr("Presets with the same name will be overwritten.")
