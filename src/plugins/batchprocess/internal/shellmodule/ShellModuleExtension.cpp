@@ -614,7 +614,7 @@ namespace BatchProcess::Internal {
                 return success(QJSValue(QJSValue::NullValue));
             }
             FileSystemError fileError;
-            const auto handle = m_fileSystemAccessInterface->createAuthorizedFileHandle(m_context, path, FileAccessMode::Write, &fileError);
+            const auto handle = m_fileSystemAccessInterface->createAuthorizedFileHandle(m_context, path, FileAccessMode::ReadWrite, &fileError);
             const auto value = handle.isValid() ? m_fileSystemAccessInterface->toJavaScriptValue(m_context, handle, &fileError) : QJSValue(QJSValue::UndefinedValue);
             if (!handle.isValid() || value.isUndefined()) {
                 return hostFailure(fileError.message.isEmpty() ? ShellInterface::tr("The selected file could not be authorized.") : fileError.message);

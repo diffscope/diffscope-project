@@ -483,7 +483,7 @@ declare module "diffscope:shell" {
         /**
          * Lets the user select a destination file, which need not exist yet.
          *
-         * @returns A write capability for the current script execution, or `null` when canceled.
+         * @returns A read-write capability for the current script execution, or `null` when canceled.
          * @throws {WindowError} If the selected window is invalid or no application window is available.
          * @post The returned handle is authorized only for the current script execution.
          */
