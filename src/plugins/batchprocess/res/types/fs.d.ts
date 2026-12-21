@@ -110,7 +110,7 @@ declare module "diffscope:fs" {
         readonly path: string;
         readonly access: FileAccessMode;
 
-        stat(options?: StatOptions): FileStat;
+        getStat(options?: StatOptions): FileStat;
 
         /**
          * Reads and decodes the complete file.
@@ -154,7 +154,7 @@ declare module "diffscope:fs" {
         readonly nameFilters?: readonly string[];
     }
 
-    /** A frozen entry snapshot returned by `DirectoryHandle.entries()`. */
+    /** A frozen entry snapshot returned by `DirectoryHandle.getEntries()`. */
     export interface DirectoryEntry {
         /** A `/`-separated path relative to the enumerated directory. */
         readonly relativePath: string;
@@ -175,22 +175,22 @@ declare module "diffscope:fs" {
         readonly access: FileAccessMode;
         readonly recursive: boolean;
 
-        stat(options?: StatOptions): FileStat;
+        getStat(options?: StatOptions): FileStat;
 
         /** Recursive enumeration never follows symbolic-link directories. */
-        entries(options?: DirectoryListOptions): readonly DirectoryEntry[];
+        getEntries(options?: DirectoryListOptions): readonly DirectoryEntry[];
 
         /**
          * Creates a capability for a child file without showing a permission dialog.
          * The requested access cannot exceed this directory capability.
          */
-        file(relativePath: string, access?: FileAccessMode): FileHandle;
+        getFile(relativePath: string, access?: FileAccessMode): FileHandle;
 
         /**
          * Returns a capability for an existing child directory. An empty path returns this
          * directory. Access to child directories requires a recursive directory capability.
          */
-        directory(relativePath: string): DirectoryHandle;
+        getDirectory(relativePath: string): DirectoryHandle;
     }
 
     export type ScriptPackageHandle = FileHandle | DirectoryHandle;
@@ -272,7 +272,7 @@ declare module "diffscope:fs" {
      *
      * @throws {PermissionDeniedError} No current permission covers the path.
      */
-    export function stat(path: string, options?: StatOptions): FileStat;
+    export function getStat(path: string, options?: StatOptions): FileStat;
 
     /**
      * Creates a capability for a concrete file path using an existing permission. Write access
@@ -284,24 +284,24 @@ declare module "diffscope:fs" {
     export function getDirectory(path: string, options?: DirectoryHandleOptions): DirectoryHandle;
 
     /**
-     * Returns a read-only capability for the current script package without requesting
-     * permission. A script registered with a factory has no package and receives a
-     * `notSupported` error.
+     * A read-only capability for the current script package. Reading this property does not request
+     * permission. A script registered with a factory has no package and reading this property throws
+     * a `notSupported` error.
      */
-    export function scriptPackage(): ScriptPackageHandle;
+    export const scriptPackage: ScriptPackageHandle;
 
     /**
-     * Returns a recursive read-write capability for this script's persistent data directory.
+     * A recursive read-write capability for this script's persistent data directory.
      * Scripts with the same ID share this directory across executions and application sessions.
      */
-    export function dataDirectory(): DirectoryHandle;
+    export const dataDirectory: DirectoryHandle;
 
     /**
-     * Returns a recursive read-write capability for a unique directory owned by the current
-     * execution. Repeated calls in an execution return the same location. Cleanup is attempted after
+     * A recursive read-write capability for a unique directory owned by the current
+     * execution. Repeated reads in an execution return the same location. Cleanup is attempted after
      * the execution finishes.
      */
-    export function temporaryDirectory(): DirectoryHandle;
+    export const temporaryDirectory: DirectoryHandle;
 
     /**
      * Creates a directory using existing write permissions.
@@ -351,9 +351,9 @@ declare module "diffscope:fs" {
     /** Joins and lexically normalizes path parts without accessing the file system. */
     export function join(...parts: readonly string[]): string;
 
-    export function basename(path: string): string;
-    export function dirname(path: string): string;
-    export function extension(path: string): string;
+    export function getBasename(path: string): string;
+    export function getDirname(path: string): string;
+    export function getExtension(path: string): string;
 
     /** Splits a path without accessing the file system. */
     export function parse(path: string): Readonly<ParsedPath>;
@@ -377,7 +377,7 @@ declare module "diffscope:fs" {
      *
      * @throws {PermissionDeniedError} The lexical path or final target lacks read permission.
      */
-    export function realPath(path: string): string;
+    export function getRealPath(path: string): string;
 
     export class PermissionDeniedError extends Error {
         private constructor();

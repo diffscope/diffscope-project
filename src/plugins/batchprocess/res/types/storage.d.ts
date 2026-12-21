@@ -34,7 +34,7 @@ declare module "diffscope:storage" {
          * @param index A non-negative safe integer.
          * @returns `null` when the index is outside the current contents.
          */
-        key(index: number): string | null;
+        getKey(index: number): string | null;
 
         /** Returns `null` when the key does not exist. */
         getItem(key: string): string | null;
@@ -69,13 +69,13 @@ declare module "diffscope:storage" {
          * Opens a bucket retained until the application exits. Calls using the same non-empty ID
          * share one bucket across scripts, actions, and script runtime reloads.
          */
-        session(id: string): Storage;
+        getSessionStorage(id: string): Storage;
 
         /**
          * Opens a bucket retained in the application's dedicated script-storage file. Calls using
          * the same non-empty ID share one bucket across scripts and application runs.
          */
-        persistent(id: string): Storage;
+        getPersistentStorage(id: string): Storage;
     }
 
     export const storage: StorageService;

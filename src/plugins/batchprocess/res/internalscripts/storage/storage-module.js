@@ -55,7 +55,7 @@
             return unwrapResult(storageBridge(this).length());
         }
 
-        key(index) {
+        getKey(index) {
             if (!Number.isSafeInteger(index) || index < 0) {
                 throw new TypeError("index must be a non-negative safe integer.");
             }
@@ -115,11 +115,11 @@
     };
 
     const storage = Object.freeze({
-        session(id) {
+        getSessionStorage(id) {
             return wrapStorage(unwrapResult(bridge.session(requireStorageId(id))));
         },
 
-        persistent(id) {
+        getPersistentStorage(id) {
             return wrapStorage(unwrapResult(bridge.persistent(requireStorageId(id))));
         },
     });

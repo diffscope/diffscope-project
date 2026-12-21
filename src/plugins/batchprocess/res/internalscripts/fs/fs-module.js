@@ -137,7 +137,7 @@
                 kind: "file",
                 path: rawHandle.path,
                 access: rawHandle.access,
-                stat(options) {
+                getStat(options) {
                     const value = requireOptions(options, "options");
                     return freezeStat(unwrapResult(rawHandle.stat(optionalBoolean(value.followSymbolicLinks, true, "followSymbolicLinks"))));
                 },
@@ -169,11 +169,11 @@
                 path: rawHandle.path,
                 access: rawHandle.access,
                 recursive: rawHandle.recursive,
-                stat(options) {
+                getStat(options) {
                     const value = requireOptions(options, "options");
                     return freezeStat(unwrapResult(rawHandle.stat(optionalBoolean(value.followSymbolicLinks, true, "followSymbolicLinks"))));
                 },
-                entries(options) {
+                getEntries(options) {
                     const value = requireOptions(options, "options");
                     let nameFilters = [];
                     if (value.nameFilters !== undefined) {
@@ -189,10 +189,10 @@
                         nameFilters
                     )));
                 },
-                file(relativePath, access) {
+                getFile(relativePath, access) {
                     return wrapHandle(unwrapResult(rawHandle.file(requireString(relativePath, "relativePath"), accessValue(access))));
                 },
-                directory(relativePath) {
+                getDirectory(relativePath) {
                     return wrapHandle(unwrapResult(rawHandle.directory(requireString(relativePath, "relativePath"))));
                 },
             };
@@ -223,7 +223,7 @@
             ));
         },
 
-        stat(path, options) {
+        getStat(path, options) {
             const value = requireOptions(options, "options");
             return freezeStat(unwrapResult(bridge.stat(
                 requireString(path, "path"),
@@ -244,15 +244,15 @@
             )));
         },
 
-        scriptPackage() {
+        get scriptPackage() {
             return wrapHandle(unwrapResult(bridge.scriptPackage()));
         },
 
-        dataDirectory() {
+        get dataDirectory() {
             return wrapHandle(unwrapResult(bridge.dataDirectory()));
         },
 
-        temporaryDirectory() {
+        get temporaryDirectory() {
             return wrapHandle(unwrapResult(bridge.temporaryDirectory()));
         },
 
@@ -289,7 +289,7 @@
             ));
         },
 
-        realPath(path) {
+        getRealPath(path) {
             return unwrapResult(bridge.realPath(requireString(path, "path")));
         },
 
@@ -313,15 +313,15 @@
             return bridge.join(parts.map((part, index) => requireString(part, `parts[${index}]`)));
         },
 
-        basename(path) {
+        getBasename(path) {
             return bridge.baseName(requireString(path, "path"));
         },
 
-        dirname(path) {
+        getDirname(path) {
             return bridge.directoryName(requireString(path, "path"));
         },
 
-        extension(path) {
+        getExtension(path) {
             return bridge.extension(requireString(path, "path"));
         },
 

@@ -626,7 +626,7 @@
     for (let i = 0, names = ["id", "displayName", "filePath", "modified", "window", "document", "timeline"]; i < names.length; ++i) {
         const name = names[i]; property(projectPrototype, name, function () { const value = readRaw(state(this), name); return name === "document" || name === "timeline" ? wrap(value) : value; });
     }
-    property(projectPrototype, "storage", function () { const project = this; state(project); return freeze({ session(id) { return command(project, "sessionStorage", [V.nonempty(id)]); } }); });
+    property(projectPrototype, "storage", function () { const project = this; state(project); return freeze({ getSessionStorage(id) { return command(project, "sessionStorage", [V.nonempty(id)]); } }); });
     method(projectPrototype, "save", function () { return command(this, "save"); });
     method(projectPrototype, "saveAs", function (target) { return command(this, "saveAs", [target]); });
     method(projectPrototype, "saveCopy", function (target) { return command(this, "saveCopy", [target]); });
@@ -647,8 +647,8 @@
         return freeze(value);
     };
     const singers = freeze({
-        architectures() { const ids = result(bridge.service("architectures", [])); return freeze(mapped(ids, id => singers.architecture(id))); },
-        architecture(architectureId) {
+        get architectures() { const ids = result(bridge.service("architectures", [])); return freeze(mapped(ids, id => singers.getArchitecture(id))); },
+        getArchitecture(architectureId) {
             V.string(architectureId);
             const value = result(bridge.service("architecture", [architectureId]));
             if (value === null) return null;
@@ -656,10 +656,10 @@
             value.defaultExtra = V.copy(value.defaultExtra);
             return deepFreeze(value);
         },
-        singers(architectureId) { V.string(architectureId); return freeze(mapped(result(bridge.service("singers", [architectureId])), id => singers.singer(architectureId, id))); },
-        singer(architectureId, id) { V.string(architectureId); V.string(id); return deepFreeze(V.copy(result(bridge.service("singer", [architectureId, id])))); },
-        defaultSources() { return deepFreeze(V.copy(result(bridge.service("defaultSingerSources", [])))); },
-        parameter(architectureId, id, transform = false) { V.string(architectureId); V.string(id); V.boolean(transform); return parameterDescriptor(result(bridge.service("parameter", [architectureId, id, transform]))); },
+        getSingers(architectureId) { V.string(architectureId); return freeze(mapped(result(bridge.service("singers", [architectureId])), id => singers.getSinger(architectureId, id))); },
+        getSinger(architectureId, id) { V.string(architectureId); V.string(id); return deepFreeze(V.copy(result(bridge.service("singer", [architectureId, id])))); },
+        get defaultSources() { return deepFreeze(V.copy(result(bridge.service("defaultSingerSources", [])))); },
+        getParameter(architectureId, id, transform = false) { V.string(architectureId); V.string(id); V.boolean(transform); return parameterDescriptor(result(bridge.service("parameter", [architectureId, id, transform]))); },
     });
     const lyricDefaults = freeze({ lyricFor(clip) { const entry = state(clip); if (entry.kind !== "SingingClip") throw new Type("A singing clip is required."); return result(bridge.service("lyric", [entry.raw])); } });
     const trackColors = freeze({ get colors() { return deepFreeze(V.copy(result(bridge.service("trackColors", [])))); } });
@@ -679,17 +679,17 @@
     };
     const entitySelectionView = (selection, type) => {
         if (type === "freeParameter") throw new Type("The selection type does not contain entities.");
-        return selection.view(type);
+        return selection.getView(type);
     };
     const selectionPrototype = prototypes.Selection = create(null);
     property(selectionPrototype, "type", function () { return selectionTypes[readRaw(state(this), "selectionType")] ?? null; });
     property(selectionPrototype, "current", function () { return wrap(readRaw(state(this), "currentItem")); });
     property(selectionPrototype, "count", function () { return readRaw(state(this), "selectedCount"); });
     property(selectionPrototype, "hasSelection", function () { return readRaw(state(this), "hasSelection"); });
-    property(selectionPrototype, "activeView", function () { const type = this.type; return type === null ? null : this.view(type); });
-    method(selectionPrototype, "view", function (type) { selectionCode(type); return wrap(readRaw(state(this), viewProperties[type])); });
-    method(selectionPrototype, "items", function (type) { return entitySelectionView(this, type).items; });
-    method(selectionPrototype, "currentItem", function (type) { return entitySelectionView(this, type).current; });
+    property(selectionPrototype, "activeView", function () { const type = this.type; return type === null ? null : this.getView(type); });
+    method(selectionPrototype, "getView", function (type) { selectionCode(type); return wrap(readRaw(state(this), viewProperties[type])); });
+    method(selectionPrototype, "getItems", function (type) { return entitySelectionView(this, type).items; });
+    method(selectionPrototype, "getCurrentItem", function (type) { return entitySelectionView(this, type).current; });
     method(selectionPrototype, "has", function (item) {
         const view = this.activeView;
         return !!view && view.type !== "freeParameter" && view.has(item);
@@ -744,7 +744,7 @@
     const selectionViewNames = { anchorNode: "anchorNodes", clip: "clips", label: "labels", note: "notes", tempo: "tempos", track: "tracks", keySignature: "keySignatures", dynamicMixingAnchor: "dynamicMixingAnchors", freeParameter: "freeParameter" };
     for (let i = 1; i < selectionTypes.length; ++i) {
         const type = selectionTypes[i];
-        property(selectionPrototype, selectionViewNames[type], function () { return this.view(type); });
+        property(selectionPrototype, selectionViewNames[type], function () { return this.getView(type); });
         if (type === "freeParameter") continue;
         const native = type === "keySignature" ? "KeySignatureSelectionModel" : type === "dynamicMixingAnchor" ? "DynamicMixingAnchorSelectionModel" : type === "anchorNode" ? "AnchorNodeSelectionModel" : type[0].toUpperCase() + type.slice(1) + "SelectionModel";
         const prototype = prototypes[native] = create(null);

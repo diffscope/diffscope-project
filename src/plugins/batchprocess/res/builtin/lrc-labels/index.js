@@ -170,7 +170,7 @@ function exportLrc() {
 }
 
 function karaokeFontSizeStorage() {
-    return storage.persistent(karaokeFontSizeStorageId);
+    return storage.getPersistentStorage(karaokeFontSizeStorageId);
 }
 
 function readKaraokeFontSize() {

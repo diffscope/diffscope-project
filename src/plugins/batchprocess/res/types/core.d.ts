@@ -176,16 +176,16 @@ declare module "diffscope:core" {
 
     /** Reads registry snapshots. Scripts cannot register or remove architectures or singers. */
     export interface SingerRegistry {
-        /** Returns architecture snapshots sorted by ID. */
-        architectures(): readonly SingerArchitectureDescriptor[];
+        /** Architecture snapshots sorted by ID. */
+        readonly architectures: readonly SingerArchitectureDescriptor[];
         /** Returns null for an unregistered architecture. */
-        architecture(architectureId: string): SingerArchitectureDescriptor | null;
+        getArchitecture(architectureId: string): SingerArchitectureDescriptor | null;
         /** Returns singers sorted by ID, or an empty array for an unregistered architecture. */
-        singers(architectureId: string): readonly SingerDescriptor[];
+        getSingers(architectureId: string): readonly SingerDescriptor[];
         /** Returns null for an unregistered singer. */
-        singer(architectureId: string, singerId: string): SingerDescriptor | null;
-        /** Returns a frozen snapshot of configured default sources in DSPX format, or null if unset. Registration is not required. */
-        defaultSources(): Readonly<DSPX.Sources> | null;
+        getSinger(architectureId: string, singerId: string): SingerDescriptor | null;
+        /** A frozen snapshot of configured default sources in DSPX format, or null if unset. Registration is not required. */
+        readonly defaultSources: Readonly<DSPX.Sources> | null;
         /**
          * Returns a parameter descriptor, or null if unavailable.
          * Built-in pitch is available even without a registered architecture.
@@ -194,7 +194,7 @@ declare module "diffscope:core" {
          * Other descriptors require an architecture parameter with the supplied ID.
          * This lookup does not imply support by a particular singer.
          */
-        parameter(architectureId: string, parameterId: string, transform?: boolean): ParameterDescriptor | null;
+        getParameter(architectureId: string, parameterId: string, transform?: boolean): ParameterDescriptor | null;
     }
 
     export const singers: SingerRegistry;
@@ -260,7 +260,7 @@ declare module "diffscope:core" {
          * Opens a string storage bucket shared by the same project and non-empty ID.
          * Retained until project closure. Contents are not written into DSPX data.
          */
-        session(id: string): Storage;
+        getSessionStorage(id: string): Storage;
     }
 
     export interface Project {
@@ -542,11 +542,11 @@ declare module "diffscope:core" {
         /** This context is mutually exclusive with an active entity selection context. */
         readonly freeParameter: FreeParameterSelection;
         /** Returns the typed view even if inactive. */
-        view<T extends SelectionType>(type: T): SelectionViewMap[T];
+        getView<T extends SelectionType>(type: T): SelectionViewMap[T];
         /** Returns a snapshot of the requested typed selection. */
-        items<T extends EntitySelectionType>(type: T): readonly SelectionEntityMap[T][];
+        getItems<T extends EntitySelectionType>(type: T): readonly SelectionEntityMap[T][];
         /** Returns the typed current item, which may be retained while inactive. */
-        currentItem<T extends EntitySelectionType>(type: T): SelectionEntityMap[T] | null;
+        getCurrentItem<T extends EntitySelectionType>(type: T): SelectionEntityMap[T] | null;
         /** Returns whether the active typed selection contains the item. */
         has(item: SelectableEntity): boolean;
         /**
