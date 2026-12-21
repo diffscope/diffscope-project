@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-FileCopyrightText: Team OpenVPI
+SPDX-License-Identifier: GPL-3.0-only
+-->
+<actionExtension xmlns:diffscope="http://schemas.diffscope.org/diffscope/actions/diffscope">
+    <version>1.0</version>
+    <id>org.diffscope.remoteinvocation</id>
+    <configuration>
+        <defaultCatalog>core.mainMenu</defaultCatalog>
+        <translationContext
+                text="Application::ActionText"
+                category="Application::ActionClass"
+                description="Application::ActionDescription"
+        />
+    </configuration>
+    <items>
+        <phony id="core.mainMenu" />
+        <action
+                id="org.diffscope.remoteinvocation.mcp.status"
+                category="Remote Invocation"
+                text="MCP Server Status"
+                triggerable="false"
+                diffscope:componentType="widget"
+        />
+        <group id="org.diffscope.remoteinvocation.statusIndicators" text="Remote Invocation Status Indicators" />
+    </items>
+    <layouts>
+        <group id="org.diffscope.remoteinvocation.statusIndicators">
+            <action id="org.diffscope.remoteinvocation.mcp.status" />
+        </group>
+    </layouts>
+    <insertions>
+        <insertion
+                target="org.diffscope.core.mainStatusBar"
+                anchor="before"
+                relativeTo="org.diffscope.core.selectionIndicator"
+        >
+            <group id="org.diffscope.remoteinvocation.statusIndicators" />
+        </insertion>
+    </insertions>
+</actionExtension>

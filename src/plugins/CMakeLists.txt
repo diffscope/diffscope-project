@@ -171,6 +171,7 @@ endfunction()
 
 add_subdirectory(coreplugin)
 add_subdirectory(batchprocess)
+add_subdirectory(remoteinvocation)
 add_subdirectory(audio)
 add_subdirectory(audiobridgeserver)
 if(WIN32)
