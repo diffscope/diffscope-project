@@ -27,6 +27,7 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         ExtensionSystem::ExtensionSystem
         ChorusKit::AppCore
         uishell
+        javascripteditor
         QAKCore
         QAKQuick
         coreplugin

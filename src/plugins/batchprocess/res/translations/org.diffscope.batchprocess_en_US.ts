@@ -732,6 +732,14 @@
     </message>
 </context>
 <context>
+    <name>BatchProcess::Internal::ScriptEditorSettings</name>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptEditorSettings.cpp" line="160"/>
+        <source>Failed to save editor settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>BatchProcess::Storage</name>
     <message>
         <location filename="../../core/Storage.cpp" line="33"/>
@@ -1398,6 +1406,299 @@
         <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="215"/>
         <source>Cancel</source>
         <translation type="unfinished">Cancel</translation>
+    </message>
+</context>
+<context>
+    <name>ScriptEditorSettingsDialog</name>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="31"/>
+        <source>Script Editor Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="86"/>
+        <source>Font</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="94"/>
+        <source>Font family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="99"/>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="106"/>
+        <source>Font size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="115"/>
+        <source>Styles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="116"/>
+        <source>Editor Colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="129"/>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="137"/>
+        <source>Style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="139"/>
+        <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="140"/>
+        <source>Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="141"/>
+        <source>Line Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="142"/>
+        <source>Documentation Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="143"/>
+        <source>Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="144"/>
+        <source>Keyword</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="145"/>
+        <source>Double-Quoted String</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="146"/>
+        <source>Single-Quoted String</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="147"/>
+        <source>Unterminated String</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="148"/>
+        <source>Regular Expression</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="149"/>
+        <source>Documentation Line Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="150"/>
+        <source>Secondary Keyword</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="151"/>
+        <source>Global Class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="152"/>
+        <source>Template String</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="153"/>
+        <source>Escape Sequence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="154"/>
+        <source>Line Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="159"/>
+        <source>Foreground</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="164"/>
+        <source>Foreground Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="174"/>
+        <source>Background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="179"/>
+        <source>Use default background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="187"/>
+        <source>Background Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="199"/>
+        <source>Font style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="204"/>
+        <source>Bold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="209"/>
+        <source>Italic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="214"/>
+        <source>Underline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="226"/>
+        <source>Caret</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="227"/>
+        <source>Selection Background</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="228"/>
+        <source>Selected Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="229"/>
+        <source>Current Line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="230"/>
+        <source>Error Marker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="259"/>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="267"/>
+        <source>Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="298"/>
+        <source>Restore Defaults</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>ScriptExecutionPanel</name>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="125"/>
+        <source>Script Execution Error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="137"/>
+        <source>Run</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="145"/>
+        <source>Editor Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="156"/>
+        <source>Split Horizontally</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="166"/>
+        <source>Split Vertically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="179"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="360"/>
+        <source>Hide Result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="179"/>
+        <source>Show Result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="242"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="302"/>
+        <source>Script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="252"/>
+        <source>Undo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="260"/>
+        <source>Redo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="268"/>
+        <source>Cut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="276"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="336"/>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="284"/>
+        <source>Paste</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="291"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="344"/>
+        <source>Select All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="326"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="371"/>
+        <source>Result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="352"/>
+        <source>Clear Result</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

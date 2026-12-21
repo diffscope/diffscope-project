@@ -37,3 +37,7 @@
 [submodule "src/libs/3rdparty/diffscope-bridge-protocol"]
 	path = src/libs/3rdparty/diffscope-bridge-protocol
 	url = ../../diffscope/diffscope-bridge-protocol.git
+
+[submodule "src/libs/application/javascripteditor/3rdparty/lexilla"]
+	path = src/libs/application/javascripteditor/3rdparty/lexilla
+	url = ../../ScintillaOrg/lexilla.git

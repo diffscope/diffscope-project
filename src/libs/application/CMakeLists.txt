@@ -16,3 +16,5 @@ add_subdirectory(singercatalog)
 add_subdirectory(jsonconv)
 
 add_subdirectory(dspxproject)
+
+add_subdirectory(javascripteditor)

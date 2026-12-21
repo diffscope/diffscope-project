@@ -10,6 +10,7 @@ import SVSCraft
 import SVSCraft.UIComponents
 
 import DiffScope.BatchProcess
+import DiffScope.JavaScriptEditor
 
 ScriptPanel {
     id: scriptPanel
@@ -108,16 +109,16 @@ ScriptPanel {
             function executeScript() {
                 try {
                     const response = scriptPanel.scriptContext.invokeMethod("execute", {
-                        script: scriptTextArea.text
+                        script: scriptEditor.text
                     })
                     if (response === undefined || response === null || !("result" in response) || response.result === undefined) {
-                        resultTextArea.text = "undefined"
+                        resultEditor.text = "undefined"
                     } else {
-                        resultTextArea.text = JSON.stringify(response.result, null, 2)
+                        resultEditor.text = JSON.stringify(response.result, null, 2) ?? "undefined"
                     }
                     pane.setResultVisible(true)
                 } catch (error) {
-                    resultTextArea.text = ""
+                    resultEditor.text = ""
                     const cause = error?.cause
                     const details = cause
                         ? (cause.name && cause.message ? `${cause.name}: ${cause.message}` : (cause.message || cause.name || error.message))
@@ -139,6 +140,15 @@ ScriptPanel {
                 }
 
                 ToolBarContainerStretch {}
+
+                ToolButton {
+                    icon.source: "image://fluent-system-icons/settings"
+                    text: qsTr("Editor Settings")
+                    display: AbstractButton.IconOnly
+                    onClicked: editorSettingsDialog.open()
+                }
+
+                ToolBarContainerSeparator {}
 
                 ToolButton {
                     id: horizontalSplitButton
@@ -172,6 +182,11 @@ ScriptPanel {
                     checkable: true
                     onClicked: pane.setResultVisible(!pane.resultVisible)
                 }
+            }
+
+            ScriptEditorSettingsDialog {
+                id: editorSettingsDialog
+                parent: pane.Overlay.overlay
             }
 
             contentItem: SplitView {
@@ -215,68 +230,165 @@ ScriptPanel {
                     SplitView.minimumWidth: splitView.orientation === Qt.Horizontal && pane.resultVisible ? Math.min(80, splitView.width / 4) : 0
                     SplitView.minimumHeight: splitView.orientation === Qt.Vertical && pane.resultVisible ? Math.min(60, splitView.height / 4) : 0
 
-                    ScrollView {
+                    ColumnLayout {
                         anchors.fill: parent
-                        anchors.margins: 8
+                        spacing: 4
 
-                        TextArea {
-                            id: scriptTextArea
-                            wrapMode: TextEdit.Wrap
+                        Flow {
+                            Layout.fillWidth: true
+                            Layout.margins: 8
+                            Layout.bottomMargin: 0
+                            spacing: 4
+
+                            Label {
+                                text: qsTr("Script")
+                                width: Math.min(implicitWidth, parent.width)
+                                height: undoButton.height
+                                elide: Text.ElideRight
+                                verticalAlignment: Text.AlignVCenter
+                            }
+
+                            ToolButton {
+                                id: undoButton
+                                icon.source: "image://fluent-system-icons/arrow_undo"
+                                text: qsTr("Undo")
+                                display: AbstractButton.IconOnly
+                                enabled: scriptEditor.canUndo
+                                onClicked: scriptEditor.undo()
+                            }
+
+                            ToolButton {
+                                icon.source: "image://fluent-system-icons/arrow_redo"
+                                text: qsTr("Redo")
+                                display: AbstractButton.IconOnly
+                                enabled: scriptEditor.canRedo
+                                onClicked: scriptEditor.redo()
+                            }
+
+                            ToolButton {
+                                icon.source: "image://fluent-system-icons/cut"
+                                text: qsTr("Cut")
+                                display: AbstractButton.IconOnly
+                                enabled: scriptEditor.hasSelection
+                                onClicked: scriptEditor.cut()
+                            }
+
+                            ToolButton {
+                                icon.source: "image://fluent-system-icons/copy"
+                                text: qsTr("Copy")
+                                display: AbstractButton.IconOnly
+                                enabled: scriptEditor.hasSelection
+                                onClicked: scriptEditor.copy()
+                            }
+
+                            ToolButton {
+                                icon.source: "image://fluent-system-icons/clipboard_paste"
+                                text: qsTr("Paste")
+                                display: AbstractButton.IconOnly
+                                onClicked: scriptEditor.paste()
+                            }
+
+                            ToolButton {
+                                icon.source: "image://fluent-system-icons/square_hint"
+                                text: qsTr("Select All")
+                                display: AbstractButton.IconOnly
+                                enabled: scriptEditor.text.length > 0
+                                onClicked: scriptEditor.selectAll()
+                            }
+                        }
+
+                        ScriptCodeEditor {
+                            id: scriptEditor
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
                             Accessible.name: qsTr("Script")
                         }
                     }
                 }
 
-                Pane {
+                Item {
                     id: resultPane
 
                     visible: pane.resultVisible
-                    ThemedItem.backgroundLevel: SVS.BL_Quaternary
-                    padding: 8
                     SplitView.fillWidth: true
                     SplitView.fillHeight: true
                     SplitView.minimumWidth: splitView.orientation === Qt.Horizontal ? Math.min(80, splitView.width / 4) : 0
                     SplitView.minimumHeight: splitView.orientation === Qt.Vertical ? Math.min(80, splitView.height / 4) : 0
 
-                    contentItem: ColumnLayout {
+                    ColumnLayout {
+                        anchors.fill: parent
                         spacing: 4
 
-                        RowLayout {
+                        GridLayout {
                             Layout.fillWidth: true
-                            spacing: 4
+                            Layout.margins: 8
+                            Layout.bottomMargin: 0
+                            columns: width >= resultTitle.implicitWidth + copyResultButton.implicitWidth + selectResultButton.implicitWidth + resultActions.implicitWidth + 3 * columnSpacing ? 2 : 1
+                            columnSpacing: 4
+                            rowSpacing: 4
 
-                            Label {
+                            Flow {
                                 Layout.fillWidth: true
-                                text: qsTr("Result")
-                                elide: Text.ElideRight
+                                spacing: 4
+
+                                Label {
+                                    id: resultTitle
+                                    text: qsTr("Result")
+                                    width: Math.min(implicitWidth, parent.width)
+                                    height: copyResultButton.height
+                                    elide: Text.ElideRight
+                                    verticalAlignment: Text.AlignVCenter
+                                }
+
+                                ToolButton {
+                                    id: copyResultButton
+                                    icon.source: "image://fluent-system-icons/copy"
+                                    text: qsTr("Copy")
+                                    display: AbstractButton.IconOnly
+                                    enabled: resultEditor.hasSelection
+                                    onClicked: resultEditor.copy()
+                                }
+
+                                ToolButton {
+                                    id: selectResultButton
+                                    icon.source: "image://fluent-system-icons/square_hint"
+                                    text: qsTr("Select All")
+                                    display: AbstractButton.IconOnly
+                                    enabled: resultEditor.text.length > 0
+                                    onClicked: resultEditor.selectAll()
+                                }
                             }
 
-                            ToolButton {
-                                icon.source: "image://fluent-system-icons/delete_lines"
-                                text: qsTr("Clear Result")
-                                display: AbstractButton.IconOnly
-                                enabled: resultTextArea.length > 0
-                                onClicked: resultTextArea.text = ""
-                            }
+                            RowLayout {
+                                id: resultActions
+                                Layout.fillWidth: false
+                                Layout.alignment: Qt.AlignRight | Qt.AlignTop
+                                spacing: 4
 
-                            ToolButton {
-                                icon.source: "image://fluent-system-icons/dismiss"
-                                text: qsTr("Hide Result")
-                                display: AbstractButton.IconOnly
-                                onClicked: pane.setResultVisible(false)
+                                ToolButton {
+                                    icon.source: "image://fluent-system-icons/delete_lines"
+                                    text: qsTr("Clear Result")
+                                    display: AbstractButton.IconOnly
+                                    enabled: resultEditor.text.length > 0
+                                    onClicked: resultEditor.text = ""
+                                }
+
+                                ToolButton {
+                                    icon.source: "image://fluent-system-icons/dismiss"
+                                    text: qsTr("Hide Result")
+                                    display: AbstractButton.IconOnly
+                                    onClicked: pane.setResultVisible(false)
+                                }
                             }
                         }
 
-                        ScrollView {
+                        ScriptCodeEditor {
+                            id: resultEditor
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-
-                            TextArea {
-                                id: resultTextArea
-                                readOnly: true
-                                wrapMode: TextEdit.Wrap
-                                Accessible.name: qsTr("Result")
-                            }
+                            mode: EditorItem.Json
+                            readOnly: true
+                            Accessible.name: qsTr("Result")
                         }
                     }
                 }

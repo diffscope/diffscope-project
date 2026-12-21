@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = ["3rdparty/scintilla/**"]
+SPDX-FileCopyrightText = "1998-2021 by Neil Hodgson <neilh@scintilla.org>"
+SPDX-License-Identifier = "LicenseRef-Scintilla"

@@ -33,6 +33,7 @@
 #include <batchprocess/internal/JavaScriptConsoleAddOn.h>
 #include <batchprocess/internal/JavaScriptConsoleExtension.h>
 #include <batchprocess/internal/RuntimeModuleExtension.h>
+#include <batchprocess/internal/ScriptEditorSettings.h>
 #include <batchprocess/internal/ScriptExecutionBuiltinScript.h>
 #include <batchprocess/internal/ShellModuleExtension.h>
 #include <batchprocess/internal/StorageModuleExtension.h>
@@ -66,6 +67,7 @@ namespace BatchProcess::Internal {
         new FileSystemModuleExtension(batchProcessInterface, fileSystemAccessInterface, this);
         new ShellModuleExtension(batchProcessInterface, shellInterface, fileSystemAccessInterface, this);
         auto storageModuleExtension = new StorageModuleExtension(batchProcessInterface, storageInterface, this);
+        new ScriptEditorSettings(storageModuleExtension, this);
         new CoreModuleExtension(batchProcessInterface, documentInterface, this);
         new RuntimeModuleExtension(batchProcessInterface, this);
         new ScriptExecutionBuiltinScript(batchProcessInterface, storageModuleExtension, this);
