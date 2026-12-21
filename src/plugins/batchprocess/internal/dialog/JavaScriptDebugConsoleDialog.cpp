@@ -69,16 +69,15 @@ namespace BatchProcess::Internal {
 
         QString fileInformation(const QModelIndex &index) {
             const auto fileUrl = index.data(JavaScriptConsoleInterface::FileUrlRole).toUrl();
-            if (fileUrl.isEmpty()) {
-                return {};
-            }
-
-            auto fileName = fileUrl.isLocalFile() ? QFileInfo(fileUrl.toLocalFile()).fileName() : fileUrl.fileName();
-            if (fileName.isEmpty()) {
-                fileName = fileUrl.host();
-            }
-            if (fileName.isEmpty()) {
-                fileName = fileUrl.toDisplayString(QUrl::PreferLocalFile);
+            auto fileName = QStringLiteral("<anonymous>");
+            if (!fileUrl.isEmpty()) {
+                fileName = fileUrl.isLocalFile() ? QFileInfo(fileUrl.toLocalFile()).fileName() : fileUrl.fileName();
+                if (fileName.isEmpty()) {
+                    fileName = fileUrl.host();
+                }
+                if (fileName.isEmpty()) {
+                    fileName = fileUrl.toDisplayString(QUrl::PreferLocalFile);
+                }
             }
 
             const auto line = index.data(JavaScriptConsoleInterface::LineRole).toInt();
@@ -103,11 +102,9 @@ namespace BatchProcess::Internal {
         }
 
         QString stackFrameFileInformation(const JavaScriptConsoleStackFrame &frame) {
-            if (frame.fileUrl.isEmpty()) {
-                return {};
-            }
-
-            auto result = frame.fileUrl.isLocalFile() ? QDir::toNativeSeparators(localFilePath(frame.fileUrl)) : frame.fileUrl.toDisplayString(QUrl::PreferLocalFile);
+            auto result = frame.fileUrl.isEmpty()
+                              ? QStringLiteral("<anonymous>")
+                              : (frame.fileUrl.isLocalFile() ? QDir::toNativeSeparators(localFilePath(frame.fileUrl)) : frame.fileUrl.toDisplayString(QUrl::PreferLocalFile));
             if (frame.line > 0) {
                 result.append(QLatin1Char(':'));
                 result.append(QString::number(frame.line));
@@ -117,16 +114,17 @@ namespace BatchProcess::Internal {
 
         JavaScriptConsoleStackFrame messageSource(const QModelIndex &index) {
             const auto fileUrl = index.data(JavaScriptConsoleInterface::FileUrlRole).toUrl();
-            if (!fileUrl.isEmpty()) {
+            const auto line = index.data(JavaScriptConsoleInterface::LineRole).toInt();
+            if (!fileUrl.isEmpty() || line > 0) {
                 return {
                     {},
                     fileUrl,
-                    index.data(JavaScriptConsoleInterface::LineRole).toInt(),
+                    line,
                     index.data(JavaScriptConsoleInterface::ColumnRole).toInt(),
                 };
             }
             for (const auto &frame : stackTrace(index)) {
-                if (!frame.fileUrl.isEmpty()) {
+                if (!frame.fileUrl.isEmpty() || frame.line > 0) {
                     return frame;
                 }
             }
@@ -135,11 +133,10 @@ namespace BatchProcess::Internal {
 
         QString fullFileInformation(const QModelIndex &index) {
             const auto source = messageSource(index);
-            if (source.fileUrl.isEmpty()) {
-                return {};
-            }
 
-            auto result = source.fileUrl.isLocalFile() ? QDir::toNativeSeparators(localFilePath(source.fileUrl)) : source.fileUrl.toDisplayString(QUrl::PreferLocalFile);
+            auto result = source.fileUrl.isEmpty()
+                              ? QStringLiteral("<anonymous>")
+                              : (source.fileUrl.isLocalFile() ? QDir::toNativeSeparators(localFilePath(source.fileUrl)) : source.fileUrl.toDisplayString(QUrl::PreferLocalFile));
             if (source.line > 0) {
                 result.append(QLatin1Char(':'));
                 result.append(QString::number(source.line));

@@ -115,29 +115,27 @@ namespace BatchProcess::Internal {
         }
 
         const JavaScriptStackFrame *consoleSourceFrame(const QList<JavaScriptStackFrame> &stackTrace) {
-            const JavaScriptStackFrame *firstLocalFrame{};
+            const JavaScriptStackFrame *firstFallbackFrame{};
             const JavaScriptStackFrame *firstLocatedFrame{};
             const JavaScriptStackFrame *firstSourceFrame{};
             for (const auto &frame : stackTrace) {
-                if (frame.fileUrl.isEmpty()) {
-                    continue;
-                }
-                if (!firstSourceFrame) {
+                const auto hasSource = !frame.fileUrl.isEmpty();
+                if (hasSource && !firstSourceFrame) {
                     firstSourceFrame = &frame;
                 }
                 if (frame.line > 0 && !firstLocatedFrame) {
                     firstLocatedFrame = &frame;
                 }
-                if (frame.fileUrl.isLocalFile()) {
+                if (!hasSource || frame.fileUrl.isLocalFile()) {
                     if (frame.line > 0) {
                         return &frame;
                     }
-                    if (!firstLocalFrame) {
-                        firstLocalFrame = &frame;
+                    if (!firstFallbackFrame) {
+                        firstFallbackFrame = &frame;
                     }
                 }
             }
-            return firstLocalFrame ? firstLocalFrame : (firstLocatedFrame ? firstLocatedFrame : firstSourceFrame);
+            return firstFallbackFrame ? firstFallbackFrame : (firstLocatedFrame ? firstLocatedFrame : firstSourceFrame);
         }
 
         void appendConsoleError(const QString &message, const QList<JavaScriptStackFrame> &stackTrace) {
@@ -1373,23 +1371,31 @@ namespace BatchProcess::Internal {
         const auto terminatedByWatchdog = m_interfacePrivate->endExecution(m_engine.get());
 
         ScriptMethodResult result;
+        ErrorInfo error;
         if (terminatedByWatchdog && (wasInterrupted || m_engine->hasError() || invocation.isError() || !invocation.property(QStringLiteral("ok")).toBool())) {
             if (m_engine->hasError()) {
                 m_engine->catchError();
             }
-            result = ScriptMethodResult::internalError(QStringLiteral("Error"), BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout."));
+            const auto message = BatchProcessInterface::tr("The script execution was terminated because it exceeded the timeout.");
+            result = ScriptMethodResult::internalError(QStringLiteral("Error"), message);
+            error = message;
         } else if (m_engine->hasError() || invocation.isError()) {
-            const auto error = m_engine->hasError() ? m_engine->catchError() : invocation;
-            const auto name = error.property(QStringLiteral("name")).toString();
-            const auto message = error.property(QStringLiteral("message")).toString();
+            const auto errorValue = m_engine->hasError() ? m_engine->catchError() : invocation;
+            const auto name = errorValue.property(QStringLiteral("name")).toString();
+            const auto message = errorValue.property(QStringLiteral("message")).toString();
             result = ScriptMethodResult::internalError(name, message);
+            error = errorInfo(errorValue);
         } else if (invocation.property(QStringLiteral("ok")).toBool()) {
             const auto value = invocation.property(QStringLiteral("value"));
             QJsonParseError parseError{};
             const auto jsonValue = value.isUndefined() ? QJsonValue(QJsonValue::Undefined) : QJsonValue::fromJson(value.toString().toUtf8(), &parseError);
-            result = parseError.error == QJsonParseError::NoError
-                         ? ScriptMethodResult::success(jsonValue)
-                         : ScriptMethodResult::internalError(QStringLiteral("TypeError"), QStringLiteral("Failed to parse the method result as JSON (error %1 at offset %2).").arg(static_cast<int>(parseError.error)).arg(parseError.offset));
+            if (parseError.error == QJsonParseError::NoError) {
+                result = ScriptMethodResult::success(jsonValue);
+            } else {
+                const auto message = QStringLiteral("Failed to parse the method result as JSON (error %1 at offset %2).").arg(static_cast<int>(parseError.error)).arg(parseError.offset);
+                result = ScriptMethodResult::internalError(QStringLiteral("TypeError"), message);
+                error = message;
+            }
         } else {
             const auto name = invocation.property(QStringLiteral("name")).toString();
             const auto message = invocation.property(QStringLiteral("message")).toString();
@@ -1399,10 +1405,15 @@ namespace BatchProcess::Internal {
             } else {
                 result = ScriptMethodResult::internalError(name, message);
             }
+            error = errorInfo(invocation.property(QStringLiteral("error")));
         }
 
         JavaScriptEngineHelper::takeExceptionStackTrace(m_engine.get());
         runExecutionCallbacks(false);
+        if (result.status() != ScriptMethodResult::Success) {
+            qCCritical(lcBatchProcessRuntime) << "Script method failed" << script->metadata().id() << method->name() << error.diagnosticText;
+            appendConsoleError(error.message, error.stackTrace);
+        }
         qCInfo(lcBatchProcessRuntime) << "Finished script method" << script->metadata().id() << method->name() << "status" << result.status();
         m_engine->setInterrupted(false);
         clearExecutionContext();
@@ -1571,6 +1582,8 @@ namespace BatchProcess::Internal {
         if (!fileUrl.isEmpty()) {
             const auto displayPath = JavaScriptEngineHelper::sourceDisplayPath(fileUrl);
             location = lineNumber > 0 ? QStringLiteral("%1:%2").arg(displayPath).arg(lineNumber) : displayPath;
+        } else if (lineNumber > 0) {
+            location = QStringLiteral("<anonymous>:%1").arg(lineNumber);
         }
 
         QStringList parts;
@@ -1602,6 +1615,8 @@ namespace BatchProcess::Internal {
             } else if (result.stackTrace.isEmpty() || hasErrorFileName) {
                 result.stackTrace.prepend({{}, fileUrl, lineNumber, -1});
             }
+        } else if (result.stackTrace.isEmpty() && lineNumber > 0) {
+            result.stackTrace.prepend({{}, {}, lineNumber, -1});
         }
         return result;
     }

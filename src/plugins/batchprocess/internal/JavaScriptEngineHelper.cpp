@@ -20,7 +20,7 @@ namespace BatchProcess::Internal {
             QList<JavaScriptStackFrame> result;
             result.reserve(stackTrace.size());
             for (const auto &frame : stackTrace) {
-                const auto line = frame.line == -1 ? -1 : qAbs(frame.line);
+                const auto line = frame.line > 0 ? frame.line : -1;
                 result.append({frame.function, QUrl(frame.source), line, frame.column});
             }
             return result;
@@ -48,6 +48,9 @@ namespace BatchProcess::Internal {
     }
 
     QString JavaScriptEngineHelper::sourceDisplayPath(const QUrl &fileUrl) {
+        if (fileUrl.isEmpty()) {
+            return QStringLiteral("<anonymous>");
+        }
         return fileUrl.isLocalFile() ? QDir::toNativeSeparators(fileUrl.toLocalFile()) : fileUrl.toDisplayString();
     }
 

@@ -238,7 +238,7 @@
             } catch (_) {
             }
         }
-        return { ok: false, logicError, name, message, data };
+        return { ok: false, logicError, name, message, data, error };
     }
 
     function invokeMethod(handler, params, errorType) {
