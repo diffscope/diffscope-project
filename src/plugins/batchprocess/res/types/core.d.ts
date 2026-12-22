@@ -408,6 +408,14 @@ declare module "diffscope:core" {
         release(): boolean;
     }
 
+    export interface UndoHistoryStep {
+        /** The zero-based index of this step in the complete history. */
+        readonly index: number;
+
+        /** The localized user-facing transaction name. */
+        readonly name: string;
+    }
+
     export interface UndoHistory {
         readonly position: number;
         readonly length: number;
@@ -417,6 +425,12 @@ declare module "diffscope:core" {
         readonly canRedo: boolean;
         readonly undoName: string | null;
         readonly redoName: string | null;
+        /**
+         * All committed steps in chronological order, including steps after the current position.
+         * Steps with an index below `position` are applied; remaining steps are redoable.
+         * Each read returns a frozen snapshot; pending transactions are excluded.
+         */
+        readonly steps: readonly UndoHistoryStep[];
         /** Returns whether a step was undone. Requires permission to move the history position. */
         undo(): boolean;
         /** Returns whether a step was redone. Requires permission to move the history position. */

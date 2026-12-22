@@ -23,6 +23,7 @@
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/Storage.h>
 #include <batchprocess/StorageInterface.h>
+#include <batchprocess/internal/JavaScriptEngineHelper.h>
 #include <batchprocess/private/StorageInterface_p.h>
 
 namespace BatchProcess::Internal {
@@ -335,7 +336,11 @@ namespace BatchProcess::Internal {
             qFatal("The embedded Batch Process storage module did not return a factory function");
         }
         auto bridge = new StorageModuleBridge(this, context, engine);
-        const auto bundle = factory.call({engine->newQObject(bridge)});
+        const auto bundle = factory.call({
+            engine->newQObject(bridge),
+            JavaScriptEngineHelper::createWeakMap(engine),
+            JavaScriptEngineHelper::createWeakMap(engine),
+        });
         if (engine->hasError()) {
             qFatal() << "Failed to create the Batch Process storage module:" << javaScriptErrorText(engine->catchError());
         }

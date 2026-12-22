@@ -6,6 +6,7 @@
 
 #include <QObject>
 
+class QByteArray;
 class QJSEngine;
 class QJSValue;
 
@@ -33,6 +34,7 @@ namespace BatchProcess::Internal {
         QJSValue createModule(ScriptExecutionContext *context);
         QJSValue createScriptRuntime(ScriptExecutionContext *context, QJSEngine *engine) const;
         QJSValue docLinks(QJSEngine *engine) const;
+        void addMediaContentResult(ScriptExecutionContext *context, QJSEngine *engine, const QString &type, const QByteArray &data, const QString &mimeType) const;
         void abort(ScriptExecutionContext *context, QJSEngine *engine) const;
 
         BatchProcessInterface *m_batchProcessInterface;

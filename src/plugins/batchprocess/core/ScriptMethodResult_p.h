@@ -6,6 +6,7 @@
 
 #include <batchprocess/ScriptMethodResult.h>
 
+#include <QList>
 #include <QSharedData>
 
 namespace BatchProcess {
@@ -14,6 +15,7 @@ namespace BatchProcess {
     public:
         ScriptMethodResult::Status status{ScriptMethodResult::Success};
         QJsonValue value{QJsonValue::Undefined};
+        QList<ScriptMethodResult::MediaContent> mediaContents;
         QString errorName;
         QString errorMessage;
         QJsonValue errorData{QJsonValue::Undefined};

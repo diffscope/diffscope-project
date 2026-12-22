@@ -58,6 +58,21 @@
         throw new Error("Script execution interruption did not stop execution.");
     }
 
+    function addMediaContentResult(type, data, mimeType) {
+        if (type !== "image" && type !== "audio") {
+            throw new TypeError('type must be "image" or "audio".');
+        }
+        if (!(data instanceof Uint8Array)) {
+            throw new TypeError("data must be a Uint8Array.");
+        }
+        if (typeof mimeType !== "string" || mimeType.trim().length === 0) {
+            throw new TypeError("mimeType must be a non-empty string.");
+        }
+        const snapshot = new Uint8Array(data.byteLength);
+        snapshot.set(data);
+        bridge.addMediaContentResult(type, snapshot.buffer, mimeType);
+    }
+
     const translationInstances = new Map();
 
     function normalizedLanguageCode(value) {
@@ -134,6 +149,7 @@
             MethodLogicError,
             script,
             abort,
+            addMediaContentResult,
             get docLinks() {
                 return freezeTree(bridge.docLinks());
             },

@@ -9,6 +9,7 @@
 
 #include <QByteArray>
 #include <QCoreApplication>
+#include <QFile>
 #include <QGuiApplication>
 #include <QHostAddress>
 #include <QHttpHeaders>
@@ -17,6 +18,7 @@
 #include <QHttpServerResponse>
 #include <QJsonDocument>
 #include <QJsonParseError>
+#include <QList>
 #include <QLoggingCategory>
 #include <QSettings>
 #include <QTcpServer>
@@ -59,7 +61,27 @@ namespace RemoteInvocation::Internal {
         }
 
         QJsonObject serverInfo() {
-            return {{QStringLiteral("name"), QStringLiteral("DiffScope")}, {QStringLiteral("version"), QCoreApplication::applicationVersion()}};
+            static const auto metadata = [] {
+                QJsonObject info{
+                    {QStringLiteral("name"), QStringLiteral("DiffScope")},
+                    {QStringLiteral("title"), QGuiApplication::applicationDisplayName()},
+                    {QStringLiteral("version"), QCoreApplication::applicationVersion()},
+                    {QStringLiteral("description"), QStringLiteral("A free, professional singing-voice-synthesis editor made for DiffSinger")},
+                    {QStringLiteral("websiteUrl"), QStringLiteral("https://diffscope.org/")},
+                };
+                QFile icon(QStringLiteral(":/diffscope/icons/app/48x48.png"));
+                if (icon.open(QIODevice::ReadOnly)) {
+                    info.insert(QStringLiteral("icons"), QJsonArray{QJsonObject{
+                        {QStringLiteral("src"), QStringLiteral("data:image/png;base64,") + QString::fromLatin1(icon.readAll().toBase64())},
+                        {QStringLiteral("mimeType"), QStringLiteral("image/png")},
+                        {QStringLiteral("sizes"), QJsonArray{QStringLiteral("48x48")}},
+                    }});
+                } else {
+                    qCWarning(lcMcpServer) << "Failed to read MCP server icon" << icon.errorString();
+                }
+                return info;
+            }();
+            return metadata;
         }
 
         QJsonObject serverCapabilities() {
@@ -95,8 +117,20 @@ namespace RemoteInvocation::Internal {
             return {QJsonObject{{QStringLiteral("type"), QStringLiteral("text")}, {QStringLiteral("text"), text}}};
         }
 
-        QJsonObject toolError(const QJsonValue &id, const QString &message) {
-            return rpcResult(id, {{QStringLiteral("content"), textContent(message)}, {QStringLiteral("isError"), true}});
+        QJsonArray appendMediaContents(QJsonArray content, const QList<BatchProcess::ScriptMethodResult::MediaContent> &mediaContents) {
+            using Type = BatchProcess::ScriptMethodResult::MediaContent::Type;
+            for (const auto &media : mediaContents) {
+                content.append(QJsonObject{
+                    {QStringLiteral("type"), media.type == Type::Image ? QStringLiteral("image") : QStringLiteral("audio")},
+                    {QStringLiteral("data"), QString::fromLatin1(media.data.toBase64())},
+                    {QStringLiteral("mimeType"), media.mimeType},
+                });
+            }
+            return content;
+        }
+
+        QJsonObject toolError(const QJsonValue &id, const QString &message, const QList<BatchProcess::ScriptMethodResult::MediaContent> &mediaContents = {}) {
+            return rpcResult(id, {{QStringLiteral("content"), appendMediaContents(textContent(message), mediaContents)}, {QStringLiteral("isError"), true}});
         }
 
         bool hasSchemaReferences(const QJsonValue &schema) {
@@ -579,6 +613,7 @@ namespace RemoteInvocation::Internal {
         const auto resultDescriptor = method->result();
         qCDebug(lcMcpServer) << "Executing MCP tool" << name;
         const auto result = m_batchProcess->executeMethod(method.data(), arguments, m_activeProject.data());
+        const auto mediaContents = result.mediaContents();
         if (result.status() != BatchProcess::ScriptMethodResult::Success) {
             QJsonObject error{{QStringLiteral("name"), result.errorName()}, {QStringLiteral("message"), result.errorMessage()}};
             if (!result.errorData().isUndefined()) {
@@ -606,14 +641,14 @@ namespace RemoteInvocation::Internal {
                 });
             }
             qCDebug(lcMcpServer) << "MCP tool failed" << name << result.errorName();
-            return toolError(id, QString::fromUtf8(QJsonValue(error).toJson(QJsonDocument::Compact)));
+            return toolError(id, QString::fromUtf8(QJsonValue(error).toJson(QJsonDocument::Compact)), mediaContents);
         }
         const auto value = result.value();
         if (value.isUndefined()) {
             if (!resultDescriptor.isUndefined()) {
-                return toolError(id, QStringLiteral("The script did not return its declared result."));
+                return toolError(id, QStringLiteral("The script did not return its declared result."), mediaContents);
             }
-            return rpcResult(id, {{QStringLiteral("content"), QJsonArray{}}, {QStringLiteral("isError"), false}});
+            return rpcResult(id, {{QStringLiteral("content"), appendMediaContents({}, mediaContents)}, {QStringLiteral("isError"), false}});
         }
         QJsonValue structuredContent = value;
         if (!modern) {
@@ -623,14 +658,14 @@ namespace RemoteInvocation::Internal {
                 }
             } else if (objectResult(resultDescriptor.toObject())) {
                 if (!value.isObject()) {
-                    return toolError(id, QStringLiteral("The script result must be an object."));
+                    return toolError(id, QStringLiteral("The script result must be an object."), mediaContents);
                 }
             } else {
                 structuredContent = QJsonObject{{resultDescriptor.toObject().value(QStringLiteral("name")).toString(), value}};
             }
         }
         return rpcResult(id, {
-            {QStringLiteral("content"), textContent(QString::fromUtf8(value.toJson(QJsonDocument::Compact)))},
+            {QStringLiteral("content"), appendMediaContents(textContent(QString::fromUtf8(value.toJson(QJsonDocument::Compact))), mediaContents)},
             {QStringLiteral("structuredContent"), structuredContent},
             {QStringLiteral("isError"), false},
         });

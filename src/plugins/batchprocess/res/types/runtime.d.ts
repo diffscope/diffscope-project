@@ -71,6 +71,7 @@ interface ScriptMethodResultDescriptor {
     /** Supports GitHub Flavored Markdown. */
     readonly description?: string;
 
+    /** Describes the JSON return value of the method. */
     readonly schema: import("./json-schema-2020-12").JSONSchema;
 }
 
@@ -118,6 +119,7 @@ interface ScriptMethodMetadata {
  * Runs synchronously on the GUI thread with an object keyed by the declared
  * parameter names without schema validation. Returns the execution result.
  * Results and logic error data use JSON serialization without schema validation.
+ * Media contents may be appended through addMediaContentResult in diffscope:runtime.
  * A handler must not return a Promise or another thenable, which the host treats
  * as a contract violation.
  */
@@ -205,7 +207,11 @@ declare module "diffscope:runtime" {
         readonly url: string;
     }
 
-    /** The registered documentation links in registration order. Each read returns a frozen snapshot. */
+    /**
+     * The registered documentation links in registration order. Each read returns a frozen snapshot.
+     * Resolvable file URLs grant scripts read access to the corresponding paths through diffscope:fs.
+     * Grants for registered directories cover their descendants recursively.
+     */
     export const docLinks: readonly DocLink[];
 
     export type ScriptActionMetadata = Omit<ScriptAction, "execute">;
@@ -237,6 +243,21 @@ declare module "diffscope:runtime" {
         /** RPC errors omit data if JSON serialization fails. */
         readonly data?: unknown;
     }
+
+    export type MediaContentType = "image" | "audio";
+
+    /**
+     * Appends a copy of the encoded media bytes to the current method result.
+     * Items preserve insertion order and are retained if method execution fails.
+     * Media contents are independent of the method's JSON return value.
+     *
+     * @param type The media content type.
+     * @param data The encoded media bytes as a Uint8Array.
+     * @param mimeType A non-empty MIME type string describing the encoded bytes.
+     * @throws {Error} If no method is executing.
+     * @throws {TypeError} If the content type or argument types are invalid, or the MIME type is empty.
+     */
+    export function addMediaContentResult(type: MediaContentType, data: Uint8Array, mimeType: string): void;
 
     export interface ScriptRuntimeBase {
         /**

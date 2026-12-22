@@ -387,12 +387,18 @@ namespace BatchProcess {
         return true;
     }
 
+    bool FileSystemAccessInterfacePrivate::sharedReadPermissionCoversPath(const QString &path, bool recursive) const {
+        return std::ranges::any_of(sharedReadGrants, [&path, recursive](const SharedReadGrant &grant) {
+            return grant.owner && (!recursive || grant.recursive) && Internal::isPathWithin(grant.path, path) && (grant.recursive || Internal::isPathWithin(path, grant.path));
+        });
+    }
+
     bool FileSystemAccessInterfacePrivate::permissionCoversPath(const ExecutionState &execution, const QString &path, FileAccessMode access) const {
         const auto sessionIt = sessionPermissions.constFind(execution.scriptId);
         if (sessionIt != sessionPermissions.cend() && sessionIt->fullAccess) {
             return true;
         }
-        auto availableMask = 0;
+        auto availableMask = sharedReadPermissionCoversPath(path) ? accessMask(FileAccessMode::Read) : 0;
         auto collect = [&path, &availableMask](const QVector<PermissionGrant> &grants) {
             for (const auto &grant : grants) {
                 if (Internal::matchesFileSystemPattern(path, grant.pattern)) {
@@ -407,12 +413,21 @@ namespace BatchProcess {
         return (availableMask & accessMask(access)) == accessMask(access);
     }
 
-    bool FileSystemAccessInterfacePrivate::permissionCoversPattern(const ExecutionState &execution, const QString &pattern, FileAccessMode access) const {
+    bool FileSystemAccessInterfacePrivate::permissionCoversPattern(const ExecutionState &execution, const QString &pathOrPattern, FileAccessMode access, bool recursivePath) const {
         const auto sessionIt = sessionPermissions.constFind(execution.scriptId);
         if (sessionIt != sessionPermissions.cend() && sessionIt->fullAccess) {
             return true;
         }
-        auto coveredMask = 0;
+        const auto pattern = recursivePath ? pathOrPattern + QStringLiteral("/**") : pathOrPattern;
+        bool sharedReadCovered;
+        if (recursivePath || !Internal::fileSystemPatternHasMagic(pattern)) {
+            sharedReadCovered = sharedReadPermissionCoversPath(pathOrPattern, recursivePath);
+        } else {
+            sharedReadCovered = std::ranges::any_of(sharedReadGrants, [&pattern](const SharedReadGrant &grant) {
+                return grant.owner && grant.recursive && Internal::recursivePatternContains(grant.path + QStringLiteral("/**"), pattern);
+            });
+        }
+        auto coveredMask = sharedReadCovered ? accessMask(FileAccessMode::Read) : 0;
         auto collect = [&pattern, &coveredMask](const QVector<PermissionGrant> &grants) {
             for (const auto &grant : grants) {
                 if (grant.pattern == pattern || (!Internal::fileSystemPatternHasMagic(pattern) && Internal::matchesFileSystemPattern(pattern, grant.pattern)) || Internal::recursivePatternContains(grant.pattern, pattern)) {
@@ -492,6 +507,25 @@ namespace BatchProcess {
         return m_instance;
     }
 
+    void FileSystemAccessInterface::grantDocumentationReadPermission(QObject *owner, const QString &path) {
+        Q_D(FileSystemAccessInterface);
+        QString resolvedPath;
+        if (!Internal::resolveFileSystemPath(path, {}, &resolvedPath, nullptr)) {
+            return;
+        }
+        const bool recursive = QFileInfo(resolvedPath).isDir();
+        d->sharedReadGrants.append({owner, resolvedPath, recursive});
+        const auto canonicalPath = canonicalOrDerivedPath(resolvedPath);
+        if (!canonicalPath.isEmpty() && canonicalPath != resolvedPath) {
+            d->sharedReadGrants.append({owner, canonicalPath, recursive});
+        }
+        connect(owner, &QObject::destroyed, this, [this] {
+            Q_D(FileSystemAccessInterface);
+            erase_if(d->sharedReadGrants, [](const auto &grant) { return !grant.owner; });
+        });
+        qCDebug(lcFileSystemAccess) << "Granted shared documentation read permission" << resolvedPath << "recursive" << recursive;
+    }
+
     FileSystemPermissionDecision FileSystemAccessInterface::requestPermission(ScriptExecutionContext *context, const FileSystemPermissionRequest &request, FileSystemError *error) {
         Q_D(FileSystemAccessInterface);
         if (error) {
@@ -560,11 +594,11 @@ namespace BatchProcess {
             const auto canonicalPath = canonicalOrDerivedPath(resolvedPath);
             return canonicalPath.isEmpty() || canonicalPath == resolvedPath || d->permissionCoversPath(*execution, canonicalPath, access);
         }
-        if (!d->permissionCoversPattern(*execution, resolvedPath + QStringLiteral("/**"), access)) {
+        if (!d->permissionCoversPattern(*execution, resolvedPath, access, true)) {
             return false;
         }
         const auto canonicalPath = canonicalOrDerivedPath(resolvedPath);
-        return canonicalPath.isEmpty() || canonicalPath == resolvedPath || d->permissionCoversPattern(*execution, canonicalPath + QStringLiteral("/**"), access);
+        return canonicalPath.isEmpty() || canonicalPath == resolvedPath || d->permissionCoversPattern(*execution, canonicalPath, access, true);
     }
 
     FileSystemHandle FileSystemAccessInterface::getFile(ScriptExecutionContext *context, const QString &path, FileAccessMode access, FileSystemError *error) {
@@ -613,8 +647,7 @@ namespace BatchProcess {
             return {};
         }
         if (recursive) {
-            const auto recursivePattern = resolvedPath + QStringLiteral("/**");
-            if (!d->permissionCoversPattern(*execution, recursivePattern, access)) {
+            if (!d->permissionCoversPattern(*execution, resolvedPath, access, true)) {
                 FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(resolvedPath), tr("The script does not have recursive permission for this directory."));
                 return {};
             }
@@ -634,7 +667,7 @@ namespace BatchProcess {
         if (!d->canonicalPermissionCheck(*execution, canonicalPath, access, false, error, QStringLiteral("getDirectory"))) {
             return {};
         }
-        if (recursive && !d->permissionCoversPattern(*execution, canonicalPath + QStringLiteral("/**"), access)) {
+        if (recursive && !d->permissionCoversPattern(*execution, canonicalPath, access, true)) {
             FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(canonicalPath), tr("The script does not have recursive permission for the resolved directory."));
             return {};
         }
@@ -1349,7 +1382,7 @@ namespace BatchProcess {
         if (sourceIsDirectory) {
             const auto canonicalSourcePath = canonicalOrDerivedPath(sourcePath);
             const auto canonicalDestinationPath = canonicalOrDerivedPath(destinationPath);
-            if (!d->permissionCoversPattern(*execution, sourcePath + QStringLiteral("/**"), FileAccessMode::Read) || (!canonicalSourcePath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalSourcePath + QStringLiteral("/**"), FileAccessMode::Read)) || !d->permissionCoversPattern(*execution, destinationPath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath + QStringLiteral("/**"), FileAccessMode::Write))) {
+            if (!d->permissionCoversPattern(*execution, sourcePath, FileAccessMode::Read, true) || (!canonicalSourcePath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalSourcePath, FileAccessMode::Read, true)) || !d->permissionCoversPattern(*execution, destinationPath, FileAccessMode::Write, true) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath, FileAccessMode::Write, true))) {
                 FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(sourcePath), tr("Recursive copy requires permission for the complete source and destination directory trees."));
                 return false;
             }
@@ -1372,7 +1405,7 @@ namespace BatchProcess {
             }
             if (destinationInfo.isDir() && !destinationInfo.isSymbolicLink() && !destinationInfo.isJunction()) {
                 const auto canonicalDestinationPath = canonicalOrDerivedPath(destinationPath);
-                if (!d->permissionCoversPattern(*execution, destinationPath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath + QStringLiteral("/**"), FileAccessMode::Write))) {
+                if (!d->permissionCoversPattern(*execution, destinationPath, FileAccessMode::Write, true) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath, FileAccessMode::Write, true))) {
                     FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(destinationPath), tr("Replacing this directory requires write permission for its complete directory tree."));
                     return false;
                 }
@@ -1431,7 +1464,7 @@ namespace BatchProcess {
         if (sourceInfo.isDir() && !sourceIsLink) {
             const auto canonicalSourcePath = canonicalOrDerivedPath(sourcePath);
             const auto canonicalDestinationPath = canonicalOrDerivedPath(destinationPath);
-            if (!d->permissionCoversPattern(*execution, sourcePath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalSourcePath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalSourcePath + QStringLiteral("/**"), FileAccessMode::Write)) || !d->permissionCoversPattern(*execution, destinationPath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath + QStringLiteral("/**"), FileAccessMode::Write))) {
+            if (!d->permissionCoversPattern(*execution, sourcePath, FileAccessMode::Write, true) || (!canonicalSourcePath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalSourcePath, FileAccessMode::Write, true)) || !d->permissionCoversPattern(*execution, destinationPath, FileAccessMode::Write, true) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath, FileAccessMode::Write, true))) {
                 FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(sourcePath), tr("Moving a directory requires write permission for the complete source and destination directory trees."));
                 return false;
             }
@@ -1454,7 +1487,7 @@ namespace BatchProcess {
             }
             if (destinationInfo.isDir() && !destinationInfo.isSymbolicLink() && !destinationInfo.isJunction()) {
                 const auto canonicalDestinationPath = canonicalOrDerivedPath(destinationPath);
-                if (!d->permissionCoversPattern(*execution, destinationPath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath + QStringLiteral("/**"), FileAccessMode::Write))) {
+                if (!d->permissionCoversPattern(*execution, destinationPath, FileAccessMode::Write, true) || (!canonicalDestinationPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalDestinationPath, FileAccessMode::Write, true))) {
                     FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(destinationPath), tr("Replacing this directory requires write permission for its complete directory tree."));
                     return false;
                 }
@@ -1510,7 +1543,7 @@ namespace BatchProcess {
         }
         if (fileInfo.isDir() && !isLink && (options.useTrash || options.recursive)) {
             const auto canonicalPath = canonicalOrDerivedPath(resolvedPath);
-            if (!d->permissionCoversPattern(*execution, resolvedPath + QStringLiteral("/**"), FileAccessMode::Write) || (!canonicalPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalPath + QStringLiteral("/**"), FileAccessMode::Write))) {
+            if (!d->permissionCoversPattern(*execution, resolvedPath, FileAccessMode::Write, true) || (!canonicalPath.isEmpty() && !d->permissionCoversPattern(*execution, canonicalPath, FileAccessMode::Write, true))) {
                 FileSystemAccessInterfacePrivate::setPermissionError(error, nativePath(resolvedPath), tr("Removing this directory requires write permission for its complete directory tree."));
                 return false;
             }

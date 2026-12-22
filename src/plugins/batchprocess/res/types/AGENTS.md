@@ -12,9 +12,13 @@ DiffScope supports two forms of JavaScript automation.
 
 ## Reference Material
 
-Before writing a script, consult the relevant TypeScript declarations, documentation, and example code. Retrieve the registered documentation links through the MCP tool `get_doc_links` or read `require("diffscope:runtime").docLinks` in a script. Each link contains a name, description, and URL.
+Before writing a script, consult the relevant TypeScript declarations, documentation, and example code. Retrieve the registered documentation links through the MCP tool `get_doc_links` or read `require("diffscope:runtime").docLinks` in a script. Each link contains a name, description, and URL. If the calling harness cannot read local file URLs directly, call the MCP tool `read_doc` with the file URL from `get_doc_links`.
 
 The shipped TypeScript declarations specify the JavaScript API for both forms. Start with [`core.d.ts`](core.d.ts) for access to projects, documents, and selections, and [`runtime.d.ts`](runtime.d.ts) for runtime services and file-based script definitions. The other declarations describe modules by their `diffscope:` names. See also the [installed examples](#installed-examples).
+
+## JavaScript Engine Limitations
+
+Both ad hoc scripts and file-based scripts execute in DiffScope's embedded Qt JavaScript engine (`QJSEngine`). The engine does not support object spread or object rest syntax (`{ ...source }` and `const { key, ...rest } = source`). Use `Object.assign()` or explicit property copying instead.
 
 ## Ad Hoc Scripts
 
@@ -22,7 +26,7 @@ The built-in script `org.diffscope.script-execution` provides an `execute` metho
 
 Submit JavaScript source directly, without `defineScript()` or a module export. Execution is synchronous, and the global `require()` function accepts registered module names such as `diffscope:core`.
 
-The result of an ad hoc script is the completion value of its JavaScript evaluation. End the script with an expression statement to use the value of that expression as the script result. The `execute` method returns a JSON object containing this value in its `result` property. Object and array results must be JSON-serializable. If the result is `undefined`, the property is omitted.
+The result of an ad hoc script is the completion value of its JavaScript evaluation. End the script with an expression statement to use the value of that expression as the script result. The `execute` method returns a JSON object containing this value in its `result` property. Object and array results must be JSON-serializable. If the result is `undefined`, the property is omitted. Note: DO NOT use return statement outside of function declaration.
 
 The following script returns information about open projects.
 
@@ -36,6 +40,23 @@ application.projects.map(project => ({
 ```
 
 Execution errors and messages written with `console.log()` are available under **Help → JavaScript Debug Console**.
+
+### Media Results
+
+Use `addMediaContentResult()` from `diffscope:runtime` to attach image or audio data to a method result. The function accepts `"image"` or `"audio"`, the encoded media bytes as a `Uint8Array`, and the corresponding MIME type. The function is available during ad hoc script execution and within the `execute()` handler of a file-based script method.
+
+The following ad hoc script reads a PNG file with existing read permission, attaches it to the result, and returns a JSON object.
+
+```javascript
+const { addMediaContentResult } = require("diffscope:runtime");
+const { getFile } = require("diffscope:fs");
+
+const imagePath = "/absolute/path/to/preview.png";
+addMediaContentResult("image", getFile(imagePath).readBytes(), "image/png");
+({ description: "Preview image" });
+```
+
+For audio, use `"audio"` and the MIME type of the encoded audio data, such as `"audio/wav"`. Multiple calls append media items in order. MCP returns the media items after the JSON result text or the error diagnostic text if execution fails.
 
 ## File-Based Scripts
 

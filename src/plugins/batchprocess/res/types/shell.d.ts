@@ -23,6 +23,16 @@ declare module "diffscope:shell" {
          * @post The activation request has been submitted synchronously; the operating system may still deny focus.
          */
         raise(): void;
+
+        /**
+         * Captures the window contents as a PNG image.
+         *
+         * @returns The PNG-encoded window contents as raw bytes.
+         * @throws {WindowError} With code `invalidWindow` if the window has closed,
+         * or `unsupportedOperation` if the window cannot be captured.
+         * @post Captures the window synchronously and may cause performance problems.
+         */
+        getScreenshot(): Uint8Array;
     }
 
     export type WindowErrorCode = "invalidWindow" | "unsupportedOperation";

@@ -32,6 +32,12 @@ namespace BatchProcess {
             FileAccessMode access{FileAccessMode::Read};
         };
 
+        struct SharedReadGrant {
+            QPointer<QObject> owner;
+            QString path;
+            bool recursive{};
+        };
+
         struct SessionPermissions {
             QVector<PermissionGrant> grants;
             bool fullAccess{};
@@ -59,8 +65,9 @@ namespace BatchProcess {
 
         bool resolvePath(ScriptExecutionContext *context, const QString &path, QString *result, FileSystemError *error, const QString &operation) const;
         bool normalizePattern(ScriptExecutionContext *context, const QString &pattern, QString *result, FileSystemError *error) const;
+        bool sharedReadPermissionCoversPath(const QString &path, bool recursive = false) const;
         bool permissionCoversPath(const ExecutionState &execution, const QString &path, FileAccessMode access) const;
-        bool permissionCoversPattern(const ExecutionState &execution, const QString &pattern, FileAccessMode access) const;
+        bool permissionCoversPattern(const ExecutionState &execution, const QString &pathOrPattern, FileAccessMode access, bool recursivePath = false) const;
         bool canonicalPermissionCheck(const ExecutionState &execution, const QString &path, FileAccessMode access, bool followTarget, FileSystemError *error, const QString &operation) const;
         bool handleCoversPath(const FileSystemHandle &handle, const QString &path) const;
 
@@ -71,6 +78,7 @@ namespace BatchProcess {
         static void setFileSystemError(FileSystemError *error, FileSystemErrorCode code, const QString &operation, const QString &path, const QString &message, const QString &destinationPath = {});
 
         FileSystemAccessInterface *q_ptr;
+        QVector<SharedReadGrant> sharedReadGrants;
         QHash<QString, SessionPermissions> sessionPermissions;
         std::shared_ptr<ExecutionState> currentExecution;
         quint64 nextExecutionSerial{};

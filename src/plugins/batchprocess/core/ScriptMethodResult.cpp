@@ -48,6 +48,10 @@ namespace BatchProcess {
         return d ? d->value : QJsonValue(QJsonValue::Undefined);
     }
 
+    QList<ScriptMethodResult::MediaContent> ScriptMethodResult::mediaContents() const {
+        return d ? d->mediaContents : QList<MediaContent>();
+    }
+
     QString ScriptMethodResult::errorName() const {
         return d ? d->errorName : QString();
     }

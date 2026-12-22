@@ -348,6 +348,26 @@ declare module "diffscope:fs" {
     /** Tests the current platform's absolute-path syntax without accessing the file system. */
     export function isAbsolute(path: string): boolean;
 
+    /**
+     * Tests whether the string is a valid file URL.
+     * This checks the URL scheme and does not access the file system.
+     */
+    export function isFileUrl(url: string): boolean;
+
+    /**
+     * Converts an absolute local path to a file URL string.
+     *
+     * @throws {FileSystemError} If the path is not absolute or cannot be converted.
+     */
+    export function pathToFileUrl(path: string): string;
+
+    /**
+     * Converts a file URL string to a local path using forward slashes.
+     *
+     * @returns The local path, or `null` when the value is not a valid file URL or has no local path.
+     */
+    export function fileUrlToPath(url: string): string | null;
+
     /** Joins and lexically normalizes path parts without accessing the file system. */
     export function join(...parts: readonly string[]): string;
 

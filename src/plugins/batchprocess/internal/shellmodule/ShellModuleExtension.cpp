@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <memory>
 
+#include <QByteArray>
+#include <QBuffer>
 #include <QColor>
 #include <QCoreApplication>
 #include <QDialogButtonBox>
@@ -14,6 +16,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QImage>
 #include <QJSEngine>
 #include <QJSValue>
 #include <QLoggingCategory>
@@ -48,6 +51,7 @@
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/ShellInterface.h>
+#include <batchprocess/internal/JavaScriptEngineHelper.h>
 #include <batchprocess/private/ShellInterface_p.h>
 
 namespace BatchProcess::Internal {
@@ -187,6 +191,7 @@ namespace BatchProcess::Internal {
         ScriptExecutionContext *context() const;
 
         Q_INVOKABLE QJSValue raise() const;
+        Q_INVOKABLE QJSValue getScreenshot() const;
 
     private:
         QPointer<ShellModuleBridge> m_moduleBridge;
@@ -801,6 +806,32 @@ namespace BatchProcess::Internal {
         return m_moduleBridge->raiseWindow(m_windowInterface.data());
     }
 
+    QJSValue WindowBridge::getScreenshot() const {
+        if (!m_moduleBridge) {
+            return QJSValue(QJSValue::UndefinedValue);
+        }
+        if (!m_moduleBridge->executionIsActive()) {
+            return m_moduleBridge->windowFailure(QStringLiteral("unsupportedOperation"), ShellInterface::tr("Shell operations are only available while a script is executing."));
+        }
+        if (!isUsableWindow(m_windowInterface.data())) {
+            return m_moduleBridge->windowFailure(QStringLiteral("invalidWindow"), ShellInterface::tr("The application window handle is no longer valid."));
+        }
+        auto *quickWindow = qobject_cast<QQuickWindow *>(m_windowInterface->window());
+        if (!quickWindow) {
+            return m_moduleBridge->windowFailure(QStringLiteral("unsupportedOperation"), ShellInterface::tr("The window could not be captured."));
+        }
+        const QImage image = quickWindow->grabWindow();
+        if (image.isNull()) {
+            return m_moduleBridge->windowFailure(QStringLiteral("unsupportedOperation"), ShellInterface::tr("The window could not be captured."));
+        }
+        QByteArray data;
+        QBuffer buffer(&data);
+        if (!buffer.open(QIODevice::WriteOnly) || !image.save(&buffer, "PNG")) {
+            return m_moduleBridge->windowFailure(QStringLiteral("unsupportedOperation"), ShellInterface::tr("The window could not be captured."));
+        }
+        return m_moduleBridge->success(m_moduleBridge->engine()->toScriptValue(data));
+    }
+
     ShellModuleExtension::ShellModuleExtension(BatchProcessInterface *batchProcessInterface, ShellInterface *shellInterface, FileSystemAccessInterface *fileSystemAccessInterface, QObject *parent)
         : QObject(parent), m_batchProcessInterface(batchProcessInterface), m_shellInterface(shellInterface), m_fileSystemAccessInterface(fileSystemAccessInterface) {
         Q_ASSERT(m_batchProcessInterface);
@@ -837,7 +868,11 @@ namespace BatchProcess::Internal {
             qFatal("The embedded Batch Process shell module did not return a factory function");
         }
         auto bridge = new ShellModuleBridge(this, m_fileSystemAccessInterface, context, engine, engine);
-        const auto bundle = factory.call({engine->newQObject(bridge)});
+        const auto bundle = factory.call({
+            engine->newQObject(bridge),
+            JavaScriptEngineHelper::createWeakMap(engine),
+            JavaScriptEngineHelper::createWeakMap(engine),
+        });
         if (engine->hasError()) {
             qFatal() << "Failed to create the Batch Process shell module:" << javaScriptErrorText(engine->catchError());
         }

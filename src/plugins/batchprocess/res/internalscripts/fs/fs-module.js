@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-(bridge => {
+((bridge, handles) => {
     "use strict";
 
-    const handles = new WeakMap();
     const accessValues = Object.freeze({ read: 0, write: 1, readWrite: 2 });
     const dispositionValues = Object.freeze({ replace: 0, createNew: 1, append: 2 });
 
@@ -307,6 +306,18 @@
 
         isAbsolute(path) {
             return bridge.isAbsolute(requireString(path, "path"));
+        },
+
+        isFileUrl(url) {
+            return bridge.isFileUrl(requireString(url, "url"));
+        },
+
+        pathToFileUrl(path) {
+            return unwrapResult(bridge.pathToFileUrl(requireString(path, "path")));
+        },
+
+        fileUrlToPath(url) {
+            return bridge.fileUrlToPath(requireString(url, "url"));
         },
 
         join(...parts) {

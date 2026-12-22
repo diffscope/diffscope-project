@@ -12,8 +12,10 @@
 #include <QJSEngine>
 #include <QLoggingCategory>
 #include <QThread>
+#include <QUrl>
 
 #include <batchprocess/ErrorInfo.h>
+#include <batchprocess/FileSystemAccessInterface.h>
 #include <batchprocess/Script.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/internal/BatchProcessRuntime.h>
@@ -230,6 +232,10 @@ namespace BatchProcess {
         }
         d->docLinkRegistrations.append({owner, name, description, url});
         d->watchOwner(owner);
+        const QUrl parsedUrl(url);
+        if (parsedUrl.isValid() && parsedUrl.isLocalFile()) {
+            FileSystemAccessInterface::instance()->grantDocumentationReadPermission(owner, parsedUrl.toLocalFile());
+        }
         qCDebug(lcBatchProcessInterface) << "Registered doc link" << name;
         return true;
     }

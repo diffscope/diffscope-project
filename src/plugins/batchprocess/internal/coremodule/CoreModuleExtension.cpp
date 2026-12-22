@@ -66,6 +66,7 @@
 #include <batchprocess/Storage.h>
 #include <batchprocess/StorageInterface.h>
 #include <batchprocess/internal/CoreModelOperations.h>
+#include <batchprocess/internal/JavaScriptEngineHelper.h>
 #include <batchprocess/private/DocumentInterface_p.h>
 
 #include <transactional/TransactionController.h>
@@ -95,7 +96,7 @@ namespace BatchProcess::Internal {
         Q_INVOKABLE QJSValue attach(QObject *container, QObject *entity, int index, const QString &key);
         Q_INVOKABLE QJSValue transfer(QObject *container, QObject *entity, int index, const QString &key);
         Q_INVOKABLE QJSValue rotate(QObject *container, int leftIndex, int middleIndex, int rightIndex);
-        Q_INVOKABLE QJSValue destroy(QObject *entity);
+        Q_INVOKABLE QJSValue deleteEntity(QObject *entity);
         Q_INVOKABLE QJSValue replace(QObject *object, const QJSValue &data, bool initializing);
         Q_INVOKABLE QJSValue snapshot(QObject *object);
         Q_INVOKABLE QJSValue slice(QObject *object, int index, int length);
@@ -573,7 +574,7 @@ namespace BatchProcess::Internal {
         });
     }
 
-    QJSValue CoreModuleBridge::destroy(QObject *object) {
+    QJSValue CoreModuleBridge::deleteEntity(QObject *object) {
         return guarded(object, QStringLiteral("delete"), true, [&] {
             auto *entity = qobject_cast<dspx::EntityObject *>(object);
             return entity && entity->model()->destroyItem(entity) ? success() : failure(QStringLiteral("invalidObject"), QStringLiteral("delete"));
@@ -967,6 +968,18 @@ namespace BatchProcess::Internal {
                 value.setProperty(QStringLiteral("redoName"), position < length ? QJSValue(history->stepName(position)) : QJSValue(QJSValue::NullValue));
                 return success(value);
             }
+            if (operation == QStringLiteral("historySteps")) {
+                auto *history = doc->transactionController();
+                const auto count = history->totalSteps();
+                auto steps = array(static_cast<uint>(count));
+                for (int index = 0; index < count; ++index) {
+                    auto step = record();
+                    step.setProperty(QStringLiteral("index"), index);
+                    step.setProperty(QStringLiteral("name"), history->stepName(index));
+                    steps.setProperty(static_cast<uint>(index), step);
+                }
+                return success(steps);
+            }
             if (operation == QStringLiteral("goToHistory")) {
                 if (!doc->transactionController()->canMoveCurrentStep()) return failure(QStringLiteral("transactionConflict"), operation);
                 doc->transactionController()->setCurrentStep(args.property(0).toInt());
@@ -1168,13 +1181,19 @@ namespace BatchProcess::Internal {
         const auto factory = engine->evaluate(QString::fromUtf8(file.readAll()), file.fileName());
         if (!factory.isCallable() || factory.isError()) qFatal() << factory.toString();
         auto *bridge = new CoreModuleBridge(m_documents, context, engine);
+        QJSEngine::setObjectOwnership(bridge, QJSEngine::CppOwnership);
         m_bridges.insert(engine, bridge);
         connect(engine, &QObject::destroyed, this, [this, engine] { m_bundles.remove(engine); m_bridges.remove(engine); });
         QFile validationFile(QStringLiteral(":/diffscope/batchprocess/internalscripts/core/core-validation.js"));
         if (!validationFile.open(QIODevice::ReadOnly)) qFatal() << validationFile.errorString();
         const auto validation = engine->evaluate(QString::fromUtf8(validationFile.readAll()), validationFile.fileName());
         if (validation.isError() || !validation.isObject()) qFatal() << validation.toString();
-        const auto bundle = factory.call({engine->newQObject(bridge), validation});
+        const auto bundle = factory.call({
+            engine->newQObject(bridge),
+            validation,
+            JavaScriptEngineHelper::createWeakMap(engine),
+            JavaScriptEngineHelper::createWeakMap(engine),
+        });
         if (bundle.isError() || !bundle.property(QStringLiteral("wrap")).isCallable() || !bundle.property(QStringLiteral("unwrap")).isCallable()) qFatal() << bundle.toString();
         m_bundles.insert(engine, bundle);
     }

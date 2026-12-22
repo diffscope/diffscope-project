@@ -6,17 +6,20 @@
 #include <cmath>
 #include <optional>
 
+#include <QDir>
 #include <QFile>
 #include <QJSEngine>
 #include <QJSValue>
 #include <QLoggingCategory>
 #include <QPointer>
 #include <QStringList>
+#include <QUrl>
 
 #include <batchprocess/BatchProcessInterface.h>
 #include <batchprocess/FileSystemAccessInterface.h>
 #include <batchprocess/FileSystemTypes.h>
 #include <batchprocess/ScriptExecutionContext.h>
+#include <batchprocess/internal/JavaScriptEngineHelper.h>
 #include <batchprocess/private/FileSystemAccessInterface_p.h>
 
 namespace BatchProcess::Internal {
@@ -390,6 +393,42 @@ namespace BatchProcess::Internal {
             return m_fileSystemAccessInterface->isAbsolute(path);
         }
 
+        Q_INVOKABLE bool isFileUrl(const QString &url) const {
+            const QUrl parsed(url);
+            return parsed.isValid() && parsed.isLocalFile();
+        }
+
+        Q_INVOKABLE QJSValue pathToFileUrl(const QString &path) const {
+            FileSystemError error;
+            error.kind = FileSystemErrorKind::FileSystem;
+            error.code = FileSystemErrorCode::InvalidPath;
+            error.operation = QStringLiteral("pathToFileUrl");
+            error.path = path;
+            if (!QDir::isAbsolutePath(path)) {
+                error.message = FileSystemAccessInterface::tr("The path must be absolute.");
+                return failure(error);
+            }
+            const QUrl url = QUrl::fromLocalFile(path);
+            const auto value = url.toString(QUrl::FullyEncoded);
+            if (!url.isValid() || value.isEmpty()) {
+                error.message = FileSystemAccessInterface::tr("The path could not be converted to a file URL.");
+                return failure(error);
+            }
+            return success(QJSValue(value));
+        }
+
+        Q_INVOKABLE QJSValue fileUrlToPath(const QString &url) const {
+            const QUrl parsed(url);
+            if (!parsed.isValid() || !parsed.isLocalFile()) {
+                return QJSValue(QJSValue::NullValue);
+            }
+            const auto path = parsed.toLocalFile();
+            if (path.isEmpty()) {
+                return QJSValue(QJSValue::NullValue);
+            }
+            return QJSValue(path);
+        }
+
         Q_INVOKABLE QString join(const QJSValue &parts) const {
             return m_fileSystemAccessInterface->join(stringList(parts));
         }
@@ -629,7 +668,7 @@ namespace BatchProcess::Internal {
             qFatal("The embedded Batch Process file-system module did not return a factory function");
         }
         auto bridge = new FileSystemModuleBridge(m_fileSystemAccessInterface, context, engine);
-        const auto bundle = factory.call({engine->newQObject(bridge)});
+        const auto bundle = factory.call({engine->newQObject(bridge), JavaScriptEngineHelper::createWeakMap(engine)});
         if (engine->hasError()) {
             qFatal() << "Failed to create the Batch Process file-system module:" << javaScriptErrorText(engine->catchError());
         }

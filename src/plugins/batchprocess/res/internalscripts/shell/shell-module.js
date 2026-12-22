@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-(bridge => {
+((bridge, windowBridges, bridgeWindows) => {
     "use strict";
 
-    const windowBridges = new WeakMap();
-    const bridgeWindows = new WeakMap();
     const severities = Object.freeze(["information", "success", "warning", "critical", "question"]);
     const notificationSeverities = Object.freeze(["information", "success", "warning", "critical"]);
     const buttonRoles = Object.freeze(["accept", "reject", "destructive", "help", "action"]);
@@ -52,6 +50,14 @@
                 throw new WindowError("The application window handle is invalid.", "invalidWindow", this);
             }
             unwrapResult(handle.raise(), this);
+        }
+
+        getScreenshot() {
+            const handle = windowBridges.get(this);
+            if (!handle) {
+                throw new WindowError("The application window handle is invalid.", "invalidWindow", this);
+            }
+            return new Uint8Array(unwrapResult(handle.getScreenshot(), this));
         }
     }
 

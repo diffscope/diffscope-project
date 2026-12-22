@@ -82,11 +82,13 @@ namespace BatchProcess {
         bool fromJavaScriptValue(ScriptExecutionContext *context, const QJSValue &value, FileSystemHandle *handle, FileSystemHandle::Kind expectedKind = FileSystemHandle::Invalid, FileSystemError *error = nullptr) const;
 
     private:
+        friend class BatchProcessInterface;
         friend class Internal::BatchProcessPlugin;
         friend class Internal::FileSystemModuleBridge;
         friend class Internal::FileSystemModuleExtension;
 
         explicit FileSystemAccessInterface(QObject *parent = nullptr);
+        void grantDocumentationReadPermission(QObject *owner, const QString &path);
 
         QScopedPointer<FileSystemAccessInterfacePrivate> d_ptr;
     };

@@ -403,6 +403,7 @@ namespace BatchProcess::Internal {
     bool BatchProcessRuntime::initialize(const QString &scriptDirectory) {
         qCInfo(lcBatchProcessRuntime) << "Creating JavaScript engine";
         m_engine = std::make_unique<QJSEngine>();
+        JavaScriptEngineHelper::disableIncrementalGarbageCollection(m_engine.get());
         m_context = std::unique_ptr<ScriptExecutionContext>(new ScriptExecutionContext);
         m_context->d_func()->engine = m_engine.get();
 
@@ -1412,6 +1413,7 @@ namespace BatchProcess::Internal {
 
         JavaScriptEngineHelper::takeExceptionStackTrace(m_engine.get());
         runExecutionCallbacks(false);
+        ScriptMethodResult::privateData(result)->mediaContents = std::move(contextPrivate->mediaContents);
         if (result.status() != ScriptMethodResult::Success) {
             ScriptMethodResult::privateData(result)->setErrorInfo(error);
             qCCritical(lcBatchProcessRuntime) << "Script method failed" << script->metadata().id() << method->name() << error.diagnosticText;
@@ -1564,6 +1566,7 @@ namespace BatchProcess::Internal {
         contextPrivate->script = nullptr;
         contextPrivate->action = nullptr;
         contextPrivate->method = nullptr;
+        contextPrivate->mediaContents.clear();
         contextPrivate->windowInterface = nullptr;
         contextPrivate->projectWindowInterface = nullptr;
         contextPrivate->projectDocumentContext = nullptr;

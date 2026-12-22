@@ -3,6 +3,7 @@
 
 #include "RuntimeModuleExtension.h"
 
+#include <QByteArray>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -23,6 +24,7 @@
 #include <batchprocess/ScriptAction.h>
 #include <batchprocess/ScriptExecutionContext.h>
 #include <batchprocess/ScriptMethod.h>
+#include <batchprocess/ScriptMethodResult.h>
 #include <batchprocess/internal/FileSystemPathUtils.h>
 #include <batchprocess/private/ScriptExecutionContext_p.h>
 #include <batchprocess/private/Script_p.h>
@@ -120,6 +122,14 @@ namespace BatchProcess::Internal {
                 return QJSValue(QJSValue::UndefinedValue);
             }
             return m_extension->docLinks(m_engine);
+        }
+
+        Q_INVOKABLE void addMediaContentResult(const QString &type, const QByteArray &data, const QString &mimeType) const {
+            if (!m_extension) {
+                m_engine->throwError(QJSValue::GenericError, BatchProcessInterface::tr("The runtime module is no longer available."));
+                return;
+            }
+            m_extension->addMediaContentResult(m_context.data(), m_engine, type, data, mimeType);
         }
 
         Q_INVOKABLE void abort() const {
@@ -445,6 +455,17 @@ namespace BatchProcess::Internal {
             array.setProperty(static_cast<quint32>(index), object);
         }
         return array;
+    }
+
+    void RuntimeModuleExtension::addMediaContentResult(ScriptExecutionContext *context, QJSEngine *engine, const QString &type, const QByteArray &data, const QString &mimeType) const {
+        if (!context || context->engine() != engine || !context->method() || !context->isExecuting()) {
+            engine->throwError(QJSValue::GenericError, BatchProcessInterface::tr("Media content results can only be added while a script method is executing."));
+            return;
+        }
+        using Type = ScriptMethodResult::MediaContent::Type;
+        Q_ASSERT(type == QStringLiteral("image") || type == QStringLiteral("audio"));
+        const auto mediaType = type == QStringLiteral("image") ? Type::Image : Type::Audio;
+        context->d_func()->mediaContents.append({mediaType, QByteArray(data.constData(), data.size()), mimeType});
     }
 
     void RuntimeModuleExtension::abort(ScriptExecutionContext *context, QJSEngine *engine) const {

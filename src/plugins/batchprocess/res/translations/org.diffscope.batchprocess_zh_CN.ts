@@ -791,6 +791,11 @@
 <context>
     <name>BatchProcessInterface</name>
     <message>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="462"/>
+        <source>Media content results can only be added while a script method is executing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="111"/>
         <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="119"/>
         <source>The runtime module is no longer available.</source>

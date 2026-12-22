@@ -1,11 +1,8 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-(bridge => {
+((bridge, storageBridges, bridgeStorages) => {
     "use strict";
-
-    const storageBridges = new WeakMap();
-    const bridgeStorages = new WeakMap();
 
     class StorageError extends Error {
         constructor(error) {

@@ -7,7 +7,10 @@
 #include <batchprocess/ScriptExecutionContext.h>
 
 #include <QJSValue>
+#include <QList>
 #include <QPointer>
+
+#include <batchprocess/ScriptMethodResult.h>
 
 namespace BatchProcess {
 
@@ -22,6 +25,7 @@ namespace BatchProcess {
         Script *script{};
         ScriptAction *action{};
         ScriptMethod *method{};
+        QList<ScriptMethodResult::MediaContent> mediaContents;
         QPointer<Core::ActionWindowInterfaceBase> windowInterface;
         QPointer<Core::ProjectWindowInterface> projectWindowInterface;
         QPointer<DspxProject::ProjectDocumentContext> projectDocumentContext;

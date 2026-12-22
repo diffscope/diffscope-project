@@ -3,14 +3,17 @@
 
 #include "JavaScriptEngineHelper.h"
 
+#include <QDebug>
 #include <QDir>
 #include <QJSEngine>
+#include <QJSValue>
 #include <QStringList>
 #include <QtGlobal>
 
 #include <QtQml/private/qjsvalue_p.h>
 #include <QtQml/private/qv4engine_p.h>
 #include <QtQml/private/qv4errorobject_p.h>
+#include <QtQml/private/qv4mm_p.h>
 
 namespace BatchProcess::Internal {
 
@@ -35,6 +38,31 @@ namespace BatchProcess::Internal {
             return result;
         }
 
+    }
+
+    void JavaScriptEngineHelper::disableIncrementalGarbageCollection(QJSEngine *engine) {
+        // WeakMap values inserted during incremental garbage collection may be reclaimed (Qt commit 5f1791b).
+        // Remove this function and its call after upgrading to Qt 6.12.2.
+        auto *executionEngine = engine->handle();
+        executionEngine->memoryManager->setGCTimeLimit(0);
+        if (executionEngine->isGCOngoing) {
+            engine->collectGarbage();
+        }
+    }
+
+    QJSValue JavaScriptEngineHelper::createWeakMap(QJSEngine *engine) {
+        // QTBUG-153076 affects WeakMap registration. The fallback prototype path registers the map.
+        // Use only for maps that remain alive until engine destruction. Remove this function and restore
+        // new WeakMap() in the module factories after upgrading to Qt 6.12.2.
+        const auto map = engine->evaluate(QStringLiteral(R"((() => {
+            function NewTarget() {}
+            NewTarget.prototype = null;
+            return Reflect.construct(WeakMap, [], NewTarget);
+        })())"));
+        if (map.isError() || !map.isObject()) {
+            qFatal() << "Failed to create a WeakMap." << map.toString();
+        }
+        return map;
     }
 
     QUrl JavaScriptEngineHelper::filePathToSourceUrl(const QString &filePath) {

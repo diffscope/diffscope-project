@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-((bridge, V) => {
+((bridge, V, states, cache) => {
     "use strict";
     const freeze = Object.freeze;
     const define = Object.defineProperty;
@@ -10,8 +10,6 @@
     const log10 = Math.log10;
     const Type = TypeError;
     const Range = RangeError;
-    const states = new WeakMap();
-    const cache = new WeakMap();
     const weakGet = Function.prototype.call.bind(WeakMap.prototype.get);
     const weakSet = Function.prototype.call.bind(WeakMap.prototype.set);
     const own = V.own;
@@ -374,7 +372,7 @@
         const entry = state(this);
         if (entry.kind === "PhonemeSequence" && readRaw(entry, "role") === 0) throw new Type("Original phoneme collections support whole-collection replacement only.");
         if (!this.has(item)) return false;
-        return mutation(entry, () => { result(bridge.destroy(state(item).raw)); return true; });
+        return mutation(entry, () => { result(bridge.deleteEntity(state(item).raw)); return true; });
     });
     method(collectionPrototype, "toOpenDSPX", function () { return toDSPX(this); });
     method(collectionPrototype, "fromOpenDSPX", function (data) { fromDSPX(this, data); });
@@ -470,7 +468,7 @@
     method(mapPrototype, "ensure", function (id) { V.parameterId(id); return this.get(id) || createItem(this, "Parameter", {}, undefined, id); });
     method(mapPrototype, "create", function (id, input) { return createItem(this, "Parameter", input, undefined, V.parameterId(id)); });
     method(mapPrototype, "createFromOpenDSPX", function (id, input) { return createItem(this, "Parameter", input, undefined, V.parameterId(id), true); });
-    method(mapPrototype, "delete", function (id) { V.string(id); const item = this.get(id); if (!item) return false; const entry = state(this); return mutation(entry, () => { result(bridge.destroy(state(item).raw)); return true; }); });
+    method(mapPrototype, "delete", function (id) { V.string(id); const item = this.get(id); if (!item) return false; const entry = state(this); return mutation(entry, () => { result(bridge.deleteEntity(state(item).raw)); return true; }); });
     method(mapPrototype, "rename", function (oldId, newId) { V.parameterId(oldId); V.parameterId(newId); if (!this.has(oldId) || this.has(newId)) throw new Range("The parameter keys are not available for renaming."); command(this, "renameParameter", [oldId, newId]); });
     method(mapPrototype, "moveHere", function (parameter, newId) {
         const target = requireKind(this, "ParameterMap"); const source = requireKind(parameter, "Parameter"); active();
@@ -551,6 +549,7 @@
         const read = () => command(document, "history");
         const names = ["position", "length", "cleanPosition", "canUndo", "canRedo", "undoName", "redoName"];
         for (let i = 0; i < names.length; ++i) { const key = names[i]; property(value, key, () => read()[key]); }
+        property(value, "steps", () => freeze(mapped(command(document, "historySteps"), step => freeze({ index: step.index, name: step.name }))));
         value.undo = () => { const current = read(); if (!current.canUndo) return false; command(document, "goToHistory", [current.position - 1]); return true; };
         value.redo = () => { const current = read(); if (!current.canRedo) return false; command(document, "goToHistory", [current.position + 1]); return true; };
         value.goTo = position => { V.int(position, 0, read().length); command(document, "goToHistory", [position]); };

@@ -17,6 +17,8 @@ namespace BatchProcess::Internal {
 
     class JavaScriptEngineHelper {
     public:
+        static void disableIncrementalGarbageCollection(QJSEngine *engine);
+        static QJSValue createWeakMap(QJSEngine *engine);
         static QUrl filePathToSourceUrl(const QString &filePath);
         static QString sourceDisplayPath(const QUrl &fileUrl);
         static QString formatStackTrace(const QList<ErrorStackFrame> &stackTrace);

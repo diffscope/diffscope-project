@@ -77,6 +77,7 @@ namespace BatchProcess {
         /**
          * Records a documentation link associated with owner.
          * The entry is returned by docLinks() in registration order and is removed when owner is destroyed.
+         * A resolvable file URL grants all scripts read access to the referenced path, recursively for directories.
          */
         bool registerDocLink(QObject *owner, const QString &name, const QString &description, const QString &url);
         /** Returns the registered documentation links in registration order. */
