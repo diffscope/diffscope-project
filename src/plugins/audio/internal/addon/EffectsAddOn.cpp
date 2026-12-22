@@ -218,12 +218,19 @@ namespace Audio::Internal {
             return;
         }
         if (m_masterContext) {
-            m_masterContext->setEffectsBypassed(false);
+            m_masterContext->setEffectsBypassed(m_masterEffectsBypassed);
         }
         for (const auto &context : std::as_const(m_trackContexts)) {
             if (context) {
                 context->setEffectsBypassed(false);
             }
+        }
+    }
+
+    void EffectsAddOn::setMasterEffectsBypassed(bool bypassed) {
+        m_masterEffectsBypassed = bypassed;
+        if (m_masterContext) {
+            m_masterContext->setEffectsBypassed(bypassed || m_effectsBypassDepth != 0);
         }
     }
 
@@ -395,7 +402,7 @@ namespace Audio::Internal {
                                              document->model()->audioDSPs(),
                                              audioContext->masterTrackMixer(),
                                              audioContext);
-        m_masterContext->setEffectsBypassed(m_effectsBypassDepth != 0);
+        m_masterContext->setEffectsBypassed(m_masterEffectsBypassed || m_effectsBypassDepth != 0);
         connect(m_masterContext, &QObject::destroyed, this, [this] {
             m_masterContext = nullptr;
             m_masterSelectionMessage = tr("Effects are unavailable for the master track.");

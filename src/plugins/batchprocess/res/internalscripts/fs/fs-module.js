@@ -251,8 +251,12 @@
             return wrapHandle(unwrapResult(bridge.dataDirectory()));
         },
 
-        get temporaryDirectory() {
+        get executionTemporaryDirectory() {
             return wrapHandle(unwrapResult(bridge.temporaryDirectory()));
+        },
+
+        createSessionTemporaryDirectory() {
+            return wrapHandle(unwrapResult(bridge.createSessionTemporaryDirectory()));
         },
 
         createDirectory(path, options) {

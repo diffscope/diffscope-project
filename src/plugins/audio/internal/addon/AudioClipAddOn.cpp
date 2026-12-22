@@ -353,23 +353,13 @@ namespace Audio::Internal {
             return;
         }
 
-        const auto path = AudioClipImporter::createAudioPath(windowInterface, fileName, userData, entryClassName);
-        auto projectAudioAddOn = ProjectAudioAddOn::of(windowInterface);
-        if (path == clip->path()) {
-            if (projectAudioAddOn)
-                projectAudioAddOn->reloadAudioClip(clip);
-            return;
-        }
-        if (!io->open(talcs::AbstractAudioFormatIO::Read)) {
+        AudioClipImporter importer(windowInterface);
+        if (!importer.setFile(fileName, io.release(), userData, entryClassName)) {
             return;
         }
         readLock.release();
-        document->transactionController()->beginScopedTransaction(tr("Replacing audio clip"), [=, &io] {
-            if (projectAudioAddOn) {
-                projectAudioAddOn->addAudioClipCache(clip, io.release());
-            }
-            clip->setPath(path);
-            return true;
+        document->transactionController()->beginScopedTransaction(tr("Replacing audio clip"), [clip, &importer] {
+            return importer.replaceClip(clip) == AudioClipImporter::ReplaceResult::Replaced;
         }, [windowInterface] {
             qCWarning(lcAudioClipAddOn) << "Failed to replace audio clip because the transaction could not start.";
             windowInterface->sendOperationConflictNotification();

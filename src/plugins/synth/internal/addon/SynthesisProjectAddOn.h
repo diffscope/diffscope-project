@@ -25,6 +25,10 @@ namespace Core {
     class TransactionController;
 }
 
+namespace Audio {
+    class AudioExporter;
+}
+
 namespace dspx {
     class Note;
     class Piece;
@@ -145,7 +149,7 @@ namespace Synth {
             bool refreshAudioRanges(double sampleRate, QString *errorMessage = nullptr);
             enum class AudioReadiness { Ready, Pending, Failed };
             AudioReadiness audioReadiness(QSet<dspx::Handle> *requestedClips, QString *errorMessage);
-            bool waitForAudioSynthesis(QString *errorMessage);
+            bool waitForAudioSynthesis(Audio::AudioExporter *exporter, QString *errorMessage);
             void notifyFailure(SynthesisPiece *piece, const QString &message, const QVariant &problemData = {},
                                const QList<dspx::Handle> &errorNotes = {},
                                const QJsonValue &payload = QJsonValue::Undefined,

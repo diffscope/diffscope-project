@@ -112,6 +112,7 @@ namespace BatchProcess::Internal {
         Q_INVOKABLE QJSValue service(const QString &operation, const QJSValue &arguments);
         void start(const QJSValue &wrap);
         void finish(DspxProject::Document *only = nullptr);
+        bool ownsWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) { return context == m_context && context->isExecuting() && edit(document); }
 
     private:
         struct Edit {
@@ -286,7 +287,7 @@ namespace BatchProcess::Internal {
         if (!m_context || !m_context->isExecuting()) return failure(QStringLiteral("invalidState"), operation);
         if (object && !document(object)) return failure(QStringLiteral("invalidObject"), operation);
         if (auto *entity = qobject_cast<dspx::EntityObject *>(object); entity && !liveEntity(entity)) return failure(QStringLiteral("invalidObject"), operation);
-        if (mutation && !edit(object)) return failure(QStringLiteral("transactionConflict"), operation);
+        if (mutation && (!m_documents || !m_documents->ownsWriteTransaction(m_context, document(object)))) return failure(QStringLiteral("transactionConflict"), operation);
         QPointer<DspxProject::Document> target(document(object));
         if (target) watch(target);
         try {
@@ -1220,6 +1221,17 @@ namespace BatchProcess::Internal {
 
     void CoreModuleExtension::releaseDocument(DspxProject::Document *document) {
         for (auto bridge : m_bridges) if (bridge) bridge->finish(document);
+    }
+
+    bool CoreModuleExtension::ownsWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) const {
+        auto bridge = m_bridges.value(context->engine());
+        return bridge && bridge->ownsWriteTransaction(context, document);
+    }
+
+    void CoreModuleExtension::abortWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) {
+        if (auto bridge = m_bridges.value(context->engine())) {
+            bridge->finish(document);
+        }
     }
 }
 

@@ -4,6 +4,7 @@
 #ifndef DIFFSCOPE_AUDIO_EFFECTSUNITCLASS_H
 #define DIFFSCOPE_AUDIO_EFFECTSUNITCLASS_H
 
+#include <QJsonValue>
 #include <QObject>
 #include <QScopedPointer>
 #include <QString>
@@ -26,6 +27,7 @@ namespace Audio {
         ~EffectsUnitClass() override;
 
         QString name() const;
+        virtual QJsonValue dataSchema() const;
         virtual EffectsUnit *create(QObject *parent = nullptr) const = 0;
 
     protected:

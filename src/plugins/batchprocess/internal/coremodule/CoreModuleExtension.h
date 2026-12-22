@@ -30,6 +30,8 @@ namespace BatchProcess::Internal {
         ~CoreModuleExtension() override;
         QJSValue wrap(ScriptExecutionContext *context, QObject *object) const;
         QObject *unwrap(ScriptExecutionContext *context, const QJSValue &value) const;
+        bool ownsWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) const;
+        void abortWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document);
         void releaseDocument(DspxProject::Document *document);
 
     private:

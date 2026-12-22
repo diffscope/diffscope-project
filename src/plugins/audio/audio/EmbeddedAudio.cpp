@@ -342,21 +342,33 @@ namespace Audio {
         return file && file->compression == Compression::Lossless;
     }
 
-    bool EmbeddedAudio::extractToFile(const QString &key, const QString &filePath) const {
+    bool EmbeddedAudio::extractToFile(const QString &key, const QString &filePath, bool overwrite) const {
         Q_D(const EmbeddedAudio);
         const auto file = d->entries.value(key).file;
         if (!file || QFileInfo(filePath) == QFileInfo(file->path)) {
             return false;
         }
-        QSaveFile output(filePath);
-        if (!output.open(QIODevice::WriteOnly)) {
+        const auto extract = [&](QFileDevice &output) {
+            if (file->compression == Compression::Lossless) {
+                return Internal::extractWavPack(file->path, output);
+            }
+            QFile input(file->path);
+            return input.open(QIODevice::ReadOnly) && copyFile(input, output);
+        };
+        if (overwrite) {
+            QSaveFile output(filePath);
+            return output.open(QIODevice::WriteOnly) && extract(output) && output.commit();
+        }
+        QFile output(filePath);
+        if (!output.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
             return false;
         }
-        if (file->compression == Compression::Lossless) {
-            return Internal::extractWavPack(file->path, output) && output.commit();
+        const auto success = extract(output) && output.flush();
+        output.close();
+        if (!success) {
+            output.remove();
         }
-        QFile input(file->path);
-        return input.open(QIODevice::ReadOnly) && copyFile(input, output) && output.commit();
+        return success;
     }
 
     QFuture<EmbeddedAudio::Prepared> EmbeddedAudio::prepare(const StreamFormat &format, FrameReader reader, Compression compression) {

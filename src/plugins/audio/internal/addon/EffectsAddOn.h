@@ -59,6 +59,7 @@ namespace Audio::Internal {
         void refreshAllEffects();
         void beginEffectsBypass();
         void endEffectsBypass();
+        void setMasterEffectsBypassed(bool bypassed);
 
         QAbstractItemModel *effectsModel() const;
         QString selectionMessage() const;
@@ -114,6 +115,7 @@ namespace Audio::Internal {
         bool m_trackTabVisible{};
         int m_activeTab{MasterTab};
         int m_effectsBypassDepth{};
+        bool m_masterEffectsBypassed{};
     };
 
 }

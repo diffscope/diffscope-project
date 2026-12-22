@@ -7,6 +7,7 @@
 #include <cmath>
 #include <memory>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -286,6 +287,23 @@ namespace ReverbEffectsUnit::Internal {
     Audio::EffectsUnit *ReverbEffectsUnitClass::create(
         QObject *parent) const {
         return new ReverbEffectsUnit(m_editorComponent, parent);
+    }
+
+    QJsonValue ReverbEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"sizeMilliseconds", number(minimumSizeMilliseconds, maximumSizeMilliseconds)},
+                {"decaySeconds", number(minimumDecaySeconds, maximumDecaySeconds)},
+                {"dampingPercent", number(minimumDampingPercent, maximumDampingPercent)},
+                {"preDelayMilliseconds", number(minimumPreDelayMilliseconds, maximumPreDelayMilliseconds)},
+                {"mixPercent", number(minimumMixPercent, maximumMixPercent)},
+            }},
+        };
     }
 
 }

@@ -8,6 +8,7 @@
 #include <cmath>
 #include <memory>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -288,6 +289,22 @@ namespace ChannelMapperEffectsUnit::Internal {
 
     Audio::EffectsUnit *ChannelMapperEffectsUnitClass::create(QObject *parent) const {
         return new ChannelMapperEffectsUnit(m_editorComponent, parent);
+    }
+
+    QJsonValue ChannelMapperEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"leftLeftMixPercent", number(minimumMixPercent, maximumMixPercent)},
+                {"leftRightMixPercent", number(minimumMixPercent, maximumMixPercent)},
+                {"rightLeftMixPercent", number(minimumMixPercent, maximumMixPercent)},
+                {"rightRightMixPercent", number(minimumMixPercent, maximumMixPercent)},
+            }},
+        };
     }
 
 }

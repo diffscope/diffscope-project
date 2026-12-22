@@ -49,6 +49,7 @@
 #include <audio/GlobalAudioContext.h>
 #include <audio/ProjectAudioContext.h>
 #include <audio/TrackAudioContext.h>
+#include <audio/audiofilecodec.h>
 #include <audio/internal/AudioClipAddOn.h>
 #include <audio/internal/AudioSystem.h>
 #include <audio/internal/HashHelper.h>
@@ -652,13 +653,11 @@ namespace Audio::Internal {
 
         contextPrivate->setRealAudioPath(filePath);
         contextPrivate->setStatus(status);
-        contextPrivate->sourceSampleRate = 0;
-        contextPrivate->sourceSampleCount = -1;
+        contextPrivate->sourceInfo = {};
         if (io) {
             const bool wasOpen = io->openMode().testFlag(talcs::AbstractAudioFormatIO::Read);
             if (wasOpen || io->open(talcs::AbstractAudioFormatIO::Read)) {
-                contextPrivate->sourceSampleRate = io->sampleRate();
-                contextPrivate->sourceSampleCount = io->length();
+                contextPrivate->sourceInfo = audioFileInfo(*io);
                 if (!wasOpen) {
                     io->close();
                 }

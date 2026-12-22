@@ -31,6 +31,7 @@
 #include <audio/ProjectAudioContext.h>
 #include <audio/private/ProjectAudioContext_p.h>
 #include <audio/internal/AudioPreference.h>
+#include <audio/internal/EffectsAddOn.h>
 
 #include <dspxproject/Document.h>
 #include <dspxproject/ProjectDocumentContext.h>
@@ -261,58 +262,6 @@ namespace Audio {
         return allTemplatesMatch;
     }
 
-    int AudioExporterPrivate::calculateFormat() const {
-        int format = 0;
-        switch (config.fileType()) {
-            case AudioExporterConfig::FT_Wav:
-                format |= talcs::AudioFormatIO::WAV;
-                switch (config.formatOption()) {
-                    case 0:
-                        format |= talcs::AudioFormatIO::FLOAT;
-                        return format;
-                    case 1:
-                        format |= talcs::AudioFormatIO::PCM_24;
-                        return format;
-                    case 2:
-                        format |= talcs::AudioFormatIO::PCM_16;
-                        return format;
-                    case 3:
-                        format |= talcs::AudioFormatIO::PCM_U8;
-                        return format;
-                }
-                break;
-            case AudioExporterConfig::FT_Flac:
-                format |= talcs::AudioFormatIO::FLAC;
-                switch (config.formatOption()) {
-                    case 0:
-                        format |= talcs::AudioFormatIO::PCM_24;
-                        return format;
-                    case 1:
-                        format |= talcs::AudioFormatIO::PCM_16;
-                        return format;
-                    case 2:
-                        format |= talcs::AudioFormatIO::PCM_S8;
-                        return format;
-                }
-                break;
-            case AudioExporterConfig::FT_OggContainer:
-                format |= talcs::AudioFormatIO::OGG;
-                switch (config.formatOption()) {
-                    case 0:
-                        format |= talcs::AudioFormatIO::VORBIS;
-                        return format;
-                    case 1:
-                        format |= talcs::AudioFormatIO::OPUS;
-                        return format;
-                }
-                break;
-            case AudioExporterConfig::FT_Mp3:
-                format |= static_cast<int>(talcs::AudioFormatIO::MPEG) | static_cast<int>(talcs::AudioFormatIO::MPEG_LAYER_III);
-                return format;
-        }
-        return 0;
-    }
-
     void AudioExporterPrivate::refreshPreflight() {
         refreshPreflight(sourceIndexes());
     }
@@ -533,6 +482,19 @@ namespace Audio {
     }
 
     AudioExporter::Result AudioExporter::exec() {
+        return execImpl({}, true, Internal::AudioPreference::audioExporterClippingCheckEnabled());
+    }
+
+    AudioExporter::Result AudioExporter::execTo(const OutputFactory &createOutputs, bool throughMaster, bool detectClipping) {
+        if (!createOutputs) {
+            Q_D(AudioExporter);
+            d->setError(InvalidConfig);
+            return R_Fail;
+        }
+        return execImpl(createOutputs, throughMaster, detectClipping);
+    }
+
+    AudioExporter::Result AudioExporter::execImpl(const OutputFactory &createOutputs, bool throughMaster, bool detectClipping) {
         Q_D(AudioExporter);
         Q_ASSERT(d->windowHandle);
         Q_ASSERT(ProjectAudioContext::of(d->windowHandle));
@@ -551,8 +513,8 @@ namespace Audio {
         d->temporaryFileList.clear();
         d->sourceLabels.clear();
 
-        const auto format = d->calculateFormat();
-        if (format == 0) {
+        const auto format = AudioExporterConfig::formatCode(d->config.fileType(), d->config.formatOption());
+        if (!createOutputs && format == 0) {
             d->setError(InvalidConfig);
             return R_Fail;
         }
@@ -581,6 +543,8 @@ namespace Audio {
         }
         const auto approvedFiles = d->fileList;
         const auto approvedWarnings = d->preflightWarnings;
+        const auto approvedTracks = d->tracks();
+        const auto approvedIndexes = d->sourceIndexes();
         for (const auto listener : s_listeners) {
             if (!listener->prepareCallback(this))
                 return d->error == NoError || d->error == Cancelled ? R_Abort : R_Fail;
@@ -595,8 +559,10 @@ namespace Audio {
             return R_Abort;
         }
         const auto sourceIndexes = d->sourceIndexes();
-        d->refreshPreflight(sourceIndexes);
-        if (approvedFiles != d->fileList || (d->preflightWarnings & ~approvedWarnings)) {
+        if (!createOutputs) {
+            d->refreshPreflight(sourceIndexes);
+        }
+        if ((!createOutputs && (approvedFiles != d->fileList || (d->preflightWarnings & ~approvedWarnings))) || (createOutputs && (approvedTracks != d->tracks() || approvedIndexes != sourceIndexes))) {
             qCWarning(lcAudioExporter) << "Audio export preflight changed during preparation.";
             return R_Abort;
         }
@@ -608,12 +574,16 @@ namespace Audio {
 
         {
             QObject fileOwner;
-            std::unique_ptr<talcs::AudioFormatIO[]> ioList(new talcs::AudioFormatIO[d->fileList.size()]);
+            QList<talcs::AbstractAudioFormatIO *> streams = createOutputs ? createOutputs() : QList<talcs::AbstractAudioFormatIO *>{};
+            std::unique_ptr<talcs::AudioFormatIO[]> ioList;
+            if (!createOutputs) {
+                ioList = std::make_unique<talcs::AudioFormatIO[]>(d->fileList.size());
+            }
             const auto uuid = QString::fromLatin1(QByteArray::fromHex(QUuid::createUuid().toByteArray(QUuid::Id128))
                                                       .toBase64(QByteArray::Base64UrlEncoding)
                                                       .mid(0, 8));
 
-            for (int i = 0; i < d->fileList.size(); ++i) {
+            for (int i = 0; !createOutputs && i < d->fileList.size(); ++i) {
                 auto fileName = d->fileList.at(i);
                 if (Internal::AudioPreference::audioExporterUseTemporaryFile()) {
                     auto temporaryFileName = QFileInfo(fileName).dir().filePath(QStringLiteral(".ds$") + uuid + QFileInfo(fileName).fileName() + QStringLiteral(".exporting"));
@@ -640,6 +610,16 @@ namespace Audio {
                     return R_Fail;
                 }
                 io.setCompressionLevel(0.01 * (100 - d->config.formatQuality()));
+                streams.append(&io);
+            }
+
+            const auto mixed = d->config.mixingOption() == AudioExporterConfig::MO_Mixed;
+            const auto channelCount = d->config.formatMono() ? 1 : 2;
+            if (streams.size() != (mixed ? 1 : sourceIndexes.size()) || (createOutputs && std::ranges::any_of(streams, [d, channelCount](auto *stream) {
+                    return !stream || !stream->openMode().testFlag(talcs::AbstractAudioFormatIO::Write) || stream->channelCount() != channelCount || stream->sampleRate() != d->config.formatSampleRate();
+                }))) {
+                d->setError(InvalidConfig);
+                return R_Fail;
             }
 
             talcs::DspxProjectAudioExporter exporter(projectContext);
@@ -650,19 +630,17 @@ namespace Audio {
 
             exporter.setMonoChannel(d->config.formatMono());
             exporter.setThruMaster(d->config.mixingOption() == AudioExporterConfig::MO_SeparatedThruMaster);
-            exporter.setClippingCheckEnabled(Internal::AudioPreference::audioExporterClippingCheckEnabled());
+            exporter.setClippingCheckEnabled(detectClipping);
             exporter.setMuteSoloEnabled(d->config.isMuteSoloEnabled());
             const auto [rangeStart, rangeLength] = d->calculateRange();
             exporter.setRange(rangeStart, rangeLength);
 
             const auto sourceTracks = d->sourceTrackContexts(sourceIndexes);
             if (d->config.mixingOption() == AudioExporterConfig::MO_Mixed) {
-                Q_ASSERT(!d->fileList.isEmpty());
-                exporter.setMixedTask(sourceTracks, &ioList[0]);
+                exporter.setMixedTask(sourceTracks, streams.first());
             } else {
-                Q_ASSERT(sourceTracks.size() == d->fileList.size());
                 for (int i = 0; i < sourceTracks.size(); ++i) {
-                    exporter.addSeparatedTask(sourceTracks.at(i), &ioList[i]);
+                    exporter.addSeparatedTask(sourceTracks.at(i), streams.at(i));
                 }
             }
 
@@ -694,6 +672,9 @@ namespace Audio {
                 }
                 listenerToCallFinishList.prepend(listener);
             }
+            if (d->error != NoError) {
+                return d->error == Cancelled ? R_Abort : R_Fail;
+            }
 
             if (!renderSession->configure({
                     .maximumFrames = 1024,
@@ -704,6 +685,31 @@ namespace Audio {
                 d->setError(CannotStartExport);
                 return R_Fail;
             }
+
+            auto *master = projectContext->masterControlMixer();
+            const auto bypassMaster = mixed && !throughMaster;
+            const auto masterGain = master->gain();
+            const auto masterPan = master->pan();
+            const auto masterSilentFlags = master->silentFlags();
+            auto *effects = Internal::EffectsAddOn::of(d->windowHandle);
+            if (bypassMaster) {
+                master->setGain(1);
+                master->setPan(0);
+                master->setSilentFlags(0);
+                if (effects) {
+                    effects->setMasterEffectsBypassed(true);
+                }
+            }
+            const auto masterGuard = makeScopeGuard([=] {
+                if (bypassMaster) {
+                    master->setGain(masterGain);
+                    master->setPan(masterPan);
+                    master->setSilentFlags(masterSilentFlags);
+                    if (effects) {
+                        effects->setMasterEffectsBypassed(false);
+                    }
+                }
+            });
 
             connect(&exporter, &talcs::DspxProjectAudioExporter::progressChanged, this, [sourceIndexMap, this](double progressRatio, talcs::DspxTrackContext *track) {
                 Q_EMIT progressChanged(progressRatio, sourceIndexMap.value(track));
@@ -764,7 +770,10 @@ namespace Audio {
         }
         if (isFail) {
             d->setError(UnknownError, message.isEmpty() ? tr("Unknown error.") : message);
+        } else if (d->error == NoError) {
+            d->setError(Cancelled);
         }
+        Q_EMIT cancellationRequested();
         if (d->currentExporter)
             d->currentExporter->interrupt(isFail);
     }

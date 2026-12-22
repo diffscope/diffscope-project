@@ -48,7 +48,6 @@ namespace Audio {
 
         void setPendingSourcePolicy(ProjectAudioContext::PendingSourcePolicy policy);
         void setPlaybackStatus(ProjectAudioContext::PlaybackStatus status);
-        bool usesLocalTransport() const;
         bool hasRenderRoutingOverride() const;
         void releaseRenderSession();
 

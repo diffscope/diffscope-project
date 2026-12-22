@@ -8,6 +8,7 @@
 #include <cmath>
 #include <memory>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -237,6 +238,21 @@ namespace GainEffectsUnit::Internal {
 
     Audio::EffectsUnit *GainEffectsUnitClass::create(QObject *parent) const {
         return new GainEffectsUnit(m_editorComponent, parent);
+    }
+
+    QJsonValue GainEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"leftGainDb", number(minimumGainDb, maximumGainDb)},
+                {"rightGainDb", number(minimumGainDb, maximumGainDb)},
+                {"channelsLinked", QJsonObject{{"type", "boolean"}}},
+            }},
+        };
     }
 
 }

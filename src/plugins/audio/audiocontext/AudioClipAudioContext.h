@@ -7,6 +7,7 @@
 #include <QObject>
 #include <qqmlintegration.h>
 
+#include <audio/audiofilecodec.h>
 #include <audio/audioglobal.h>
 
 namespace Core {
@@ -68,6 +69,7 @@ namespace Audio {
         bool embeddedLossless() const;
         double sourceSampleRate() const;
         qint64 sourceSampleCount() const;
+        AudioFileInfo sourceInfo() const;
 
         talcs::PositionableMixerAudioSource *controlMixer() const;
         talcs::PositionableMixerAudioSource *clipMixer() const;

@@ -764,6 +764,43 @@ namespace BatchProcess {
         return d->createHandle(execution, FileSystemHandle::Directory, execution->temporaryDirectoryPath, FileAccessMode::ReadWrite, true, true);
     }
 
+    FileSystemHandle FileSystemAccessInterface::createSessionTemporaryDirectory(ScriptExecutionContext *context, FileSystemError *error) {
+        Q_D(FileSystemAccessInterface);
+        if (error) {
+            error->clear();
+        }
+        const auto execution = d->executionForContext(context);
+        if (!execution) {
+            FileSystemAccessInterfacePrivate::setFileSystemError(error, FileSystemErrorCode::InvalidState, QStringLiteral("createSessionTemporaryDirectory"), {}, tr("The session temporary directory is only available while a script is executing."));
+            return {};
+        }
+        const auto applicationTemporaryPath = Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::TempData);
+        if (applicationTemporaryPath.isEmpty()) {
+            FileSystemAccessInterfacePrivate::setFileSystemError(error, FileSystemErrorCode::Io, QStringLiteral("createSessionTemporaryDirectory"), {}, tr("The application temporary directory is unavailable."));
+            return {};
+        }
+        const auto rootPath = QDir(applicationTemporaryPath).filePath(QStringLiteral("BatchProcess/%1").arg(Internal::safeScriptDirectoryName(execution->scriptId)));
+        if (!QDir().mkpath(rootPath)) {
+            FileSystemAccessInterfacePrivate::setFileSystemError(error, FileSystemErrorCode::Io, QStringLiteral("createSessionTemporaryDirectory"), nativePath(rootPath), tr("Failed to create the session temporary-directory root."));
+            return {};
+        }
+        auto temporaryDirectory = std::make_unique<QTemporaryDir>(QDir(rootPath).filePath(QStringLiteral("session-XXXXXX")));
+        if (!temporaryDirectory->isValid()) {
+            FileSystemAccessInterfacePrivate::setFileSystemError(error, FileSystemErrorCode::Io, QStringLiteral("createSessionTemporaryDirectory"), nativePath(rootPath), tr("Failed to create a session temporary directory."));
+            return {};
+        }
+        temporaryDirectory->setAutoRemove(true);
+        const auto path = Internal::normalizedFileSystemPath(QFileInfo(temporaryDirectory->path()).canonicalFilePath());
+        if (path.isEmpty()) {
+            temporaryDirectory->remove();
+            FileSystemAccessInterfacePrivate::setFileSystemError(error, FileSystemErrorCode::Io, QStringLiteral("createSessionTemporaryDirectory"), nativePath(rootPath), tr("The session temporary directory could not be resolved."));
+            return {};
+        }
+        d->sessionTemporaryDirectories.push_back(std::move(temporaryDirectory));
+        qCDebug(lcFileSystemAccess) << "Created session temporary directory" << path;
+        return d->createHandle(execution, FileSystemHandle::Directory, path, FileAccessMode::ReadWrite, true, true);
+    }
+
     FileSystemHandle FileSystemAccessInterface::createAuthorizedFileHandle(ScriptExecutionContext *context, const QString &path, FileAccessMode access, FileSystemError *error) {
         Q_D(FileSystemAccessInterface);
         if (error) {

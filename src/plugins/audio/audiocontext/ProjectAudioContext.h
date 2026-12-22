@@ -180,6 +180,7 @@ namespace Audio {
         void setExternalPlaybackController(QObject *controller);
         /** Transfers playback control to or from the project transport during an external realtime render session. */
         void setLocalPlaybackEnabled(bool enabled);
+        bool usesLocalTransport() const;
         /** Returns whether playback or recording is running. */
         bool isRunning() const;
         /** Returns whether recording is running or paused. */

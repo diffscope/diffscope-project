@@ -7,6 +7,7 @@
 #include <batchprocess/FileSystemAccessInterface.h>
 
 #include <memory>
+#include <vector>
 
 #include <QHash>
 #include <QPointer>
@@ -81,6 +82,7 @@ namespace BatchProcess {
         QVector<SharedReadGrant> sharedReadGrants;
         QHash<QString, SessionPermissions> sessionPermissions;
         std::shared_ptr<ExecutionState> currentExecution;
+        std::vector<std::unique_ptr<QTemporaryDir>> sessionTemporaryDirectories;
         quint64 nextExecutionSerial{};
         QPointer<Internal::FileSystemModuleExtension> moduleExtension;
     };

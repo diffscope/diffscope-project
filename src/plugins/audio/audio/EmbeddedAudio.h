@@ -78,6 +78,8 @@ namespace Audio {
         static EmbeddedAudio *of(DspxProject::ProjectDocumentContext *context);
         /** Encodes frames produced by reader on a worker thread. The reader returns zero at end of stream. */
         static QFuture<Prepared> prepare(const StreamFormat &format, FrameReader reader, Compression compression);
+        static QFuture<Prepared> prepare(const QString &path, const QVariant &userData, const QString &formatEntry, Compression compression);
+        bool extractToFile(const QString &key, const QString &filePath, bool overwrite = true) const;
         /** Returns the current managed audio file path for key, or an empty path if unavailable. */
         QString filePath(const QString &key) const;
         /** Returns the compression action for the prepared audio. */
@@ -96,9 +98,7 @@ namespace Audio {
         friend class EmbeddedAudioPrivate;
 
         explicit EmbeddedAudio(DspxProject::ProjectDocumentContext *context);
-        static QFuture<Prepared> prepare(const QString &path, const QVariant &userData, const QString &formatEntry, Compression compression);
         bool isLossless(const QString &key) const;
-        bool extractToFile(const QString &key, const QString &filePath) const;
         void configureClipboard(DspxProject::ClipboardEditScenario *scenario, const std::function<void()> &reportCopyFailure);
         QScopedPointer<EmbeddedAudioPrivate> d_ptr;
     };

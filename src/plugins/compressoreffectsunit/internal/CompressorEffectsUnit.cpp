@@ -7,6 +7,7 @@
 #include <cmath>
 #include <memory>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -386,6 +387,22 @@ namespace CompressorEffectsUnit::Internal {
 
     Audio::EffectsUnit *CompressorEffectsUnitClass::create(QObject *parent) const {
         return new CompressorEffectsUnit(m_editorComponent, parent);
+    }
+
+    QJsonValue CompressorEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"thresholdDb", number(minimumThresholdDb, maximumThresholdDb)},
+                {"ratio", number(minimumRatio, maximumRatio)},
+                {"attackMilliseconds", number(minimumAttackMilliseconds, maximumAttackMilliseconds)},
+                {"releaseMilliseconds", number(minimumReleaseMilliseconds, maximumReleaseMilliseconds)},
+            }},
+        };
     }
 
 }

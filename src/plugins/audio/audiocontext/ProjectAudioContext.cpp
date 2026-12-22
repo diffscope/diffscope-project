@@ -454,7 +454,7 @@ namespace Audio {
 
     void ProjectAudioContext::setStatus(PlaybackStatus status) {
         Q_D(ProjectAudioContext);
-        if (!d->usesLocalTransport() || (d->renderSession && (status == Recording || status == RecordingPaused)))
+        if (!usesLocalTransport() || (d->renderSession && (status == Recording || status == RecordingPaused)))
             return;
         switch (status) {
         case Stopped:
@@ -496,6 +496,11 @@ namespace Audio {
     bool ProjectAudioContext::hasRenderSession() const {
         Q_D(const ProjectAudioContext);
         return d->renderSession;
+    }
+
+    bool ProjectAudioContext::usesLocalTransport() const {
+        Q_D(const ProjectAudioContext);
+        return d->renderSession ? d->localPlaybackEnabled : !d->externalPlaybackController;
     }
 
     double ProjectAudioContext::sampleRate() const {
@@ -666,10 +671,6 @@ namespace Audio {
         this->status = status;
         Q_EMIT q_ptr->statusChanged(status);
         Q_EMIT q_ptr->transportStateChanged();
-    }
-
-    bool ProjectAudioContextPrivate::usesLocalTransport() const {
-        return renderSession ? localPlaybackEnabled : !externalPlaybackController;
     }
 
     void ProjectAudioContextPrivate::releaseRenderSession() {

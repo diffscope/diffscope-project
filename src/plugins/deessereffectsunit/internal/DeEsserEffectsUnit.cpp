@@ -7,6 +7,7 @@
 #include <cmath>
 #include <memory>
 
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QQmlComponent>
 #include <QQuickItem>
@@ -466,6 +467,22 @@ namespace DeEsserEffectsUnit::Internal {
 
     Audio::EffectsUnit *DeEsserEffectsUnitClass::create(QObject *parent) const {
         return new DeEsserEffectsUnit(m_editorComponent, parent);
+    }
+
+    QJsonValue DeEsserEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"frequencyHz", number(minimumFrequencyHz, maximumFrequencyHz)},
+                {"bandwidthHz", number(minimumBandwidthHz, maximumBandwidthHz)},
+                {"thresholdDb", number(minimumThresholdDb, maximumThresholdDb)},
+                {"outputSibilanceOnly", QJsonObject{{"type", "boolean"}}},
+            }},
+        };
     }
 
 }

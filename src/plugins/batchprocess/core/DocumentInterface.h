@@ -43,6 +43,10 @@ namespace BatchProcess {
         void unregisterDocument(DspxProject::Document *document);
         /** Returns the registered document associated with a live model object, or nullptr. */
         DspxProject::Document *documentForObject(QObject *object) const;
+        /** Returns whether the current execution owns the document's active write transaction. */
+        bool ownsWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) const;
+        /** Aborts the document transaction owned by the current execution. */
+        void abortWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document);
 
         /** Registers and wraps a document in the specified engine. Returns undefined on failure. */
         QJSValue toJavaScriptValue(ScriptExecutionContext *context, DspxProject::Document *document);

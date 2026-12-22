@@ -29,8 +29,7 @@ namespace Audio {
         talcs::DspxAudioClipContext *clipContext{};
         AudioClipAudioContext::Status status = AudioClipAudioContext::Unknown;
         QString realAudioPath;
-        double sourceSampleRate = 0;
-        qint64 sourceSampleCount = -1;
+        AudioFileInfo sourceInfo;
 
         void setStatus(AudioClipAudioContext::Status status);
         void setRealAudioPath(const QString &path);

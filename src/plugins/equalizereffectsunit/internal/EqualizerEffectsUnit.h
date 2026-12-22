@@ -143,6 +143,7 @@ namespace EqualizerEffectsUnit::Internal {
         ~EqualizerEffectsUnitClass() override;
 
         Audio::EffectsUnit *create(QObject *parent = nullptr) const override;
+        QJsonValue dataSchema() const override;
 
     private:
         QQmlComponent *m_editorComponent{};

@@ -232,9 +232,9 @@ namespace Synth::Internal {
             }
             bool accepted{};
             QString errorMessage;
-            const auto wait = [addOn, &accepted, &errorMessage] {
+            const auto wait = [addOn, exporter, &accepted, &errorMessage] {
                 if (addOn) {
-                    accepted = addOn->waitForAudioSynthesis(&errorMessage);
+                    accepted = addOn->waitForAudioSynthesis(exporter, &errorMessage);
                 }
             };
             if (QThread::currentThread() == addOn->thread()) {
@@ -1115,7 +1115,7 @@ namespace Synth::Internal {
         return succeeded;
     }
 
-    bool SynthesisProjectAddOn::waitForAudioSynthesis(QString *errorMessage) {
+    bool SynthesisProjectAddOn::waitForAudioSynthesis(Audio::AudioExporter *exporter, QString *errorMessage) {
         QEventLoop eventLoop;
         auto *window = windowHandle()->cast<Core::ProjectWindowInterface>();
         bool cancelled = false;
@@ -1123,6 +1123,7 @@ namespace Synth::Internal {
             cancelled = true;
             eventLoop.quit();
         };
+        connect(exporter, &Audio::AudioExporter::cancellationRequested, &eventLoop, cancelWait);
         connect(window, &Core::ProjectWindowInterface::managedCloseRequested, &eventLoop, cancelWait);
         connect(window, &Core::ProjectWindowInterface::loadingStateChanged, &eventLoop, [cancelWait](Core::ExecutiveInterface::State state) {
             if (state >= Core::ExecutiveInterface::Exiting)

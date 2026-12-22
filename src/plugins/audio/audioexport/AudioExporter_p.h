@@ -51,7 +51,6 @@ namespace Audio {
 
         bool resolveTemplate(QString &templateString) const;
         bool resolveTemplate(QString &templateString, const QString &trackName, int trackIndex) const;
-        int calculateFormat() const;
         void refreshPreflight();
         void refreshPreflight(const QList<int> &indexes);
 

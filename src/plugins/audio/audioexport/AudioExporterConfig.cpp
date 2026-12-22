@@ -6,6 +6,8 @@
 
 #include <QJsonValue>
 
+#include <TalcsFormat/AudioFormatIO.h>
+
 namespace Audio {
 
     QList<int> AudioExporterParameter::source() const {
@@ -125,6 +127,58 @@ namespace Audio {
                 return QStringLiteral("mp3");
         }
         return {};
+    }
+
+    int AudioExporterConfig::formatCode(FileType type, int option) {
+        int format = 0;
+        switch (type) {
+            case AudioExporterConfig::FT_Wav:
+                format |= talcs::AudioFormatIO::WAV;
+                switch (option) {
+                    case 0:
+                        format |= talcs::AudioFormatIO::FLOAT;
+                        return format;
+                    case 1:
+                        format |= talcs::AudioFormatIO::PCM_24;
+                        return format;
+                    case 2:
+                        format |= talcs::AudioFormatIO::PCM_16;
+                        return format;
+                    case 3:
+                        format |= talcs::AudioFormatIO::PCM_U8;
+                        return format;
+                }
+                break;
+            case AudioExporterConfig::FT_Flac:
+                format |= talcs::AudioFormatIO::FLAC;
+                switch (option) {
+                    case 0:
+                        format |= talcs::AudioFormatIO::PCM_24;
+                        return format;
+                    case 1:
+                        format |= talcs::AudioFormatIO::PCM_16;
+                        return format;
+                    case 2:
+                        format |= talcs::AudioFormatIO::PCM_S8;
+                        return format;
+                }
+                break;
+            case AudioExporterConfig::FT_OggContainer:
+                format |= talcs::AudioFormatIO::OGG;
+                switch (option) {
+                    case 0:
+                        format |= talcs::AudioFormatIO::VORBIS;
+                        return format;
+                    case 1:
+                        format |= talcs::AudioFormatIO::OPUS;
+                        return format;
+                }
+                break;
+            case AudioExporterConfig::FT_Mp3:
+                format |= static_cast<int>(talcs::AudioFormatIO::MPEG) | static_cast<int>(talcs::AudioFormatIO::MPEG_LAYER_III);
+                return format;
+        }
+        return 0;
     }
 
     int AudioExporterConfig::formatOption() const {

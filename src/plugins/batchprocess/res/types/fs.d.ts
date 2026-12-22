@@ -301,7 +301,19 @@ declare module "diffscope:fs" {
      * execution. Repeated reads in an execution return the same location. Cleanup is attempted after
      * the execution finishes.
      */
-    export const temporaryDirectory: DirectoryHandle;
+    export const executionTemporaryDirectory: DirectoryHandle;
+
+    /**
+     * Creates a new unique directory that persists for the current application session.
+     * Each call returns a different directory. The directory is not removed when the script execution
+     * finishes, when scripts reload, or when documents close, and is cleaned up during normal
+     * application exit.
+     *
+     * The returned handle remains scoped to the current script execution.
+     *
+     * @throws {FileSystemError} If the script is not executing or the directory cannot be created.
+     */
+    export function createSessionTemporaryDirectory(): DirectoryHandle;
 
     /**
      * Creates a directory using existing write permissions.

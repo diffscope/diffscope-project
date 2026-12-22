@@ -99,12 +99,17 @@ namespace Audio {
 
     double AudioClipAudioContext::sourceSampleRate() const {
         Q_D(const AudioClipAudioContext);
-        return d->sourceSampleRate;
+        return d->sourceInfo.sampleRate;
     }
 
     qint64 AudioClipAudioContext::sourceSampleCount() const {
         Q_D(const AudioClipAudioContext);
-        return d->sourceSampleCount;
+        return d->sourceInfo.frameCount;
+    }
+
+    AudioFileInfo AudioClipAudioContext::sourceInfo() const {
+        Q_D(const AudioClipAudioContext);
+        return d->sourceInfo;
     }
 
     talcs::PositionableMixerAudioSource *AudioClipAudioContext::controlMixer() const {

@@ -86,7 +86,7 @@ namespace Audio::Internal {
 
         auto transport = m_context->transport();
         connect(transport, &talcs::TransportAudioSource::positionAboutToChange, this, [this] {
-            if (!ProjectAudioContextPrivate::of(m_context)->usesLocalTransport())
+            if (!m_context->usesLocalTransport())
                 return;
             if (auto recorder = MidiRecordingAddOn::of(windowHandle()->cast<Core::ProjectWindowInterface>()); recorder && recorder->isBusy())
                 return;
@@ -95,7 +95,7 @@ namespace Audio::Internal {
             syncPlaybackPosition();
         }, Qt::QueuedConnection);
         connect(transport, &talcs::TransportAudioSource::playbackStatusChanged, this, [this](talcs::TransportAudioSource::PlaybackStatus status) {
-            if (!ProjectAudioContextPrivate::of(m_context)->usesLocalTransport())
+            if (!m_context->usesLocalTransport())
                 return;
             if (auto recorder = MidiRecordingAddOn::of(windowHandle()->cast<Core::ProjectWindowInterface>()); recorder && recorder->isBusy())
                 return;
@@ -285,7 +285,7 @@ namespace Audio::Internal {
 
     void PlaybackAddOn::handlePlaybackStatusChanged(ProjectAudioContext::PlaybackStatus status) {
         const auto *context = ProjectAudioContextPrivate::of(m_context);
-        if (!context->usesLocalTransport()) {
+        if (!m_context->usesLocalTransport()) {
             m_lastStatus = ProjectAudioContext::Stopped;
             return;
         }
@@ -335,7 +335,7 @@ namespace Audio::Internal {
 
     void PlaybackAddOn::handlePlaybackPositionChanged(int positionTick) {
         const auto *context = ProjectAudioContextPrivate::of(m_context);
-        if (!context->usesLocalTransport())
+        if (!m_context->usesLocalTransport())
             return;
         if (auto recorder = MidiRecordingAddOn::of(windowHandle()->cast<Core::ProjectWindowInterface>()); recorder && recorder->isBusy())
             return;

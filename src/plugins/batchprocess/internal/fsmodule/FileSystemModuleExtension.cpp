@@ -326,6 +326,11 @@ namespace BatchProcess::Internal {
             return handleResult(m_fileSystemAccessInterface->temporaryDirectory(context(), &error), error);
         }
 
+        Q_INVOKABLE QJSValue createSessionTemporaryDirectory() const {
+            FileSystemError error;
+            return handleResult(m_fileSystemAccessInterface->createSessionTemporaryDirectory(context(), &error), error);
+        }
+
         Q_INVOKABLE QJSValue createDirectory(const QString &path, bool recursive) const {
             FileSystemError error;
             if (!m_fileSystemAccessInterface->createDirectory(context(), path, {recursive}, &error)) {

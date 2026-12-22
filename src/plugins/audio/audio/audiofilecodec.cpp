@@ -16,6 +16,14 @@
 
 #include <QIODevice>
 
+#include <TalcsFormat/AudioFormatIO.h>
+#include <TalcsFormat/WavpackAudioFormatIO.h>
+#if defined(Q_OS_WIN)
+#include <TalcsFormat/MediaFoundationAACAudioFormatIO.h>
+#elif defined(Q_OS_MACOS)
+#include <TalcsFormat/CoreAudioAACAudioFormatIO.h>
+#endif
+
 namespace Audio::Internal {
 
     SoundFile openSoundFile(QIODevice &device, int mode, SF_INFO &format) {
@@ -59,6 +67,41 @@ namespace Audio::Internal {
 }
 
 namespace Audio {
+
+    AudioFileInfo audioFileInfo(const talcs::AbstractAudioFormatIO &io) {
+        AudioFileInfo info{io.sampleRate(), io.channelCount(), io.length(), QStringLiteral("unknown"), {}};
+        using FormatIO = talcs::AudioFormatIO;
+        if (auto *standard = dynamic_cast<const FormatIO *>(&io)) {
+            static const auto formats = FormatIO::availableFormats();
+            for (const auto &entry : formats) {
+                if (entry.majorFormat == standard->majorFormat()) {
+                    info.format = entry.extension;
+                    break;
+                }
+            }
+            switch (standard->subtype()) {
+                case FormatIO::PCM_S8: info.sampleFormat = QStringLiteral("int8"); break;
+                case FormatIO::PCM_U8: info.sampleFormat = QStringLiteral("uint8"); break;
+                case FormatIO::PCM_16: info.sampleFormat = QStringLiteral("int16"); break;
+                case FormatIO::PCM_24: info.sampleFormat = QStringLiteral("int24"); break;
+                case FormatIO::PCM_32: info.sampleFormat = QStringLiteral("int32"); break;
+                case FormatIO::FLOAT: info.sampleFormat = QStringLiteral("float32"); break;
+                case FormatIO::DOUBLE: info.sampleFormat = QStringLiteral("float64"); break;
+                default: break;
+            }
+        } else if (dynamic_cast<const talcs::WavpackAudioFormatIO *>(&io)) {
+            info.format = QStringLiteral("wavpack");
+            info.sampleFormat = io.format() == talcs::WavpackAudioFormatIO::Float ? QStringLiteral("float32") : QStringLiteral("int%1").arg(io.format());
+#if defined(Q_OS_WIN)
+        } else if (dynamic_cast<const talcs::MediaFoundationAACAudioFormatIO *>(&io)) {
+            info.format = QStringLiteral("aac");
+#elif defined(Q_OS_MACOS)
+        } else if (dynamic_cast<const talcs::CoreAudioAACAudioFormatIO *>(&io)) {
+            info.format = QStringLiteral("aac");
+#endif
+        }
+        return info;
+    }
 
     bool encodeWavPack(QIODevice &input, QIODevice &output, const std::function<bool()> &cancelled) {
         SF_INFO format{};

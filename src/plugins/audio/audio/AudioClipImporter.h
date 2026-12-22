@@ -36,8 +36,9 @@ namespace Audio {
         explicit AudioClipImporter(Core::ProjectWindowInterface *windowHandle, QObject *parent = nullptr);
         ~AudioClipImporter() override;
 
-        /** Opens a file with interactive format configuration. Returns whether preparation succeeded. */
-        bool openFile(const QString &fileName);
+        enum class OpenMode { Interactive, Automatic };
+        /** Opens a file with the requested format configuration policy. Returns whether preparation succeeded. */
+        bool openFile(const QString &fileName, OpenMode mode = OpenMode::Interactive);
         /** Takes ownership of io and opens it for reading. Returns whether its audio metadata and file digest are valid. */
         bool setFile(const QString &fileName, talcs::AbstractAudioFormatIO *io, const QVariant &userData, const QString &entryClassName);
         /** Returns the prepared IO, or nullptr if no file is prepared. Ownership remains with the importer until insertion. */
@@ -47,6 +48,9 @@ namespace Audio {
 
         /** Inserts a prepared file within the caller's active transaction. Returns the clip, or nullptr on failure. */
         dspx::AudioClip *insertClip(dspx::Track *track, int position, const QString &name);
+
+        enum class ReplaceResult { Failed, Reloaded, Replaced };
+        ReplaceResult replaceClip(dspx::AudioClip *clip);
 
         /** Returns path metadata with the file digest and format configuration. */
         static dspx::AudioPathInfo createAudioPath(Core::ProjectWindowInterface *windowHandle, const QString &fileName, const QVariant &userData, const QString &entryClassName);

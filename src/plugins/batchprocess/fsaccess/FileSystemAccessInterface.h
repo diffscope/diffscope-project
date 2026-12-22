@@ -43,6 +43,7 @@ namespace BatchProcess {
         FileSystemHandle scriptPackage(ScriptExecutionContext *context, FileSystemError *error = nullptr);
         FileSystemHandle dataDirectory(ScriptExecutionContext *context, FileSystemError *error = nullptr);
         FileSystemHandle temporaryDirectory(ScriptExecutionContext *context, FileSystemError *error = nullptr);
+        FileSystemHandle createSessionTemporaryDirectory(ScriptExecutionContext *context, FileSystemError *error = nullptr);
 
         /** Creates a capability after a trusted host component has independently obtained user authorization. */
         FileSystemHandle createAuthorizedFileHandle(ScriptExecutionContext *context, const QString &path, FileAccessMode access, FileSystemError *error = nullptr);

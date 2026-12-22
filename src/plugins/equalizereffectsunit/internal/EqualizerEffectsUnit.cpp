@@ -759,6 +759,29 @@ namespace EqualizerEffectsUnit::Internal {
         return new EqualizerEffectsUnit(m_editorComponent, parent);
     }
 
+    QJsonValue EqualizerEffectsUnitClass::dataSchema() const {
+        const auto number = [](double minimum, double maximum) {
+            return QJsonObject{{"type", "number"}, {"minimum", minimum}, {"maximum", maximum}};
+        };
+        const QJsonObject band{
+            {"type", "object"},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{
+                {"type", QJsonObject{{"enum", QJsonArray{"bell", "lowShelf", "highShelf"}}}},
+                {"frequencyHz", number(minimumFrequencyHz, maximumFrequencyHz)},
+                {"gainDb", number(minimumGainDb, maximumGainDb)},
+                {"q", number(minimumQ, maximumQ)},
+                {"enabled", QJsonObject{{"type", "boolean"}}},
+                {"solo", QJsonObject{{"type", "boolean"}}},
+            }},
+        };
+        return QJsonObject{
+            {"type", QJsonArray{"object", "null"}},
+            {"additionalProperties", false},
+            {"properties", QJsonObject{{"bands", QJsonObject{{"type", "array"}, {"maxItems", maximumBandCount}, {"items", band}}}}},
+        };
+    }
+
 }
 
 #include "moc_EqualizerEffectsUnit.cpp"

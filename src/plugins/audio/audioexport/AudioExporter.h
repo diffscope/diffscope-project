@@ -4,16 +4,22 @@
 #ifndef DIFFSCOPE_AUDIO_AUDIOEXPORTER_H
 #define DIFFSCOPE_AUDIO_AUDIOEXPORTER_H
 
-#include <qqmlintegration.h>
+#include <functional>
 
+#include <QList>
 #include <QObject>
 #include <QStringList>
+#include <qqmlintegration.h>
 
 #include <audio/AudioExporterConfig.h>
 #include <audio/audioglobal.h>
 
 namespace Core {
     class ProjectWindowInterface;
+}
+
+namespace talcs {
+    class AbstractAudioFormatIO;
 }
 
 namespace Audio {
@@ -100,6 +106,12 @@ namespace Audio {
         Q_ENUM(Result)
 
         Q_INVOKABLE Result exec();
+        using OutputFactory = std::function<QList<talcs::AbstractAudioFormatIO *>()>;
+        /**
+         * Exports to caller-owned, open output streams in source order. Creates the streams after preparation
+         * with the document read lock held. throughMaster controls master processing for mixed outputs.
+         */
+        Result execTo(const OutputFactory &createOutputs, bool throughMaster = true, bool detectClipping = true);
         Q_INVOKABLE void cleanUp();
         Q_INVOKABLE void cancel(bool isFail = false, const QString &message = {});
         Q_INVOKABLE void addRuntimeWarning(const QString &message, int sourceIndex = -1);
@@ -114,8 +126,10 @@ namespace Audio {
         void progressChanged(double progressRatio, int sourceIndex);
         void clippingDetected(int sourceIndex);
         void runtimeWarningAdded(const QString &message, int sourceIndex);
+        void cancellationRequested();
 
     private:
+        Result execImpl(const OutputFactory &createOutputs, bool throughMaster, bool detectClipping);
         QScopedPointer<AudioExporterPrivate> d_ptr;
     };
 

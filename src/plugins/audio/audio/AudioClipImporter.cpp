@@ -5,10 +5,12 @@
 #include "AudioClipImporter_p.h"
 
 #include <cmath>
+#include <limits>
 
 #include <QDir>
 #include <QFileInfo>
 #include <QLoggingCategory>
+#include <QScopeGuard>
 
 #include <CoreApi/filelocker.h>
 
@@ -47,7 +49,7 @@ namespace Audio {
 
     AudioClipImporter::~AudioClipImporter() = default;
 
-    bool AudioClipImporter::openFile(const QString &fileName) {
+    bool AudioClipImporter::openFile(const QString &fileName, OpenMode mode) {
         Q_D(AudioClipImporter);
         const QPointer<AudioClipImporter> guard(this);
         d->io.reset();
@@ -64,7 +66,7 @@ namespace Audio {
         }
         for (auto entry : entries) {
             QVariant userData;
-            std::unique_ptr<talcs::AbstractAudioFormatIO> io(entry->getFormatOpen(fileName, userData, d->windowHandle->invisibleCentralWidget()));
+            std::unique_ptr<talcs::AbstractAudioFormatIO> io(mode == OpenMode::Interactive ? entry->getFormatOpen(fileName, userData, d->windowHandle->invisibleCentralWidget()) : entry->getFormatLoad(fileName, {}));
             if (!guard || !d->windowHandle || !d->document || d->windowHandle->projectDocumentContext()->document() != d->document) {
                 return false;
             }
@@ -80,7 +82,7 @@ namespace Audio {
         Q_D(AudioClipImporter);
         d->io.reset(io);
         d->fileName.clear();
-        if (!d->windowHandle || !d->document || !d->io || !d->io->open(talcs::AbstractAudioFormatIO::Read)) {
+        if (!d->windowHandle || !d->document || !d->io || (!d->io->openMode().testFlag(talcs::AbstractAudioFormatIO::Read) && !d->io->open(talcs::AbstractAudioFormatIO::Read))) {
             d->io.reset();
             return false;
         }
@@ -124,7 +126,14 @@ namespace Audio {
         position = qMax(0, position);
         const auto timeline = d->windowHandle->projectTimeline()->musicTimeline();
         const auto positionMsec = timeline->create(0, 0, position).millisecond();
-        const auto endPosition = timeline->create(positionMsec + d->durationMsec).totalTick();
+        const auto endMsec = positionMsec + d->durationMsec;
+        if (position == std::numeric_limits<int>::max() || !std::isfinite(endMsec) || endMsec > timeline->create(0, 0, std::numeric_limits<int>::max()).millisecond()) {
+            return nullptr;
+        }
+        const auto endPosition = timeline->create(endMsec).totalTick();
+        if (endPosition < position) {
+            return nullptr;
+        }
         const auto model = d->document->model();
         updateAudioPathLocation(d->windowHandle, &d->path, d->fileName);
         auto clip = model->createAudioClip();
@@ -158,6 +167,39 @@ namespace Audio {
         path.userData = userData;
         path.digest = Internal::HashHelper::digest(QFileInfo(fileName).absoluteFilePath());
         return path;
+    }
+
+    AudioClipImporter::ReplaceResult AudioClipImporter::replaceClip(dspx::AudioClip *clip) {
+        Q_D(AudioClipImporter);
+        if (!d->windowHandle || !d->document || d->windowHandle->projectDocumentContext()->document() != d->document || !d->io || !clip || clip->model() != d->document->model() || !clip->clipSequence() || !d->document->transactionController()->isTransactionActive()) {
+            return ReplaceResult::Failed;
+        }
+        if (!(d->io->openMode() & talcs::AbstractAudioFormatIO::Read) && !d->io->open(talcs::AbstractAudioFormatIO::Read)) {
+            return ReplaceResult::Failed;
+        }
+        d->io->seek(0);
+        updateAudioPathLocation(d->windowHandle, &d->path, d->fileName);
+        const auto unchanged = clip->path() == d->path;
+        auto *addOn = Internal::ProjectAudioAddOn::of(d->windowHandle);
+        if (addOn) {
+            addOn->addAudioClipCache(clip, d->io.release());
+        }
+        auto cacheGuard = qScopeGuard([addOn, clip] {
+            if (addOn) {
+                delete addOn->takeAudioClipCache(clip);
+            }
+        });
+        if (unchanged) {
+            if (addOn) {
+                addOn->reloadAudioClip(clip);
+            }
+        } else {
+            clip->setPath(d->path);
+        }
+        cacheGuard.dismiss();
+        d->io.reset();
+        d->fileName.clear();
+        return unchanged ? ReplaceResult::Reloaded : ReplaceResult::Replaced;
     }
 
     void AudioClipImporter::updateAudioPathLocation(Core::ProjectWindowInterface *windowHandle, dspx::AudioPathInfo *path, const QString &fileName) {

@@ -20,6 +20,10 @@ namespace Audio {
         return d->name;
     }
 
+    QJsonValue EffectsUnitClass::dataSchema() const {
+        return QJsonValue(QJsonValue::Undefined);
+    }
+
 }
 
 #include "moc_EffectsUnitClass.cpp"

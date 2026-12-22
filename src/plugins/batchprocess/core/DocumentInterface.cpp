@@ -93,6 +93,18 @@ namespace BatchProcess {
         return registerDocument(document) ? wrapObject(context, document) : QJSValue();
     }
 
+    bool DocumentInterface::ownsWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) const {
+        Q_D(const DocumentInterface);
+        return context && context->isExecuting() && documentForObject(document) && d->extension && d->extension->ownsWriteTransaction(context, document);
+    }
+
+    void DocumentInterface::abortWriteTransaction(ScriptExecutionContext *context, DspxProject::Document *document) {
+        Q_D(DocumentInterface);
+        if (ownsWriteTransaction(context, document)) {
+            d->extension->abortWriteTransaction(context, document);
+        }
+    }
+
     QJSValue DocumentInterface::toJavaScriptValue(ScriptExecutionContext *context, dspx::Model *model) {
         return wrapObject(context, model);
     }
