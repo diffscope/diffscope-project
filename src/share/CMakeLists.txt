@@ -12,4 +12,13 @@ qm_add_copy_command(DiffScope_CopyQtTranslations
         "${_qt_translations_dir}/qtdeclarative_*.qm"
     DESTINATION "${CMAKE_BUILD_SHARE_DIR}/Qt/translations"
 )
-add_dependencies(${CK_APPLICATION_TARGET} DiffScope_CopyQtTranslations)
+
+qm_add_copy_command(DiffScope_CopySkills
+    SOURCES "${PROJECT_SOURCE_DIR}/skills/"
+    DESTINATION "${CMAKE_BUILD_SHARE_DIR}/skills"
+)
+
+add_dependencies(${CK_APPLICATION_TARGET}
+    DiffScope_CopyQtTranslations
+    DiffScope_CopySkills
+)

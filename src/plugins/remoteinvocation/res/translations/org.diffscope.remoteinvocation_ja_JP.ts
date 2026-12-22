@@ -57,6 +57,26 @@
         <source>Server URL</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <source>AI Agent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <source>Copy the following prompt to your AI agent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <source>Copy Prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <source>AI agent prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RemoteInvocation::Internal::McpServer</name>

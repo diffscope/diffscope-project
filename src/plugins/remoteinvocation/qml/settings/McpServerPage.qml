@@ -88,6 +88,55 @@ ScrollView {
                     }
                 }
             }
+
+            GroupBox {
+                title: qsTr("AI Agent")
+                Layout.fillWidth: true
+                TextMatcherItem on title { matcher: page.matcher }
+
+                ColumnLayout {
+                    anchors.fill: parent
+
+                    RowLayout {
+                        Layout.fillWidth: true
+
+                        Label {
+                            Layout.fillWidth: true
+                            wrapMode: Text.Wrap
+                            text: qsTr("Copy the following prompt to your AI agent.")
+                            TextMatcherItem on text { matcher: page.matcher }
+                        }
+
+                        ToolButton {
+                            text: qsTr("Copy Prompt")
+                            icon.source: "image://fluent-system-icons/copy"
+                            display: AbstractButton.IconOnly
+                            onClicked: {
+                                promptTextArea.selectAll()
+                                promptTextArea.copy()
+                                promptTextArea.deselect()
+                            }
+                        }
+                    }
+
+                    TextArea {
+                        id: promptTextArea
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 220
+                        readOnly: true
+                        selectByMouse: true
+                        wrapMode: TextEdit.Wrap
+                        Accessible.name: qsTr("AI agent prompt")
+                        text: "Help me set up DiffScope in your environment through MCP.\n\n"
+                              + "Details for this machine:\n"
+                              + "- MCP endpoint: http://127.0.0.1:" + page.port + "/mcp\n"
+                              + "- Skills available at: " + page.pageHandle.skillsDirectory() + "\n\n"
+                              + "In your MCP configuration, create a server entry named \"diffscope\" with user-level scope that points to the endpoint above. It uses HTTP transport and exposes DiffScope batch processing methods as tools. The DiffScope application has to be running with its MCP server turned on.\n\n"
+                              + "Make the skills at the path above available in the skill directory your harness reads, so you can use their guidance when working with DiffScope.\n\n"
+                              + "After the setup, confirm that the server responds and that its tool list is available. If your harness has no facility for self-configuration or local command execution, walk me through setting it up by hand instead."
+                    }
+                }
+            }
         }
     }
 }
