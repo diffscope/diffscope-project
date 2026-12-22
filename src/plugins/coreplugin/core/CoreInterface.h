@@ -70,7 +70,6 @@ namespace Core {
         Q_OBJECT
         QML_ELEMENT
         QML_SINGLETON
-        Q_MOC_INCLUDE(<QAKCore/actioncontext.h>)
         Q_DECLARE_PRIVATE(CoreInterface)
         Q_PROPERTY(QAK::ActionRegistry *actionRegistry READ actionRegistry CONSTANT)
         Q_PROPERTY(QAK::ActionContext *actionContext READ actionContext CONSTANT)

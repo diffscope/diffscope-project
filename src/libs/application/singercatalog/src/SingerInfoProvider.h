@@ -12,8 +12,6 @@
 #include <singercatalog/SingerInfo.h>
 #include <singercatalog/singercatalogglobal.h>
 
-Q_MOC_INCLUDE(<singercatalog/SingerRegistry.h>)
-
 namespace SingerCatalog {
 
     class SingerRegistry;

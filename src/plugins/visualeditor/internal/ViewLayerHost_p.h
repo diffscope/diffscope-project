@@ -25,7 +25,6 @@ namespace VisualEditor::Internal {
         Q_PROPERTY(sflow::ClipViewModel *clipViewModel READ clipViewModel WRITE setClipViewModel NOTIFY clipViewModelChanged)
         Q_PROPERTY(QRectF visibleRect READ visibleRect MEMBER m_visibleRect NOTIFY visibleRectChanged)
         Q_PROPERTY(QList<QQuickItem *> items READ items NOTIFY itemsChanged)
-        Q_MOC_INCLUDE("ScopicFlowCore/ClipViewModel.h")
 
     public:
         explicit ViewLayerHost(QQuickItem *parent = nullptr);

@@ -67,6 +67,4 @@ namespace Core::Internal {
 
 }
 
-Q_MOC_INCLUDE(<coreplugin/ProjectWindowInterface.h>)
-
 #endif // DIFFSCOPE_COREPLUGIN_DOCUMENTPROBLEMS_H

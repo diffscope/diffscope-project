@@ -13,8 +13,6 @@
 
 class QQuickItem;
 
-Q_MOC_INCLUDE(<QQuickItem>)
-
 namespace VisualEditor::Internal {
 
     class AdditionalTrackLoader : public QObject {

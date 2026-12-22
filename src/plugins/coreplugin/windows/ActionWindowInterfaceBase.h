@@ -28,7 +28,6 @@ namespace Core {
         Q_OBJECT
         QML_ELEMENT
         QML_UNCREATABLE("")
-        Q_MOC_INCLUDE(<QAKCore/actioncontext.h>)
         Q_PROPERTY(QAK::ActionContext *actionContext READ actionContext CONSTANT)
         Q_PROPERTY(QWidget *invisibleCentralWidget READ invisibleCentralWidget CONSTANT)
         Q_DECLARE_PRIVATE(ActionWindowInterfaceBase)

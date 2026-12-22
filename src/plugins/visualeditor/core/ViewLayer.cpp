@@ -4,6 +4,11 @@
 #include "ViewLayer.h"
 #include "ViewLayer_p.h"
 
+#include <ScopicFlowCore/ClipViewModel.h>
+
+#include <coreplugin/ProjectWindowInterface.h>
+#include <visualeditor/ArrangementPanelInterface.h>
+#include <visualeditor/PianoRollPanelInterface.h>
 #include <visualeditor/internal/private/ViewLayerHost_p.h>
 
 namespace VisualEditor {

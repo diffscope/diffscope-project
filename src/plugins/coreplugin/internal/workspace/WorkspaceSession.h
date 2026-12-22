@@ -16,10 +16,6 @@
 
 #include <coreplugin/internal/ProjectWindowWorkspaceLayout.h>
 
-Q_MOC_INCLUDE(<QQuickItem>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingContext.h>)
-Q_MOC_INCLUDE(<SVSCraftQuick / DockingHost.h>)
-
 class QQuickItem;
 class QQuickWindow;
 

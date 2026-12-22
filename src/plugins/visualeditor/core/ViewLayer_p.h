@@ -51,10 +51,6 @@ namespace VisualEditor {
         Q_PROPERTY(sflow::ClipViewModel *clipViewModel READ clipViewModel NOTIFY clipViewModelChanged)
         Q_PROPERTY(QRectF visibleRect READ visibleRect NOTIFY visibleRectChanged)
         Q_PROPERTY(VisualEditor::ViewLayerTimeViewport timeViewport READ timeViewport NOTIFY timeViewportChanged)
-        Q_MOC_INCLUDE("ScopicFlowCore/ClipViewModel.h")
-        Q_MOC_INCLUDE("coreplugin/ProjectWindowInterface.h")
-        Q_MOC_INCLUDE("visualeditor/ArrangementPanelInterface.h")
-        Q_MOC_INCLUDE("visualeditor/PianoRollPanelInterface.h")
 
     public:
         explicit ViewLayerAttachedType(QObject *parent);

@@ -12,8 +12,6 @@
 
 #include <singercatalog/singercatalogglobal.h>
 
-Q_MOC_INCLUDE(<dspxmodelORM/Sources.h>)
-
 namespace dspx {
     class Sources;
 }

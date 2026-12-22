@@ -9,10 +9,6 @@
 #include <QString>
 #include <qqmlintegration.h>
 
-Q_MOC_INCLUDE(<QQmlComponent>)
-Q_MOC_INCLUDE(<batchprocess/internal/ScriptPanelContext.h>)
-Q_MOC_INCLUDE(<coreplugin/ProjectWindowInterface.h>)
-
 class QQmlComponent;
 class QUrl;
 

@@ -96,3 +96,5 @@ namespace Core::Internal {
     }
 
 }
+
+#include "moc_DocumentPage.cpp"

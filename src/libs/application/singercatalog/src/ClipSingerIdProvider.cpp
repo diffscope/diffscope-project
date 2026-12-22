@@ -6,6 +6,8 @@
 
 #include <utility>
 
+#include <dspxmodelORM/Sources.h>
+
 namespace SingerCatalog {
 
     void ClipSingerIdProviderPrivate::disconnectSources() {

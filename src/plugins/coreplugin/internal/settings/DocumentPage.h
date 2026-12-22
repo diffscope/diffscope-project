@@ -6,8 +6,6 @@
 
 #include <CoreApi/isettingpage.h>
 
-Q_MOC_INCLUDE(<QQuickWindow>)
-
 class QQuickWindow;
 
 namespace Core {

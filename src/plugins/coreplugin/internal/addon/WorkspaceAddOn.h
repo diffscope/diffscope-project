@@ -11,9 +11,6 @@
 
 #include <CoreApi/windowinterface.h>
 
-Q_MOC_INCLUDE(<coreplugin / internal / ProjectWindowWorkspaceManager.h>)
-Q_MOC_INCLUDE(<coreplugin / internal / WorkspaceSession.h>)
-
 class QQmlComponent;
 
 namespace Core::Internal {
