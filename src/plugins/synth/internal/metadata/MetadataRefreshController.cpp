@@ -22,7 +22,6 @@
 #include <synth/internal/ApiClient.h>
 #include <synth/internal/ApiVersion.h>
 #include <synth/internal/MetadataConverter.h>
-#include <synth/internal/SynthesisPipeline.h>
 
 namespace Synth::Internal {
 
@@ -75,7 +74,7 @@ namespace Synth::Internal {
             bool singersDone{};
             bool groupsRequested{};
             int pendingGroups{};
-            QList<Api::V1::GroupMetadata> refreshedGroups;
+            QList<GroupMetadata> refreshedGroups;
             QStringList groupErrors;
             std::optional<Api::ApiResult<Api::V1::ArchitectureMetadataList>> architecturesResult;
             std::optional<Api::ApiResult<Api::V1::SingerInfoList>> singersResult;
@@ -472,11 +471,11 @@ namespace Synth::Internal {
                         } else {
                             for (const auto &group : result->value().items) {
                                 if (group.arch != architectureId || std::ranges::any_of(state->refreshedGroups, [&](const auto &existing) {
-                                        return existing.arch == group.arch && existing.id == group.id;
+                                        return existing.architectureId == group.arch && existing.id == group.id;
                                     })) {
                                     state->groupErrors.append(Synth::Internal::MetadataRefreshController::tr("The synthesis service returned inconsistent group metadata"));
                                 } else {
-                                    state->refreshedGroups.append(group);
+                                    state->refreshedGroups.append(MetadataConverter::group(group));
                                 }
                             }
                         }
@@ -517,7 +516,7 @@ namespace Synth::Internal {
 
             for (const auto &group : state->refreshedGroups) {
                 const auto architecture = std::ranges::find_if(state->refreshedArchitectures, [&group](const auto &candidate) {
-                    return candidate.id() == group.arch;
+                    return candidate.id() == group.architectureId;
                 });
                 QHash<QString, int> visits;
                 std::function<bool(const QString &)> visit = [&](const QString &id) {
@@ -556,7 +555,7 @@ namespace Synth::Internal {
             state->refreshedSingers.clear();
             for (const auto &item : state->singersResult->value().items) {
                 const auto group = std::ranges::find_if(state->refreshedGroups, [&item](const auto &candidate) {
-                    return candidate.arch == item.arch && candidate.id == item.group;
+                    return candidate.architectureId == item.arch && candidate.id == item.group;
                 });
                 if (group == state->refreshedGroups.end()
                     || (!item.defaultLanguage.isEmpty() && !group->languages.contains(item.defaultLanguage))) {
@@ -643,7 +642,7 @@ namespace Synth::Internal {
             ServiceMetadata metadata;
             metadata.setArchitectures(state->refreshedArchitectures);
             metadata.setSingers(state->refreshedSingers);
-            SynthesisMetadataAccess::setGroups(metadata, state->refreshedGroups);
+            metadata.setGroups(state->refreshedGroups);
             state->details.setMetadata(metadata);
             state->details.setLastMetadataRefresh(QDateTime::currentDateTimeUtc());
             state->details.setMetadataStale(!state->assetErrors.isEmpty());

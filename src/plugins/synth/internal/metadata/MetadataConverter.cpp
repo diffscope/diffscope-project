@@ -7,8 +7,6 @@
 #include <QJsonObject>
 #include <QUrl>
 
-#include <synth/internal/SynthesisPipeline.h>
-
 namespace Synth::Internal::MetadataConverter {
 
     ArchitectureMetadata architecture(const Api::V1::ArchitectureMetadata &source) {
@@ -20,11 +18,54 @@ namespace Synth::Internal::MetadataConverter {
             parameters.append(parameter.toJson());
         target.setParameters(parameters);
         target.setDefaultArchExtra(source.defaultArchExtra);
-        SynthesisMetadataAccess::setExtraSchema(target, source.archExtraSchema);
+        target.setExtraSchema(source.archExtraSchema);
         return target;
     }
 
-    SingerMetadata singer(const Api::V1::SingerInfo &source, const Api::V1::GroupMetadata &group,
+    GroupMetadata group(const Api::V1::GroupMetadata &source) {
+        GroupMetadata target;
+        target.id = source.id;
+        target.architectureId = source.arch;
+        for (auto it = source.languages.cbegin(); it != source.languages.cend(); ++it) {
+            GroupLanguageMetadata language;
+            language.name = it->name;
+            language.defaultLyric = it->defaultLyric;
+            language.pronunciationMode = it->pronunciationMode == QStringLiteral("skip")
+                ? PronunciationMode::Skip
+                : PronunciationMode::Full;
+            if (it->phonemeMode == QStringLiteral("skip"))
+                language.phonemeMode = PhonemeMode::Skip;
+            else if (it->phonemeMode == QStringLiteral("token_only"))
+                language.phonemeMode = PhonemeMode::TokenOnly;
+            else
+                language.phonemeMode = PhonemeMode::Full;
+            target.languages.insert(it.key(), language);
+        }
+        target.durationMode = source.durationMode == QStringLiteral("skip")
+            ? DurationMode::Skip
+            : DurationMode::Full;
+        for (auto it = source.parameterPipeline.cbegin(); it != source.parameterPipeline.cend(); ++it) {
+            ParameterPipelineMetadata param;
+            if (it->type == Api::V1::ParameterPipelineMetadata::Indirect) {
+                param.type = ParameterPipelineMetadata::Indirect;
+                param.dependsOn = it->dependsOn;
+                param.retakeMode = it->retakeMode == QStringLiteral("range")
+                    ? ParameterPipelineMetadata::RangeRetake
+                    : ParameterPipelineMetadata::FullRetake;
+            } else {
+                param.type = ParameterPipelineMetadata::Direct;
+                param.retakeMode = ParameterPipelineMetadata::NoRetake;
+            }
+            target.parameterPipeline.insert(it.key(), param);
+        }
+        target.audioDependencies = source.audioDependencies;
+        target.mixable = source.mixable;
+        target.outputAudio = source.outputAudio;
+        target.architectureSpecificInfo = source.archSpecificInfo;
+        return target;
+    }
+
+    SingerMetadata singer(const Api::V1::SingerInfo &source, const GroupMetadata &group,
                           const ArchitectureMetadata &architecture, const QUuid &serviceId) {
         SingerMetadata target;
         target.setId(source.id);
@@ -36,8 +77,8 @@ namespace Synth::Internal::MetadataConverter {
                            .arg(serviceId.toString(QUuid::WithoutBraces), QString::fromLatin1(QUrl::toPercentEncoding(source.arch)), QString::fromLatin1(QUrl::toPercentEncoding(group.id)));
         }
         target.setMixGroup(mixGroup);
-        SynthesisMetadataAccess::setGroupId(target, group.id);
-        target.setSupportedParameters(SynthesisMetadataAccess::supportedParameters(architecture, group));
+        target.setGroupId(group.id);
+        target.setSupportedParameters(ServiceMetadata::supportedParameters(architecture, group));
         SingerMetadata::LanguageMap languages;
         for (auto it = group.languages.cbegin(); it != group.languages.cend(); ++it) {
             SingerLanguageMetadata language;
@@ -49,7 +90,7 @@ namespace Synth::Internal::MetadataConverter {
         target.setDefaultLanguage(source.defaultLanguage);
         target.setArchitectureSpecificInfo(source.archSpecificInfo);
         target.setDefaultExtra(source.defaultExtra);
-        SynthesisMetadataAccess::setExtraSchema(target, source.extraSchema);
+        target.setExtraSchema(source.extraSchema);
         return target;
     }
 

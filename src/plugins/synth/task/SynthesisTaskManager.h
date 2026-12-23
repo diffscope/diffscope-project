@@ -37,6 +37,7 @@ namespace Synth {
         /// Returns a queued task, or nullptr after shutdown. A non-null resultConsumer retains execution data until its destruction.
         SynthesisTask *enqueue(const SynthesisTaskRequest &request, const SynthesisTaskOptions &options = {}, QObject *resultConsumer = nullptr);
         QList<SynthesisTask *> tasks() const;
+        SynthesisTask *taskById(const QUuid &id) const;
         QList<SynthesisTask *> tasksForService(const QUuid &serviceInstanceId) const;
         int runningTaskCount() const;
         int queuedTaskCount() const;

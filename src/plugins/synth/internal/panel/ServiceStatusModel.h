@@ -13,11 +13,11 @@
 namespace Synth::Internal {
 
     class ServiceTaskModel;
-    class SynthService;
 
 }
 
 namespace Synth {
+    class SynthInterface;
     class SynthesisTaskManager;
 }
 
@@ -42,7 +42,7 @@ namespace Synth::Internal {
         };
         Q_ENUM(Role)
 
-        explicit ServiceStatusModel(SynthService *service, QObject *parent = nullptr);
+        explicit ServiceStatusModel(QObject *parent = nullptr);
 
         int rowCount(const QModelIndex &parent = {}) const override;
         QVariant data(const QModelIndex &index, int role) const override;
@@ -56,7 +56,7 @@ namespace Synth::Internal {
     private:
         void synchronizeTasks(bool notify = true);
 
-        SynthService *m_service{};
+        SynthInterface *m_synth{};
         QList<ServiceInstanceConfiguration> m_configurations;
         SynthesisTaskManager *m_taskManager{};
         QHash<QUuid, ServiceTaskModel *> m_taskModels;

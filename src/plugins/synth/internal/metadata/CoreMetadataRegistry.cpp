@@ -139,7 +139,9 @@ namespace Synth::Internal {
                 return;
             m_ownedArchitectures.remove(architectureId);
             m_ownedSingers.remove(architectureId);
-            if (m_managedArchitectures.remove(architectureId))
+            const bool changed = m_managedArchitectures.remove(architectureId);
+            Q_EMIT managedSingersChanged();
+            if (changed)
                 Q_EMIT managedArchitecturesChanged();
         });
         connect(registry, &SingerCatalog::SingerRegistry::architectureUpdated, this,
@@ -150,7 +152,9 @@ namespace Synth::Internal {
             // must never subsequently be overwritten or removed by synth.
             m_ownedArchitectures.remove(architectureId);
             m_ownedSingers.remove(architectureId);
-            if (m_managedArchitectures.remove(architectureId))
+            const bool changed = m_managedArchitectures.remove(architectureId);
+            Q_EMIT managedSingersChanged();
+            if (changed)
                 Q_EMIT managedArchitecturesChanged();
         });
         connect(registry, &SingerCatalog::SingerRegistry::singerRemoved, this,
@@ -160,9 +164,11 @@ namespace Synth::Internal {
             auto it = m_ownedSingers.find(architectureId);
             if (it == m_ownedSingers.end())
                 return;
-            it->remove(singerId);
-            if (it->isEmpty())
-                m_ownedSingers.erase(it);
+            if (it->remove(singerId)) {
+                if (it->isEmpty())
+                    m_ownedSingers.erase(it);
+                Q_EMIT managedSingersChanged();
+            }
         });
         connect(registry, &SingerCatalog::SingerRegistry::singerUpdated, this,
                 [this](const QString &architectureId, const QString &singerId) {
@@ -171,9 +177,11 @@ namespace Synth::Internal {
             auto it = m_ownedSingers.find(architectureId);
             if (it == m_ownedSingers.end())
                 return;
-            it->remove(singerId);
-            if (it->isEmpty())
-                m_ownedSingers.erase(it);
+            if (it->remove(singerId)) {
+                if (it->isEmpty())
+                    m_ownedSingers.erase(it);
+                Q_EMIT managedSingersChanged();
+            }
         });
     }
 
@@ -187,6 +195,16 @@ namespace Synth::Internal {
         QVariantMap result;
         for (const auto &id : m_managedArchitectures)
             result.insert(id, m_ownedSingers.value(id).values());
+        return result;
+    }
+
+    QMap<QString, QStringList> CoreMetadataRegistry::managedSingerMap() const {
+        QMap<QString, QStringList> result;
+        for (const auto &id : m_managedArchitectures) {
+            auto singers = m_ownedSingers.value(id).values();
+            singers.sort();
+            result.insert(id, std::move(singers));
+        }
         return result;
     }
 
@@ -214,6 +232,7 @@ namespace Synth::Internal {
             m_ownedArchitectures.clear();
             m_managedArchitectures.clear();
             m_ownedSingers.clear();
+            Q_EMIT managedSingersChanged();
             if (managementChanged)
                 Q_EMIT managedArchitecturesChanged();
             return;
@@ -346,6 +365,7 @@ namespace Synth::Internal {
             << "managedArchitectures=" << m_managedArchitectures.size()
             << "singers=" << singerCount
             << "blockedArchitectures=" << blockedArchitectures.size();
+        Q_EMIT managedSingersChanged();
         if (m_managedArchitectures != previousManagedArchitectures)
             Q_EMIT managedArchitecturesChanged();
     }
@@ -357,6 +377,7 @@ namespace Synth::Internal {
             m_ownedSingers.clear();
             m_ownedArchitectures.clear();
             m_managedArchitectures.clear();
+            Q_EMIT managedSingersChanged();
             if (hadManagedArchitectures)
                 Q_EMIT managedArchitecturesChanged();
             return;
@@ -394,6 +415,7 @@ namespace Synth::Internal {
         m_managedArchitectures.clear();
         qDeleteAll(m_controlPanelProviders);
         m_controlPanelProviders.clear();
+        Q_EMIT managedSingersChanged();
         if (hadManagedArchitectures)
             Q_EMIT managedArchitecturesChanged();
     }

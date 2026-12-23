@@ -17,16 +17,15 @@
 #include <synth/SynthesisTask.h>
 #include <synth/SynthesisTaskManager.h>
 #include <synth/internal/ServiceStatusModel.h>
-#include <synth/internal/SynthService.h>
 
 namespace Synth::Internal {
 
     SynthesisServicePanelAddOn::SynthesisServicePanelAddOn(QObject *parent)
         : Core::WindowInterfaceAddOn(parent),
-          m_service(SynthService::instance()),
-          m_taskManager(SynthInterface::instance()->taskManager()),
-          m_model(new ServiceStatusModel(m_service, this)) {
-        connect(m_service, &SynthService::refreshingChanged,
+          m_synth(SynthInterface::instance()),
+          m_taskManager(m_synth->taskManager()),
+          m_model(new ServiceStatusModel(this)) {
+        connect(m_synth, &SynthInterface::refreshingChanged,
                 this, &SynthesisServicePanelAddOn::refreshingChanged);
     }
 
@@ -61,11 +60,11 @@ namespace Synth::Internal {
     }
 
     bool SynthesisServicePanelAddOn::refreshing() const {
-        return m_service->refreshing();
+        return m_synth->isRefreshing();
     }
 
     void SynthesisServicePanelAddOn::refreshAll() {
-        m_service->refreshAll();
+        m_synth->refreshAll();
     }
 
     bool SynthesisServicePanelAddOn::removeFailedTask(QObject *taskObject) {

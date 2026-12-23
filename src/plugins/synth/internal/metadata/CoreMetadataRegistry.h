@@ -5,8 +5,10 @@
 #define DIFFSCOPE_SYNTH_INTERNAL_COREMETADATAREGISTRY_H
 
 #include <QHash>
+#include <QMap>
 #include <QObject>
 #include <QSet>
+#include <QStringList>
 #include <QVariantMap>
 
 #include <synth/ServiceTypes.h>
@@ -24,6 +26,7 @@ namespace Synth::Internal {
 
         bool managesArchitecture(const QString &architectureId) const;
         QVariantMap managedSingerIds() const;
+        QMap<QString, QStringList> managedSingerMap() const;
 
         void reconcile(const QList<ServiceInstanceConfiguration> &serviceOrder,
                        const QList<ServiceInstanceDetails> &details);
@@ -31,6 +34,7 @@ namespace Synth::Internal {
 
     Q_SIGNALS:
         void managedArchitecturesChanged();
+        void managedSingersChanged();
 
     private:
         QQmlComponent *controlPanelComponent(const QString &architectureId);

@@ -15,8 +15,8 @@
 
 #include <SVSCraftCore/WaveformMipmap.h>
 
-#include <synth/internal/ExtractionAudioCodec.h>
-#include <synth/internal/TempoExtractionPlanner.h>
+#include <synth/AudioExtractionTypes.h>
+#include <synth/TempoExtraction.h>
 
 namespace SVS {
     class LongTimeValidator;
@@ -70,7 +70,7 @@ namespace Synth::Internal {
         Q_PROPERTY(bool metronome READ metronome WRITE setMetronome NOTIFY playbackChanged)
         Q_PROPERTY(bool loop READ loop WRITE setLoop NOTIFY playbackChanged)
     public:
-        explicit TempoExtractionPreview(const TempoExtractionInput &input, const ExtractionAudioCodec::Input &audio, Core::ProjectWindowInterface *window, QObject *parent = nullptr);
+        explicit TempoExtractionPreview(const TempoExtractionInput &input, const AudioExtractionInput &audio, Core::ProjectWindowInterface *window, QObject *parent = nullptr);
         ~TempoExtractionPreview() override;
 
         bool busy() const;
@@ -141,7 +141,7 @@ namespace Synth::Internal {
         void releasePlayback();
 
         TempoExtractionInput m_input;
-        ExtractionAudioCodec::Input m_audio;
+        AudioExtractionInput m_audio;
         Core::ProjectWindowInterface *m_window{};
         TempoExtractionOptions m_options;
         TempoExtractionPlan m_plan;

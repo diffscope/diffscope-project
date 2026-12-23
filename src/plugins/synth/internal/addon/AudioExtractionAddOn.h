@@ -50,7 +50,6 @@ namespace Synth::Internal {
         void finish();
         bool commitExtractedTracks(const AudioExtractionResult &result, dspx::Clip *&firstClip);
         bool commitEmbeddedSeparation(const AudioExtractionResult &result, dspx::Clip *&firstClip);
-        QString insertExtractedClips(const AudioExtractionResult &result, const QList<dspx::AudioPathInfo> &paths, dspx::Clip *&firstClip);
         void showError(const QString &message);
         bool sourceAvailable() const;
         bool sourceUnchanged() const;

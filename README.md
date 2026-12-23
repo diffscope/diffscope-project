@@ -37,7 +37,7 @@ Visit <https://diffscope.org/downloads/#diffscope> to download.
 ## Progress
 
 - [x] Basic SVS editor experience
-- [ ] Scripting and MCP
+- [x] Scripting and MCP
 - [x] VST bridge
 - [ ] Plugin SDK
 

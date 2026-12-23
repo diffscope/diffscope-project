@@ -136,7 +136,7 @@ namespace Synth {
     }
 
     bool SynthesisTaskManagerPrivate::providesContext(const ServiceInstanceDetails &details, const SynthesisContext &context) {
-        return Internal::SynthesisMetadataAccess::resolve(details.metadata(), context).has_value();
+        return details.metadata().resolvePipeline(context, details.configuration().id()).has_value();
     }
 
     SynthesisTaskManagerPrivate::ServiceResolution SynthesisTaskManagerPrivate::resolveService(const SynthesisContext &context) const {
@@ -171,9 +171,9 @@ namespace Synth {
         return {};
     }
 
-    Internal::SynthesisPipeline SynthesisTaskManagerPrivate::synthesisPipeline(const ServiceInstanceConfiguration &service, const SynthesisContext &context) const {
+    SynthesisPipeline SynthesisTaskManagerPrivate::synthesisPipeline(const ServiceInstanceConfiguration &service, const SynthesisContext &context) const {
         const auto details = SynthInterface::instance()->serviceInstanceDetails(service.id());
-        return Internal::SynthesisMetadataAccess::resolve(details.metadata(), context).value_or(Internal::SynthesisPipeline{});
+        return details.metadata().resolvePipeline(context, service.id()).value_or(SynthesisPipeline{});
     }
 
     QJsonObject SynthesisTaskManagerPrivate::cacheEnvelope(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const {
@@ -825,8 +825,7 @@ namespace Synth {
         }
         const auto pipeline = synthesisPipeline(service, requestModel.context);
         for (const auto &target : requestModel.score.requestedParameters) {
-            const auto metadata = pipeline.group.parameterPipeline.constFind(target);
-            if (metadata == pipeline.group.parameterPipeline.cend() || metadata->type != V1::ParameterPipelineMetadata::Indirect) {
+            if (!pipeline.isParameterPredictable(target)) {
                 fail(task, SynthesisTaskManager::tr("The selected singer cannot predict parameter %1").arg(target));
                 return;
             }
@@ -881,7 +880,7 @@ namespace Synth {
         });
     }
 
-    void SynthesisTaskManagerPrivate::requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const Internal::SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined) {
+    void SynthesisTaskManagerPrivate::requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined) {
         const auto &pending = requestModel.score.requestedParameters;
         if (pending.isEmpty()) {
             complete(task, std::move(combined));
@@ -1236,6 +1235,17 @@ namespace Synth {
     QList<SynthesisTask *> SynthesisTaskManager::tasks() const {
         Q_D(const SynthesisTaskManager);
         return d->tasks;
+    }
+
+    SynthesisTask *SynthesisTaskManager::taskById(const QUuid &id) const {
+        Q_D(const SynthesisTaskManager);
+        if (id.isNull())
+            return nullptr;
+        for (auto *task : d->tasks) {
+            if (task && task->id() == id)
+                return task;
+        }
+        return nullptr;
     }
 
     QList<SynthesisTask *> SynthesisTaskManager::tasksForService(const QUuid &serviceInstanceId) const {

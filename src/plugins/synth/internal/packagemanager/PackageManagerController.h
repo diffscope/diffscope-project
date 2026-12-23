@@ -17,6 +17,8 @@
 #include <QWindow>
 #include <qqmlintegration.h>
 
+#include <synth/PackageManagerInterface.h>
+
 QT_BEGIN_NAMESPACE
 template <typename T>
 class QFutureWatcher;
@@ -54,6 +56,8 @@ namespace Synth::Internal {
         bool uninstalling() const;
         bool installing() const;
         bool packageOperationActive() const;
+        bool hasCurrentPackages() const;
+        QList<PackageSummary> cachedPackageSummaries() const;
 
         void openPackageManager(QWindow *parent);
         void shutdown();

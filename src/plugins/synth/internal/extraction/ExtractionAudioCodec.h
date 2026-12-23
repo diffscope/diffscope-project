@@ -10,19 +10,11 @@
 #include <QByteArray>
 #include <QString>
 #include <QStringList>
-#include <QVariant>
 
+#include <synth/AudioExtractionTypes.h>
 #include <synth/internal/Dtos.h>
 
 namespace Synth::Internal::ExtractionAudioCodec {
-
-    struct Input {
-        QString filePath;
-        QVariant userData;
-        QString formatEntryClassName;
-        double offsetSeconds{};
-        double durationSeconds{};
-    };
 
     struct Result {
         QByteArray bytes;
@@ -30,7 +22,7 @@ namespace Synth::Internal::ExtractionAudioCodec {
         QString error;
     };
 
-    Result encode(const Input &input, const Api::V1::ExtractorInfo &extractor,
+    Result encode(const AudioExtractionInput &input, const Api::V1::ExtractorInfo &extractor,
                   const std::shared_ptr<std::atomic_bool> &cancelled);
     Result decode(const QByteArray &bytes, const std::shared_ptr<std::atomic_bool> &cancelled);
     Result mix(const QStringList &filePaths, const std::shared_ptr<std::atomic_bool> &cancelled);

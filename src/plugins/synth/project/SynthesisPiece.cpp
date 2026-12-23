@@ -32,6 +32,14 @@ namespace Synth {
         Q_D(const SynthesisPiece);
         return d->length;
     }
+    bool SynthesisPiece::isInVisibleRange() const {
+        Q_D(const SynthesisPiece);
+        if (!d->clip)
+            return false;
+        const double visibleStart = d->clip->clipStart();
+        const double visibleEnd = visibleStart + d->clip->clipLength();
+        return d->position < visibleEnd && visibleStart < d->position + d->length;
+    }
     SynthesisPiece::State SynthesisPiece::state() const {
         Q_D(const SynthesisPiece);
         return d->state;
@@ -47,6 +55,10 @@ namespace Synth {
     QString SynthesisPiece::audioFilePath() const {
         Q_D(const SynthesisPiece);
         return d->audioFilePath;
+    }
+    QString SynthesisPiece::errorMessage() const {
+        Q_D(const SynthesisPiece);
+        return d->errorMessage;
     }
 }
 

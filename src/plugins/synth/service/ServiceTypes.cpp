@@ -7,11 +7,15 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <ranges>
 #include <utility>
 
 #include <QCoreApplication>
 #include <QJsonDocument>
 #include <QRegularExpression>
+
+#include <synth/SynthesisModel.h>
+#include <synth/internal/Dtos.h>
 
 namespace Synth {
 
@@ -69,6 +73,63 @@ namespace Synth {
             for (const auto character : value) {
                 if (character.category() == QChar::Other_Control)
                     return true;
+            }
+            return false;
+        }
+
+        QString pronunciationModeToString(PronunciationMode mode) {
+            return mode == PronunciationMode::Skip ? QStringLiteral("skip") : QStringLiteral("full");
+        }
+
+        bool pronunciationModeFromString(const QString &value, PronunciationMode *mode) {
+            if (value == QStringLiteral("full")) {
+                *mode = PronunciationMode::Full;
+                return true;
+            }
+            if (value == QStringLiteral("skip")) {
+                *mode = PronunciationMode::Skip;
+                return true;
+            }
+            return false;
+        }
+
+        QString phonemeModeToString(PhonemeMode mode) {
+            switch (mode) {
+                case PhonemeMode::Full: return QStringLiteral("full");
+                case PhonemeMode::TokenOnly: return QStringLiteral("token_only");
+                case PhonemeMode::Skip: return QStringLiteral("skip");
+            }
+            return QStringLiteral("full");
+        }
+
+        bool phonemeModeFromString(const QString &value, PhonemeMode *mode) {
+            if (value == QStringLiteral("full")) {
+                *mode = PhonemeMode::Full;
+                return true;
+            }
+            if (value == QStringLiteral("token_only")) {
+                *mode = PhonemeMode::TokenOnly;
+                return true;
+            }
+            if (value == QStringLiteral("skip")) {
+                *mode = PhonemeMode::Skip;
+                return true;
+            }
+            return false;
+        }
+
+        QString durationModeToString(DurationMode mode) {
+            return mode == DurationMode::Skip ? QStringLiteral("skip") : QStringLiteral("full");
+        }
+
+        bool durationModeFromString(const QString &value, DurationMode *mode) {
+            if (value == QStringLiteral("full")) {
+                *mode = DurationMode::Full;
+                return true;
+            }
+            if (value == QStringLiteral("skip")) {
+                *mode = DurationMode::Skip;
+                return true;
             }
             return false;
         }
@@ -138,8 +199,6 @@ namespace Synth {
     }
 
     QMap<QString, QString> ServiceInstanceConfiguration::parsedCustomHeaders() const {
-        // QMap's case-insensitive lookup is emulated while inserting so the final spelling and
-        // value both come from the last occurrence, as required by HTTP field semantics.
         QMap<QString, QString> result;
         QMap<QString, QString> normalizedKeys;
         const auto lines = d->customHeaders.split(u'\n');
@@ -334,6 +393,150 @@ namespace Synth {
         return !(*this == other);
     }
 
+    QJsonObject ParameterPipelineMetadata::toJson() const {
+        QJsonObject object{
+            {QStringLiteral("type"), type == Indirect ? QStringLiteral("indirect") : QStringLiteral("direct")},
+        };
+        if (type == Indirect) {
+            object.insert(QStringLiteral("dependsOn"), stringListToJson(dependsOn));
+            object.insert(QStringLiteral("retakeMode"), retakeMode == RangeRetake ? QStringLiteral("range") : QStringLiteral("full"));
+        }
+        return object;
+    }
+
+    bool ParameterPipelineMetadata::fromJson(const QJsonObject &object, ParameterPipelineMetadata *result,
+                                             QString *errorMessage) {
+        if (!result)
+            return false;
+        QString typeText;
+        if (!readRequiredString(object, QStringLiteral("type"), &typeText, errorMessage))
+            return false;
+        ParameterPipelineMetadata value;
+        if (typeText == QStringLiteral("indirect")) {
+            value.type = Indirect;
+            bool dependsOk{};
+            value.dependsOn = stringListFromJson(object.value(QStringLiteral("dependsOn")), &dependsOk);
+            QString retakeText;
+            if (!dependsOk || !readRequiredString(object, QStringLiteral("retakeMode"), &retakeText, errorMessage))
+                return false;
+            if (retakeText == QStringLiteral("full")) {
+                value.retakeMode = FullRetake;
+            } else if (retakeText == QStringLiteral("range")) {
+                value.retakeMode = RangeRetake;
+            } else {
+                setError(errorMessage, translateSourceText(QT_TRANSLATE_NOOP("Synth::ServiceTypes", "Invalid parameter retake mode")));
+                return false;
+            }
+        } else if (typeText == QStringLiteral("direct")) {
+            value.type = Direct;
+            value.retakeMode = NoRetake;
+        } else {
+            setError(errorMessage, translateSourceText(QT_TRANSLATE_NOOP("Synth::ServiceTypes", "Invalid parameter pipeline type")));
+            return false;
+        }
+        *result = std::move(value);
+        return true;
+    }
+
+    QJsonObject GroupLanguageMetadata::toJson() const {
+        return {
+            {QStringLiteral("name"), name},
+            {QStringLiteral("defaultLyric"), defaultLyric},
+            {QStringLiteral("pronunciationMode"), pronunciationModeToString(pronunciationMode)},
+            {QStringLiteral("phonemeMode"), phonemeModeToString(phonemeMode)},
+        };
+    }
+
+    bool GroupLanguageMetadata::fromJson(const QJsonObject &object, GroupLanguageMetadata *result,
+                                         QString *errorMessage) {
+        if (!result)
+            return false;
+        GroupLanguageMetadata value;
+        QString pronunciationText;
+        QString phonemeText;
+        if (!readRequiredString(object, QStringLiteral("name"), &value.name, errorMessage) ||
+            !readRequiredString(object, QStringLiteral("defaultLyric"), &value.defaultLyric, errorMessage) ||
+            !readRequiredString(object, QStringLiteral("pronunciationMode"), &pronunciationText, errorMessage) ||
+            !readRequiredString(object, QStringLiteral("phonemeMode"), &phonemeText, errorMessage)) {
+            return false;
+        }
+        if (!pronunciationModeFromString(pronunciationText, &value.pronunciationMode) ||
+            !phonemeModeFromString(phonemeText, &value.phonemeMode)) {
+            setError(errorMessage, translateSourceText(QT_TRANSLATE_NOOP("Synth::ServiceTypes", "Invalid group language metadata")));
+            return false;
+        }
+        *result = std::move(value);
+        return true;
+    }
+
+    QJsonObject GroupMetadata::toJson() const {
+        QJsonObject languagesJson;
+        for (auto it = languages.cbegin(); it != languages.cend(); ++it)
+            languagesJson.insert(it.key(), it->toJson());
+        QJsonObject pipelineJson;
+        for (auto it = parameterPipeline.cbegin(); it != parameterPipeline.cend(); ++it)
+            pipelineJson.insert(it.key(), it->toJson());
+        QJsonObject object{
+            {QStringLiteral("id"), id},
+            {QStringLiteral("arch"), architectureId},
+            {QStringLiteral("languages"), languagesJson},
+            {QStringLiteral("durationMode"), durationModeToString(durationMode)},
+            {QStringLiteral("parameterPipeline"), pipelineJson},
+            {QStringLiteral("audioDependencies"), stringListToJson(audioDependencies)},
+            {QStringLiteral("mixable"), mixable},
+            {QStringLiteral("archSpecificInfo"), serializableJsonValue(architectureSpecificInfo)},
+        };
+        if (!outputAudio.isUndefined())
+            object.insert(QStringLiteral("outputAudio"), outputAudio);
+        return object;
+    }
+
+    bool GroupMetadata::fromJson(const QJsonObject &object, GroupMetadata *result,
+                                 QString *errorMessage) {
+        if (!result)
+            return false;
+        GroupMetadata value;
+        QString durationText;
+        if (!readRequiredString(object, QStringLiteral("id"), &value.id, errorMessage) ||
+            !readRequiredString(object, QStringLiteral("arch"), &value.architectureId, errorMessage) ||
+            !readRequiredString(object, QStringLiteral("durationMode"), &durationText, errorMessage) ||
+            !durationModeFromString(durationText, &value.durationMode) ||
+            !object.value(QStringLiteral("languages")).isObject() ||
+            !object.value(QStringLiteral("parameterPipeline")).isObject() ||
+            !object.value(QStringLiteral("mixable")).isBool()) {
+            setError(errorMessage, translateSourceText(QT_TRANSLATE_NOOP("Synth::ServiceTypes", "Invalid group metadata")));
+            return false;
+        }
+        const auto languagesJson = object.value(QStringLiteral("languages")).toObject();
+        for (auto it = languagesJson.constBegin(); it != languagesJson.constEnd(); ++it) {
+            if (!it->isObject())
+                return false;
+            GroupLanguageMetadata language;
+            if (!GroupLanguageMetadata::fromJson(it->toObject(), &language, errorMessage))
+                return false;
+            value.languages.insert(it.key(), std::move(language));
+        }
+        const auto pipelineJson = object.value(QStringLiteral("parameterPipeline")).toObject();
+        for (auto it = pipelineJson.constBegin(); it != pipelineJson.constEnd(); ++it) {
+            if (!it->isObject())
+                return false;
+            ParameterPipelineMetadata parameter;
+            if (!ParameterPipelineMetadata::fromJson(it->toObject(), &parameter, errorMessage))
+                return false;
+            value.parameterPipeline.insert(it.key(), std::move(parameter));
+        }
+        bool dependenciesOk{};
+        value.audioDependencies = stringListFromJson(object.value(QStringLiteral("audioDependencies")), &dependenciesOk);
+        if (!dependenciesOk)
+            return false;
+        value.mixable = object.value(QStringLiteral("mixable")).toBool();
+        value.architectureSpecificInfo = object.value(QStringLiteral("archSpecificInfo"));
+        if (object.contains(QStringLiteral("outputAudio")))
+            value.outputAudio = object.value(QStringLiteral("outputAudio"));
+        *result = std::move(value);
+        return true;
+    }
+
     ArchitectureMetadata::ArchitectureMetadata() : d(new ArchitectureMetadataData) {}
     ArchitectureMetadata::ArchitectureMetadata(const ArchitectureMetadata &other) = default;
     ArchitectureMetadata::ArchitectureMetadata(ArchitectureMetadata &&other) noexcept = default;
@@ -356,9 +559,18 @@ namespace Synth {
     }
     QJsonValue ArchitectureMetadata::defaultArchExtra() const { return d->defaultArchExtra; }
     void ArchitectureMetadata::setDefaultArchExtra(const QJsonValue &extra) { d->defaultArchExtra = extra; }
+    QJsonValue ArchitectureMetadata::extraSchema() const { return d->archExtraSchema; }
+    void ArchitectureMetadata::setExtraSchema(const QJsonValue &schema) { d->archExtraSchema = schema; }
     QJsonObject ArchitectureMetadata::toJson() const {
-        return {{QStringLiteral("id"), d->id}, {QStringLiteral("name"), d->name},
-                {QStringLiteral("parameters"), d->parameters}, {QStringLiteral("defaultArchExtra"), d->defaultArchExtra}};
+        QJsonObject object{
+            {QStringLiteral("id"), d->id},
+            {QStringLiteral("name"), d->name},
+            {QStringLiteral("parameters"), d->parameters},
+            {QStringLiteral("defaultArchExtra"), d->defaultArchExtra},
+        };
+        if (!d->archExtraSchema.isUndefined())
+            object.insert(QStringLiteral("archExtraSchema"), d->archExtraSchema);
+        return object;
     }
     bool ArchitectureMetadata::fromJson(const QJsonObject &object, ArchitectureMetadata *result,
                                         QString *errorMessage) {
@@ -418,6 +630,8 @@ namespace Synth {
     void SingerMetadata::setSupportedParameters(const QStringList &parameters) { d->supportedParameters = parameters; }
     QString SingerMetadata::mixGroup() const { return d->mixGroup; }
     void SingerMetadata::setMixGroup(const QString &group) { d->mixGroup = group; }
+    QString SingerMetadata::groupId() const { return d->groupId; }
+    void SingerMetadata::setGroupId(const QString &groupId) { d->groupId = groupId; }
     SingerMetadata::LanguageMap SingerMetadata::languages() const { return d->languages; }
     void SingerMetadata::setLanguages(const LanguageMap &languages) { d->languages = languages; }
     QString SingerMetadata::defaultLanguage() const { return d->defaultLanguage; }
@@ -426,6 +640,8 @@ namespace Synth {
     void SingerMetadata::setArchitectureSpecificInfo(const QJsonValue &info) { d->architectureSpecificInfo = info; }
     QJsonValue SingerMetadata::defaultExtra() const { return d->defaultExtra; }
     void SingerMetadata::setDefaultExtra(const QJsonValue &extra) { d->defaultExtra = extra; }
+    QJsonValue SingerMetadata::extraSchema() const { return d->extraSchema; }
+    void SingerMetadata::setExtraSchema(const QJsonValue &schema) { d->extraSchema = schema; }
     QUrl SingerMetadata::avatarUrl() const { return d->avatarUrl; }
     void SingerMetadata::setAvatarUrl(const QUrl &url) { d->avatarUrl = url; }
     QUrl SingerMetadata::backgroundUrl() const { return d->backgroundUrl; }
@@ -436,17 +652,24 @@ namespace Synth {
         QJsonObject languages;
         for (auto it = d->languages.cbegin(); it != d->languages.cend(); ++it)
             languages.insert(it.key(), it->toJson());
-        return {{QStringLiteral("id"), d->id}, {QStringLiteral("architectureId"), d->architectureId},
-                {QStringLiteral("name"), d->name}, {QStringLiteral("mixGroup"), d->mixGroup},
-                {QStringLiteral("groupId"), d->groupId},
-                {QStringLiteral("supportedParameters"), stringListToJson(d->supportedParameters)},
-                {QStringLiteral("languages"), languages},
-                {QStringLiteral("defaultLanguage"), d->defaultLanguage},
-                {QStringLiteral("architectureSpecificInfo"), serializableJsonValue(d->architectureSpecificInfo)},
-                {QStringLiteral("defaultExtra"), serializableJsonValue(d->defaultExtra)},
-                {QStringLiteral("avatarUrl"), d->avatarUrl.toString()},
-                {QStringLiteral("backgroundUrl"), d->backgroundUrl.toString()},
-                {QStringLiteral("demos"), d->demos}};
+        QJsonObject object{
+            {QStringLiteral("id"), d->id},
+            {QStringLiteral("architectureId"), d->architectureId},
+            {QStringLiteral("name"), d->name},
+            {QStringLiteral("mixGroup"), d->mixGroup},
+            {QStringLiteral("groupId"), d->groupId},
+            {QStringLiteral("supportedParameters"), stringListToJson(d->supportedParameters)},
+            {QStringLiteral("languages"), languages},
+            {QStringLiteral("defaultLanguage"), d->defaultLanguage},
+            {QStringLiteral("architectureSpecificInfo"), serializableJsonValue(d->architectureSpecificInfo)},
+            {QStringLiteral("defaultExtra"), serializableJsonValue(d->defaultExtra)},
+            {QStringLiteral("avatarUrl"), d->avatarUrl.toString()},
+            {QStringLiteral("backgroundUrl"), d->backgroundUrl.toString()},
+            {QStringLiteral("demos"), d->demos},
+        };
+        if (!d->extraSchema.isUndefined())
+            object.insert(QStringLiteral("extraSchema"), d->extraSchema);
+        return object;
     }
     bool SingerMetadata::fromJson(const QJsonObject &object, SingerMetadata *result,
                                   QString *errorMessage) {
@@ -485,6 +708,8 @@ namespace Synth {
         if (!parametersOk) return false;
         value.d->architectureSpecificInfo = object.value(QStringLiteral("architectureSpecificInfo"));
         value.d->defaultExtra = object.value(QStringLiteral("defaultExtra"));
+        if (object.contains(QStringLiteral("extraSchema")))
+            value.d->extraSchema = object.value(QStringLiteral("extraSchema"));
         value.d->avatarUrl = QUrl(avatar);
         value.d->backgroundUrl = QUrl(background);
         value.d->demos = object.value(QStringLiteral("demos")).toArray();
@@ -497,6 +722,28 @@ namespace Synth {
     }
     bool SingerMetadata::operator!=(const SingerMetadata &other) const { return !(*this == other); }
 
+    bool SynthesisPipeline::isValid() const {
+        return !architecture.id().isEmpty();
+    }
+
+    QStringList SynthesisPipeline::supportedParameters() const {
+        return ServiceMetadata::supportedParameters(architecture, group);
+    }
+
+    QStringList SynthesisPipeline::predictableParameters() const {
+        QStringList predictable;
+        for (const auto &id : supportedParameters()) {
+            if (isParameterPredictable(id))
+                predictable.append(id);
+        }
+        return predictable;
+    }
+
+    bool SynthesisPipeline::isParameterPredictable(const QString &parameterId) const {
+        const auto it = group.parameterPipeline.constFind(parameterId);
+        return it != group.parameterPipeline.cend() && it->type == ParameterPipelineMetadata::Indirect;
+    }
+
     ServiceMetadata::ServiceMetadata() : d(new ServiceMetadataData) {}
     ServiceMetadata::ServiceMetadata(const ServiceMetadata &other) = default;
     ServiceMetadata::ServiceMetadata(ServiceMetadata &&other) noexcept = default;
@@ -507,18 +754,72 @@ namespace Synth {
     void ServiceMetadata::setArchitectures(const QList<ArchitectureMetadata> &values) { d->architectures = values; }
     QList<SingerMetadata> ServiceMetadata::singers() const { return d->singers; }
     void ServiceMetadata::setSingers(const QList<SingerMetadata> &values) { d->singers = values; }
+    QList<GroupMetadata> ServiceMetadata::groups() const { return d->groups; }
+    void ServiceMetadata::setGroups(const QList<GroupMetadata> &values) { d->groups = values; }
+
+    QStringList ServiceMetadata::supportedParameters(const ArchitectureMetadata &architecture, const GroupMetadata &group) {
+        QStringList supported;
+        const auto parameters = architecture.parameters();
+        for (const auto &parameter : parameters) {
+            const auto id = parameter.toObject().value(QStringLiteral("id")).toString();
+            if (group.parameterPipeline.contains(id))
+                supported.append(id);
+        }
+        return supported;
+    }
+
+    std::optional<SynthesisPipeline> ServiceMetadata::resolvePipeline(const SynthesisContext &context, const QUuid &serviceId) const {
+        if (context.singers.isEmpty())
+            return std::nullopt;
+        const auto architecture = std::ranges::find(d->architectures, context.architectureId, &ArchitectureMetadata::id);
+        if (architecture == d->architectures.end())
+            return std::nullopt;
+        QString selectedGroup;
+        QString defaultLanguage;
+        for (qsizetype index = 0; index < context.singers.size(); ++index) {
+            const auto singer = std::ranges::find_if(d->singers, [&](const SingerMetadata &candidate) {
+                return candidate.architectureId() == context.architectureId && candidate.id() == context.singers.at(index).id;
+            });
+            if (singer == d->singers.end())
+                return std::nullopt;
+            if (index == 0) {
+                selectedGroup = singer->groupId();
+                defaultLanguage = singer->defaultLanguage();
+                const auto languages = singer->languages();
+                if (defaultLanguage.isEmpty() && !languages.isEmpty())
+                    defaultLanguage = languages.firstKey();
+            } else if (singer->groupId() != selectedGroup) {
+                return std::nullopt;
+            }
+        }
+        for (const auto &group : std::as_const(d->groups)) {
+            if (group.architectureId == context.architectureId && group.id == selectedGroup) {
+                if (context.singers.size() > 1 && !group.mixable)
+                    return std::nullopt;
+                return SynthesisPipeline{serviceId, *architecture, group, defaultLanguage};
+            }
+        }
+        return std::nullopt;
+    }
+
     QJsonObject ServiceMetadata::toJson() const {
         QJsonArray groupItems;
         for (const auto &group : d->groups) groupItems.append(group.toJson());
         QJsonArray architectures, singers;
         for (const auto &item : d->architectures) architectures.append(item.toJson());
         for (const auto &item : d->singers) singers.append(item.toJson());
-        return {{QStringLiteral("architectures"), architectures}, {QStringLiteral("singers"), singers}, {QStringLiteral("groups"), groupItems}};
+        return {
+            {QStringLiteral("architectures"), architectures},
+            {QStringLiteral("singers"), singers},
+            {QStringLiteral("groups"), groupItems},
+        };
     }
     bool ServiceMetadata::fromJson(const QJsonObject &object, ServiceMetadata *result,
                                    QString *errorMessage) {
         if (!result || !object.value(QStringLiteral("architectures")).isArray() ||
-            !object.value(QStringLiteral("singers")).isArray()) return false;
+            !object.value(QStringLiteral("singers")).isArray() ||
+            !object.value(QStringLiteral("groups")).isArray())
+            return false;
         ServiceMetadata value;
         for (const auto &item : object.value(QStringLiteral("architectures")).toArray()) {
             if (!item.isObject()) return false;
@@ -532,14 +833,18 @@ namespace Synth {
             if (!SingerMetadata::fromJson(item.toObject(), &metadata, errorMessage)) return false;
             value.d->singers.append(metadata);
         }
-        Internal::Api::V1::GroupMetadataList groups;
-        if (!Internal::Api::V1::GroupMetadataList::fromJson(object.value(QStringLiteral("groups")), groups, errorMessage))
-            return false;
-        value.d->groups = std::move(groups.items);
+        for (const auto &item : object.value(QStringLiteral("groups")).toArray()) {
+            if (!item.isObject()) return false;
+            GroupMetadata group;
+            if (!GroupMetadata::fromJson(item.toObject(), &group, errorMessage)) return false;
+            value.d->groups.append(group);
+        }
         *result = std::move(value);
         return true;
     }
-    bool ServiceMetadata::operator==(const ServiceMetadata &other) const { return d.constData() == other.d.constData() || toJson() == other.toJson(); }
+    bool ServiceMetadata::operator==(const ServiceMetadata &other) const {
+        return d.constData() == other.d.constData() || (d->architectures == other.d->architectures && d->singers == other.d->singers && d->groups == other.d->groups);
+    }
     bool ServiceMetadata::operator!=(const ServiceMetadata &other) const { return !(*this == other); }
 
     ServiceInstanceDetails::ServiceInstanceDetails() : d(new ServiceInstanceDetailsData) {}

@@ -7,8 +7,11 @@
 #include <QList>
 #include <QObject>
 #include <QScopedPointer>
+#include <QUuid>
 
+#include <synth/CrossSingerResynthesis.h>
 #include <synth/SynthesisModel.h>
+#include <synth/SynthesisWaitOperation.h>
 #include <synth/synthglobal.h>
 
 namespace Core {
@@ -54,13 +57,23 @@ namespace Synth {
         QList<SynthesisPiece *> piecesForClip(dspx::SingingClip *clip) const;
         /** Returns pieces intersecting a clip-content-relative range. */
         QList<SynthesisPiece *> piecesInRange(dspx::SingingClip *clip, double position, double length) const;
+        SynthesisPiece *pieceById(const QUuid &id) const;
         int synthesizingPieceCount() const;
         int queuedPieceCount() const;
+
+        void synchronizeDocument();
+        SynthesisWaitOperation *waitForSynthesis(const SynthesisWaitRequest &request = {}, QObject *parent = nullptr);
+        CrossSingerResynthesisPreview previewCrossSingerResynthesis(const QList<SynthesisPiece *> &pieces,
+                                                                    const CrossSingerResynthesisPlan &plan) const;
+        CrossSingerResynthesisJob *startCrossSingerResynthesis(const QList<SynthesisPiece *> &pieces,
+                                                               const CrossSingerResynthesisPlan &plan,
+                                                               QObject *parent = nullptr);
 
         Q_INVOKABLE void resynthesizeProject(Synth::SynthesisTaskType fromType, bool readCache = true, bool writeCache = true);
         Q_INVOKABLE void resynthesizeClip(dspx::SingingClip *clip, Synth::SynthesisTaskType fromType, bool readCache = true, bool writeCache = true);
         Q_INVOKABLE void resynthesizePiece(Synth::SynthesisPiece *piece, Synth::SynthesisTaskType fromType, bool readCache = true, bool writeCache = true);
         Q_INVOKABLE bool cancelPiece(Synth::SynthesisPiece *piece);
+        Q_INVOKABLE bool cancelClip(dspx::SingingClip *clip);
         Q_INVOKABLE void resynthesizeWithOtherSingers(Synth::SynthesisPiece *piece);
         Q_INVOKABLE bool cancelPieceTask(Synth::SynthesisPiece *piece);
         Q_INVOKABLE void cancelAll();

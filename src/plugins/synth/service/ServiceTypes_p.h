@@ -8,8 +8,6 @@
 
 #include <QSharedData>
 
-#include <synth/internal/Dtos.h>
-
 namespace Synth {
 
     class ServiceInstanceConfigurationData : public QSharedData {
@@ -65,7 +63,7 @@ namespace Synth {
     public:
         QList<ArchitectureMetadata> architectures;
         QList<SingerMetadata> singers;
-        QList<Internal::Api::V1::GroupMetadata> groups;
+        QList<GroupMetadata> groups;
     };
 
     class ServiceInstanceDetailsData : public QSharedData {

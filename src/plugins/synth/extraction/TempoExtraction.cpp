@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-#include "TempoExtractionPlanner.h"
+#include "TempoExtraction.h"
 
 #include <algorithm>
 #include <cmath>
@@ -16,7 +16,21 @@
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
 
-namespace Synth::Internal {
+#include <dspxmodelORM/AudioClip.h>
+#include <dspxmodelORM/ClipSequence.h>
+#include <dspxmodelORM/Model.h>
+#include <dspxmodelORM/Tempo.h>
+#include <dspxmodelORM/TempoSequence.h>
+#include <dspxmodelORM/Track.h>
+#include <dspxmodelORM/TrackList.h>
+
+#include <coreplugin/ProjectWindowInterface.h>
+#include <dspxproject/Document.h>
+#include <dspxproject/ProjectDocumentContext.h>
+#include <dspxproject/ProjectTimeline.h>
+#include <transactional/TransactionController.h>
+
+namespace Synth {
 
     namespace {
 
@@ -750,7 +764,8 @@ namespace Synth::Internal {
 
     }
 
-    TempoExtractionPlan planExtractedTempo(const TempoExtractionInput &input, const TempoExtractionOptions &options, const std::shared_ptr<std::atomic_bool> &cancelled) {
+    TempoExtractionPlan planExtractedTempo(const TempoExtractionInput &input, const TempoExtractionOptions &options, const std::shared_ptr<std::atomic_bool> &cancelledArg) {
+        const auto cancelled = cancelledArg ? cancelledArg : std::make_shared<std::atomic_bool>(false);
         TempoExtractionPlan plan;
         const auto fail = [&](const char *message) {
             plan.error = QCoreApplication::translate("Synth::Internal::TempoExtractionPreview", message);
@@ -952,6 +967,124 @@ namespace Synth::Internal {
         displayInput.startSeconds = startSeconds;
         plan.candidateBeats = beatLines(displayInput, plan.tempi, cancelled);
         return plan;
+    }
+
+    std::optional<TempoExtractionInput> buildTempoExtractionInput(Core::ProjectWindowInterface *window,
+                                                                  dspx::AudioClip *clip,
+                                                                  const QList<ExtractedBeat> &beats,
+                                                                  QString *errorMessage) {
+        if (!window || !clip || !clip->clipSequence() || clip->clipLength() <= 0) {
+            if (errorMessage)
+                *errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The audio clip is unavailable.");
+            return std::nullopt;
+        }
+        auto *timeline = window->projectTimeline()->musicTimeline();
+        const double startMsec = timeline->create(0, 0, clip->position()).millisecond();
+        const double endMsec = timeline->create(0, 0, clip->position() + clip->clipLength()).millisecond();
+        if (!std::isfinite(startMsec) || !std::isfinite(endMsec) || startMsec < 0 || endMsec > std::numeric_limits<int>::max() || endMsec - startMsec < 1) {
+            if (errorMessage)
+                *errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The audio region exceeds the supported time range.");
+            return std::nullopt;
+        }
+        TempoExtractionInput input;
+        input.beats = beats;
+        input.tempi = timeline->tempi();
+        input.timeSignatures = timeline->timeSignatures();
+        input.resolution = timeline->ticksPerQuarterNote();
+        input.position = clip->position();
+        input.clipStart = clip->clipStart();
+        input.clipLength = clip->clipLength();
+        input.length = clip->length();
+        input.startSeconds = startMsec / 1000.0;
+        input.durationSeconds = (endMsec - startMsec) / 1000.0;
+        return input;
+    }
+
+    AudioExtractionApplyResult applyTempoExtractionPlan(Core::ProjectWindowInterface *window,
+                                                        dspx::AudioClip *clip,
+                                                        const TempoExtractionPlan &plan) {
+        AudioExtractionApplyResult result;
+        if (!window || !clip || !clip->clipSequence()) {
+            result.status = AudioExtractionApplyResult::InvalidSource;
+            result.errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The original audio clip is no longer available.");
+            return result;
+        }
+        auto *document = window->projectDocumentContext()->document();
+        if (!document || clip->model() != document->model()
+            || !document->model()->tracks()->items().contains(clip->clipSequence()->track())) {
+            result.status = AudioExtractionApplyResult::InvalidSource;
+            result.errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The original audio clip is no longer available.");
+            return result;
+        }
+        if (!plan.isValid() || plan.begin < 0 || plan.end < plan.begin || plan.position < 0
+            || plan.clipStart < 0 || plan.clipLength <= 0 || plan.length < 0) {
+            result.status = AudioExtractionApplyResult::Failed;
+            result.errorMessage = plan.error.isEmpty()
+                ? QCoreApplication::translate("Synth::TempoExtraction", "The tempo plan is invalid.")
+                : plan.error;
+            return result;
+        }
+        for (auto it = plan.tempi.lowerBound(plan.begin); it != plan.tempi.cend() && it.key() <= plan.end; ++it) {
+            if (it.key() < 0 || !std::isfinite(it.value()) || it.value() < 10.0 || it.value() > 1000.0) {
+                result.status = AudioExtractionApplyResult::Failed;
+                result.errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The tempo plan contains an invalid tempo value.");
+                return result;
+            }
+        }
+        auto *timeline = window->projectTimeline()->musicTimeline();
+        const auto currentTempi = timeline->tempi();
+        auto desiredTempi = currentTempi;
+        desiredTempi.erase(desiredTempi.lowerBound(plan.begin), desiredTempi.lowerBound(plan.end));
+        for (auto it = plan.tempi.lowerBound(plan.begin); it != plan.tempi.cend() && it.key() <= plan.end; ++it)
+            desiredTempi.insert(it.key(), it.value());
+        const bool clipChanged = clip->position() != plan.position || clip->clipStart() != plan.clipStart
+            || clip->clipLength() != plan.clipLength || clip->length() != plan.length;
+        if (desiredTempi == currentTempi && !clipChanged) {
+            result.status = AudioExtractionApplyResult::NoChange;
+            return result;
+        }
+        auto *controller = document->transactionController();
+        const auto transaction = controller->beginTransaction();
+        if (transaction == Core::TransactionController::TransactionId::Invalid) {
+            result.status = AudioExtractionApplyResult::TransactionConflict;
+            result.errorMessage = QCoreApplication::translate("Synth::TempoExtraction", "The extracted tempo transaction could not be started.");
+            return result;
+        }
+        auto *model = document->model();
+        auto *sequence = model->tempos();
+        const auto abort = [&](const QString &message) {
+            controller->abortTransaction(transaction);
+            result.status = AudioExtractionApplyResult::Failed;
+            result.errorMessage = message;
+            return result;
+        };
+        const auto existing = sequence->slice(plan.begin, plan.end - plan.begin);
+        for (auto *item : existing) {
+            if (!desiredTempi.contains(item->position())) {
+                if (!sequence->removeItem(item) || !model->destroyItem(item))
+                    return abort(QCoreApplication::translate("Synth::TempoExtraction", "The extracted tempo could not be applied."));
+            }
+        }
+        for (auto it = desiredTempi.lowerBound(plan.begin); it != desiredTempi.cend() && it.key() <= plan.end; ++it) {
+            const auto items = sequence->slice(it.key(), 1);
+            if (!items.isEmpty()) {
+                items.first()->setValue(it.value());
+            } else {
+                auto *item = model->createTempo();
+                item->setPosition(it.key());
+                item->setValue(it.value());
+                if (!sequence->insertItem(item))
+                    return abort(QCoreApplication::translate("Synth::TempoExtraction", "The extracted tempo could not be applied."));
+            }
+        }
+        clip->setPosition(plan.position);
+        clip->setClipStart(plan.clipStart);
+        clip->setClipLength(plan.clipLength);
+        clip->setLength(plan.length);
+        if (!controller->commitTransaction(transaction, QCoreApplication::translate("Synth::Internal::AudioExtractionAddOn", "Extracting tempo")))
+            return abort(QCoreApplication::translate("Synth::TempoExtraction", "The extracted tempo could not be applied."));
+        result.status = AudioExtractionApplyResult::Applied;
+        return result;
     }
 
 }

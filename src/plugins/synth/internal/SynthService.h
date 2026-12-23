@@ -12,6 +12,7 @@
 #include <synth/ServiceTypes.h>
 
 namespace Synth {
+    class AudioExtractionService;
     class SynthInterface;
     class SynthesisTaskManager;
 }
@@ -63,6 +64,7 @@ namespace Synth::Internal {
         static SynthService *s_instance;
         SynthInterface *m_interface{};
         SynthesisTaskManager *m_taskManager{};
+        AudioExtractionService *m_extractionService{};
         Api::ApiClient *m_apiClient{};
         MetadataRefreshController *m_metadataController{};
         std::unique_ptr<CoreMetadataRegistry> m_coreRegistry;

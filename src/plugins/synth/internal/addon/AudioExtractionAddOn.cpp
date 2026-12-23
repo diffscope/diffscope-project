@@ -12,7 +12,6 @@
 
 #include <QDateTime>
 #include <QDir>
-#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QList>
@@ -22,55 +21,40 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QRegularExpression>
-#include <QSaveFile>
-#include <QSet>
 #include <QStandardPaths>
-#include <QTemporaryDir>
 #include <QVariant>
 
-#include <CoreApi/applicationinfo.h>
 #include <CoreApi/filelocker.h>
 #include <CoreApi/runtimeinterface.h>
 
-#include <opendspx/track.h>
-
 #include <QAKCore/actioncontext.h>
 
-#include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeSignature.h>
 #include <SVSCraftCore/MusicTimeline.h>
 #include <SVSCraftCore/SVSCraftNamespace.h>
 #include <SVSCraftQuick/MessageBox.h>
 
 #include <dspxmodelORM/ClipSequence.h>
-#include <dspxmodelORM/FreeValueDataArray.h>
 #include <dspxmodelORM/Model.h>
-#include <dspxmodelORM/Note.h>
-#include <dspxmodelORM/NoteSequence.h>
-#include <dspxmodelORM/Parameter.h>
-#include <dspxmodelORM/ParameterMap.h>
-#include <dspxmodelORM/SingingClip.h>
-#include <dspxmodelORM/Tempo.h>
-#include <dspxmodelORM/TempoSequence.h>
 #include <dspxmodelORM/Track.h>
 #include <dspxmodelORM/TrackList.h>
 #include <dspxmodelSelectionModel/SelectionModel.h>
 
 #include <uishell/DialogPositioner.h>
 
-#include <coreplugin/CoreInterface.h>
+#include <coreplugin/ProjectWindowInterface.h>
 #include <dspxproject/Document.h>
 #include <dspxproject/ProjectDocumentContext.h>
 #include <dspxproject/ProjectTimeline.h>
-#include <coreplugin/ProjectWindowInterface.h>
-#include <coreplugin/SingerSettings.h>
-#include <singercatalog/ArchitectureInfo.h>
-#include <singercatalog/DefaultLyricManager.h>
+#include <transactional/TransactionController.h>
 
 #include <audio/AudioClipAudioContext.h>
 #include <audio/EmbeddedAudio.h>
+#include <synth/AudioExtractionService.h>
+#include <synth/AudioExtractionTypes.h>
+#include <synth/SynthInterface.h>
+#include <synth/TempoExtraction.h>
 #include <synth/internal/TempoExtractionPreview.h>
-#include <transactional/TransactionController.h>
 
 namespace Synth::Internal {
 
@@ -97,55 +81,6 @@ namespace Synth::Internal {
 #endif
         }
 
-        bool copyFile(const QString &source, const QString &target) {
-            QFile input(source);
-            QSaveFile output(target);
-            if (!input.open(QIODevice::ReadOnly) || !output.open(QIODevice::WriteOnly))
-                return false;
-            while (!input.atEnd()) {
-                const auto bytes = input.read(1024 * 1024);
-                if (bytes.isEmpty() || output.write(bytes) != bytes.size())
-                    return false;
-            }
-            return output.commit();
-        }
-
-        QString temporaryDirectoryPath(const QString &name) {
-            const auto base = QDir(Core::ApplicationInfo::applicationLocation(Core::ApplicationInfo::TempData)).filePath(QStringLiteral("synth"));
-            QDir().mkpath(base);
-            return QDir(base).filePath(name + QStringLiteral("-XXXXXX"));
-        }
-
-        QList<QVariant> resamplePitch(const AudioExtractionResult &result, SVS::MusicTimeline *timeline, int position, int length) {
-            const int step = dspx::FreeValueDataArray::step();
-            const int count = length / step + (length % step != 0);
-            const double startMsec = timeline->create(0, 0, position).millisecond();
-            QList<QVariant> values;
-            values.reserve(count);
-            auto segment = result.pitch.cbegin();
-            for (int index = 0; index < count; ++index) {
-                const double seconds = (timeline->create(0, 0, position + index * step).millisecond() - startMsec) / 1000;
-                while (segment != result.pitch.cend() && seconds >= segment->startSeconds + segment->cents.size() / result.pitchSampleRate)
-                    ++segment;
-                if (segment == result.pitch.cend() || seconds < segment->startSeconds || segment->cents.isEmpty()) {
-                    values.append(QVariant());
-                    continue;
-                }
-                const double samplePosition = (seconds - segment->startSeconds) * result.pitchSampleRate;
-                const auto left = std::min(static_cast<qsizetype>(std::floor(samplePosition)), segment->cents.size() - 1);
-                const auto right = std::min(left + 1, segment->cents.size() - 1);
-                double rightCent = segment->cents.at(right);
-                const auto next = segment + 1;
-                if (left == right && next != result.pitch.cend() && !next->cents.isEmpty()
-                    && qFuzzyCompare(next->startSeconds, segment->startSeconds + segment->cents.size() / result.pitchSampleRate)) {
-                    rightCent = next->cents.first();
-                }
-                const double cent = std::lerp(segment->cents.at(left), rightCent, samplePosition - left);
-                values.append(SingerCatalog::ParameterInfo::toDspxModelValue(cent / 12800.0));
-            }
-            return values;
-        }
-
     }
 
     struct AudioExtractionAddOn::Operation {
@@ -157,7 +92,7 @@ namespace Synth::Internal {
         QString name;
         QString directory;
         dspx::AudioPathInfo sourcePath;
-        ExtractionAudioCodec::Input input;
+        AudioExtractionInput input;
         int position{};
         int clipStart{};
         int clipLength{};
@@ -302,10 +237,11 @@ namespace Synth::Internal {
             return;
         }
         auto clip = operation.source.data();
-        auto audioContext = Audio::AudioClipAudioContext::of(clip);
-        const auto sourceFile = audioContext ? audioContext->realAudioPath() : QString();
-        if (sourceFile.isEmpty() || !QFileInfo(sourceFile).isFile()) {
-            showError(tr("The audio file for the selected clip is unavailable."));
+        auto windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
+        QString inputError;
+        const auto builtInput = AudioExtractionInput::fromAudioClip(windowInterface, clip, &inputError);
+        if (!builtInput) {
+            showError(inputError);
             return;
         }
         operation.overwriteFiles.clear();
@@ -331,7 +267,6 @@ namespace Synth::Internal {
                 }
             }
             if (!conflicts.isEmpty()) {
-                auto windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
                 const auto answer = SVS::MessageBox::warning(Core::RuntimeInterface::qmlEngine(), windowInterface->window(),
                     tr("Overwrite Separated Audio"),
                     tr("The following files may be replaced by the separated tracks. Overwrite matching files?\n%1").arg(conflicts.join(u'\n')),
@@ -344,7 +279,6 @@ namespace Synth::Internal {
                 }
             }
         }
-        auto windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
         auto timeline = windowInterface->projectTimeline()->musicTimeline();
         operation.track = clip->clipSequence()->track();
         operation.name = clip->name();
@@ -355,15 +289,16 @@ namespace Synth::Internal {
         operation.sourcePath = clip->path();
         operation.tempi = timeline->tempi();
         operation.timeSignatures = timeline->timeSignatures();
-        operation.fileSize = QFileInfo(sourceFile).size();
-        operation.fileModified = QFileInfo(sourceFile).lastModified();
-        const double start = timeline->create(0, 0, clip->position()).millisecond();
-        const double contentStart = timeline->create(0, 0, clip->start()).millisecond();
-        const double end = timeline->create(0, 0, clip->position() + clip->clipLength()).millisecond();
-        operation.input = {sourceFile, clip->path().userData, clip->path().formatEntryClassName, (start - contentStart) / 1000, (end - start) / 1000};
-        if (operation.type == AudioExtractionTask::Tempo && (!std::isfinite(start) || !std::isfinite(end) || start < 0 || end > std::numeric_limits<int>::max() || end - start < 1)) {
-            showError(tr("The audio region exceeds the supported time range."));
-            return;
+        const QFileInfo sourceFileInfo(builtInput->filePath);
+        operation.fileSize = sourceFileInfo.size();
+        operation.fileModified = sourceFileInfo.lastModified();
+        operation.input = *builtInput;
+        if (operation.type == AudioExtractionTask::Tempo) {
+            QString tempoError;
+            if (!buildTempoExtractionInput(windowInterface, clip, {}, &tempoError)) {
+                showError(tempoError);
+                return;
+            }
         }
         qCDebug(lcAudioExtractionScenario) << "Entered progressing state";
         m_task->start(extractorIndex, operation.input, outputTrackCount, outputRoutes, compression);
@@ -399,65 +334,21 @@ namespace Synth::Internal {
             showError(tr("The audio clip or project timeline changed. Extract the tempo again."));
             return;
         }
-        const auto &plan = m_tempoPreview->plan();
         auto &operation = *m_operation;
+        auto *windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
         if (!operation.readLock.acquire(operation.document->transactionController())) {
             qCWarning(lcAudioExtractionScenario) << "Could not acquire a document read lock.";
-            windowHandle()->cast<Core::ProjectWindowInterface>()->sendOperationConflictNotification();
+            windowInterface->sendOperationConflictNotification();
             return;
         }
-        auto document = operation.document.data();
-        auto model = document->model();
-        auto sequence = model->tempos();
-        auto source = operation.source.data();
-        const bool clipChanged = source->position() != plan.position || source->clipStart() != plan.clipStart || source->clipLength() != plan.clipLength || source->length() != plan.length;
-        if (plan.tempi == operation.tempi && !clipChanged) {
-            QMetaObject::invokeMethod(m_dialog, "accept");
-            return;
-        }
-        auto controller = document->transactionController();
         operation.readLock.release();
-        const auto transaction = controller->beginTransaction();
-        if (transaction == Core::TransactionController::TransactionId::Invalid) {
-            qCWarning(lcAudioExtractionScenario) << "The extracted tempo transaction could not be started.";
-            windowHandle()->cast<Core::ProjectWindowInterface>()->sendOperationConflictNotification();
+        const auto applyResult = applyTempoExtractionPlan(windowInterface, operation.source.data(), m_tempoPreview->plan());
+        if (applyResult.status == AudioExtractionApplyResult::TransactionConflict) {
+            windowInterface->sendOperationConflictNotification();
             return;
         }
-        qCDebug(lcAudioExtractionScenario) << "Entered committing state";
-        const auto abort = [&] {
-            qCDebug(lcAudioExtractionScenario) << "Entered aborting state";
-            controller->abortTransaction(transaction);
-            showError(tr("The extracted tempo could not be applied."));
-        };
-        const auto existing = sequence->slice(plan.begin, plan.end - plan.begin);
-        for (auto item : existing) {
-            if (!plan.tempi.contains(item->position())) {
-                if (!sequence->removeItem(item) || !model->destroyItem(item)) {
-                    abort();
-                    return;
-                }
-            }
-        }
-        for (auto it = plan.tempi.lowerBound(plan.begin); it != plan.tempi.cend() && it.key() <= plan.end; ++it) {
-            const auto items = sequence->slice(it.key(), 1);
-            if (!items.isEmpty()) {
-                items.first()->setValue(it.value());
-            } else {
-                auto item = model->createTempo();
-                item->setPosition(it.key());
-                item->setValue(it.value());
-                if (!sequence->insertItem(item)) {
-                    abort();
-                    return;
-                }
-            }
-        }
-        source->setPosition(plan.position);
-        source->setClipStart(plan.clipStart);
-        source->setClipLength(plan.clipLength);
-        source->setLength(plan.length);
-        if (!controller->commitTransaction(transaction, tr("Extracting tempo"))) {
-            abort();
+        if (applyResult.status != AudioExtractionApplyResult::Applied && applyResult.status != AudioExtractionApplyResult::NoChange) {
+            showError(applyResult.errorMessage);
             return;
         }
         qCDebug(lcAudioExtractionScenario) << "Entered completed state";
@@ -489,9 +380,14 @@ namespace Synth::Internal {
                 showError(tr("The audio clip or project timeline changed. Extract the tempo again."));
                 return;
             }
-            TempoExtractionInput input{result.beats, operation.tempi, operation.timeSignatures, timeline->ticksPerQuarterNote(), operation.position, operation.clipStart, operation.clipLength, operation.length,
-                timeline->create(0, 0, operation.position).millisecond() / 1000, operation.input.durationSeconds};
-            m_tempoPreview = new TempoExtractionPreview(input, operation.input, windowInterface, this);
+            QString tempoError;
+            const auto tempoInput = buildTempoExtractionInput(windowInterface, source, result.beats, &tempoError);
+            if (!tempoInput) {
+                operation.readLock.release();
+                showError(tempoError);
+                return;
+            }
+            m_tempoPreview = new TempoExtractionPreview(*tempoInput, operation.input, windowInterface, this);
             auto window = qobject_cast<QQuickWindow *>(windowInterface->window());
             QQmlComponent component(Core::RuntimeInterface::qmlEngine(), "DiffScope.Synth", "TempoExtractionPreviewDialog");
             if (component.isError())
@@ -524,100 +420,33 @@ namespace Synth::Internal {
 
     bool AudioExtractionAddOn::commitExtractedTracks(const AudioExtractionResult &result, dspx::Clip *&firstClip) {
         auto &operation = *m_operation;
-        auto windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
-        auto document = operation.document.data();
-        auto controller = document->transactionController();
+        auto *windowInterface = windowHandle()->cast<Core::ProjectWindowInterface>();
+        auto *service = SynthInterface::instance()->audioExtractionService();
         operation.readLock.release();
-        const auto transaction = controller->beginTransaction();
-        if (transaction == Core::TransactionController::TransactionId::Invalid) {
-            qCWarning(lcAudioExtractionScenario) << "The extracted track insertion transaction could not be started.";
+
+        AudioExtractionApplyResult applyResult;
+        if (operation.type == AudioExtractionTask::Notes) {
+            applyResult = service->applyExtractedNotes(windowInterface, operation.source.data(), result);
+        } else if (operation.type == AudioExtractionTask::Pitch) {
+            applyResult = service->applyExtractedPitch(windowInterface, operation.source.data(), result);
+        } else {
+            SeparatedTrackApplyOptions options;
+            options.outputMode = SeparatedTrackApplyOptions::LinkToFile;
+            options.directory = operation.directory;
+            options.approvedOverwrites = operation.overwriteFiles;
+            applyResult = service->applySeparatedAudio(windowInterface, operation.source.data(), result, options);
+        }
+
+        if (applyResult.status == AudioExtractionApplyResult::TransactionConflict) {
             windowInterface->sendOperationConflictNotification();
             return false;
         }
-
-        QTemporaryDir backups(temporaryDirectoryPath(QStringLiteral("extraction-backup")));
-        QStringList writtenFiles;
-        QMap<QString, QString> backupFiles;
-        const auto abort = [&](const QString &message) {
-            qCDebug(lcAudioExtractionScenario) << "Entered aborting state";
-            controller->abortTransaction(transaction);
-            QStringList failedRestores;
-            for (const auto &file : writtenFiles) {
-                const bool restored = backupFiles.contains(file) ? copyFile(backupFiles.value(file), file) : QFile::remove(file);
-                if (!restored)
-                    failedRestores.append(normalizedPath(file));
-            }
-            if (!failedRestores.isEmpty()) {
-                backups.setAutoRemove(false);
-                showError(tr("%1\nSome files could not be restored. Backups are in %2.\n%3").arg(message, normalizedPath(backups.path()), failedRestores.join(u'\n')));
-            } else {
-                showError(message);
-            }
-        };
-
-        QList<dspx::AudioPathInfo> paths;
-        if (operation.type == AudioExtractionTask::Separation) {
-            QSet<QString> names;
-            QStringList destinations;
-            for (const auto &stem : result.stems) {
-                const auto name = safeName(operation.name) + u'_' + safeName(stem.fileNameSuffix) + QStringLiteral(".wav");
-                if (names.contains(name.toCaseFolded())) {
-                    abort(tr("The separated track names produce duplicate file names."));
-                    return false;
-                }
-                names.insert(name.toCaseFolded());
-                const auto target = QDir(operation.directory).absoluteFilePath(name);
-                QFileInfo existing(target);
-                if (existing.exists() || existing.isSymLink()) {
-                    const auto approved = operation.overwriteFiles.constFind(fileKey(target));
-                    if (existing.isSymLink() || !existing.isFile() || approved == operation.overwriteFiles.cend()
-                        || approved->first != existing.size() || approved->second != existing.lastModified()) {
-                        abort(tr("An output file appeared or changed during extraction. Start again to confirm overwriting it."));
-                        return false;
-                    }
-                    const auto backup = backups.filePath(QString::number(backupFiles.size()) + QStringLiteral(".wav"));
-                    if (!backups.isValid() || !QFile::copy(target, backup)) {
-                        abort(tr("Could not back up an existing output file."));
-                        return false;
-                    }
-                    backupFiles.insert(target, backup);
-                }
-                destinations.append(target);
-            }
-            for (qsizetype index = 0; index < result.stems.size(); ++index) {
-                const auto target = destinations.at(index);
-                if (!copyFile(result.stems.at(index).filePath, target)) {
-                    abort(tr("Could not save the separated audio files."));
-                    return false;
-                }
-                writtenFiles.append(target);
-                const QFileInfo info(target);
-                dspx::AudioPathInfo path;
-                path.absoluteDir = info.absolutePath();
-                path.fileName = info.fileName();
-                path.digest = result.stems.at(index).digest;
-                const auto locker = windowInterface->projectDocumentContext()->fileLocker();
-                if (locker && !locker->path().isEmpty()) {
-                    const auto projectDirectory = QFileInfo(locker->path()).absoluteDir();
-                    const auto relative = projectDirectory.relativeFilePath(info.absoluteFilePath());
-                    if (!QDir::isAbsolutePath(relative) && relative != QStringLiteral("..") && !relative.startsWith(QStringLiteral("../")))
-                        path.relativeDir = projectDirectory.relativeFilePath(info.absolutePath());
-                }
-                paths.append(path);
-            }
-        }
-
-        if (const auto error = insertExtractedClips(result, paths, firstClip); !error.isEmpty()) {
-            abort(error);
+        if (applyResult.status != AudioExtractionApplyResult::Applied) {
+            showError(applyResult.errorMessage);
             return false;
         }
-        const auto description = operation.type == AudioExtractionTask::Notes ? tr("Extracting notes")
-            : operation.type == AudioExtractionTask::Pitch ? tr("Extracting pitch")
-            : tr("Separating audio");
-        if (!controller->commitTransaction(transaction, description)) {
-            abort(tr("Could not commit the extracted tracks."));
-            return false;
-        }
+        if (!applyResult.outputs.isEmpty())
+            firstClip = applyResult.outputs.first().clip.data();
         return true;
     }
 
@@ -648,89 +477,22 @@ namespace Synth::Internal {
         }
 
         m_operation->readLock.release();
-        QString error;
-        const auto status = store->apply(result.embeddedStems, conflicts, tr("Separating audio"), [&](const QList<dspx::AudioPathInfo> &paths) {
-            error = insertExtractedClips(result, paths, firstClip);
-            return error.isEmpty();
-        }, downgrade);
-        if (status == EmbeddedAudio::ApplyResult::Busy || status == EmbeddedAudio::ApplyResult::Stale) {
+        SeparatedTrackApplyOptions options;
+        options.outputMode = SeparatedTrackApplyOptions::Embed;
+        options.allowDowngrade = downgrade;
+        const auto applyResult = SynthInterface::instance()->audioExtractionService()->applySeparatedAudio(
+            window.data(), m_operation->source.data(), result, options);
+        if (applyResult.status == AudioExtractionApplyResult::TransactionConflict) {
             window->sendOperationConflictNotification();
-        } else if (status != EmbeddedAudio::ApplyResult::Applied) {
-            showError(error.isEmpty() ? tr("Could not commit the extracted tracks.") : error);
+            return false;
         }
-        return status == EmbeddedAudio::ApplyResult::Applied;
-    }
-
-    QString AudioExtractionAddOn::insertExtractedClips(const AudioExtractionResult &result, const QList<dspx::AudioPathInfo> &paths, dspx::Clip *&firstClip) {
-        const auto &operation = *m_operation;
-        auto model = operation.document->model();
-        auto tracks = model->tracks();
-        auto timeline = windowHandle()->cast<Core::ProjectWindowInterface>()->projectTimeline()->musicTimeline();
-        const bool singingExtraction = operation.type == AudioExtractionTask::Notes || operation.type == AudioExtractionTask::Pitch;
-        const auto count = singingExtraction ? 1 : result.stems.size();
-        int insertionIndex = tracks->items().indexOf(operation.track) + 1;
-        const auto startMsec = timeline->create(0, 0, operation.position).millisecond();
-        for (qsizetype index = 0; index < count; ++index) {
-            const auto name = operation.type == AudioExtractionTask::Notes
-                ? tr("%1 (Extracted notes)").arg(operation.name)
-                : operation.type == AudioExtractionTask::Pitch
-                    ? tr("%1 (Extracted pitch)").arg(operation.name)
-                    : tr("%1 (%2)").arg(operation.name, result.stems.at(index).name);
-            auto track = model->createTrack();
-            track->fromOpenDSPX(opendspx::Track{});
-            track->setName(name);
-            track->setColorId(operation.track->colorId());
-            if (!tracks->insertItem(insertionIndex++, track))
-                return tr("Could not insert the extracted tracks.");
-            dspx::Clip *clip;
-            if (singingExtraction) {
-                auto singing = model->createSingingClip();
-                Core::SingerSettings::applyDefaultSinger(singing);
-                clip = singing;
-                if (operation.type == AudioExtractionTask::Pitch) {
-                    auto parameter = model->createParameter();
-                    if (!singing->parameters()->insertItem(QStringLiteral("pitch"), parameter)
-                        || !parameter->freeEdited()->splice(0, 0, resamplePitch(result, timeline, operation.position, operation.clipLength)))
-                        return tr("Could not insert the extracted pitch.");
-                } else {
-                    auto lyrics = Core::CoreInterface::defaultLyricManager();
-                    const auto lyric = lyrics->getDefaultLyricForSingingClip(singing);
-                    for (const auto &extracted : result.notes) {
-                        const double startSeconds = std::clamp(extracted.startSeconds, 0.0, operation.input.durationSeconds);
-                        const double endSeconds = std::clamp(extracted.startSeconds + extracted.durationSeconds, 0.0, operation.input.durationSeconds);
-                        const int start = std::clamp(timeline->create(startMsec + startSeconds * 1000).totalTick() - operation.position, 0, operation.clipLength);
-                        const int end = std::clamp(timeline->create(startMsec + endSeconds * 1000).totalTick() - operation.position, 0, operation.clipLength);
-                        if (end <= start)
-                            continue;
-                        auto note = model->createNote();
-                        const int key = std::clamp(qRound(extracted.cent / 100.0), 0, 127);
-                        note->setKeyNumber(key);
-                        note->setCentShift(std::clamp(extracted.cent - key * 100, -50, 50));
-                        note->setPosition(start);
-                        note->setLength(end - start);
-                        note->setLyric(lyric);
-                        note->setLanguage(singing->defaultLanguage());
-                        if (!singing->notes()->insertItem(note))
-                            return tr("Could not insert the extracted notes.");
-                    }
-                }
-            } else {
-                auto audio = model->createAudioClip();
-                audio->setPath(paths.at(index));
-                clip = audio;
-            }
-            clip->setName(name);
-            clip->setPosition(operation.position);
-            clip->setClipStart(0);
-            clip->setClipLength(operation.clipLength);
-            clip->setLength(operation.clipLength);
-            clip->setGain(1);
-            if (!track->clips()->insertItem(clip))
-                return tr("Could not insert the extracted clips.");
-            if (!firstClip)
-                firstClip = clip;
+        if (applyResult.status != AudioExtractionApplyResult::Applied) {
+            showError(applyResult.errorMessage.isEmpty() ? tr("Could not commit the extracted tracks.") : applyResult.errorMessage);
+            return false;
         }
-        return {};
+        if (!applyResult.outputs.isEmpty())
+            firstClip = applyResult.outputs.first().clip.data();
+        return true;
     }
 
     void AudioExtractionAddOn::closeDialog() {

@@ -17,7 +17,6 @@
 #include <synth/SynthInterface.h>
 #include <synth/SynthesisTask.h>
 #include <synth/SynthesisTaskManager.h>
-#include <synth/internal/SynthService.h>
 
 namespace Synth::Internal {
 
@@ -77,11 +76,11 @@ namespace Synth::Internal {
         QList<SynthesisTask *> m_tasks;
     };
 
-    ServiceStatusModel::ServiceStatusModel(SynthService *service, QObject *parent)
-        : QAbstractListModel(parent), m_service(service),
-          m_taskManager(SynthInterface::instance()->taskManager()) {
-        connect(m_service, &SynthService::serviceConfigurationsChanged, this, &ServiceStatusModel::rebuild);
-        connect(m_service, &SynthService::serviceDetailsChanged, this, &ServiceStatusModel::updateService);
+    ServiceStatusModel::ServiceStatusModel(QObject *parent)
+        : QAbstractListModel(parent), m_synth(SynthInterface::instance()),
+          m_taskManager(m_synth->taskManager()) {
+        connect(m_synth, &SynthInterface::serviceInstancesChanged, this, &ServiceStatusModel::rebuild);
+        connect(m_synth, &SynthInterface::serviceInstanceDetailsChanged, this, &ServiceStatusModel::updateService);
         connect(m_taskManager, &SynthesisTaskManager::taskAdded, this, &ServiceStatusModel::scheduleTaskUpdate);
         connect(m_taskManager, &SynthesisTaskManager::taskChanged, this, &ServiceStatusModel::scheduleTaskUpdate);
         connect(m_taskManager, &SynthesisTaskManager::taskRemoved, this, [this] { synchronizeTasks(); });
@@ -116,7 +115,7 @@ namespace Synth::Internal {
             default:
                 break;
         }
-        const auto details = m_service->serviceInstanceDetails(configuration.id());
+        const auto details = m_synth->serviceInstanceDetails(configuration.id());
         switch (role) {
             case HealthStatusRole:
                 return static_cast<int>(details.healthStatus());
@@ -178,7 +177,7 @@ namespace Synth::Internal {
 
     void ServiceStatusModel::rebuild() {
         beginResetModel();
-        m_configurations = m_service->serviceConfigurations();
+        m_configurations = m_synth->serviceInstances();
         QSet<QUuid> serviceIds;
         for (const auto &configuration : std::as_const(m_configurations)) {
             serviceIds.insert(configuration.id());

@@ -6,7 +6,9 @@
 
 #include <coreplugin/ProjectWindowInterface.h>
 
+#include <synth/SynthesisPiece.h>
 #include <synth/internal/SynthesisProjectAddOn.h>
+#include <synth/private/CrossSingerResynthesis_p.h>
 
 namespace Synth {
 
@@ -43,6 +45,16 @@ namespace Synth {
                              : QList<SynthesisPiece *>{};
     }
 
+    SynthesisPiece *ProjectSynthesisContext::pieceById(const QUuid &id) const {
+        if (id.isNull())
+            return nullptr;
+        for (auto *piece : pieces()) {
+            if (piece && piece->id() == id)
+                return piece;
+        }
+        return nullptr;
+    }
+
     int ProjectSynthesisContext::synthesizingPieceCount() const {
         Q_D(const ProjectSynthesisContext);
         return d->controller ? d->controller->synthesizingPieceCount() : 0;
@@ -51,6 +63,32 @@ namespace Synth {
     int ProjectSynthesisContext::queuedPieceCount() const {
         Q_D(const ProjectSynthesisContext);
         return d->controller ? d->controller->queuedPieceCount() : 0;
+    }
+
+    void ProjectSynthesisContext::synchronizeDocument() {
+        Q_D(ProjectSynthesisContext);
+        if (d->controller) {
+            d->controller->processPendingWork();
+            d->controller->synchronizeDocument();
+        }
+    }
+
+    SynthesisWaitOperation *ProjectSynthesisContext::waitForSynthesis(const SynthesisWaitRequest &request, QObject *parent) {
+        Q_D(ProjectSynthesisContext);
+        return new SynthesisWaitOperation(d->controller, request, parent);
+    }
+
+    CrossSingerResynthesisPreview ProjectSynthesisContext::previewCrossSingerResynthesis(const QList<SynthesisPiece *> &pieces,
+                                                                                         const CrossSingerResynthesisPlan &plan) const {
+        Q_D(const ProjectSynthesisContext);
+        return Internal::compileCrossSingerPlans(d->controller, pieces, plan);
+    }
+
+    CrossSingerResynthesisJob *ProjectSynthesisContext::startCrossSingerResynthesis(const QList<SynthesisPiece *> &pieces,
+                                                                                    const CrossSingerResynthesisPlan &plan,
+                                                                                    QObject *parent) {
+        Q_D(ProjectSynthesisContext);
+        return new CrossSingerResynthesisJob(d->controller, pieces, plan, parent);
     }
 
     void ProjectSynthesisContext::resynthesizeProject(SynthesisTaskType fromType, bool readCache, bool writeCache) {
@@ -80,6 +118,17 @@ namespace Synth {
     bool ProjectSynthesisContext::cancelPiece(SynthesisPiece *piece) {
         Q_D(ProjectSynthesisContext);
         return d->controller && d->controller->cancelPiece(piece);
+    }
+
+    bool ProjectSynthesisContext::cancelClip(dspx::SingingClip *clip) {
+        Q_D(ProjectSynthesisContext);
+        if (!d->controller || !clip)
+            return false;
+        bool canceled = false;
+        for (auto *piece : piecesForClip(clip)) {
+            canceled = d->controller->cancelPiece(piece) || canceled;
+        }
+        return canceled;
     }
 
     bool ProjectSynthesisContext::cancelPieceTask(SynthesisPiece *piece) {

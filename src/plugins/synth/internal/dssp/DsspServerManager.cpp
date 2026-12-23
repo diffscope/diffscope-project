@@ -111,6 +111,8 @@ namespace Synth::Internal {
         });
         connect(m_process, &QProcess::started, this, [this] {
             qCInfo(lcDsspServer) << "Server process started";
+            m_lastRunFailed = false;
+            m_lastErrorMessage.clear();
             if (m_stopping)
                 m_process->terminate();
             Q_EMIT stateChanged();
@@ -124,7 +126,8 @@ namespace Synth::Internal {
             m_stopping = false;
             const bool restart = std::exchange(m_restartPending, false);
             if (!expected)
-                fail(tr("Could not start DiffSinger Synthesis Program:\n%1").arg(m_startExecutable));
+                fail(tr("Could not start DiffSinger Synthesis Program:\n%1").arg(m_startExecutable),
+                     tr("Could not start DiffSinger Synthesis Program."));
             Q_EMIT stateChanged();
             if (restart && !m_shutdown) {
                 if (m_packageOperationActive)
@@ -290,6 +293,10 @@ namespace Synth::Internal {
         return m_process->state() == QProcess::Running;
     }
 
+    bool DsspServerManager::isTransitioning() const {
+        return m_startPending || m_stopping || m_restartPending || m_process->state() == QProcess::Starting;
+    }
+
     bool DsspServerManager::canStart() const {
         return !m_shutdown && !m_packageOperationActive && !m_installations->busy() && !m_stopping && !m_startPending && m_process->state() == QProcess::NotRunning && !executablePath().isEmpty();
     }
@@ -308,6 +315,10 @@ namespace Synth::Internal {
 
     bool DsspServerManager::isShuttingDown() const {
         return m_shutdown;
+    }
+
+    QString DsspServerManager::lastErrorMessage() const {
+        return m_lastErrorMessage;
     }
 
     bool DsspServerManager::beginPackageOperation(QWindow *parent, QString *errorMessage) {
@@ -449,10 +460,12 @@ namespace Synth::Internal {
             return;
         m_lastRunFailed = false;
         m_failureMessage.clear();
+        m_lastErrorMessage.clear();
         m_startConfiguration = m_configuration;
         m_startExecutable = executablePath();
         if (!QFileInfo(m_startExecutable).isFile()) {
-            fail(tr("DiffSinger Synthesis Program was not found:\n%1").arg(m_startExecutable));
+            fail(tr("DiffSinger Synthesis Program was not found:\n%1").arg(m_startExecutable),
+                 tr("DiffSinger Synthesis Program was not found."));
             return;
         }
         QString directoryError;
@@ -541,10 +554,11 @@ namespace Synth::Internal {
         Q_EMIT stateChanged();
     }
 
-    void DsspServerManager::fail(const QString &message) {
+    void DsspServerManager::fail(const QString &message, const QString &publicMessage) {
         qCWarning(lcDsspServer) << "Server operation failed" << message;
         m_lastRunFailed = true;
         m_failureMessage = message;
+        m_lastErrorMessage = publicMessage.isEmpty() ? message : publicMessage;
         Q_EMIT stateChanged();
         notifyFailure();
     }

@@ -19,7 +19,6 @@
 #include <dspxmodelORM/Handle.h>
 #include <synth/ServiceTypes.h>
 #include <synth/SynthesisModel.h>
-#include <synth/internal/SynthesisPipeline.h>
 
 // We have to include this to make lupdate know where `SynthesisProjectAddOn` is
 // Otherwise it will warn that the class is not found

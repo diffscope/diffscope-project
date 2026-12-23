@@ -4,6 +4,8 @@
 #ifndef DIFFSCOPE_SYNTH_SERVICETYPES_H
 #define DIFFSCOPE_SYNTH_SERVICETYPES_H
 
+#include <optional>
+
 #include <QDateTime>
 #include <QJsonArray>
 #include <QJsonObject>
@@ -21,9 +23,23 @@
 
 namespace Synth {
 
-    namespace Internal {
-        struct SynthesisMetadataAccess;
-    }
+    struct SynthesisContext;
+
+    enum class PronunciationMode {
+        Full,
+        Skip,
+    };
+
+    enum class PhonemeMode {
+        Full,
+        TokenOnly,
+        Skip,
+    };
+
+    enum class DurationMode {
+        Full,
+        Skip,
+    };
 
     class ServiceInstanceConfigurationData;
 
@@ -104,6 +120,82 @@ namespace Synth {
         QSharedDataPointer<ServiceInstanceConfigurationData> d;
     };
 
+    struct SYNTH_EXPORT ParameterPipelineMetadata {
+        Q_GADGET
+        Q_PROPERTY(Type type MEMBER type)
+        Q_PROPERTY(QStringList dependsOn MEMBER dependsOn)
+        Q_PROPERTY(RetakeMode retakeMode MEMBER retakeMode)
+
+    public:
+        enum Type {
+            Direct,
+            Indirect,
+        };
+        Q_ENUM(Type)
+
+        enum RetakeMode {
+            NoRetake,
+            FullRetake,
+            RangeRetake,
+        };
+        Q_ENUM(RetakeMode)
+
+        Type type{Direct};
+        QStringList dependsOn;
+        RetakeMode retakeMode{NoRetake};
+
+        QJsonObject toJson() const;
+        static bool fromJson(const QJsonObject &object, ParameterPipelineMetadata *result,
+                             QString *errorMessage = nullptr);
+        bool operator==(const ParameterPipelineMetadata &) const = default;
+        bool operator!=(const ParameterPipelineMetadata &) const = default;
+    };
+
+    struct SYNTH_EXPORT GroupLanguageMetadata {
+        Q_GADGET
+        Q_PROPERTY(QString name MEMBER name)
+        Q_PROPERTY(QString defaultLyric MEMBER defaultLyric)
+
+    public:
+        QString name;
+        QString defaultLyric;
+        PronunciationMode pronunciationMode{PronunciationMode::Full};
+        PhonemeMode phonemeMode{PhonemeMode::Full};
+
+        QJsonObject toJson() const;
+        static bool fromJson(const QJsonObject &object, GroupLanguageMetadata *result,
+                             QString *errorMessage = nullptr);
+        bool operator==(const GroupLanguageMetadata &) const = default;
+        bool operator!=(const GroupLanguageMetadata &) const = default;
+    };
+
+    struct SYNTH_EXPORT GroupMetadata {
+        Q_GADGET
+        Q_PROPERTY(QString id MEMBER id)
+        Q_PROPERTY(QString architectureId MEMBER architectureId)
+        Q_PROPERTY(QStringList audioDependencies MEMBER audioDependencies)
+        Q_PROPERTY(bool mixable MEMBER mixable)
+        Q_PROPERTY(QJsonValue outputAudio MEMBER outputAudio)
+        Q_PROPERTY(QJsonValue architectureSpecificInfo MEMBER architectureSpecificInfo)
+
+    public:
+        QString id;
+        QString architectureId;
+        QMap<QString, GroupLanguageMetadata> languages;
+        DurationMode durationMode{DurationMode::Full};
+        QMap<QString, ParameterPipelineMetadata> parameterPipeline;
+        QStringList audioDependencies;
+        bool mixable{};
+        QJsonValue outputAudio{QJsonValue::Undefined};
+        QJsonValue architectureSpecificInfo;
+
+        QJsonObject toJson() const;
+        static bool fromJson(const QJsonObject &object, GroupMetadata *result,
+                             QString *errorMessage = nullptr);
+        bool operator==(const GroupMetadata &) const = default;
+        bool operator!=(const GroupMetadata &) const = default;
+    };
+
     class ArchitectureMetadataData;
 
     class SYNTH_EXPORT ArchitectureMetadata {
@@ -112,6 +204,7 @@ namespace Synth {
         Q_PROPERTY(QString name READ name WRITE setName)
         Q_PROPERTY(QJsonArray parameters READ parameters WRITE setParameters)
         Q_PROPERTY(QJsonValue defaultArchExtra READ defaultArchExtra WRITE setDefaultArchExtra)
+        Q_PROPERTY(QJsonValue extraSchema READ extraSchema WRITE setExtraSchema)
 
     public:
         ArchitectureMetadata();
@@ -130,6 +223,8 @@ namespace Synth {
         QJsonObject parameter(const QString &id) const;
         QJsonValue defaultArchExtra() const;
         void setDefaultArchExtra(const QJsonValue &extra);
+        QJsonValue extraSchema() const;
+        void setExtraSchema(const QJsonValue &schema);
 
         QJsonObject toJson() const;
         static bool fromJson(const QJsonObject &object, ArchitectureMetadata *result,
@@ -138,7 +233,6 @@ namespace Synth {
         bool operator!=(const ArchitectureMetadata &other) const;
 
     private:
-        friend struct Internal::SynthesisMetadataAccess;
         QSharedDataPointer<ArchitectureMetadataData> d;
     };
 
@@ -167,10 +261,12 @@ namespace Synth {
         Q_PROPERTY(QString name READ name WRITE setName)
         Q_PROPERTY(QStringList supportedParameters READ supportedParameters WRITE setSupportedParameters)
         Q_PROPERTY(QString mixGroup READ mixGroup WRITE setMixGroup)
+        Q_PROPERTY(QString groupId READ groupId WRITE setGroupId)
         Q_PROPERTY(LanguageMap languages READ languages WRITE setLanguages)
         Q_PROPERTY(QString defaultLanguage READ defaultLanguage WRITE setDefaultLanguage)
         Q_PROPERTY(QJsonValue architectureSpecificInfo READ architectureSpecificInfo WRITE setArchitectureSpecificInfo)
         Q_PROPERTY(QJsonValue defaultExtra READ defaultExtra WRITE setDefaultExtra)
+        Q_PROPERTY(QJsonValue extraSchema READ extraSchema WRITE setExtraSchema)
         Q_PROPERTY(QUrl avatarUrl READ avatarUrl WRITE setAvatarUrl)
         Q_PROPERTY(QUrl backgroundUrl READ backgroundUrl WRITE setBackgroundUrl)
         Q_PROPERTY(QJsonArray demos READ demos WRITE setDemos)
@@ -195,6 +291,8 @@ namespace Synth {
         void setSupportedParameters(const QStringList &parameters);
         QString mixGroup() const;
         void setMixGroup(const QString &mixGroup);
+        QString groupId() const;
+        void setGroupId(const QString &groupId);
         LanguageMap languages() const;
         void setLanguages(const LanguageMap &languages);
         QString defaultLanguage() const;
@@ -203,6 +301,8 @@ namespace Synth {
         void setArchitectureSpecificInfo(const QJsonValue &info);
         QJsonValue defaultExtra() const;
         void setDefaultExtra(const QJsonValue &extra);
+        QJsonValue extraSchema() const;
+        void setExtraSchema(const QJsonValue &schema);
         QUrl avatarUrl() const;
         void setAvatarUrl(const QUrl &url);
         QUrl backgroundUrl() const;
@@ -217,8 +317,35 @@ namespace Synth {
         bool operator!=(const SingerMetadata &other) const;
 
     private:
-        friend struct Internal::SynthesisMetadataAccess;
         QSharedDataPointer<SingerMetadataData> d;
+    };
+
+    struct SYNTH_EXPORT SynthesisPipeline {
+        QUuid serviceId;
+        ArchitectureMetadata architecture;
+        GroupMetadata group;
+        QString defaultLanguage;
+
+        bool isValid() const;
+        QStringList supportedParameters() const;
+        QStringList predictableParameters() const;
+        bool isParameterPredictable(const QString &parameterId) const;
+
+        bool operator==(const SynthesisPipeline &) const = default;
+        bool operator!=(const SynthesisPipeline &) const = default;
+    };
+
+    struct SYNTH_EXPORT SynthesisSettings {
+        double paddingBaseMilliseconds{100.0};
+        double paddingAdditionalMilliseconds{100.0};
+        double paddingGapMilliseconds{200.0};
+        QStringList restLyrics{QStringLiteral("AP"), QStringLiteral("SP")};
+        int parameterSampleRate{100};
+        int mixSampleRate{100};
+        QMap<QString, QJsonValue> architectureExtras;
+
+        bool operator==(const SynthesisSettings &) const = default;
+        bool operator!=(const SynthesisSettings &) const = default;
     };
 
     class ServiceMetadataData;
@@ -227,6 +354,7 @@ namespace Synth {
         Q_GADGET
         Q_PROPERTY(QList<Synth::ArchitectureMetadata> architectures READ architectures WRITE setArchitectures)
         Q_PROPERTY(QList<Synth::SingerMetadata> singers READ singers WRITE setSingers)
+        Q_PROPERTY(QList<Synth::GroupMetadata> groups READ groups WRITE setGroups)
 
     public:
         ServiceMetadata();
@@ -240,6 +368,11 @@ namespace Synth {
         void setArchitectures(const QList<ArchitectureMetadata> &architectures);
         QList<SingerMetadata> singers() const;
         void setSingers(const QList<SingerMetadata> &singers);
+        QList<GroupMetadata> groups() const;
+        void setGroups(const QList<GroupMetadata> &groups);
+
+        std::optional<SynthesisPipeline> resolvePipeline(const SynthesisContext &context, const QUuid &serviceId = {}) const;
+        static QStringList supportedParameters(const ArchitectureMetadata &architecture, const GroupMetadata &group);
 
         QJsonObject toJson() const;
         static bool fromJson(const QJsonObject &object, ServiceMetadata *result,
@@ -248,7 +381,6 @@ namespace Synth {
         bool operator!=(const ServiceMetadata &other) const;
 
     private:
-        friend struct Internal::SynthesisMetadataAccess;
         QSharedDataPointer<ServiceMetadataData> d;
     };
 
@@ -314,11 +446,19 @@ namespace Synth {
 
 }
 
+Q_DECLARE_METATYPE(Synth::PronunciationMode)
+Q_DECLARE_METATYPE(Synth::PhonemeMode)
+Q_DECLARE_METATYPE(Synth::DurationMode)
 Q_DECLARE_METATYPE(Synth::ServiceInstanceConfiguration)
+Q_DECLARE_METATYPE(Synth::ParameterPipelineMetadata)
+Q_DECLARE_METATYPE(Synth::GroupLanguageMetadata)
+Q_DECLARE_METATYPE(Synth::GroupMetadata)
 Q_DECLARE_METATYPE(Synth::ArchitectureMetadata)
 Q_DECLARE_METATYPE(Synth::SingerLanguageMetadata)
 Q_DECLARE_METATYPE(Synth::SingerMetadata::LanguageMap)
 Q_DECLARE_METATYPE(Synth::SingerMetadata)
+Q_DECLARE_METATYPE(Synth::SynthesisPipeline)
+Q_DECLARE_METATYPE(Synth::SynthesisSettings)
 Q_DECLARE_METATYPE(Synth::ServiceMetadata)
 Q_DECLARE_METATYPE(Synth::ServiceInstanceDetails)
 

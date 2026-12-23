@@ -30,7 +30,7 @@
 
 namespace Synth::Internal {
 
-    TempoExtractionPreview::TempoExtractionPreview(const TempoExtractionInput &input, const ExtractionAudioCodec::Input &audio, Core::ProjectWindowInterface *window, QObject *parent)
+    TempoExtractionPreview::TempoExtractionPreview(const TempoExtractionInput &input, const AudioExtractionInput &audio, Core::ProjectWindowInterface *window, QObject *parent)
         : QObject(parent), m_input(input), m_audio(audio), m_window(window), m_timeline(new SVS::MusicTimeline(input.resolution, this)),
           m_startValidator(new SVS::LongTimeValidator(this)), m_endValidator(new SVS::LongTimeValidator(this)), m_timeValidator(new SVS::LongTimeValidator(this)),
           m_waveformCancelled(std::make_shared<std::atomic_bool>(false)),
@@ -235,7 +235,7 @@ namespace Synth::Internal {
         if (!std::isfinite(seconds) || !std::isfinite(radius) || radius <= 0 || m_input.beats.isEmpty())
             return;
         const auto localSeconds = seconds - begin();
-        auto it = std::lower_bound(m_input.beats.cbegin(), m_input.beats.cend(), localSeconds, [](const ExtractionBeat &beat, double time) { return beat.seconds < time; });
+        auto it = std::lower_bound(m_input.beats.cbegin(), m_input.beats.cend(), localSeconds, [](const ExtractedBeat &beat, double time) { return beat.seconds < time; });
         if (it == m_input.beats.cend() || (it != m_input.beats.cbegin() && localSeconds - std::prev(it)->seconds < it->seconds - localSeconds))
             --it;
         if (std::abs(it->seconds - localSeconds) <= radius) {
@@ -330,9 +330,9 @@ namespace Synth::Internal {
                 return fail();
             const auto rate = io->sampleRate();
             const auto channels = io->channelCount();
-            if (!std::isfinite(rate) || rate <= 0 || channels <= 0 || channels > 1024 || audio.durationSeconds * rate >= std::numeric_limits<qsizetype>::max())
+            if (!std::isfinite(rate) || rate <= 0 || channels <= 0 || channels > 1024 || audio.durationSeconds.value_or(0.0) * rate >= std::numeric_limits<qsizetype>::max())
                 return fail();
-            const auto length = qRound64(audio.durationSeconds * rate);
+            const auto length = qRound64(audio.durationSeconds.value_or(0.0) * rate);
             const auto offset = qRound64(audio.offsetSeconds * rate);
             if (length <= 0 || offset < 0 || io->seek(offset) != offset)
                 return fail();
@@ -386,7 +386,7 @@ namespace Synth::Internal {
                 Q_EMIT changed();
                 return;
             }
-            m_source = std::make_unique<TempoExtractionAudioSource>(io, m_audio.offsetSeconds, m_audio.durationSeconds);
+            m_source = std::make_unique<TempoExtractionAudioSource>(io, m_audio.offsetSeconds, m_audio.durationSeconds.value_or(0.0));
             m_transport = std::make_unique<talcs::TransportAudioSource>(m_source.get());
         }
         m_source->setBeats(m_plan.candidateBeats, begin());

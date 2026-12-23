@@ -24,6 +24,7 @@
 #include <QScopeGuard>
 #include <QSet>
 #include <QStandardItem>
+#include <QTimeZone>
 #include <QTimer>
 #include <QUrl>
 #include <QtConcurrentRun>
@@ -34,6 +35,8 @@
 
 #include <uishell/USDef.h>
 
+#include <synth/DsspServerInterface.h>
+#include <synth/SynthInterface.h>
 #include <synth/internal/DsspServerManager.h>
 #include <synth/internal/PackageInstallModel.h>
 #include <synth/internal/PackageManagerSettings.h>
@@ -69,28 +72,6 @@ namespace Synth::Internal {
             packageItem->setChild(UIShell::USDef::PI_Dependencies, createSubtree(Synth::Internal::PackageManagerController::tr("Dependencies")));
             packageItem->setChild(UIShell::USDef::PI_OtherContributions, createSubtree(Synth::Internal::PackageManagerController::tr("Other Contributions")));
             packageItem->setChild(UIShell::USDef::PI_Singers, createSubtree(Synth::Internal::PackageManagerController::tr("Singers")));
-        }
-
-        QString resourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
-            const auto path = localizedPackageText(value, locale);
-            if (path.isEmpty()) {
-                return {};
-            }
-            const auto url = QUrl(path);
-            if (url.isLocalFile())
-                return url.toLocalFile();
-            if (url.isValid() && url.scheme().size() > 1) {
-                return path;
-            }
-            return QDir::toNativeSeparators(QDir(directory).absoluteFilePath(path));
-        }
-
-        QString imageSourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
-            const auto path = resourcePath(value, directory, locale);
-            if (path.isEmpty())
-                return {};
-            const auto url = QUrl(path);
-            return url.isValid() && url.scheme().size() > 1 ? path : QUrl::fromLocalFile(path).toString();
         }
 
         QString dspmTarget(const QString &id, const QString &version) {
@@ -147,127 +128,94 @@ namespace Synth::Internal {
             return dspmTarget(item->data(UIShell::USDef::PR_IdRole).toString(), item->data(UIShell::USDef::PR_VersionRole).toString());
         }
 
-        std::unique_ptr<QStandardItem> createPackageSummary(const QJsonObject &package, const QJsonObject &installation, const QString &root, const QLocale &locale) {
-            const auto packagePath = QDir(root).absoluteFilePath(installation.value(QStringLiteral("directory")).toString());
+        std::unique_ptr<QStandardItem> createPackageSummaryItem(const InstalledPackageSummaryRecord &record) {
+            const qint64 installedAt = record.summary.installedAt.isValid() ? record.summary.installedAt.toSecsSinceEpoch() : 0;
             auto packageItem = std::unique_ptr<QStandardItem>(createItem({
-                {UIShell::USDef::PR_IdRole, package.value(QStringLiteral("id")).toString()},
-                {UIShell::USDef::PR_VersionRole, package.value(QStringLiteral("version")).toString()},
-                {UIShell::USDef::PR_PathRole, QDir::toNativeSeparators(packagePath)},
-                {UIShell::USDef::PR_InstallationTimeRole, installation.value(QStringLiteral("installedAt")).toInteger()},
-                {UIShell::USDef::PR_NameRole, localizedPackageText(package.value(QStringLiteral("name")), locale)},
-                {UIShell::USDef::PR_DescriptionRole, localizedPackageText(package.value(QStringLiteral("description")), locale)},
-                {UIShell::USDef::PR_VendorRole, localizedPackageText(package.value(QStringLiteral("vendor")), locale)},
+                {UIShell::USDef::PR_IdRole, record.summary.id},
+                {UIShell::USDef::PR_VersionRole, record.summary.version},
+                {UIShell::USDef::PR_PathRole, record.packagePath},
+                {UIShell::USDef::PR_InstallationTimeRole, installedAt},
+                {UIShell::USDef::PR_NameRole, record.summary.name},
+                {UIShell::USDef::PR_DescriptionRole, record.summary.description},
+                {UIShell::USDef::PR_VendorRole, record.summary.vendor},
             }));
             addPackageSubtrees(packageItem.get());
             return packageItem;
         }
 
-        std::unique_ptr<QStandardItem> createPackageDetails(const QJsonObject &package, const QJsonObject &installation, const QString &root, const QLocale &locale) {
+        std::unique_ptr<QStandardItem> createPackageDetailsItem(const InstalledPackageDetailsRecord &record, const QLocale &locale) {
             auto packageItem = std::make_unique<QStandardItem>();
             addPackageSubtrees(packageItem.get());
-            const auto packagePath = QDir(root).absoluteFilePath(installation.value(QStringLiteral("directory")).toString());
-            packageItem->setData(localizedPackageText(package.value(QStringLiteral("readme")), locale), UIShell::USDef::PR_ReadmePathRole);
-            packageItem->setData(localizedPackageText(package.value(QStringLiteral("license")), locale), UIShell::USDef::PR_LicensePathRole);
-            packageItem->setData(package.value(QStringLiteral("url")).toString(), UIShell::USDef::PR_UrlRole);
+            packageItem->setData(record.readmePath, UIShell::USDef::PR_ReadmePathRole);
+            packageItem->setData(record.licensePath, UIShell::USDef::PR_LicensePathRole);
+            packageItem->setData(record.details.url, UIShell::USDef::PR_UrlRole);
 
             auto dependencies = packageItem->child(UIShell::USDef::PI_Dependencies);
-            for (const auto &dependencyValue : package.value(QStringLiteral("dependencies")).toArray()) {
-                const auto dependency = dependencyValue.toObject();
+            for (const auto &dependency : record.details.dependencies) {
                 dependencies->appendRow(createItem({
-                    {UIShell::USDef::PR_IdRole, dependency.value(QStringLiteral("id")).toString()},
-                    {UIShell::USDef::PR_VersionRole, dependency.value(QStringLiteral("version")).toString()},
+                    {UIShell::USDef::PR_IdRole, dependency.id},
+                    {UIShell::USDef::PR_VersionRole, dependency.version},
                 }));
             }
 
             auto otherContributions = packageItem->child(UIShell::USDef::PI_OtherContributions);
+            for (const auto &other : record.otherContributions) {
+                otherContributions->appendRow(createItem({
+                    {UIShell::USDef::PR_IdRole, other.contribution.id},
+                    {UIShell::USDef::PR_CategoryRole, other.contribution.category},
+                    {UIShell::USDef::PR_PathRole, other.contributionPath},
+                }));
+            }
+
             auto singers = packageItem->child(UIShell::USDef::PI_Singers);
-            for (const auto &contributionValue : package.value(QStringLiteral("contributions")).toArray()) {
-                const auto contribution = contributionValue.toObject();
-                const auto category = contribution.value(QStringLiteral("category")).toString();
-                const auto path = contribution.value(QStringLiteral("path")).toString();
-                const auto contributionPath = path.isEmpty() ? QString{} : QDir(packagePath).absoluteFilePath(path);
+            for (const auto &singer : record.singers) {
                 auto item = createItem({
-                    {UIShell::USDef::PR_IdRole, contribution.value(QStringLiteral("id")).toString()},
-                    {UIShell::USDef::PR_CategoryRole, category},
-                    {UIShell::USDef::PR_PathRole, QDir::toNativeSeparators(contributionPath)},
+                    {UIShell::USDef::PR_IdRole, singer.contribution.id},
+                    {UIShell::USDef::PR_CategoryRole, singer.contribution.category},
+                    {UIShell::USDef::PR_PathRole, singer.contributionPath},
                 });
-                if (category != QStringLiteral("singer")) {
-                    otherContributions->appendRow(item);
-                    continue;
-                }
-                const auto singer = contribution.value(QStringLiteral("singer")).toObject();
-                const auto directory = QFileInfo(contributionPath).absolutePath();
-                item->setData(localizedPackageText(contribution.value(QStringLiteral("name")), locale), UIShell::USDef::PR_NameRole);
-                item->setData(contribution.value(QStringLiteral("interface")).toString(), UIShell::USDef::PR_InterfaceRole);
-                const auto level = contribution.value(QStringLiteral("level"));
-                item->setData(level.isDouble() ? locale.toString(level.toInteger()) : QString{}, UIShell::USDef::PR_LevelRole);
-                item->setData(contribution.value(QStringLiteral("variant")).toString(), UIShell::USDef::PR_VariantRole);
-                item->setData(contribution.value(QStringLiteral("metadataError")).toString(), UIShell::USDef::PR_MetadataErrorRole);
-                item->setData(imageSourcePath(singer.value(QStringLiteral("avatar")), directory, locale), UIShell::USDef::PR_AvatarPathRole);
-                item->setData(imageSourcePath(singer.value(QStringLiteral("background")), directory, locale), UIShell::USDef::PR_BackgroundPathRole);
-                item->setData(resourcePath(singer.value(QStringLiteral("demoAudio")), directory, locale), UIShell::USDef::PR_DemoAudioPathRole);
+                item->setData(singer.contribution.name, UIShell::USDef::PR_NameRole);
+                item->setData(singer.contribution.interfaceName, UIShell::USDef::PR_InterfaceRole);
+                item->setData(singer.contribution.level ? locale.toString(*singer.contribution.level) : QString{}, UIShell::USDef::PR_LevelRole);
+                item->setData(singer.contribution.variant, UIShell::USDef::PR_VariantRole);
+                item->setData(singer.contribution.metadataError, UIShell::USDef::PR_MetadataErrorRole);
+                item->setData(singer.avatarPath, UIShell::USDef::PR_AvatarPathRole);
+                item->setData(singer.backgroundPath, UIShell::USDef::PR_BackgroundPathRole);
+                item->setData(singer.demoAudioPath, UIShell::USDef::PR_DemoAudioPathRole);
                 singers->appendRow(item);
             }
 
             return packageItem;
         }
 
-        bool validInstallation(const QJsonObject &installation) {
-            static const QRegularExpression directoryPattern(QStringLiteral("^[0-9a-f]{64}$"));
-            return directoryPattern.match(installation.value(QStringLiteral("directory")).toString()).hasMatch()
-                   && installation.value(QStringLiteral("installedAt")).isDouble();
-        }
-
         void readPackages(QPromise<PackageReadResult> &promise, const QString &executable, const QString &directory, int timeout, const QLocale &locale, const QString &target) {
-            auto arguments = baseDspmArguments(directory);
-            const auto command = target.isEmpty() ? QStringLiteral("list") : QStringLiteral("info");
-            arguments.append(command);
-            if (!target.isEmpty())
-                arguments.append({QStringLiteral("--installed"), QStringLiteral("--"), target});
-            auto response = parseDspmQueryResult(runCommandLineTool(executable, arguments, timeout, [&promise] { return promise.isCanceled(); }));
-            if (promise.isCanceled())
-                return;
-
             PackageReadResult result;
             result.directory = directory;
-            const auto invalidData = [&] { result.error = PackageManagerController::tr("The command returned invalid package data."); };
-            if (!response.ok) {
-                result.error = std::move(response.errorMessage);
-            } else if (response.command != command) {
-                invalidData();
-            } else if (target.isEmpty()) {
-                if (!response.data.isArray()) {
-                    invalidData();
+            const auto isCancelled = [&promise] { return promise.isCanceled(); };
+            if (target.isEmpty()) {
+                const auto query = queryInstalledPackageList(executable, directory, timeout, locale, isCancelled);
+                if (promise.isCanceled() || query.cancelled)
+                    return;
+                if (!query.ok) {
+                    result.error = query.errorMessage;
                 } else {
-                    QSet<QString> identities;
-                    const auto packages = response.data.toArray();
-                    result.items.reserve(packages.size());
-                    for (const auto &value : packages) {
-                        if (promise.isCanceled())
-                            return;
-                        const auto package = value.toObject();
-                        const auto id = package.value(QStringLiteral("id")).toString();
-                        const auto version = package.value(QStringLiteral("version")).toString();
-                        const auto identity = dspmTarget(id, version);
-                        if (id.isEmpty() || version.isEmpty() || identities.contains(identity) || !validInstallation(package)) {
-                            invalidData();
-                            break;
-                        }
-                        identities.insert(identity);
-                        result.items.push_back(createPackageSummary(package, package, directory, locale));
-                    }
+                    result.items.reserve(query.packages.size());
+                    for (const auto &record : query.packages)
+                        result.items.push_back(createPackageSummaryItem(record));
                 }
             } else {
-                const auto data = response.data.toObject();
-                const auto package = data.value(QStringLiteral("package")).toObject();
-                const auto installation = data.value(QStringLiteral("installation")).toObject();
-                if (dspmTarget(package.value(QStringLiteral("id")).toString(), package.value(QStringLiteral("version")).toString()) != target
-                    || !package.value(QStringLiteral("dependencies")).isArray()
-                    || !package.value(QStringLiteral("contributions")).isArray()
-                    || !validInstallation(installation)) {
-                    invalidData();
+                const auto separator = target.lastIndexOf(u'=');
+                const auto id = separator > 0 ? target.left(separator) : QString{};
+                const auto version = separator > 0 ? target.mid(separator + 1) : QString{};
+                const auto query = queryInstalledPackageDetails(executable, directory, timeout, locale, id, version, isCancelled);
+                if (promise.isCanceled() || query.cancelled)
+                    return;
+                if (!query.ok) {
+                    result.error = query.errorMessage;
+                } else if (!query.found) {
+                    result.error = PackageManagerController::tr("The package is no longer installed.");
                 } else {
-                    result.items.push_back(createPackageDetails(package, installation, directory, locale));
+                    result.items.push_back(createPackageDetailsItem(query.details, locale));
                 }
             }
             promise.addResult(std::move(result));
@@ -723,7 +671,35 @@ namespace Synth::Internal {
     }
 
     bool PackageManagerController::packageOperationActive() const {
-        return Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>()->packageOperationActive();
+        if (auto *synth = SynthInterface::instance(); synth && synth->dsspServer())
+            return synth->dsspServer()->isPackageOperationActive();
+        auto *server = Core::RuntimeInterface::instance()->getFirstObject<DsspServerManager>();
+        return server && server->packageOperationActive();
+    }
+
+    bool PackageManagerController::hasCurrentPackages() const {
+        return m_listCurrent && m_packageDirectory == PackageManagerSettings::packageDir();
+    }
+
+    QList<PackageSummary> PackageManagerController::cachedPackageSummaries() const {
+        QList<PackageSummary> result;
+        result.reserve(m_packageModel.rowCount());
+        for (int row = 0; row < m_packageModel.rowCount(); ++row) {
+            const auto *item = m_packageModel.item(row);
+            if (!item)
+                continue;
+            PackageSummary summary;
+            summary.id = item->data(UIShell::USDef::PR_IdRole).toString();
+            summary.version = item->data(UIShell::USDef::PR_VersionRole).toString();
+            summary.name = item->data(UIShell::USDef::PR_NameRole).toString();
+            summary.description = item->data(UIShell::USDef::PR_DescriptionRole).toString();
+            summary.vendor = item->data(UIShell::USDef::PR_VendorRole).toString();
+            const auto timestamp = item->data(UIShell::USDef::PR_InstallationTimeRole);
+            if (timestamp.isValid())
+                summary.installedAt = QDateTime::fromSecsSinceEpoch(timestamp.toLongLong(), QTimeZone::utc());
+            result.append(std::move(summary));
+        }
+        return result;
     }
 
     void PackageManagerController::setUninstalling(bool uninstalling) {

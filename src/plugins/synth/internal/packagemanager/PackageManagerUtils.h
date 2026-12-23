@@ -8,11 +8,59 @@
 
 #include <QByteArray>
 #include <QJsonValue>
+#include <QList>
 #include <QLocale>
 #include <QString>
 #include <QStringList>
 
+#include <synth/PackageManagerInterface.h>
+
 namespace Synth::Internal {
+
+    struct InstalledPackageSummaryRecord {
+        PackageSummary summary;
+        QString packagePath;
+    };
+
+    struct InstalledPackageSingerRecord {
+        PackageSingerContribution contribution;
+        QString contributionPath;
+        QString avatarPath;
+        QString backgroundPath;
+        QString demoAudioPath;
+    };
+
+    struct InstalledPackageOtherContributionRecord {
+        PackageContribution contribution;
+        QString contributionPath;
+    };
+
+    struct InstalledPackageDetailsRecord {
+        PackageDetails details;
+        QString readmePath;
+        QString licensePath;
+        QList<InstalledPackageSingerRecord> singers;
+        QList<InstalledPackageOtherContributionRecord> otherContributions;
+    };
+
+    struct InstalledPackageListQuery {
+        bool available{true};
+        bool ok{};
+        bool cancelled{};
+        QString directory;
+        QList<InstalledPackageSummaryRecord> packages;
+        QString errorMessage;
+    };
+
+    struct InstalledPackageDetailsQuery {
+        bool available{true};
+        bool ok{};
+        bool found{};
+        bool cancelled{};
+        QString directory;
+        InstalledPackageDetailsRecord details;
+        QString errorMessage;
+    };
 
     struct CommandResult {
         bool ok{};
@@ -37,6 +85,8 @@ namespace Synth::Internal {
     DspmResult parseDspmQueryResult(const CommandResult &command);
     DspmResult parseDspmMutationResult(const CommandResult &command, const QString &operation, bool dryRun);
     QString localizedPackageText(const QJsonValue &value, const QLocale &locale = QLocale());
+    InstalledPackageListQuery queryInstalledPackageList(const QString &executable, const QString &directory, int timeoutSeconds, const QLocale &locale = QLocale(), const std::function<bool()> &isCancelled = {});
+    InstalledPackageDetailsQuery queryInstalledPackageDetails(const QString &executable, const QString &directory, int timeoutSeconds, const QLocale &locale, const QString &id, const QString &version, const std::function<bool()> &isCancelled = {});
 
 }
 

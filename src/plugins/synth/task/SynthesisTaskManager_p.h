@@ -29,7 +29,6 @@
 #include <synth/ServiceTypes.h>
 #include <synth/SynthesisTask.h>
 #include <synth/internal/ApiClient.h>
-#include <synth/internal/SynthesisPipeline.h>
 #include <synth/internal/SynthesisTaskCache.h>
 #include <synth/private/SynthesisTask_p.h>
 
@@ -71,7 +70,7 @@ namespace Synth {
 
         ServiceResolution resolveService(const SynthesisContext &context) const;
         static bool providesContext(const ServiceInstanceDetails &details, const SynthesisContext &context);
-        Internal::SynthesisPipeline synthesisPipeline(const ServiceInstanceConfiguration &service, const SynthesisContext &context) const;
+        SynthesisPipeline synthesisPipeline(const ServiceInstanceConfiguration &service, const SynthesisContext &context) const;
 
         QJsonObject cacheEnvelope(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const;
         QByteArray taskCacheKey(const ServiceInstanceConfiguration &service, const SynthesisTaskRequest &request, const QString &environmentTag) const;
@@ -170,7 +169,7 @@ namespace Synth {
         void executePhoneme(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void executeDuration(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
         void executeParameter(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag);
-        void requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const Internal::SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined);
+        void requestParameters(SynthesisTask *task, const ServiceInstanceConfiguration &service, const SynthesisPipeline &pipeline, const QJsonObject &cacheEnvelope, SynthesisTaskRequest requestModel, SynthesisTaskResult combined);
         void executeAudio(SynthesisTask *task, const ServiceInstanceConfiguration &service, const QString &environmentTag, const QByteArray &key);
 
         QString suffixForMime(const QString &mimeName) const;

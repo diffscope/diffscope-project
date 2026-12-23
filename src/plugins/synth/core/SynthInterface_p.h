@@ -6,7 +6,10 @@
 
 #include <synth/SynthInterface.h>
 
+#include <functional>
+
 #include <QHash>
+#include <QMap>
 #include <QPointer>
 #include <QQmlComponent>
 
@@ -21,7 +24,13 @@ namespace Synth {
         SynthInterface *q_ptr{};
         QList<ServiceInstanceConfiguration> serviceInstances;
         QHash<QUuid, ServiceInstanceDetails> serviceDetails;
+        QMap<QString, QStringList> managedSingers;
+        bool refreshing{};
+        std::function<void()> refreshHandler;
         SynthesisTaskManager *taskManager{};
+        AudioExtractionService *audioExtractionService{};
+        DsspServerInterface *dsspServer{};
+        PackageManagerInterface *packageManager{};
         struct ControlPanels {
             QPointer<QQmlComponent> architecture;
             QPointer<QQmlComponent> singer;

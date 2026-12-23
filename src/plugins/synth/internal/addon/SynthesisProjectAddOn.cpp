@@ -425,13 +425,15 @@ namespace Synth::Internal {
                 m_globalCentShiftPending = false;
             });
         }
+        if (auto *synth = SynthInterface::instance()) {
+            connect(synth, &SynthInterface::managedArchitecturesChanged, this, [this] {
+                m_architectureSyncPending = true;
+                schedulePendingWork();
+            });
+        }
         if (auto service = SynthService::instance()) {
             connect(service, &SynthService::retryFailedTasksRequested, this, [this] {
                 m_retryFailedPiecesPending = true;
-                schedulePendingWork();
-            });
-            connect(service, &SynthService::managedArchitecturesChanged, this, [this] {
-                m_architectureSyncPending = true;
                 schedulePendingWork();
             });
         }
@@ -817,10 +819,7 @@ namespace Synth::Internal {
         if (!runtime || !runtime->clip || !piece || piece->singingClip() != runtime->clip) {
             return false;
         }
-        const double visibleStart = runtime->clip->clipStart();
-        const double visibleEnd = visibleStart + runtime->clip->clipLength();
-        return piece->position() + piece->length() > visibleStart &&
-               piece->position() < visibleEnd;
+        return piece->isInVisibleRange();
     }
 
     QList<SynthesisPiece *> SynthesisProjectAddOn::synthesisPiecesForClip(const ClipRuntime *runtime) const {

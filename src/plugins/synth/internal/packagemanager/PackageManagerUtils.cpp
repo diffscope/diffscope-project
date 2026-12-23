@@ -10,6 +10,8 @@
 #include <vector>
 
 #include <QCoreApplication>
+#include <QDateTime>
+#include <QDir>
 #include <QEventLoop>
 #include <QFileInfo>
 #include <QJsonArray>
@@ -18,7 +20,11 @@
 #include <QLocale>
 #include <QLoggingCategory>
 #include <QProcess>
+#include <QRegularExpression>
+#include <QSet>
+#include <QTimeZone>
 #include <QTimer>
+#include <QUrl>
 #include <QVariant>
 #include <QtGlobal>
 
@@ -353,6 +359,226 @@ namespace Synth::Internal {
                 return object.value(keys[index]).toString();
         }
         return fallback;
+    }
+
+    namespace {
+
+        QString packageTarget(const QString &id, const QString &version) {
+            return id + QStringLiteral("=") + version;
+        }
+
+        QStringList dspmBaseArguments(const QString &directory) {
+            return {
+                QStringLiteral("--json"),
+                QStringLiteral("--packages-dir"),
+                directory,
+            };
+        }
+
+        bool validInstallationObject(const QJsonObject &installation) {
+            static const QRegularExpression directoryPattern(QStringLiteral("^[0-9a-f]{64}$"));
+            return directoryPattern.match(installation.value(QStringLiteral("directory")).toString()).hasMatch()
+                   && installation.value(QStringLiteral("installedAt")).isDouble();
+        }
+
+        bool validPackageIdentifier(const QString &id, const QString &version) {
+            static const QRegularExpression idPattern(QStringLiteral("\\A[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\z"));
+            static const QRegularExpression versionPattern(QStringLiteral("\\A(?:0|[1-9][0-9]*)(?:\\.(?:0|[1-9][0-9]*)){3}\\z"));
+            return idPattern.match(id).hasMatch() && versionPattern.match(version).hasMatch();
+        }
+
+        QString resolvedResourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
+            const auto path = localizedPackageText(value, locale);
+            if (path.isEmpty())
+                return {};
+            const auto url = QUrl(path);
+            if (url.isLocalFile())
+                return url.toLocalFile();
+            if (url.isValid() && url.scheme().size() > 1)
+                return path;
+            return QDir::toNativeSeparators(QDir(directory).absoluteFilePath(path));
+        }
+
+        QString resolvedImageSourcePath(const QJsonValue &value, const QString &directory, const QLocale &locale) {
+            const auto path = resolvedResourcePath(value, directory, locale);
+            if (path.isEmpty())
+                return {};
+            const auto url = QUrl(path);
+            return url.isValid() && url.scheme().size() > 1 ? path : QUrl::fromLocalFile(path).toString();
+        }
+
+        PackageSummary parsePackageSummaryObject(const QJsonObject &package, const QJsonObject &installation, const QLocale &locale) {
+            PackageSummary summary;
+            summary.id = package.value(QStringLiteral("id")).toString();
+            summary.version = package.value(QStringLiteral("version")).toString();
+            summary.name = localizedPackageText(package.value(QStringLiteral("name")), locale);
+            summary.description = localizedPackageText(package.value(QStringLiteral("description")), locale);
+            summary.vendor = localizedPackageText(package.value(QStringLiteral("vendor")), locale);
+            const auto installedAt = installation.value(QStringLiteral("installedAt"));
+            if (installedAt.isDouble()) {
+                summary.installedAt = QDateTime::fromSecsSinceEpoch(installedAt.toInteger(), QTimeZone::utc());
+            }
+            return summary;
+        }
+
+    }
+
+    InstalledPackageListQuery queryInstalledPackageList(const QString &executable, const QString &directory, int timeoutSeconds, const QLocale &locale, const std::function<bool()> &isCancelled) {
+        InstalledPackageListQuery result;
+        result.directory = directory;
+        if (executable.isEmpty() || !QFileInfo(executable).isFile()) {
+            result.available = false;
+            result.errorMessage = QCoreApplication::translate("Synth::Internal::CommandLineTool", "The package manager executable is not configured or cannot be found.");
+            return result;
+        }
+        auto arguments = dspmBaseArguments(directory);
+        arguments.append(QStringLiteral("list"));
+        const auto command = runCommandLineTool(executable, arguments, timeoutSeconds, isCancelled);
+        if (command.cancelled) {
+            result.cancelled = true;
+            return result;
+        }
+        auto response = parseDspmQueryResult(command);
+        const auto invalidData = [&] {
+            result.errorMessage = QCoreApplication::translate("Synth::Internal::PackageManagerController", "The command returned invalid package data.");
+        };
+        if (!response.ok) {
+            result.errorMessage = std::move(response.errorMessage);
+            return result;
+        }
+        if (response.command != QStringLiteral("list") || !response.data.isArray()) {
+            invalidData();
+            return result;
+        }
+        QSet<QString> identities;
+        const auto packages = response.data.toArray();
+        result.packages.reserve(packages.size());
+        for (const auto &value : packages) {
+            if (isCancelled && isCancelled()) {
+                result.cancelled = true;
+                return result;
+            }
+            const auto package = value.toObject();
+            const auto id = package.value(QStringLiteral("id")).toString();
+            const auto version = package.value(QStringLiteral("version")).toString();
+            const auto identity = packageTarget(id, version);
+            if (id.isEmpty() || version.isEmpty() || identities.contains(identity) || !validInstallationObject(package)) {
+                result.packages.clear();
+                invalidData();
+                return result;
+            }
+            identities.insert(identity);
+            const auto packagePath = QDir::toNativeSeparators(QDir(directory).absoluteFilePath(package.value(QStringLiteral("directory")).toString()));
+            result.packages.append({parsePackageSummaryObject(package, package, locale), packagePath});
+        }
+        result.ok = true;
+        return result;
+    }
+
+    InstalledPackageDetailsQuery queryInstalledPackageDetails(const QString &executable, const QString &directory, int timeoutSeconds, const QLocale &locale, const QString &id, const QString &version, const std::function<bool()> &isCancelled) {
+        InstalledPackageDetailsQuery result;
+        result.directory = directory;
+        if (executable.isEmpty() || !QFileInfo(executable).isFile()) {
+            result.available = false;
+            result.errorMessage = QCoreApplication::translate("Synth::Internal::CommandLineTool", "The package manager executable is not configured or cannot be found.");
+            return result;
+        }
+        if (!validPackageIdentifier(id, version)) {
+            result.ok = true;
+            result.found = false;
+            return result;
+        }
+        const auto target = packageTarget(id, version);
+        auto arguments = dspmBaseArguments(directory);
+        arguments.append({QStringLiteral("info"), QStringLiteral("--installed"), QStringLiteral("--"), target});
+        const auto command = runCommandLineTool(executable, arguments, timeoutSeconds, isCancelled);
+        if (command.cancelled) {
+            result.cancelled = true;
+            return result;
+        }
+        auto response = parseDspmQueryResult(command);
+        const auto invalidData = [&] {
+            result.errorMessage = QCoreApplication::translate("Synth::Internal::PackageManagerController", "The command returned invalid package data.");
+        };
+        if (!response.ok) {
+            if (response.errorCode.compare(QStringLiteral("NOT_FOUND"), Qt::CaseInsensitive) == 0
+                || response.errorCode.endsWith(QStringLiteral("NOT_FOUND"), Qt::CaseInsensitive)) {
+                result.ok = true;
+                result.found = false;
+                return result;
+            }
+            result.errorMessage = std::move(response.errorMessage);
+            return result;
+        }
+        if (response.command != QStringLiteral("info")) {
+            invalidData();
+            return result;
+        }
+        const auto data = response.data.toObject();
+        const auto package = data.value(QStringLiteral("package")).toObject();
+        const auto installation = data.value(QStringLiteral("installation")).toObject();
+        if (packageTarget(package.value(QStringLiteral("id")).toString(), package.value(QStringLiteral("version")).toString()) != target
+            || !package.value(QStringLiteral("dependencies")).isArray()
+            || !package.value(QStringLiteral("contributions")).isArray()
+            || !validInstallationObject(installation)) {
+            invalidData();
+            return result;
+        }
+        const auto packagePath = QDir(directory).absoluteFilePath(installation.value(QStringLiteral("directory")).toString());
+        InstalledPackageDetailsRecord record;
+        record.details.summary = parsePackageSummaryObject(package, installation, locale);
+        record.details.url = package.value(QStringLiteral("url")).toString();
+        record.readmePath = localizedPackageText(package.value(QStringLiteral("readme")), locale);
+        record.licensePath = localizedPackageText(package.value(QStringLiteral("license")), locale);
+        record.details.hasReadme = !record.readmePath.isEmpty();
+        record.details.hasLicense = !record.licensePath.isEmpty();
+
+        for (const auto &dependencyValue : package.value(QStringLiteral("dependencies")).toArray()) {
+            const auto dependency = dependencyValue.toObject();
+            record.details.dependencies.append({
+                dependency.value(QStringLiteral("id")).toString(),
+                dependency.value(QStringLiteral("version")).toString(),
+            });
+        }
+
+        for (const auto &contributionValue : package.value(QStringLiteral("contributions")).toArray()) {
+            const auto contribution = contributionValue.toObject();
+            const auto category = contribution.value(QStringLiteral("category")).toString();
+            const auto path = contribution.value(QStringLiteral("path")).toString();
+            const auto contributionPath = path.isEmpty() ? QString{} : QDir::toNativeSeparators(QDir(packagePath).absoluteFilePath(path));
+            const auto contributionId = contribution.value(QStringLiteral("id")).toString();
+            if (category != QStringLiteral("singer")) {
+                PackageContribution other{contributionId, category};
+                record.details.otherContributions.append(other);
+                record.otherContributions.append({std::move(other), contributionPath});
+                continue;
+            }
+            const auto singer = contribution.value(QStringLiteral("singer")).toObject();
+            const auto singerDirectory = QFileInfo(contributionPath).absolutePath();
+            PackageSingerContribution singerContribution;
+            singerContribution.id = contributionId;
+            singerContribution.category = category;
+            singerContribution.name = localizedPackageText(contribution.value(QStringLiteral("name")), locale);
+            singerContribution.interfaceName = contribution.value(QStringLiteral("interface")).toString();
+            const auto level = contribution.value(QStringLiteral("level"));
+            if (level.isDouble())
+                singerContribution.level = level.toInteger();
+            singerContribution.variant = contribution.value(QStringLiteral("variant")).toString();
+            singerContribution.metadataError = contribution.value(QStringLiteral("metadataError")).toString();
+            const auto avatarPath = resolvedImageSourcePath(singer.value(QStringLiteral("avatar")), singerDirectory, locale);
+            const auto backgroundPath = resolvedImageSourcePath(singer.value(QStringLiteral("background")), singerDirectory, locale);
+            const auto demoAudioPath = resolvedResourcePath(singer.value(QStringLiteral("demoAudio")), singerDirectory, locale);
+            singerContribution.hasAvatar = !avatarPath.isEmpty();
+            singerContribution.hasBackground = !backgroundPath.isEmpty();
+            singerContribution.hasDemoAudio = !demoAudioPath.isEmpty();
+            record.details.singers.append(singerContribution);
+            record.singers.append({std::move(singerContribution), contributionPath, avatarPath, backgroundPath, demoAudioPath});
+        }
+
+        result.details = std::move(record);
+        result.found = true;
+        result.ok = true;
+        return result;
     }
 
 }

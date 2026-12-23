@@ -19,6 +19,7 @@
 
 #include <coreplugin/CoreInterface.h>
 
+#include <synth/AudioExtractionService.h>
 #include <synth/SynthInterface.h>
 #include <synth/SynthesisTaskManager.h>
 #include <synth/internal/ApiClient.h>
@@ -51,13 +52,19 @@ namespace Synth::Internal {
         : QObject(parent),
           m_interface(new SynthInterface(this)),
           m_taskManager(new SynthesisTaskManager(this)),
+          m_extractionService(new AudioExtractionService(this)),
           m_apiClient(new Api::ApiClient(this)),
           m_metadataController(new MetadataRefreshController(m_apiClient, this)),
           m_coreRegistry(std::make_unique<CoreMetadataRegistry>(this)) {
         Q_ASSERT(!s_instance);
         s_instance = this;
         m_interface->setTaskManager(m_taskManager);
+        m_interface->setAudioExtractionService(m_extractionService);
+        m_interface->setRefreshHandler([this] { refreshAll(); });
         connect(m_coreRegistry.get(), &CoreMetadataRegistry::managedArchitecturesChanged, this, &SynthService::managedArchitecturesChanged);
+        connect(m_coreRegistry.get(), &CoreMetadataRegistry::managedSingersChanged, this, [this] {
+            m_interface->setManagedSingers(m_coreRegistry->managedSingerMap());
+        });
 
         connect(m_metadataController, &MetadataRefreshController::serviceDetailsChanged, this, [this](const QUuid &serviceId) {
             const auto details = m_metadataController->serviceDetails(serviceId);
@@ -66,8 +73,12 @@ namespace Synth::Internal {
             Q_EMIT serviceDetailsChanged(serviceId);
         });
         connect(m_metadataController, &MetadataRefreshController::metadataChanged, this, &SynthService::reconcileCoreMetadata);
-        connect(m_metadataController, &MetadataRefreshController::refreshingChanged, this, &SynthService::refreshingChanged);
+        connect(m_metadataController, &MetadataRefreshController::refreshingChanged, this, [this] {
+            m_interface->setRefreshing(m_metadataController->isRefreshing());
+            Q_EMIT refreshingChanged();
+        });
         connect(m_metadataController, &MetadataRefreshController::refreshAllFinished, this, [this] {
+            m_interface->notifyRefreshAllFinished();
             if (std::exchange(m_retryFailedTasksPending, false) && !m_shutdown)
                 Q_EMIT retryFailedTasksRequested();
         });

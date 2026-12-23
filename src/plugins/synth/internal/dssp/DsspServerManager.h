@@ -72,11 +72,13 @@ namespace Synth::Internal {
         bool uninstallInstallation(const QString &id, QWindow *parent);
 
         bool running() const;
+        bool isTransitioning() const;
         bool canStart() const;
         bool canStop() const;
         bool canRestart() const;
         bool packageOperationActive() const;
         bool isShuttingDown() const;
+        QString lastErrorMessage() const;
         bool beginPackageOperation(QWindow *parent, QString *errorMessage);
         void endPackageOperation();
         QString statusIcon() const;
@@ -98,7 +100,7 @@ namespace Synth::Internal {
         void saveSettings() const;
         void launch(const QVariantMap &device = {});
         void stopProcess(bool restart);
-        void fail(const QString &message);
+        void fail(const QString &message, const QString &publicMessage = {});
         void notifyFailure();
         void notifyLog(const QString &level, const QString &module, const QString &text);
         void finishLogging();
@@ -127,6 +129,7 @@ namespace Synth::Internal {
         bool m_shutdown{};
         bool m_notificationsReady{};
         QString m_failureMessage;
+        QString m_lastErrorMessage;
         QList<LogNotification> m_pendingLogNotifications;
     };
 

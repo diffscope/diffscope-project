@@ -4,20 +4,16 @@
 #ifndef DIFFSCOPE_SYNTH_INTERNAL_OTHERSINGERSSCENARIO_H
 #define DIFFSCOPE_SYNTH_INTERNAL_OTHERSINGERSSCENARIO_H
 
-#include <array>
-#include <optional>
-
 #include <QList>
-#include <QMap>
 #include <QObject>
 #include <QPointer>
-#include <QSet>
 #include <QString>
 #include <QVariant>
 
 #include <dspxproject/SourcesSelection.h>
+#include <synth/CrossSingerResynthesis.h>
+#include <synth/ServiceTypes.h>
 #include <synth/SynthesisModel.h>
-#include <synth/internal/SynthesisPipeline.h>
 #include <transactional/TransactionController.h>
 
 class QQuickWindow;
@@ -27,12 +23,8 @@ namespace Core {
     class SourcesPickerModel;
 }
 
-namespace dspx {
-    class Note;
-    class SingingClip;
-}
-
 namespace Synth {
+    class CrossSingerResynthesisJob;
     class SynthesisPiece;
 }
 
@@ -64,57 +56,24 @@ namespace Synth::Internal {
         void canceled();
 
     private:
-        struct Source {
+        struct Choice {
             Core::SourcesPickerModel *model{};
             DspxProject::SourcesSelection selection;
             SynthesisContext context;
             SynthesisPipeline pipeline;
         };
 
-        struct Batch {
-            int source{};
-            QMap<QString, QString> parameters;
-        };
-
-        struct Plan {
-            dspx::SingingClip *clip{};
-            QList<SynthesisPiece *> pieces;
-            QList<Source> sources;
-            std::array<int, 3> stages{};
-            bool automaticDuration{};
-            QList<Batch> batches;
-            QSet<QString> editedParameters;
-        };
-
-        struct Prediction {
-            SynthesisPiece *piece{};
-            std::optional<SynthesisTaskType> resumeFrom;
-            QString error;
-            QString diagnosticFilePath;
-            QMap<dspx::Note *, QString> pronunciations;
-            QMap<dspx::Note *, QList<SynthesisPhoneme>> phonemes;
-            QMap<QString, SynthesisParameter> editedParameters;
-            QMap<QString, SynthesisParameter> originalParameters;
-
-            bool hasResults() const {
-                return !pronunciations.isEmpty() || !phonemes.isEmpty() || !editedParameters.isEmpty() || !originalParameters.isEmpty();
-            }
-        };
-
-        QVariantMap prepare(const QVariantList &stages, const QVariantMap &mappings, QList<Plan> &plans);
-        void predict(const Plan &plan, QList<Prediction> &results);
+        CrossSingerResynthesisPlan buildPlan(const QVariantList &stages, const QVariantMap &mappings) const;
+        QVariantMap buildPreviewMap(const QVariantList &stages, const QVariantMap &mappings) const;
         void invalidate();
-        bool execute(const SynthesisTaskRequest &request, SynthesisTaskResult &result);
-        bool commit(const QList<Prediction> &results, Core::TransactionController::ScopedReadLock &lock);
 
         QPointer<SynthesisProjectAddOn> m_controller;
         Core::ProjectWindowInterface *m_window{};
         QList<SynthesisPiece *> m_pieces;
-        QList<Source> m_choices;
-        QList<Plan> m_plans;
+        QList<Choice> m_choices;
+        CrossSingerResynthesisPlan m_activePlan;
+        QPointer<CrossSingerResynthesisJob> m_job;
         QString m_status;
-        QString m_error;
-        QString m_diagnosticFilePath;
         double m_progress{};
         bool m_canceled{};
         bool m_invalidated{};

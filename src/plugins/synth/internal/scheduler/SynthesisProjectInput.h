@@ -12,7 +12,6 @@
 #include <dspxmodelORM/Handle.h>
 #include <synth/ServiceTypes.h>
 #include <synth/SynthesisModel.h>
-#include <synth/internal/SynthesisPipeline.h>
 
 namespace Core {
     class ProjectWindowInterface;

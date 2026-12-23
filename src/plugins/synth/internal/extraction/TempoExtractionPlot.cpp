@@ -154,7 +154,7 @@ namespace Synth::Internal {
         };
         if (m_plot == Beats) {
             const auto &source = m_preview->input().beats;
-            auto it = std::lower_bound(source.cbegin(), source.cend(), start - m_preview->begin(), [](const ExtractionBeat &beat, double time) { return beat.seconds < time; });
+            auto it = std::lower_bound(source.cbegin(), source.cend(), start - m_preview->begin(), [](const ExtractedBeat &beat, double time) { return beat.seconds < time; });
             int previousPixel = -1;
             for (; it != source.cend() && it->seconds <= end - m_preview->begin(); ++it) {
                 const auto pixel = qFloor(x(m_preview->begin() + it->seconds));

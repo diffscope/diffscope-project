@@ -11,12 +11,12 @@ class QAbstractItemModel;
 namespace Synth::Internal {
 
     class ServiceStatusModel;
-    class SynthService;
 
 }
 
 namespace Synth {
 
+    class SynthInterface;
     class SynthesisTaskManager;
 
 }
@@ -47,7 +47,7 @@ namespace Synth::Internal {
         void refreshingChanged();
 
     private:
-        SynthService *m_service{};
+        SynthInterface *m_synth{};
         SynthesisTaskManager *m_taskManager{};
         ServiceStatusModel *m_model{};
     };

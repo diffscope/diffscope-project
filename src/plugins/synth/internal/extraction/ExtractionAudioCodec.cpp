@@ -41,6 +41,59 @@ namespace Synth::Internal::ExtractionAudioCodec {
 
         constexpr qint64 blockSize = 4096;
 
+        class PcmAudioFormatIO : public talcs::AbstractAudioFormatIO {
+        public:
+            PcmAudioFormatIO(double sampleRate, const QList<QVector<float>> &channels)
+                : m_sampleRate(sampleRate), m_channels(channels),
+                  m_length(channels.isEmpty() ? 0 : channels.first().size()) {
+            }
+
+            bool open(OpenMode mode) override {
+                if (mode != Read)
+                    return false;
+                m_mode = mode;
+                m_pos = 0;
+                return true;
+            }
+            OpenMode openMode() const override { return m_mode; }
+            void close() override { m_mode = NotOpen; }
+            int format() const override { return talcs::AudioFormatIO::FLOAT; }
+            void setFormat(int) override {}
+            int channelCount() const override { return static_cast<int>(m_channels.size()); }
+            void setChannelCount(int) override {}
+            double sampleRate() const override { return m_sampleRate; }
+            void setSampleRate(double) override {}
+            qint64 length() const override { return m_length; }
+            qint64 pos() const override { return m_pos; }
+            qint64 seek(qint64 position) override {
+                if (position < 0 || position > m_length)
+                    return -1;
+                m_pos = position;
+                return m_pos;
+            }
+            qint64 read(float *data, qint64 frames) override {
+                if (!(m_mode & Read) || frames < 0)
+                    return 0;
+                const auto count = std::min(frames, m_length - m_pos);
+                const auto channelCount = m_channels.size();
+                for (qint64 frame = 0; frame < count; ++frame) {
+                    for (qsizetype channel = 0; channel < channelCount; ++channel) {
+                        data[frame * channelCount + channel] = m_channels.at(channel).at(m_pos + frame);
+                    }
+                }
+                m_pos += count;
+                return count;
+            }
+            qint64 write(const float *, qint64) override { return 0; }
+
+        private:
+            double m_sampleRate{};
+            QList<QVector<float>> m_channels;
+            qint64 m_length{};
+            qint64 m_pos{};
+            OpenMode m_mode{NotOpen};
+        };
+
         Result writeAudio(talcs::AudioSource &source, int sourceChannels, int channelCount, double sampleRate, qint64 length,
                           int format, const QString &mime, const std::shared_ptr<std::atomic_bool> &cancelled) {
             QBuffer output;
@@ -101,13 +154,59 @@ namespace Synth::Internal::ExtractionAudioCodec {
 
     }
 
-    Result encode(const Input &input, const Api::V1::ExtractorInfo &extractor,
+    Result encode(const AudioExtractionInput &input, const Api::V1::ExtractorInfo &extractor,
                   const std::shared_ptr<std::atomic_bool> &cancelled) {
-        std::unique_ptr<talcs::AbstractAudioFormatIO> reader(
-            Audio::GlobalAudioContext::formatManager()->getFormatLoad(input.filePath, input.userData, input.formatEntryClassName));
+        QBuffer memoryBuffer;
+        std::unique_ptr<QTemporaryDir> temporaryDirectory;
+        std::unique_ptr<talcs::AbstractAudioFormatIO> reader;
+
+        switch (input.kind) {
+            case AudioExtractionInput::SourceKind::File:
+                reader.reset(Audio::GlobalAudioContext::formatManager()->getFormatLoad(input.filePath, input.userData, input.formatEntryClassName));
+                break;
+            case AudioExtractionInput::SourceKind::EncodedBytes: {
+                memoryBuffer.setData(input.encodedBytes);
+                memoryBuffer.open(QIODevice::ReadOnly);
+                auto formatReader = std::make_unique<talcs::AudioFormatIO>(&memoryBuffer);
+                if (formatReader->open(talcs::AbstractAudioFormatIO::Read) && formatReader->sampleRate() > 0 && formatReader->length() > 0) {
+                    reader = std::move(formatReader);
+                } else {
+                    temporaryDirectory = std::make_unique<QTemporaryDir>(temporaryDirectoryPath(QStringLiteral("codec-in")));
+                    const auto suffix = QMimeDatabase().mimeTypeForData(input.encodedBytes).preferredSuffix();
+                    const auto path = temporaryDirectory->filePath(QStringLiteral("audio.") + (suffix.isEmpty() ? QStringLiteral("bin") : suffix));
+                    QFile file(path);
+                    if (temporaryDirectory->isValid() && file.open(QIODevice::WriteOnly) && file.write(input.encodedBytes) == input.encodedBytes.size() && file.flush()) {
+                        file.close();
+                        reader.reset(Audio::GlobalAudioContext::formatManager()->getFormatLoad(path));
+                    }
+                }
+                break;
+            }
+            case AudioExtractionInput::SourceKind::Pcm: {
+                if (!std::isfinite(input.pcmSampleRate) || input.pcmSampleRate <= 0 || input.pcmChannels.isEmpty() || input.pcmChannels.size() > 256)
+                    return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
+                const auto frameCount = input.pcmChannels.first().size();
+                if (frameCount <= 0)
+                    return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
+                for (const auto &channel : input.pcmChannels) {
+                    if (channel.size() != frameCount || std::ranges::any_of(channel, [](float sample) { return !std::isfinite(sample); }))
+                        return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
+                }
+                reader = std::make_unique<PcmAudioFormatIO>(input.pcmSampleRate, input.pcmChannels);
+                break;
+            }
+        }
+
         if (!reader || (!(reader->openMode() & talcs::AbstractAudioFormatIO::Read) && !reader->open(talcs::AbstractAudioFormatIO::Read)))
             return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "Could not open the source audio."))};
         if (!std::isfinite(reader->sampleRate()) || reader->sampleRate() <= 0 || reader->length() <= 0)
+            return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
+
+        const double totalDuration = static_cast<double>(reader->length()) / reader->sampleRate();
+        if (!std::isfinite(input.offsetSeconds) || input.offsetSeconds < 0.0)
+            return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
+        const double durationSeconds = input.durationSeconds.value_or(totalDuration - input.offsetSeconds);
+        if (!std::isfinite(durationSeconds) || durationSeconds <= 0.0)
             return {{}, {}, message(QT_TRANSLATE_NOOP("Synth::Internal::ExtractionAudioCodec", "The audio has invalid format information."))};
 
         const auto &audio = extractor.inputAudio;
@@ -134,7 +233,6 @@ namespace Synth::Internal::ExtractionAudioCodec {
                 return {};
             if (format.majorFormat == talcs::AudioFormatIO::RAW)
                 continue;
-            // Try every subtype supported by the encoder for this container and channel layout.
             auto subtypes = format.subtypes;
             std::stable_sort(subtypes.begin(), subtypes.end(), [](const auto &left, const auto &right) {
                 return left.subtype == talcs::AudioFormatIO::FLOAT && right.subtype != talcs::AudioFormatIO::FLOAT;
@@ -166,7 +264,7 @@ namespace Synth::Internal::ExtractionAudioCodec {
                 if (selectedMime.isEmpty())
                     continue;
                 auto result = transcode(*reader, static_cast<int>(format.majorFormat) | static_cast<int>(subtype.subtype), selectedMime, rate,
-                                        channelCount, input.offsetSeconds, input.durationSeconds, cancelled);
+                                        channelCount, input.offsetSeconds, durationSeconds, cancelled);
                 if (cancelled->load() || !result.bytes.isEmpty())
                     return result;
             }

@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "typeRoots": [
+      "./",
+      "../../../batchprocess/res/types/",
+      "../../../audiobatchprocessmodule/res/types/"
+    ]
+  }
+}

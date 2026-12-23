@@ -10,12 +10,7 @@
 #include <ranges>
 #include <vector>
 
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QSet>
-#include <QSettings>
-
-#include <CoreApi/runtimeinterface.h>
 
 #include <SVSCraftCore/MusicTime.h>
 #include <SVSCraftCore/MusicTimeline.h>
@@ -41,7 +36,6 @@
 #include <dspxmodelPiece/PieceDivider.h>
 #include <synth/SynthInterface.h>
 #include <synth/SynthesisPiece.h>
-#include <synth/internal/SynthService.h>
 #include <synth/internal/SynthesisParameterEvaluator.h>
 #include <synth/internal/SynthesisProjectAddOn.h>
 
@@ -64,14 +58,6 @@ namespace Synth::Internal::ProjectInput {
             int rootCount{};
             std::vector<RootMixAnchor> anchors;
         };
-
-        double configuredSampleRate(const QString &key, double fallback) {
-            auto settings = Core::RuntimeInterface::settings();
-            settings->beginGroup(QStringLiteral("org.diffscope.synth.synthesis"));
-            const double value = settings->value(key, fallback).toDouble();
-            settings->endGroup();
-            return std::max(1.0, value);
-        }
 
         std::vector<double> logicalWeights(const QList<double> &stored, int count) {
             if (count <= 0) {
@@ -106,17 +92,12 @@ namespace Synth::Internal::ProjectInput {
         }
 
         QJsonValue architectureExtra(const QString &architectureId) {
-            auto settings = Core::RuntimeInterface::settings();
-            settings->beginGroup(QStringLiteral("org.diffscope.synth.architecture"));
-            const auto encoded = settings->value(QStringLiteral("architectureExtras")).toByteArray();
-            settings->endGroup();
-            QJsonParseError error;
-            const auto document = QJsonDocument::fromJson(encoded, &error);
-            if (error.error != QJsonParseError::NoError || !document.isObject()) {
+            const auto *synth = SynthInterface::instance();
+            if (!synth)
                 return QJsonValue::Undefined;
-            }
-            const auto value = document.object().value(architectureId);
-            return value;
+            const auto extras = synth->synthesisSettings().architectureExtras;
+            const auto it = extras.constFind(architectureId);
+            return it != extras.cend() ? it.value() : QJsonValue::Undefined;
         }
 
         std::optional<SynthesisContext> buildContext(dspx::SingingClip *clip, QList<FlattenedSinger> *flattened) {
@@ -285,23 +266,18 @@ namespace Synth::Internal::ProjectInput {
         if (!divider) {
             return;
         }
-        auto settings = Core::RuntimeInterface::settings();
-        settings->beginGroup(QStringLiteral("org.diffscope.synth.synthesis"));
-        divider->setPaddingBase(settings->value(QStringLiteral("piecePaddingBaseMs"), 100.0).toDouble());
-        divider->setPaddingAdditional(settings->value(QStringLiteral("piecePaddingAdditionalMs"), 100.0).toDouble());
-        divider->setPaddingGap(settings->value(QStringLiteral("piecePaddingGapMs"), 200.0).toDouble());
-        divider->setRestLyrics(settings->value(
-                                           QStringLiteral("pieceRestLyrics"),
-                                           QStringList{QStringLiteral("AP"), QStringLiteral("SP")}
-        )
-                                   .toStringList());
-        settings->endGroup();
+        const auto *synth = SynthInterface::instance();
+        const auto settings = synth ? synth->synthesisSettings() : SynthesisSettings{};
+        divider->setPaddingBase(settings.paddingBaseMilliseconds);
+        divider->setPaddingAdditional(settings.paddingAdditionalMilliseconds);
+        divider->setPaddingGap(settings.paddingGapMilliseconds);
+        divider->setRestLyrics(settings.restLyrics);
     }
 
     bool isManagedClip(dspx::SingingClip *clip) {
-        const auto service = SynthService::instance();
+        const auto *synth = SynthInterface::instance();
         const auto sources = clip ? clip->sources() : nullptr;
-        return service && sources && service->managesArchitecture(sources->category());
+        return synth && sources && synth->managesArchitecture(sources->category());
     }
 
     bool rangesOverlap(double leftPosition, double leftLength, double rightPosition, double rightLength) {
@@ -321,21 +297,10 @@ namespace Synth::Internal::ProjectInput {
     }
 
     SynthesisPipeline pipelineFor(const SynthesisContext &context) {
-        const auto interface = SynthInterface::instance();
+        const auto *interface = SynthInterface::instance();
         if (!interface)
             return {};
-        for (const bool healthyOnly : {true, false}) {
-            for (const auto &service : interface->serviceInstances()) {
-                const auto details = interface->serviceInstanceDetails(service.id());
-                if (!service.isEnabled() || details.healthStatus() == ServiceInstanceDetails::Disabled
-                    || (details.healthStatus() == ServiceInstanceDetails::Healthy) != healthyOnly)
-                    continue;
-                const auto pipeline = SynthesisMetadataAccess::resolve(details.metadata(), context);
-                if (pipeline)
-                    return *pipeline;
-            }
-        }
-        return {};
+        return interface->resolvePipeline(context).value_or(SynthesisPipeline{});
     }
 
     bool canResolveWithDifferentSinger(const SynthesisContext &context) {
@@ -347,18 +312,18 @@ namespace Synth::Internal::ProjectInput {
         for (const auto &service : interface->serviceInstances()) {
             const auto details = interface->serviceInstanceDetails(service.id());
             const auto metadata = details.metadata();
-            if (SynthesisMetadataAccess::resolve(metadata, context))
+            if (metadata.resolvePipeline(context, service.id()))
                 return false;
 
             if (hasAlternative || !service.isEnabled() || details.healthStatus() != ServiceInstanceDetails::Healthy || details.metadataStale())
                 continue;
 
-            hasAlternative = std::ranges::any_of(metadata.singers(), [&metadata](const SingerMetadata &singer) {
+            hasAlternative = std::ranges::any_of(metadata.singers(), [&metadata, &service](const SingerMetadata &singer) {
                 const SynthesisContext alternative{
                     .architectureId = singer.architectureId(),
                     .singers = {{singer.id()}},
                 };
-                return SynthesisMetadataAccess::resolve(metadata, alternative).has_value();
+                return metadata.resolvePipeline(alternative, service.id()).has_value();
             });
         }
         return hasAlternative;
@@ -373,7 +338,7 @@ namespace Synth::Internal::ProjectInput {
             progressed = false;
             for (auto it = pipeline.group.parameterPipeline.cbegin(); it != pipeline.group.parameterPipeline.cend(); ++it) {
                 const auto &metadata = it.value();
-                if (metadata.type != Api::V1::ParameterPipelineMetadata::Indirect || editedParameters.contains(it.key()) || requestedParameters.contains(it.key())) {
+                if (metadata.type != ParameterPipelineMetadata::Indirect || editedParameters.contains(it.key()) || requestedParameters.contains(it.key())) {
                     continue;
                 }
                 const bool dependsOnAffectedParameter = std::ranges::any_of(metadata.dependsOn, [&affectedParameters](const QString &dependency) {
@@ -403,12 +368,12 @@ namespace Synth::Internal::ProjectInput {
 
     SynthesisTaskType executableStage(const SynthesisPipeline &pipeline, SynthesisTaskType requestedStage) {
         if (requestedStage == SynthesisTaskType::Pronunciation
-            && std::ranges::none_of(pipeline.group.languages, [](const auto &language) { return language.pronunciationMode == QStringLiteral("full"); }))
+            && std::ranges::none_of(pipeline.group.languages, [](const auto &language) { return language.pronunciationMode == PronunciationMode::Full; }))
             requestedStage = SynthesisTaskType::Phoneme;
         if (requestedStage == SynthesisTaskType::Phoneme
-            && std::ranges::none_of(pipeline.group.languages, [](const auto &language) { return language.phonemeMode != QStringLiteral("skip"); }))
+            && std::ranges::none_of(pipeline.group.languages, [](const auto &language) { return language.phonemeMode != PhonemeMode::Skip; }))
             requestedStage = SynthesisTaskType::Duration;
-        if (requestedStage == SynthesisTaskType::Duration && pipeline.group.durationMode == QStringLiteral("skip"))
+        if (requestedStage == SynthesisTaskType::Duration && pipeline.group.durationMode == DurationMode::Skip)
             requestedStage = SynthesisTaskType::Parameter;
         return requestedStage;
     }
@@ -435,8 +400,10 @@ namespace Synth::Internal::ProjectInput {
         const double pieceEndTick = pieceStartTick + piece->length();
         const double pieceStartSeconds = tickSeconds(timeline, pieceStartTick);
         const double pieceEndSeconds = tickSeconds(timeline, pieceEndTick);
+        const auto *synth = SynthInterface::instance();
+        const auto synthSettings = synth ? synth->synthesisSettings() : SynthesisSettings{};
         result.score.pieceDuration = std::max(0.0, pieceEndSeconds - pieceStartSeconds);
-        result.score.mixSampleRate = configuredSampleRate(QStringLiteral("mixSampleRate"), 100.0);
+        result.score.mixSampleRate = std::max(1, synthSettings.mixSampleRate);
 
         QList<dspx::Note *> allNotes;
         for (auto note : clip->notes()->asRange())
@@ -541,7 +508,7 @@ namespace Synth::Internal::ProjectInput {
             result.score.mix.append(weights);
         }
 
-        const double parameterSampleRate = configuredSampleRate(QStringLiteral("parameterSampleRate"), 100.0);
+        const double parameterSampleRate = std::max(1, synthSettings.parameterSampleRate);
         const int parameterFrames = std::max(1, static_cast<int>(std::ceil(result.score.pieceDuration * parameterSampleRate)));
         QStringList parameterIds;
         if (forAudio) {
@@ -552,7 +519,7 @@ namespace Synth::Internal::ProjectInput {
             } else {
                 for (auto it = pipeline.group.parameterPipeline.cbegin(); it != pipeline.group.parameterPipeline.cend(); ++it) {
                     const auto &metadata = it.value();
-                    if (metadata.type == Api::V1::ParameterPipelineMetadata::Indirect) {
+                    if (metadata.type == ParameterPipelineMetadata::Indirect) {
                         result.score.requestedParameters.append(it.key());
                     }
                 }
@@ -616,7 +583,9 @@ namespace Synth::Internal::ProjectInput {
             const auto language = pipeline.group.languages.constFind(text.language);
             const bool skip = language == pipeline.group.languages.cend()
                                   ? requireSupportedLanguage
-                                  : (type == SynthesisTaskType::Pronunciation ? language->pronunciationMode : language->phonemeMode) == QStringLiteral("skip");
+                                  : (type == SynthesisTaskType::Pronunciation
+                                         ? language->pronunciationMode == PronunciationMode::Skip
+                                         : language->phonemeMode == PhonemeMode::Skip);
             if (skip) {
                 ++result.skipped;
                 continue;

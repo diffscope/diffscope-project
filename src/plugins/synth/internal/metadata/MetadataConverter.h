@@ -13,7 +13,8 @@
 namespace Synth::Internal::MetadataConverter {
 
     ArchitectureMetadata architecture(const Api::V1::ArchitectureMetadata &source);
-    SingerMetadata singer(const Api::V1::SingerInfo &source, const Api::V1::GroupMetadata &group,
+    GroupMetadata group(const Api::V1::GroupMetadata &source);
+    SingerMetadata singer(const Api::V1::SingerInfo &source, const GroupMetadata &group,
                           const ArchitectureMetadata &architecture, const QUuid &serviceId);
     QJsonArray demos(const Api::V1::SingerDemoAudioList &source);
 

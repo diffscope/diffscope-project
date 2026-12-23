@@ -22,6 +22,8 @@
 #include <coreplugin/ProjectWindowInterface.h>
 #include <singercatalog/SingerRegistry.h>
 
+#include <synth/DsspServerInterface.h>
+#include <synth/PackageManagerInterface.h>
 #include <synth/SynthInterface.h>
 #include <synth/internal/ArchitecturePage.h>
 #include <synth/internal/AudioExtractionAddOn.h>
@@ -67,10 +69,12 @@ namespace Synth::Internal {
         new PackageManagerSettings(pluginSpec()->location(), this);
         m_dsspServer = new DsspServerManager(pluginSpec()->location(), this);
         Core::RuntimeInterface::instance()->addObject(m_dsspServer);
+        SynthInterface::instance()->setDsspServer(new DsspServerInterface(m_dsspServer, this));
         m_dsspServer->initialize();
 
         m_packageManager = new PackageManagerController(this);
         Core::RuntimeInterface::instance()->addObject(m_packageManager);
+        SynthInterface::instance()->setPackageManager(new PackageManagerInterface(m_packageManager, this));
         Core::CoreInterface::fileOpenDispatcher()->registerHandler(new PackageFileOpenHandler(m_packageManager, this));
 
         auto rootPage = new SynthesisPage;

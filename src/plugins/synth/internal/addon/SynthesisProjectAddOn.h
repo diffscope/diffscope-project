@@ -41,12 +41,25 @@ namespace DspxProject {
 
 namespace Synth {
 
+    struct CrossSingerResynthesisPlan;
+    struct CrossSingerResynthesisPreview;
+    class CrossSingerResynthesisJob;
+    class CrossSingerResynthesisJobPrivate;
     class ProjectSynthesisContext;
     class SynthesisPiece;
     class SynthesisTask;
     class SynthesisTaskManager;
+    class SynthesisWaitOperation;
+    class SynthesisWaitOperationPrivate;
 
     namespace Internal {
+
+        class SynthesisProjectAddOn;
+        struct CrossSingerCompiledClipPlan;
+        CrossSingerResynthesisPreview compileCrossSingerPlans(SynthesisProjectAddOn *controller,
+                                                              const QList<SynthesisPiece *> &pieces,
+                                                              const CrossSingerResynthesisPlan &plan,
+                                                              QList<CrossSingerCompiledClipPlan> *compiledPlans);
 
         class SynthesisExportListener;
         class SynthesisRenderPreparationProvider;
@@ -85,6 +98,15 @@ namespace Synth {
             struct TaskWriteback;
             struct ManualRequest;
 
+            friend class Synth::ProjectSynthesisContext;
+            friend class Synth::SynthesisWaitOperation;
+            friend class Synth::SynthesisWaitOperationPrivate;
+            friend class Synth::CrossSingerResynthesisJob;
+            friend class Synth::CrossSingerResynthesisJobPrivate;
+            friend CrossSingerResynthesisPreview compileCrossSingerPlans(SynthesisProjectAddOn *controller,
+                                                                         const QList<SynthesisPiece *> &pieces,
+                                                                         const CrossSingerResynthesisPlan &plan,
+                                                                         QList<CrossSingerCompiledClipPlan> *compiledPlans);
             friend class SynthesisExportListener;
             friend class SynthesisRenderPreparationProvider;
             friend class OtherSingersScenario;
