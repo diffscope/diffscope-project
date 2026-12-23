@@ -3,11 +3,9 @@
 
 #include "McpServerPage.h"
 
-#include <QDir>
 #include <QQmlComponent>
 #include <QVariant>
 
-#include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
 
 #include <remoteinvocation/internal/McpServer.h>
@@ -24,13 +22,8 @@ namespace RemoteInvocation::Internal {
         delete m_widget;
     }
 
-    QString McpServerPage::skillsDirectory() const {
-#ifdef Q_OS_MACOS
-        const QString resourceDir = Core::ApplicationInfo::systemLocation(Core::ApplicationInfo::Resources) + QStringLiteral("/share");
-#else
-        const QString resourceDir = Core::ApplicationInfo::systemLocation(Core::ApplicationInfo::Resources);
-#endif
-        return QDir(resourceDir).filePath(QStringLiteral("skills"));
+    QString McpServerPage::promptText(int port) const {
+        return m_server->promptText(port);
     }
 
     bool McpServerPage::matches(const QString &word) {

@@ -4,6 +4,7 @@
 #include "RemoteInvocationPlugin.h"
 
 #include <QLoggingCategory>
+#include <QQmlComponent>
 
 #include <CoreApi/runtimeinterface.h>
 #include <CoreApi/settingcatalog.h>
@@ -12,6 +13,7 @@
 #include <extensionsystem/pluginspec.h>
 
 #include <QAKCore/actionregistry.h>
+#include <QAKQuick/quickpresentation.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/HomeWindowInterface.h>
@@ -37,6 +39,11 @@ namespace RemoteInvocation::Internal {
         m_mcpServer = new McpServer(this);
         Core::RuntimeInterface::instance()->addObject(m_mcpServer);
         Core::CoreInterface::actionRegistry()->addExtension(::remoteinvocationActionExtension());
+        auto welcomeWizardPage = new QQmlComponent(Core::RuntimeInterface::qmlEngine(), QStringLiteral("DiffScope.RemoteInvocation"), QStringLiteral("McpServerWelcomeWizardPage"), this);
+        if (welcomeWizardPage->isError()) {
+            qFatal() << welcomeWizardPage->errorString();
+        }
+        QAK::registerQuickComponent(Core::CoreInterface::actionContext(), QStringLiteral("org.diffscope.remoteinvocation.welcomeWizard.mcpServer"), welcomeWizardPage, this);
         Core::HomeWindowInterfaceRegistry::instance()->attach<McpServerAddOn>();
         Core::ProjectWindowInterfaceRegistry::instance()->attach<McpServerAddOn>();
         return true;

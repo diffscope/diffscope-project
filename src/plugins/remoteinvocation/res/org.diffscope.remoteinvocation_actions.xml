@@ -23,6 +23,13 @@ SPDX-License-Identifier: GPL-3.0-only
                 triggerable="false"
                 diffscope:componentType="widget"
         />
+        <action
+                id="org.diffscope.remoteinvocation.welcomeWizard.mcpServer"
+                text="MCP Server"
+                textTr="McpServerWelcomeWizardPage"
+                triggerable="false"
+                diffscope:componentType="custom"
+        />
         <group id="org.diffscope.remoteinvocation.statusIndicators" text="Remote Invocation Status Indicators" />
     </items>
     <layouts>
@@ -31,6 +38,9 @@ SPDX-License-Identifier: GPL-3.0-only
         </group>
     </layouts>
     <insertions>
+        <insertion target="org.diffscope.welcomewizard.pages" anchor="last">
+            <action id="org.diffscope.remoteinvocation.welcomeWizard.mcpServer" />
+        </insertion>
         <insertion
                 target="org.diffscope.core.mainStatusBar"
                 anchor="before"

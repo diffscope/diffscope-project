@@ -62,19 +62,45 @@
         <source>AI Agent</source>
         <translation type="unfinished"></translation>
     </message>
+</context>
+<context>
+    <name>McpServerPromptSection</name>
     <message>
-        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <location filename="../../qml/controls/McpServerPromptSection.qml"/>
         <source>Copy the following prompt to your AI agent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <location filename="../../qml/controls/McpServerPromptSection.qml"/>
         <source>Copy Prompt</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/McpServerPage.qml"/>
+        <location filename="../../qml/controls/McpServerPromptSection.qml"/>
         <source>AI agent prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>McpServerWelcomeWizardPage</name>
+    <message>
+        <location filename="../../qml/welcomewizardpages/McpServerWelcomeWizardPage.qml"/>
+        <source>MCP Server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/welcomewizardpages/McpServerWelcomeWizardPage.qml"/>
+        <source>Allow AI agents to access %1 and assist with project editing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/welcomewizardpages/McpServerWelcomeWizardPage.qml"/>
+        <source>Enable MCP server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/welcomewizardpages/McpServerWelcomeWizardPage.qml"/>
+        <source>More Options...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

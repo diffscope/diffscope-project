@@ -16,7 +16,7 @@ namespace RemoteInvocation::Internal {
         explicit McpServerPage(McpServer *server, QObject *parent = nullptr);
         ~McpServerPage() override;
 
-        Q_INVOKABLE QString skillsDirectory() const;
+        Q_INVOKABLE QString promptText(int port) const;
 
         bool matches(const QString &word) override;
         QObject *widget() override;

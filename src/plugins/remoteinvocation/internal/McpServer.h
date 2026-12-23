@@ -41,11 +41,13 @@ namespace RemoteInvocation::Internal {
         void shutdown();
         bool enabled() const;
         int port() const;
+        QString promptText(int port) const;
         void setConfiguration(bool enabled, int port);
         QString statusIcon() const;
         QString statusText() const;
 
     Q_SIGNALS:
+        void configurationChanged();
         void statusChanged();
 
     private:

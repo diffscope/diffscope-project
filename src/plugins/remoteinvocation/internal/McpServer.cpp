@@ -9,6 +9,7 @@
 
 #include <QByteArray>
 #include <QCoreApplication>
+#include <QDir>
 #include <QFile>
 #include <QGuiApplication>
 #include <QHostAddress>
@@ -25,6 +26,7 @@
 #include <QUrl>
 #include <QWindow>
 
+#include <CoreApi/applicationinfo.h>
 #include <CoreApi/runtimeinterface.h>
 #include <CoreApi/windowsystem.h>
 
@@ -51,6 +53,15 @@ namespace RemoteInvocation::Internal {
         const auto legacyProtocolVersion = QStringLiteral("2025-11-25");
         const auto protocolVersionKey = QStringLiteral("io.modelcontextprotocol/protocolVersion");
         const auto capabilitiesKey = QStringLiteral("io.modelcontextprotocol/clientCapabilities");
+
+        QString skillsDirectory() {
+#ifdef Q_OS_MACOS
+            const QString resourceDir = Core::ApplicationInfo::systemLocation(Core::ApplicationInfo::Resources) + QStringLiteral("/share");
+#else
+            const QString resourceDir = Core::ApplicationInfo::systemLocation(Core::ApplicationInfo::Resources);
+#endif
+            return QDir(resourceDir).filePath(QStringLiteral("skills"));
+        }
 
         bool supportedVersion(const QString &version) {
             return version == modernProtocolVersion || version == legacyProtocolVersion;
@@ -353,11 +364,24 @@ namespace RemoteInvocation::Internal {
         return m_port;
     }
 
+    QString McpServer::promptText(int port) const {
+        return QStringLiteral("Help me set up DiffScope in your environment through MCP.\n\n"
+                              "Details for this machine:\n"
+                              "- MCP endpoint: http://127.0.0.1:%1/mcp\n"
+                              "- Skills available at: %2\n\n"
+                              "In your MCP configuration, create a server entry named \"diffscope\" with user-level scope that points to the endpoint above. It uses HTTP transport and exposes DiffScope batch processing methods as tools. The DiffScope application has to be running with its MCP server turned on.\n\n"
+                              "Make the skills at the path above available in the skill directory your harness reads, so you can use their guidance when working with DiffScope.\n\n"
+                              "After the setup, confirm that the server responds and that its tool list is available. If your harness has no facility for self-configuration or local command execution, walk me through setting it up by hand instead.")
+            .arg(port)
+            .arg(skillsDirectory());
+    }
+
     void McpServer::setConfiguration(bool enabled, int port) {
         Q_ASSERT(port >= 1 && port <= 65535);
         if (m_enabled == enabled && m_port == port && m_state != Error) {
             return;
         }
+        const bool changed = m_enabled != enabled || m_port != port;
         m_enabled = enabled;
         m_port = port;
         auto settings = Core::RuntimeInterface::settings();
@@ -366,6 +390,9 @@ namespace RemoteInvocation::Internal {
         settings->setValue(QStringLiteral("port"), m_port);
         settings->endGroup();
         updateListener();
+        if (changed) {
+            Q_EMIT configurationChanged();
+        }
     }
 
     QString McpServer::statusIcon() const {
