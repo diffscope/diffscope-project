@@ -17,6 +17,13 @@ const artifactWriteAnnotations = {
     openWorldHint: false,
 };
 
+const playbackControlAnnotations = {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
+};
+
 const projectIdParameter = {
     name: "projectId",
     description: "Optional project ID from `list_projects`. Defaults to the active project.",
@@ -90,6 +97,20 @@ const outputFormatSchema = {
 
 const defaultOutputFormat = { type: "wav", sampleFormat: "float32" };
 
+const playbackActionSchema = { type: "string", enum: ["play", "pause", "stop"] };
+
+const playbackStateProperties = {
+    status: {
+        type: "string",
+        enum: ["stopped", "playing", "paused", "recording", "recordingPaused"],
+    },
+    sampleRate: { type: "number", exclusiveMinimum: 0 },
+    buffering: { type: "boolean" },
+    externallyControlled: { type: "boolean" },
+};
+
+const playbackStateRequired = ["project", "status", "sampleRate", "buffering", "externallyControlled"];
+
 function requireParamsObject(params) {
     if (params === undefined || params === null) {
         return {};
@@ -106,6 +127,13 @@ function optionalString(value, name) {
     }
     if (typeof value !== "string") {
         throw new TypeError(`Parameter "${name}" must be a string.`);
+    }
+    return value;
+}
+
+function requireEnum(value, name, values) {
+    if (!values.includes(value)) {
+        throw new TypeError(`Parameter "${name}" must be one of ${values.join(", ")}.`);
     }
     return value;
 }
@@ -218,11 +246,24 @@ function summarizeFormat(format) {
     return result;
 }
 
+function summarizePlaybackState(project, state) {
+    return {
+        project: {
+            id: project.id,
+            displayName: project.displayName,
+        },
+        status: state.status,
+        sampleRate: state.sampleRate,
+        buffering: state.buffering,
+        externallyControlled: state.externallyControlled,
+    };
+}
+
 module.exports = defineScript({
     id: "org.diffscope.audio-mcp-helpers",
     name: "Audio MCP Helpers",
     version: "1.0.0",
-    description: "Provides audio rendering helpers for DiffScope projects.",
+    description: "Provides audio rendering and playback helpers for DiffScope projects.",
     actions: [],
     methods: [
         {
@@ -510,6 +551,77 @@ module.exports = defineScript({
                         clippingDetected: file.clippingDetected,
                     })),
                     warnings: Array.from(result.warnings),
+                };
+            },
+        },
+        {
+            name: "get_playback_status",
+            description: "Returns the current playback status, project mix sample rate, buffering state, and whether playback is externally controlled.",
+            params: [
+                projectIdParameter,
+            ],
+            result: {
+                name: "playbackStatus",
+                schema: {
+                    type: "object",
+                    properties: Object.assign({ project: projectRefSchema }, playbackStateProperties),
+                    required: playbackStateRequired,
+                },
+            },
+            annotations: readOnlyAnnotations,
+            execute(rawParams) {
+                const params = requireParamsObject(rawParams);
+                const project = resolveProject(optionalString(params.projectId, "projectId"));
+                return summarizePlaybackState(project, audio.getPlaybackState(project));
+            },
+        },
+        {
+            name: "control_playback",
+            description: "Controls project playback. \"play\" starts or resumes playback, \"pause\" retains the current playhead position, and \"stop\" uses the project's normal transport stop behavior. Returns the resulting playback status. Requires local playback control, no active recording, and no active document transaction.",
+            params: [
+                projectIdParameter,
+                {
+                    name: "action",
+                    description: "Playback action to perform.",
+                    schema: playbackActionSchema,
+                    required: true,
+                },
+            ],
+            result: {
+                name: "controlledPlaybackStatus",
+                schema: {
+                    type: "object",
+                    properties: Object.assign({
+                        project: projectRefSchema,
+                        action: playbackActionSchema,
+                    }, playbackStateProperties),
+                    required: ["action"].concat(playbackStateRequired),
+                },
+            },
+            annotations: playbackControlAnnotations,
+            execute(rawParams) {
+                const params = requireParamsObject(rawParams);
+                const project = resolveProject(optionalString(params.projectId, "projectId"));
+                const action = requireEnum(params.action, "action", playbackActionSchema.enum);
+                switch (action) {
+                    case "play":
+                        audio.play(project);
+                        break;
+                    case "pause":
+                        audio.pause(project);
+                        break;
+                    case "stop":
+                        audio.stop(project);
+                        break;
+                }
+                const state = summarizePlaybackState(project, audio.getPlaybackState(project));
+                return {
+                    project: state.project,
+                    action,
+                    status: state.status,
+                    sampleRate: state.sampleRate,
+                    buffering: state.buffering,
+                    externallyControlled: state.externallyControlled,
                 };
             },
         },
