@@ -595,11 +595,117 @@
         };
         return freeze(value);
     };
+
+    const problemStates = new WeakMap();
+    const problemState = value => {
+        const entry = weakGet(problemStates, value);
+        if (!entry)
+            throw new CoreError({ code: "invalidObject", operation: "access", message: "The document problem is no longer available." });
+        return entry;
+    };
+    const problemOptions = options => {
+        if (options === undefined)
+            return {};
+        V.object(options);
+        const names = keys(options);
+        for (let i = 0; i < names.length; ++i)
+            V.oneOf(names[i], ["scope", "severities", "types"]);
+        const result = create(null);
+        if (options.scope !== undefined) {
+            V.oneOf(options.scope, ["direct", "includeDescendants"]);
+            result.scope = options.scope;
+        }
+        if (options.severities !== undefined) {
+            V.array(options.severities);
+            const severities = [];
+            for (let i = 0; i < options.severities.length; ++i) {
+                const severity = options.severities[i];
+                V.oneOf(severity, ["error", "warning", "notice"]);
+                severities.push(severity);
+            }
+            result.severities = severities;
+        }
+        if (options.types !== undefined) {
+            V.array(options.types);
+            const types = [];
+            for (let i = 0; i < options.types.length; ++i)
+                types.push(V.string(options.types[i]));
+            result.types = types;
+        }
+        return result;
+    };
+    const problemPrototype = create(null);
+    for (let i = 0, names = ["id", "type", "severity", "message", "entity", "data"]; i < names.length; ++i) {
+        const name = names[i];
+        property(problemPrototype, name, function () { return problemState(this)[name]; });
+    }
+    method(problemPrototype, "getEntityPath", function () {
+        const entry = problemState(this);
+        const document = state(entry.document);
+        return freeze(mapped(result(bridge.command(document.raw, "problemEntityPath", [entry.id])), raw => wrap(raw)));
+    });
+    method(problemPrototype, "canNavigate", function () {
+        const entry = problemState(this);
+        const document = state(entry.document);
+        return result(bridge.command(document.raw, "problemCanNavigate", [entry.id]));
+    });
+    method(problemPrototype, "getActions", function () {
+        const entry = problemState(this);
+        const document = state(entry.document);
+        const actions = result(bridge.command(document.raw, "problemActions", [entry.id]));
+        return freeze(mapped(actions, action => freeze({ id: action.id, text: action.text })));
+    });
+    method(problemPrototype, "navigate", function () {
+        const entry = problemState(this);
+        const document = state(entry.document);
+        return result(bridge.command(document.raw, "navigateProblem", [entry.id]));
+    });
+    method(problemPrototype, "triggerAction", function (actionId) {
+        V.handle(actionId);
+        const entry = problemState(this);
+        const document = state(entry.document);
+        return result(bridge.command(document.raw, "triggerProblemAction", [entry.id, actionId]));
+    });
+    freeze(problemPrototype);
+    const wrapProblem = (document, data) => {
+        const value = create(problemPrototype);
+        weakSet(problemStates, value, {
+            document,
+            id: data.id,
+            type: data.type,
+            severity: data.severity,
+            message: data.message,
+            entity: wrap(data.entity) ?? null,
+            data: data.data,
+        });
+        return freeze(value);
+    };
+    const documentProblems = document => {
+        const value = create(null);
+        value.getProblems = function (options) {
+            const entry = state(document);
+            return freeze(mapped(result(bridge.command(entry.raw, "problems", [null, problemOptions(options)])), data => wrapProblem(document, data)));
+        };
+        value.getProblemsFor = function (entity, options) {
+            const documentEntry = state(document);
+            const entityEntry = state(entity);
+            return freeze(mapped(result(bridge.command(documentEntry.raw, "problems", [entityEntry.raw, problemOptions(options)])), data => wrapProblem(document, data)));
+        };
+        value.getProblem = function (id) {
+            V.handle(id);
+            const entry = state(document);
+            const data = result(bridge.command(entry.raw, "problem", [id]));
+            return data === null ? null : wrapProblem(document, data);
+        };
+        return freeze(value);
+    };
+
     const documentPrototype = prototypes.Document = create(null);
     property(documentPrototype, "model", function () { return wrap(readRaw(state(this), "model")); });
     property(documentPrototype, "selection", function () { return wrap(readRaw(state(this), "selectionModel")); });
     property(documentPrototype, "history", function () { return history(this); });
     property(documentPrototype, "clipboard", function () { return clipboard(this); });
+    property(documentPrototype, "problems", function () { return documentProblems(this); });
     for (let i = 0, names = ["transactionActive", "canBounceSelection", "selectedClipSingerLayoutIdentical"]; i < names.length; ++i) { const name = names[i]; property(documentPrototype, name, function () { return command(this, "documentState")[name]; }); }
     method(documentPrototype, "beginTransaction", function () { return transactionValue(result(bridge.begin(state(this).raw))); });
     method(documentPrototype, "tryAcquireReadLock", function () {
@@ -622,7 +728,7 @@
 
     const projectPrototype = prototypes.Project = create(null);
     property(projectPrototype, "closed", function () { const entry = state(this, false); return !bridge.valid(entry.raw, entry.generation); });
-    for (let i = 0, names = ["id", "displayName", "filePath", "modified", "window", "document", "timeline"]; i < names.length; ++i) {
+    for (let i = 0, names = ["id", "displayName", "filePath", "modified", "managed", "window", "document", "timeline"]; i < names.length; ++i) {
         const name = names[i]; property(projectPrototype, name, function () { const value = readRaw(state(this), name); return name === "document" || name === "timeline" ? wrap(value) : value; });
     }
     property(projectPrototype, "storage", function () { const project = this; state(project); return freeze({ getSessionStorage(id) { return command(project, "sessionStorage", [V.nonempty(id)]); } }); });

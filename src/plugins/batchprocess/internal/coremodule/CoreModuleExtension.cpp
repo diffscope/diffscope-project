@@ -47,6 +47,7 @@
 #include <coreplugin/CoreInterface.h>
 #include <dspxproject/Clipboard.h>
 #include <dspxproject/Document.h>
+#include <dspxproject/DocumentProblemManager.h>
 #include <dspxproject/EditItemsScenario.h>
 #include <coreplugin/HomeWindowInterface.h>
 #include <dspxproject/ProjectDocumentContext.h>
@@ -73,6 +74,104 @@
 
 namespace BatchProcess::Internal {
     Q_STATIC_LOGGING_CATEGORY(lcCoreModule, "diffscope.batchprocess.coremodule")
+
+    namespace {
+
+        QString problemSeverityName(DspxProject::DocumentProblemSeverity severity) {
+            switch (severity) {
+                case DspxProject::DocumentProblemSeverity::Error:
+                    return QStringLiteral("error");
+                case DspxProject::DocumentProblemSeverity::Warning:
+                    return QStringLiteral("warning");
+                case DspxProject::DocumentProblemSeverity::Notice:
+                    return QStringLiteral("notice");
+            }
+            return QStringLiteral("error");
+        }
+
+        template <typename Id>
+        Id parseProblemId(const QJSValue &value) {
+            if (!value.isString()) {
+                return Id::Invalid;
+            }
+            bool ok = false;
+            const auto id = value.toString().toULongLong(&ok);
+            return ok && id != 0 ? static_cast<Id>(id) : Id::Invalid;
+        }
+
+        bool parseProblemFilter(const QJSValue &value, DspxProject::DocumentProblemFilter *filter, QString *errorMessage) {
+            *filter = DspxProject::DocumentProblemFilter{};
+            if (value.isUndefined() || value.isNull()) {
+                return true;
+            }
+            if (!value.isObject()) {
+                *errorMessage = QStringLiteral("The problem query options must be an object.");
+                return false;
+            }
+            const auto scope = value.property(QStringLiteral("scope"));
+            if (!scope.isUndefined()) {
+                if (!scope.isString()) {
+                    *errorMessage = QStringLiteral("The problem query scope must be a string.");
+                    return false;
+                }
+                const auto scopeName = scope.toString();
+                if (scopeName == QStringLiteral("direct")) {
+                    filter->scope = DspxProject::DocumentProblemScope::Direct;
+                } else if (scopeName == QStringLiteral("includeDescendants")) {
+                    filter->scope = DspxProject::DocumentProblemScope::IncludeDescendants;
+                } else {
+                    *errorMessage = QStringLiteral("The problem query scope is not supported.");
+                    return false;
+                }
+            }
+            const auto severities = value.property(QStringLiteral("severities"));
+            if (!severities.isUndefined()) {
+                if (!severities.isArray()) {
+                    *errorMessage = QStringLiteral("The problem query severities must be an array.");
+                    return false;
+                }
+                filter->severities = DspxProject::DocumentProblemSeverities{};
+                const auto count = severities.property(QStringLiteral("length")).toUInt();
+                for (uint i = 0; i < count; ++i) {
+                    const auto entry = severities.property(i);
+                    if (!entry.isString()) {
+                        *errorMessage = QStringLiteral("The problem query severity must be a string.");
+                        return false;
+                    }
+                    const auto severity = entry.toString();
+                    if (severity == QStringLiteral("error")) {
+                        filter->severities |= DspxProject::DocumentProblemSeverity::Error;
+                    } else if (severity == QStringLiteral("warning")) {
+                        filter->severities |= DspxProject::DocumentProblemSeverity::Warning;
+                    } else if (severity == QStringLiteral("notice")) {
+                        filter->severities |= DspxProject::DocumentProblemSeverity::Notice;
+                    } else {
+                        *errorMessage = QStringLiteral("The problem query severity is not supported.");
+                        return false;
+                    }
+                }
+            }
+            const auto types = value.property(QStringLiteral("types"));
+            if (!types.isUndefined()) {
+                if (!types.isArray()) {
+                    *errorMessage = QStringLiteral("The problem query types must be an array.");
+                    return false;
+                }
+                filter->types.clear();
+                const auto count = types.property(QStringLiteral("length")).toUInt();
+                for (uint i = 0; i < count; ++i) {
+                    const auto entry = types.property(i);
+                    if (!entry.isString()) {
+                        *errorMessage = QStringLiteral("The problem query type must be a string.");
+                        return false;
+                    }
+                    filter->types.append(entry.toString());
+                }
+            }
+            return true;
+        }
+
+    }
 
     class CoreModuleBridge : public QObject {
         Q_OBJECT
@@ -143,6 +242,9 @@ namespace BatchProcess::Internal {
         QJSValue registry(const QString &operation, const QJSValue &arguments);
         QJSValue parameter(const SingerCatalog::ParameterInfo &info, const QString &id, bool transform);
         QJSValue projectCommand(Core::ProjectWindowInterface *project, const QString &operation, const QJSValue &arguments);
+        QJSValue problemCommand(DspxProject::Document *document, const QString &operation, const QJSValue &arguments);
+        QJSValue problemValue(const DspxProject::DocumentProblem &problem);
+        QJSValue problemValues(const QList<DspxProject::DocumentProblem> &problems);
         QJSValue editCommand(DspxProject::Document *document, const QString &operation, const QJSValue &args);
         QPointer<DocumentInterface> m_documents;
         QPointer<ScriptExecutionContext> m_context;
@@ -620,6 +722,7 @@ namespace BatchProcess::Internal {
                 if (property == QStringLiteral("filePath")) return success(context->fileLocker() && !context->fileLocker()->path().isEmpty() ? QJSValue(context->fileLocker()->path()) : QJSValue(QJSValue::NullValue));
                 if (property == QStringLiteral("displayName")) return success(context->fileLocker() && !context->fileLocker()->path().isEmpty() ? QFileInfo(context->fileLocker()->path()).fileName() : context->defaultDocumentName());
                 if (property == QStringLiteral("modified")) return success(doc->transactionController()->currentStep() != doc->transactionController()->cleanStep());
+                if (property == QStringLiteral("managed")) return success(project->isManaged());
             }
             if (auto *clip = qobject_cast<dspx::AudioClip *>(object); clip && property == QStringLiteral("path")) {
                 const auto path = clip->path();
@@ -942,10 +1045,125 @@ namespace BatchProcess::Internal {
         });
     }
 
+    QJSValue CoreModuleBridge::problemValue(const DspxProject::DocumentProblem &problem) {
+        auto value = record();
+        value.setProperty(QStringLiteral("id"), QString::number(static_cast<quint64>(problem.id)));
+        value.setProperty(QStringLiteral("type"), problem.info.type);
+        value.setProperty(QStringLiteral("severity"), problemSeverityName(problem.info.severity));
+        value.setProperty(QStringLiteral("message"), problem.info.message);
+        value.setProperty(QStringLiteral("entity"), problem.info.entity ? raw(problem.info.entity.data()) : QJSValue(QJSValue::NullValue));
+        value.setProperty(QStringLiteral("data"), propertyValue(problem.info.data));
+        return value;
+    }
+
+    QJSValue CoreModuleBridge::problemValues(const QList<DspxProject::DocumentProblem> &problems) {
+        auto result = array(static_cast<uint>(problems.size()));
+        for (qsizetype index = 0; index < problems.size(); ++index) {
+            result.setProperty(static_cast<uint>(index), problemValue(problems.at(index)));
+        }
+        return result;
+    }
+
+    QJSValue CoreModuleBridge::problemCommand(DspxProject::Document *doc, const QString &operation, const QJSValue &arguments) {
+        auto *manager = doc->problemManager();
+        if (!manager) {
+            return failure(QStringLiteral("invalidObject"), operation);
+        }
+        if (operation == QStringLiteral("problems")) {
+            const auto entityValue = arguments.property(0);
+            auto *entity = qobject_cast<dspx::EntityObject *>(entityValue.toQObject());
+            if (!entity) {
+                if (!entityValue.isNull() && !entityValue.isUndefined()) {
+                    return failure(QStringLiteral("invalidObject"), operation);
+                }
+                entity = doc->model();
+            } else if (document(entity) != doc) {
+                return failure(QStringLiteral("invalidObject"), operation);
+            }
+            DspxProject::DocumentProblemFilter filter;
+            QString errorMessage;
+            if (!parseProblemFilter(arguments.property(1), &filter, &errorMessage)) {
+                return failure(QStringLiteral("invalidData"), operation, errorMessage);
+            }
+            return success(problemValues(manager->problems(entity, filter)));
+        }
+        if (operation == QStringLiteral("problem")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            if (id == DspxProject::DocumentProblemId::Invalid) {
+                return success(QJSValue(QJSValue::NullValue));
+            }
+            const auto problem = manager->problem(id);
+            return success(problem ? problemValue(*problem) : QJSValue(QJSValue::NullValue));
+        }
+        if (operation == QStringLiteral("problemEntityPath")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            QList<QObject *> objects;
+            if (id != DspxProject::DocumentProblemId::Invalid) {
+                const auto path = manager->entityPath(id);
+                objects.reserve(path.size());
+                for (auto *entity : path) {
+                    objects.append(entity);
+                }
+            }
+            return success(values(objects));
+        }
+        if (operation == QStringLiteral("problemCanNavigate")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            return success(QJSValue(id != DspxProject::DocumentProblemId::Invalid && manager->canNavigate(id)));
+        }
+        if (operation == QStringLiteral("problemActions")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            const auto actions = id != DspxProject::DocumentProblemId::Invalid ? manager->actions(id) : QList<DspxProject::DocumentProblemAction>{};
+            auto result = array(static_cast<uint>(actions.size()));
+            for (qsizetype index = 0; index < actions.size(); ++index) {
+                auto item = record();
+                item.setProperty(QStringLiteral("id"), QString::number(static_cast<quint64>(actions.at(index).id)));
+                item.setProperty(QStringLiteral("text"), actions.at(index).text);
+                result.setProperty(static_cast<uint>(index), item);
+            }
+            return success(result);
+        }
+        if (operation == QStringLiteral("navigateProblem")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            if (id == DspxProject::DocumentProblemId::Invalid) {
+                return success(QJSValue(false));
+            }
+            bool handled = false;
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                handled = manager->navigate(id);
+            }
+            return success(QJSValue(handled));
+        }
+        if (operation == QStringLiteral("triggerProblemAction")) {
+            const auto id = parseProblemId<DspxProject::DocumentProblemId>(arguments.property(0));
+            const auto actionId = parseProblemId<DspxProject::DocumentProblemOperationId>(arguments.property(1));
+            if (id == DspxProject::DocumentProblemId::Invalid || actionId == DspxProject::DocumentProblemOperationId::Invalid) {
+                return success(QJSValue(false));
+            }
+            bool handled = false;
+            {
+                const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
+                handled = manager->triggerAction(id, actionId);
+            }
+            return success(QJSValue(handled));
+        }
+        return failure(QStringLiteral("unsupportedOperation"), operation);
+    }
+
     QJSValue CoreModuleBridge::command(QObject *object, const QString &operation, const QJSValue &args) {
         return guarded(object, operation, false, [&] {
             auto *doc = document(object);
             if (!doc) return failure(QStringLiteral("invalidObject"), operation);
+            if (operation == QStringLiteral("problems")
+                || operation == QStringLiteral("problem")
+                || operation == QStringLiteral("problemEntityPath")
+                || operation == QStringLiteral("problemCanNavigate")
+                || operation == QStringLiteral("problemActions")
+                || operation == QStringLiteral("navigateProblem")
+                || operation == QStringLiteral("triggerProblemAction")) {
+                return problemCommand(doc, operation, args);
+            }
             if (auto *project = qobject_cast<Core::ProjectWindowInterface *>(object)) {
                 if (operation == QStringLiteral("sessionStorage")) {
                     const auto id = args.property(0).toString();

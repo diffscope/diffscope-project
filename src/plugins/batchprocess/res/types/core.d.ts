@@ -54,11 +54,27 @@ declare module "diffscope:core" {
     const handleBrand: unique symbol;
 
     /** Represents an opaque entity ID scoped to one document. Runtime values use strings. */
-    type Handle = {
+    export type Handle = {
         readonly [handleBrand]: unique symbol;
     };
-    // An explicit export declaration keeps the brand symbol private to this ambient module.
-    export type { Handle };
+
+    const projectIdBrand: unique symbol;
+    /** Represents an opaque project identifier. Runtime values use strings. */
+    export type ProjectId = {
+        readonly [projectIdBrand]: unique symbol;
+    };
+
+    const problemIdBrand: unique symbol;
+    /** Represents an opaque document problem identifier. Runtime values use strings. */
+    export type ProblemId = {
+        readonly [problemIdBrand]: unique symbol;
+    };
+
+    const problemActionIdBrand: unique symbol;
+    /** Represents an opaque problem action identifier. Runtime values use strings. */
+    export type ProblemActionId = {
+        readonly [problemActionIdBrand]: unique symbol;
+    };
 
     export type CoreErrorCode = "invalidState" | "invalidObject" | "transactionConflict" | "invalidData" | "unsupportedOperation" | "unknown";
 
@@ -265,7 +281,7 @@ declare module "diffscope:core" {
 
     export interface Project {
         /** The ID remains stable within the application run. */
-        readonly id: string;
+        readonly id: ProjectId;
         readonly window: Window;
         readonly storage: ProjectStorageService;
         readonly displayName: string;
@@ -273,6 +289,13 @@ declare module "diffscope:core" {
         readonly filePath: string | null;
         /** Compares committed history with the clean position. Uncommitted writes are excluded. */
         readonly modified: boolean;
+        /**
+         * Whether the project window is managed by another host component.
+         * Managed projects are owned by the component that created the project window, such as an
+         * external audio/VST bridge, and are closed by that component when it no longer needs them.
+         * Ordinary user projects are not managed.
+         */
+        readonly managed: boolean;
         /** Remains readable after closure. Other members then throw CoreError with code invalidObject. */
         readonly closed: boolean;
         readonly document: Document;
@@ -618,11 +641,80 @@ declare module "diffscope:core" {
         paste(referenceTick?: Tick, mode?: PasteMode, allowResampling?: boolean): void;
     }
 
+    export type ProblemSeverity = "error" | "warning" | "notice";
+    export type ProblemScope = "direct" | "includeDescendants";
+    export type ProblemEntity = AnyEntity | DspxModel;
+
+    export interface ProblemQueryOptions {
+        /** The scope of an entity query. Defaults to `"includeDescendants"`. */
+        readonly scope?: ProblemScope;
+
+        /**
+         * Severities to include. Defaults to all severities.
+         * An empty array matches no problem.
+         */
+        readonly severities?: readonly ProblemSeverity[];
+
+        /**
+         * Exact problem types to include. Omitted or empty includes every type.
+         */
+        readonly types?: readonly string[];
+    }
+
+    export interface DocumentProblemAction {
+        readonly id: ProblemActionId;
+        readonly text: string;
+    }
+
+    export interface DocumentProblem {
+        /** Identifies the problem within the document. */
+        readonly id: ProblemId;
+        readonly type: string;
+        readonly severity: ProblemSeverity;
+        readonly message: string;
+        /** The target entity, or `null` when the target is unavailable. */
+        readonly entity: ProblemEntity | null;
+        /** Provider-defined data for the problem. The value has no fixed shape. */
+        readonly data: unknown;
+        /**
+         * Returns the target entity followed by its ancestors up to the document model.
+         * Returns an empty array when the problem is unavailable.
+         */
+        getEntityPath(): readonly ProblemEntity[];
+        /** Returns whether a navigation operation is available for this problem. */
+        canNavigate(): boolean;
+        /** Returns the actions available for this problem in registration order. */
+        getActions(): readonly DocumentProblemAction[];
+        /**
+         * Executes the available navigation operations synchronously in registration order.
+         * Returns whether a handler handled the request.
+         */
+        navigate(): boolean;
+        /**
+         * Executes the selected available action synchronously.
+         * Returns whether the action handled the request.
+         */
+        triggerAction(actionId: ProblemActionId): boolean;
+    }
+
+    export interface DocumentProblems {
+        /** Returns all current problems in the document. */
+        getProblems(options?: ProblemQueryOptions): readonly DocumentProblem[];
+        /**
+         * Returns current problems for an entity and its descendants by default.
+         * The entity must be live and belong to this document; otherwise throws CoreError with code `invalidObject`.
+         */
+        getProblemsFor(entity: ProblemEntity, options?: ProblemQueryOptions): readonly DocumentProblem[];
+        /** Returns the current problem for the ID, or `null` when it is unavailable. */
+        getProblem(id: ProblemId): DocumentProblem | null;
+    }
+
     export interface Document extends OpenDSPXConvertible<DSPX.Model> {
         readonly model: DspxModel;
         readonly selection: Selection;
         readonly history: UndoHistory;
         readonly clipboard: DocumentClipboard;
+        readonly problems: DocumentProblems;
         /** Includes ordinary and automatic commit transactions. */
         readonly transactionActive: boolean;
         /**
