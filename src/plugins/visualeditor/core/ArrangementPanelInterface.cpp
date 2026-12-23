@@ -6,15 +6,20 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <numeric>
 
 #include <QCursor>
+#include <QEventLoop>
+#include <QImage>
 #include <QQmlComponent>
 #include <QQuickItem>
+#include <QQuickItemGrabResult>
 #include <QQuickWindow>
 
-#include <CoreApi/runtimeinterface.h>
-
 #include <SVSCraftQuick/DockingContext.h>
+#include <SVSCraftQuick/DockingPanel.h>
+#include <CoreApi/runtimeinterface.h>
 
 #include <ScopicFlowCore/ClipPaneInteractionController.h>
 #include <ScopicFlowCore/LabelSequenceInteractionController.h>
@@ -24,9 +29,13 @@
 #include <ScopicFlowCore/TimelineInteractionController.h>
 #include <ScopicFlowCore/TrackListInteractionController.h>
 #include <ScopicFlowCore/TrackListLayoutViewModel.h>
+#include <ScopicFlowCore/TrackViewModel.h>
 
+#include <dspxmodelORM/Model.h>
 #include <dspxmodelORM/NoteSequence.h>
 #include <dspxmodelORM/SingingClip.h>
+#include <dspxmodelORM/Track.h>
+#include <dspxmodelORM/TrackList.h>
 #include <dspxmodelSelectionModel/SelectionModel.h>
 
 #include <dspxproject/ProjectTimeline.h>
@@ -34,6 +43,7 @@
 #include <dspxproject/ProjectDocumentContext.h>
 #include <dspxproject/Document.h>
 
+#include <visualeditor/AdditionalTrackLoader.h>
 #include <visualeditor/AutoPageScrollingManipulator.h>
 #include <visualeditor/PianoRollPanelInterface.h>
 #include <visualeditor/PositionAlignmentManipulator.h>
@@ -43,6 +53,61 @@
 #include <visualeditor/internal/PianoRollAddOn.h>
 
 namespace VisualEditor {
+
+    namespace {
+
+        constexpr auto ArrangementPanelKey = "org.diffscope.visualeditor.panel.arrangement";
+        constexpr double DefaultArrangementPixelDensity = 0.04;
+        constexpr double DefaultTrackListWidth = 360.0;
+
+        QQuickItem *centerEditArea(QQuickItem *view) {
+            return view ? view->property("centerEditArea").value<QQuickItem *>() : nullptr;
+        }
+
+        void expandTimeline(Core::ProjectWindowInterface *window, double end) {
+            if (!window || !std::isfinite(end) || end <= 0)
+                return;
+            auto *timeline = window->projectTimeline();
+            const double boundedEnd = std::min(end, double(std::numeric_limits<int>::max()));
+            const int newEnd = static_cast<int>(std::ceil(boundedEnd));
+            if (newEnd > timeline->rangeHint())
+                timeline->setRangeHint(newEnd);
+        }
+
+        QImage grabQuickItem(QQuickItem *item) {
+            if (!item || !item->window() || !item->isVisible() || item->width() <= 0 || item->height() <= 0)
+                return {};
+            const auto result = item->grabToImage();
+            if (!result)
+                return {};
+            if (result->image().isNull()) {
+                QEventLoop loop;
+                QObject::connect(result.data(), &QQuickItemGrabResult::ready, &loop, &QEventLoop::quit);
+                loop.exec(QEventLoop::ExcludeUserInputEvents);
+            }
+            return result->image();
+        }
+
+        QList<dspx::Track *> trackList(Core::ProjectWindowInterface *window) {
+            return window ? window->projectDocumentContext()->document()->model()->tracks()->items() : QList<dspx::Track *>{};
+        }
+
+        QList<double> trackHeights(Core::ProjectWindowInterface *window, const QList<dspx::Track *> &tracks) {
+            QList<double> heights;
+            heights.reserve(tracks.size());
+            auto *context = ProjectViewModelContext::of(window);
+            for (auto *track : tracks) {
+                auto *viewModel = context ? context->getTrackViewItemFromDocumentItem(track) : nullptr;
+                heights.append(viewModel ? std::max(0.0, viewModel->rowHeight()) : 0.0);
+            }
+            return heights;
+        }
+
+        double trackContentHeight(const QList<double> &heights) {
+            return std::accumulate(heights.cbegin(), heights.cend(), 0.0);
+        }
+
+    }
 
     static double boundedTimeViewStart(const dspx::SingingClip *clip, double desiredStart, double viewLength) {
         const double clipStart = clip->position();
@@ -417,6 +482,189 @@ namespace VisualEditor {
     QQuickItem *ArrangementPanelInterface::arrangementView() const {
         Q_D(const ArrangementPanelInterface);
         return d->arrangementView;
+    }
+
+    AdditionalTrackLoader *ArrangementPanelInterface::additionalTrackLoader() const {
+        Q_D(const ArrangementPanelInterface);
+        return d->addon->additionalTrackLoader();
+    }
+
+    bool ArrangementPanelInterface::isShownInWorkspace() const {
+        Q_D(const ArrangementPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(ArrangementPanelKey)) : nullptr;
+        return panel && panel->isShown();
+    }
+
+    bool ArrangementPanelInterface::isActiveInWorkspace() const {
+        Q_D(const ArrangementPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(ArrangementPanelKey)) : nullptr;
+        return panel && panel->isActive();
+    }
+
+    QImage ArrangementPanelInterface::grabScreenshot() const {
+        return grabQuickItem(arrangementView());
+    }
+
+    ArrangementViewport ArrangementPanelInterface::viewport() const {
+        Q_D(const ArrangementPanelInterface);
+        ArrangementViewport result;
+        auto *area = centerEditArea(d->arrangementView);
+        result.viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        result.viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        result.pixelDensity = d->timeLayoutViewModel->pixelDensity();
+        result.minPixelDensity = d->timeLayoutViewModel->minimumPixelDensity();
+        result.maxPixelDensity = d->timeLayoutViewModel->maximumPixelDensity();
+        result.startTick = std::max(0.0, d->timeViewModel->start());
+        result.visibleTicks = result.viewportWidth > 0 && result.pixelDensity > 0 ? result.viewportWidth / result.pixelDensity : 0.0;
+        result.endTick = result.startTick + result.visibleTicks;
+        result.trackScrollOffset = std::max(0.0, d->trackListLayoutViewModel->viewportOffset());
+
+        const auto tracks = trackList(d->windowHandle);
+        const auto heights = trackHeights(d->windowHandle, tracks);
+        result.totalTrackHeight = std::accumulate(heights.cbegin(), heights.cend(), 0.0);
+        double top = -result.trackScrollOffset;
+        for (qsizetype i = 0; i < tracks.size(); ++i) {
+            const double bottom = top + heights.at(i);
+            if (bottom > 0 && top < result.viewportHeight)
+                result.visibleTracks.append(tracks.at(i));
+            top = bottom;
+        }
+        return result;
+    }
+
+    void ArrangementPanelInterface::setViewport(const ArrangementViewportOptions &options) {
+        Q_D(const ArrangementPanelInterface);
+        auto *area = centerEditArea(d->arrangementView);
+        if (options.pixelDensity) {
+            const double density = std::clamp(*options.pixelDensity,
+                                              d->timeLayoutViewModel->minimumPixelDensity(),
+                                              d->timeLayoutViewModel->maximumPixelDensity());
+            d->timeLayoutViewModel->setPixelDensity(density);
+        }
+        if (options.startTick) {
+            const double start = std::max(0.0, *options.startTick);
+            d->timeViewModel->setStart(start);
+            if (area && d->timeLayoutViewModel->pixelDensity() > 0)
+                expandTimeline(d->windowHandle, start + std::max(0.0, area->width()) / d->timeLayoutViewModel->pixelDensity());
+        }
+        if (options.trackScrollOffset) {
+            const auto heights = trackHeights(d->windowHandle, trackList(d->windowHandle));
+            const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+            const double maximum = std::max(0.0, trackContentHeight(heights) - viewportHeight);
+            d->trackListLayoutViewModel->setViewportOffset(std::clamp(*options.trackScrollOffset, 0.0, maximum));
+        }
+    }
+
+    bool ArrangementPanelInterface::revealTimeRange(int startTick, int length) {
+        Q_D(const ArrangementPanelInterface);
+        auto *area = centerEditArea(d->arrangementView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double density = d->timeLayoutViewModel->pixelDensity();
+        if (viewportWidth <= 0 || density <= 0)
+            return false;
+
+        const double currentStart = d->timeViewModel->start();
+        const double left = (startTick - currentStart) * density;
+        const double width = length * density;
+        const double right = left + width;
+        const bool intersects = left < viewportWidth && (width > 0 ? right > 0 : left >= 0);
+        const bool fullyVisible = left >= 0 && right <= viewportWidth;
+        const bool tooLarge = width > viewportWidth;
+        const double delta = intersects && (fullyVisible || tooLarge) ? 0.0 : (left + right - viewportWidth) / 2.0;
+        const double newStart = std::max(0.0, currentStart + delta / density);
+        d->timeViewModel->setStart(newStart);
+        expandTimeline(d->windowHandle, newStart + viewportWidth / density);
+        return true;
+    }
+
+    bool ArrangementPanelInterface::fitTimeRange(int startTick, int length) {
+        Q_D(const ArrangementPanelInterface);
+        auto *area = centerEditArea(d->arrangementView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        if (viewportWidth <= 0)
+            return false;
+
+        const double density = std::clamp(viewportWidth / length,
+                                          d->timeLayoutViewModel->minimumPixelDensity(),
+                                          d->timeLayoutViewModel->maximumPixelDensity());
+        d->timeLayoutViewModel->setPixelDensity(density);
+        const double visibleTicks = viewportWidth / density;
+        const double newStart = std::max(0.0, startTick + length / 2.0 - visibleTicks / 2.0);
+        d->timeViewModel->setStart(newStart);
+        expandTimeline(d->windowHandle, newStart + visibleTicks);
+        return true;
+    }
+
+    bool ArrangementPanelInterface::scrollToTrack(dspx::Track *track) {
+        Q_D(const ArrangementPanelInterface);
+        auto *area = centerEditArea(d->arrangementView);
+        const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        if (viewportHeight <= 0)
+            return false;
+        const auto tracks = trackList(d->windowHandle);
+        const int index = tracks.indexOf(track);
+        if (index < 0)
+            return false;
+
+        const auto heights = trackHeights(d->windowHandle, tracks);
+        const double top = std::accumulate(heights.cbegin(), heights.cbegin() + index, 0.0)
+                           - d->trackListLayoutViewModel->viewportOffset();
+        const double height = heights.value(index);
+        const double bottom = top + height;
+        const bool intersects = top < viewportHeight && bottom > 0;
+        const bool fullyVisible = top >= 0 && bottom <= viewportHeight;
+        const bool tooLarge = height > viewportHeight;
+        const double delta = intersects && (fullyVisible || tooLarge) ? 0.0 : (top + bottom - viewportHeight) / 2.0;
+        const double maximum = std::max(0.0, trackContentHeight(heights) - viewportHeight);
+        d->trackListLayoutViewModel->setViewportOffset(std::clamp(d->trackListLayoutViewModel->viewportOffset() + delta, 0.0, maximum));
+        return true;
+    }
+
+    bool ArrangementPanelInterface::scrollToPlayhead() {
+        Q_D(const ArrangementPanelInterface);
+        return revealTimeRange(d->windowHandle->projectTimeline()->position(), 0);
+    }
+
+    void ArrangementPanelInterface::resetZoom() {
+        Q_D(const ArrangementPanelInterface);
+        auto *area = centerEditArea(d->arrangementView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double currentDensity = d->timeLayoutViewModel->pixelDensity();
+        if (viewportWidth > 0 && currentDensity > 0) {
+            const double centerTick = d->timeViewModel->start() + viewportWidth / currentDensity / 2.0;
+            const double density = std::clamp(DefaultArrangementPixelDensity,
+                                              d->timeLayoutViewModel->minimumPixelDensity(),
+                                              d->timeLayoutViewModel->maximumPixelDensity());
+            d->timeLayoutViewModel->setPixelDensity(density);
+            const double visibleTicks = viewportWidth / density;
+            const double newStart = std::max(0.0, centerTick - visibleTicks / 2.0);
+            d->timeViewModel->setStart(newStart);
+            expandTimeline(d->windowHandle, newStart + visibleTicks);
+        } else {
+            d->timeLayoutViewModel->setPixelDensity(std::clamp(DefaultArrangementPixelDensity,
+                                                              d->timeLayoutViewModel->minimumPixelDensity(),
+                                                              d->timeLayoutViewModel->maximumPixelDensity()));
+        }
+    }
+
+    double ArrangementPanelInterface::trackListWidth() const {
+        Q_D(const ArrangementPanelInterface);
+        QVariant width;
+        if (d->arrangementView && QMetaObject::invokeMethod(d->arrangementView, "getTrackListWidth", Q_RETURN_ARG(QVariant, width)))
+            return width.toDouble();
+        return DefaultTrackListWidth;
+    }
+
+    void ArrangementPanelInterface::setTrackListWidth(double width) {
+        Q_D(const ArrangementPanelInterface);
+        if (d->arrangementView)
+            QMetaObject::invokeMethod(d->arrangementView, "setTrackListWidth", Q_ARG(QVariant, std::max(0.0, width)));
+    }
+
+    void ArrangementPanelInterface::resetTrackListWidth() {
+        setTrackListWidth(DefaultTrackListWidth);
     }
 
     ArrangementPanelInterface::Tool ArrangementPanelInterface::tool() const {

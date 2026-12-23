@@ -18,7 +18,7 @@ import DiffScope.VisualEditor
 QtObject {
     id: d
     required property QtObject addOn
-    required property QtObject scrollAddOn
+    required property QtObject projectEditorInterface
 
     property var initialState
     Component.onCompleted: initialState = snapshot()
@@ -71,7 +71,7 @@ QtObject {
             return d.snapshot()
         }
 
-        Docking.onActivated: d.scrollAddOn.activeEditingArea = 0
+        Docking.onActivated: d.projectEditorInterface.activeEditingArea = 0
 
         Component {
             id: dummyItem

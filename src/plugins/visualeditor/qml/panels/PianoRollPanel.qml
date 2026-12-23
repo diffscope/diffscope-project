@@ -19,7 +19,7 @@ import DiffScope.VisualEditor
 QtObject {
     id: d
     required property QtObject addOn
-    required property QtObject scrollAddOn
+    required property QtObject projectEditorInterface
 
     property var initialState
     Component.onCompleted: initialState = snapshot()
@@ -121,7 +121,7 @@ QtObject {
             Item {}
         }
 
-        Docking.onActivated: d.scrollAddOn.activeEditingArea = 1
+        Docking.onActivated: d.projectEditorInterface.activeEditingArea = 1
 
         header: ToolBarContainer {
             id: toolBar

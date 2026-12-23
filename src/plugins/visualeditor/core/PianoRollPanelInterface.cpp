@@ -6,13 +6,19 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
+#include <QEventLoop>
+#include <QImage>
 #include <QLoggingCategory>
 #include <QQmlComponent>
 #include <QQuickItem>
+#include <QQuickItemGrabResult>
 #include <QSortFilterProxyModel>
 #include <QVariant>
 
+#include <SVSCraftQuick/DockingContext.h>
+#include <SVSCraftQuick/DockingPanel.h>
 #include <CoreApi/runtimeinterface.h>
 
 #include <ScopicFlowCore/ClavierInteractionController.h>
@@ -34,6 +40,7 @@
 #include <dspxmodelORM/Note.h>
 #include <dspxmodelORM/NoteSequence.h>
 #include <dspxmodelORM/SingingClip.h>
+#include <dspxmodelORM/Track.h>
 #include <dspxmodelORM/TrackList.h>
 #include <dspxmodelSelectionModel/ClipSelectionModel.h>
 #include <dspxmodelSelectionModel/NoteSelectionModel.h>
@@ -48,6 +55,8 @@
 
 #include <transactional/TransactionController.h>
 #include <visualeditor/AutoPageScrollingManipulator.h>
+#include <visualeditor/AdditionalTrackLoader.h>
+#include <visualeditor/EditorViewport.h>
 #include <visualeditor/DynamicMixingEditorContext.h>
 #include <visualeditor/ParameterEditorContext.h>
 #include <visualeditor/PositionAlignmentManipulator.h>
@@ -60,6 +69,47 @@
 namespace VisualEditor {
 
     Q_STATIC_LOGGING_CATEGORY(lcPianoRollPanelInterface, "diffscope.visualeditor.pianorollpanelinterface")
+
+    namespace {
+
+        constexpr auto PianoRollPanelKey = "org.diffscope.visualeditor.panel.pianoRoll";
+        constexpr double DefaultPianoRollPixelDensity = 0.2;
+        constexpr double DefaultClavierPixelDensity = 24.0;
+        constexpr double DefaultTrackSelectorWidth = 200.0;
+
+        QQuickItem *centerEditArea(QQuickItem *view) {
+            return view ? view->property("centerEditArea").value<QQuickItem *>() : nullptr;
+        }
+
+        void expandTimeline(Core::ProjectWindowInterface *window, double end) {
+            if (!window || !std::isfinite(end) || end <= 0)
+                return;
+            auto *timeline = window->projectTimeline();
+            const double boundedEnd = std::min(end, double(std::numeric_limits<int>::max()));
+            const int newEnd = static_cast<int>(std::ceil(boundedEnd));
+            if (newEnd > timeline->rangeHint())
+                timeline->setRangeHint(newEnd);
+        }
+
+        QImage grabQuickItem(QQuickItem *item) {
+            if (!item || !item->window() || !item->isVisible() || item->width() <= 0 || item->height() <= 0)
+                return {};
+            const auto result = item->grabToImage();
+            if (!result)
+                return {};
+            if (result->image().isNull()) {
+                QEventLoop loop;
+                QObject::connect(result.data(), &QQuickItemGrabResult::ready, &loop, &QEventLoop::quit);
+                loop.exec(QEventLoop::ExcludeUserInputEvents);
+            }
+            return result->image();
+        }
+
+        double clampedClavierStart(double start, double visibleKeys) {
+            return std::clamp(start, std::min(visibleKeys, 128.0), 128.0);
+        }
+
+    }
 
     void PianoRollPanelInterfacePrivate::bindTimeViewModel() const {
         auto projectTimeline = windowHandle->projectTimeline();
@@ -813,6 +863,286 @@ namespace VisualEditor {
         if (d->implicitNoteLength != length) {
             d->implicitNoteLength = length;
             Q_EMIT implicitNoteLengthChanged();
+        }
+    }
+
+    AdditionalTrackLoader *PianoRollPanelInterface::additionalTrackLoader() const {
+        Q_D(const PianoRollPanelInterface);
+        return d->addon->additionalTrackLoader();
+    }
+
+    AdditionalTrackLoader *PianoRollPanelInterface::bottomAdditionalTrackLoader() const {
+        Q_D(const PianoRollPanelInterface);
+        return d->addon->bottomAdditionalTrackLoader();
+    }
+
+    bool PianoRollPanelInterface::isShownInWorkspace() const {
+        Q_D(const PianoRollPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(PianoRollPanelKey)) : nullptr;
+        return panel && panel->isShown();
+    }
+
+    bool PianoRollPanelInterface::isActiveInWorkspace() const {
+        Q_D(const PianoRollPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(PianoRollPanelKey)) : nullptr;
+        return panel && panel->isActive();
+    }
+
+    QImage PianoRollPanelInterface::grabScreenshot() const {
+        return grabQuickItem(pianoRollView());
+    }
+
+    bool PianoRollPanelInterface::isTrackSelectorVisible() const {
+        Q_D(const PianoRollPanelInterface);
+        return d->addon->isTrackSelectorVisible();
+    }
+
+    void PianoRollPanelInterface::setTrackSelectorVisible(bool visible) {
+        Q_D(const PianoRollPanelInterface);
+        d->addon->setTrackSelectorVisible(visible);
+    }
+
+    double PianoRollPanelInterface::trackSelectorWidth() const {
+        Q_D(const PianoRollPanelInterface);
+        QVariant width;
+        if (d->pianoRollView && QMetaObject::invokeMethod(d->pianoRollView, "getTrackSelectorWidth", Q_RETURN_ARG(QVariant, width)))
+            return width.toDouble();
+        return DefaultTrackSelectorWidth;
+    }
+
+    void PianoRollPanelInterface::setTrackSelectorWidth(double width) {
+        Q_D(const PianoRollPanelInterface);
+        if (d->pianoRollView)
+            QMetaObject::invokeMethod(d->pianoRollView, "setTrackSelectorWidth", Q_ARG(QVariant, std::max(0.0, width)));
+    }
+
+    void PianoRollPanelInterface::resetTrackSelectorWidth() {
+        setTrackSelectorWidth(DefaultTrackSelectorWidth);
+    }
+
+    dspx::SingingClip *PianoRollPanelInterface::editTrack(dspx::Track *track) {
+        Q_D(PianoRollPanelInterface);
+        return d->addon->editTrack(track);
+    }
+
+    dspx::SingingClip *PianoRollPanelInterface::editAdjacentClip(bool next) {
+        Q_D(PianoRollPanelInterface);
+        return d->addon->editAdjacentClip(next);
+    }
+
+    dspx::SingingClip *PianoRollPanelInterface::editAdjacentTrack(bool next) {
+        Q_D(PianoRollPanelInterface);
+        return d->addon->editAdjacentTrack(next);
+    }
+
+    bool PianoRollPanelInterface::isTrackOverlayVisible(dspx::Track *track) const {
+        Q_D(const PianoRollPanelInterface);
+        auto *model = d->trackOverlaySelectorModel;
+        for (int row = 0; row < model->rowCount(); ++row) {
+            auto *object = model->index(row, 0).data(Qt::DisplayRole).value<QObject *>();
+            if (object && object->property("track").value<dspx::Track *>() == track)
+                return object->property("overlayVisible").toBool();
+        }
+        return false;
+    }
+
+    void PianoRollPanelInterface::setTrackOverlayVisible(dspx::Track *track, bool visible) {
+        Q_D(const PianoRollPanelInterface);
+        auto *model = d->trackOverlaySelectorModel;
+        for (int row = 0; row < model->rowCount(); ++row) {
+            auto *object = model->index(row, 0).data(Qt::DisplayRole).value<QObject *>();
+            if (object && object->property("track").value<dspx::Track *>() == track) {
+                object->setProperty("overlayVisible", visible);
+                return;
+            }
+        }
+    }
+
+    QList<dspx::Track *> PianoRollPanelInterface::getVisibleOverlayTracks() const {
+        Q_D(const PianoRollPanelInterface);
+        QList<dspx::Track *> tracks;
+        auto *model = d->trackOverlaySelectorModel;
+        for (int row = 0; row < model->rowCount(); ++row) {
+            auto *object = model->index(row, 0).data(Qt::DisplayRole).value<QObject *>();
+            if (object && object->property("overlayVisible").toBool()) {
+                if (auto *track = object->property("track").value<dspx::Track *>())
+                    tracks.append(track);
+            }
+        }
+        return tracks;
+    }
+
+    PianoRollViewport PianoRollPanelInterface::viewport() const {
+        Q_D(const PianoRollPanelInterface);
+        PianoRollViewport result;
+        auto *area = centerEditArea(d->pianoRollView);
+        result.viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        result.viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        result.pixelDensity = d->timeLayoutViewModel->pixelDensity();
+        result.minPixelDensity = d->timeLayoutViewModel->minimumPixelDensity();
+        result.maxPixelDensity = d->timeLayoutViewModel->maximumPixelDensity();
+        result.startTick = std::max(0.0, d->timeViewModel->start());
+        result.visibleTicks = result.viewportWidth > 0 && result.pixelDensity > 0 ? result.viewportWidth / result.pixelDensity : 0.0;
+        result.endTick = result.startTick + result.visibleTicks;
+        result.topKey = d->clavierViewModel->start();
+        result.keyPixelDensity = d->clavierViewModel->pixelDensity();
+        result.minKeyPixelDensity = d->clavierViewModel->minimumPixelDensity();
+        result.maxKeyPixelDensity = d->clavierViewModel->maximumPixelDensity();
+        result.visibleKeys = result.viewportHeight > 0 && result.keyPixelDensity > 0 ? result.viewportHeight / result.keyPixelDensity : 0.0;
+        result.bottomKey = result.topKey - result.visibleKeys;
+        return result;
+    }
+
+    void PianoRollPanelInterface::setViewport(const PianoRollViewportOptions &options) {
+        Q_D(const PianoRollPanelInterface);
+        auto *area = centerEditArea(d->pianoRollView);
+        if (options.pixelDensity) {
+            d->timeLayoutViewModel->setPixelDensity(std::clamp(*options.pixelDensity,
+                                                              d->timeLayoutViewModel->minimumPixelDensity(),
+                                                              d->timeLayoutViewModel->maximumPixelDensity()));
+        }
+        if (options.keyPixelDensity) {
+            d->clavierViewModel->setPixelDensity(std::clamp(*options.keyPixelDensity,
+                                                            d->clavierViewModel->minimumPixelDensity(),
+                                                            d->clavierViewModel->maximumPixelDensity()));
+        }
+        if (options.startTick) {
+            const double start = std::max(0.0, *options.startTick);
+            d->timeViewModel->setStart(start);
+            if (area && d->timeLayoutViewModel->pixelDensity() > 0)
+                expandTimeline(d->windowHandle, start + std::max(0.0, area->width()) / d->timeLayoutViewModel->pixelDensity());
+        }
+        if (options.topKey) {
+            const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+            const double visibleKeys = viewportHeight > 0 && d->clavierViewModel->pixelDensity() > 0 ? viewportHeight / d->clavierViewModel->pixelDensity() : 0.0;
+            d->clavierViewModel->setStart(clampedClavierStart(*options.topKey, visibleKeys));
+        }
+    }
+
+    bool PianoRollPanelInterface::revealRange(const PianoRollRevealTarget &target) {
+        Q_D(const PianoRollPanelInterface);
+        auto *area = centerEditArea(d->pianoRollView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        bool available = false;
+
+        if (target.time && viewportWidth > 0 && d->timeLayoutViewModel->pixelDensity() > 0) {
+            const double density = d->timeLayoutViewModel->pixelDensity();
+            const double currentStart = d->timeViewModel->start();
+            const double left = (target.time->start - currentStart) * density;
+            const double width = target.time->length * density;
+            const double right = left + width;
+            const bool intersects = left < viewportWidth && (width > 0 ? right > 0 : left >= 0);
+            const bool fullyVisible = left >= 0 && right <= viewportWidth;
+            const bool tooLarge = width > viewportWidth;
+            const double delta = intersects && (fullyVisible || tooLarge) ? 0.0 : (left + right - viewportWidth) / 2.0;
+            const double newStart = std::max(0.0, currentStart + delta / density);
+            d->timeViewModel->setStart(newStart);
+            expandTimeline(d->windowHandle, newStart + viewportWidth / density);
+            available = true;
+        }
+
+        if (target.pitch && viewportHeight > 0 && d->clavierViewModel->pixelDensity() > 0) {
+            const double density = d->clavierViewModel->pixelDensity();
+            const double visibleKeys = viewportHeight / density;
+            const double currentStart = d->clavierViewModel->start();
+            const double top = (currentStart - (target.pitch->maxKey + 1.0)) * density;
+            const double height = (target.pitch->maxKey - target.pitch->minKey + 1.0) * density;
+            const double bottom = top + height;
+            const bool intersects = top < viewportHeight && bottom > 0;
+            const bool fullyVisible = top >= 0 && bottom <= viewportHeight;
+            const bool tooLarge = height > viewportHeight;
+            const double delta = intersects && (fullyVisible || tooLarge) ? 0.0 : (top + bottom - viewportHeight) / 2.0;
+            d->clavierViewModel->setStart(clampedClavierStart(currentStart - delta / density, visibleKeys));
+            available = true;
+        }
+
+        return available;
+    }
+
+    bool PianoRollPanelInterface::fitRange(const PianoRollFitTarget &target) {
+        Q_D(const PianoRollPanelInterface);
+        auto *area = centerEditArea(d->pianoRollView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        bool available = false;
+
+        if (target.time && viewportWidth > 0) {
+            const double density = std::clamp(viewportWidth / target.time->length,
+                                              d->timeLayoutViewModel->minimumPixelDensity(),
+                                              d->timeLayoutViewModel->maximumPixelDensity());
+            d->timeLayoutViewModel->setPixelDensity(density);
+            const double visibleTicks = viewportWidth / density;
+            const double newStart = std::max(0.0, target.time->start + target.time->length / 2.0 - visibleTicks / 2.0);
+            d->timeViewModel->setStart(newStart);
+            expandTimeline(d->windowHandle, newStart + visibleTicks);
+            available = true;
+        }
+
+        if (target.pitch && viewportHeight > 0) {
+            const double span = target.pitch->maxKey - target.pitch->minKey + 1.0;
+            const double density = std::clamp(viewportHeight / span,
+                                              d->clavierViewModel->minimumPixelDensity(),
+                                              d->clavierViewModel->maximumPixelDensity());
+            d->clavierViewModel->setPixelDensity(density);
+            const double visibleKeys = viewportHeight / density;
+            const double center = (target.pitch->minKey + target.pitch->maxKey + 1.0) / 2.0;
+            d->clavierViewModel->setStart(clampedClavierStart(center + visibleKeys / 2.0, visibleKeys));
+            available = true;
+        }
+
+        return available;
+    }
+
+    bool PianoRollPanelInterface::scrollToPlayhead() {
+        Q_D(const PianoRollPanelInterface);
+        auto *area = centerEditArea(d->pianoRollView);
+        if (!area || area->width() <= 0)
+            return false;
+        PianoRollRevealTarget target;
+        target.time = TimeRevealRange{d->windowHandle->projectTimeline()->position(), 0};
+        return revealRange(target);
+    }
+
+    void PianoRollPanelInterface::resetZoom(ZoomAxis axis) {
+        Q_D(const PianoRollPanelInterface);
+        auto *area = centerEditArea(d->pianoRollView);
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        if (axis == HorizontalZoom || axis == BothZoomAxes) {
+            if (viewportWidth > 0 && d->timeLayoutViewModel->pixelDensity() > 0) {
+                const double centerTick = d->timeViewModel->start() + viewportWidth / d->timeLayoutViewModel->pixelDensity() / 2.0;
+                const double density = std::clamp(DefaultPianoRollPixelDensity,
+                                                  d->timeLayoutViewModel->minimumPixelDensity(),
+                                                  d->timeLayoutViewModel->maximumPixelDensity());
+                d->timeLayoutViewModel->setPixelDensity(density);
+                const double visibleTicks = viewportWidth / density;
+                const double newStart = std::max(0.0, centerTick - visibleTicks / 2.0);
+                d->timeViewModel->setStart(newStart);
+                expandTimeline(d->windowHandle, newStart + visibleTicks);
+            } else {
+                d->timeLayoutViewModel->setPixelDensity(std::clamp(DefaultPianoRollPixelDensity,
+                                                                  d->timeLayoutViewModel->minimumPixelDensity(),
+                                                                  d->timeLayoutViewModel->maximumPixelDensity()));
+            }
+        }
+        if (axis == VerticalZoom || axis == BothZoomAxes) {
+            if (viewportHeight > 0 && d->clavierViewModel->pixelDensity() > 0) {
+                const double currentVisible = viewportHeight / d->clavierViewModel->pixelDensity();
+                const double centerKey = d->clavierViewModel->start() - currentVisible / 2.0;
+                const double density = std::clamp(DefaultClavierPixelDensity,
+                                                  d->clavierViewModel->minimumPixelDensity(),
+                                                  d->clavierViewModel->maximumPixelDensity());
+                d->clavierViewModel->setPixelDensity(density);
+                const double visibleKeys = viewportHeight / density;
+                d->clavierViewModel->setStart(clampedClavierStart(centerKey + visibleKeys / 2.0, visibleKeys));
+            } else {
+                d->clavierViewModel->setPixelDensity(std::clamp(DefaultClavierPixelDensity,
+                                                               d->clavierViewModel->minimumPixelDensity(),
+                                                               d->clavierViewModel->maximumPixelDensity()));
+            }
         }
     }
 

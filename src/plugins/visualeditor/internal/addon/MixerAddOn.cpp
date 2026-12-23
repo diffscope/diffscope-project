@@ -15,7 +15,7 @@
 #include <coreplugin/ProjectWindowInterface.h>
 
 #include <visualeditor/MixerPanelInterface.h>
-#include <visualeditor/internal/ScrollAddOn.h>
+#include <visualeditor/ProjectEditorInterface.h>
 
 namespace VisualEditor::Internal {
 
@@ -50,7 +50,7 @@ namespace VisualEditor::Internal {
             }
             auto o = component.createWithInitialProperties({
                 {"addOn", QVariant::fromValue(this)},
-                {"scrollAddOn", QVariant::fromValue(windowInterface->getFirstObject<ScrollAddOn>())},
+                {"projectEditorInterface", QVariant::fromValue(ProjectEditorInterface::of(windowInterface))},
             });
             if (!o) {
                 qFatal() << component.errorString();

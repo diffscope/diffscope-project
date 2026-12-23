@@ -40,9 +40,9 @@
 #include <coreplugin/ProjectWindowInterface.h>
 
 #include <visualeditor/PianoRollPanelInterface.h>
-#include <visualeditor/internal/AdditionalTrackLoader.h>
+#include <visualeditor/AdditionalTrackLoader.h>
+#include <visualeditor/ProjectEditorInterface.h>
 #include <visualeditor/internal/EditorPreference.h>
-#include <visualeditor/internal/ScrollAddOn.h>
 #include <visualeditor/internal/SingingClipListModel.h>
 
 namespace VisualEditor::Internal {
@@ -96,7 +96,7 @@ namespace VisualEditor::Internal {
             }
             auto o = component.createWithInitialProperties({
                 {"addOn", QVariant::fromValue(this)},
-                {"scrollAddOn", QVariant::fromValue(windowInterface->getFirstObject<ScrollAddOn>())},
+                {"projectEditorInterface", QVariant::fromValue(ProjectEditorInterface::of(windowInterface))},
             });
             if (!o) {
                 qFatal() << component.errorString();
@@ -252,20 +252,22 @@ namespace VisualEditor::Internal {
         return m_editingClipIndex;
     }
 
-    void PianoRollAddOn::editAdjacentTrack(bool next) {
-        editTrack(next ? m_nextEditingTrack.data() : m_previousEditingTrack.data());
+    dspx::SingingClip *PianoRollAddOn::editAdjacentTrack(bool next) {
+        return editTrack(next ? m_nextEditingTrack.data() : m_previousEditingTrack.data());
     }
 
-    void PianoRollAddOn::editAdjacentClip(bool next) {
+    dspx::SingingClip *PianoRollAddOn::editAdjacentClip(bool next) {
         if (next ? !canEditNextClip() : !canEditPreviousClip())
-            return;
+            return nullptr;
         auto index = m_editingClipSelectorModel->index(m_editingClipIndex + (next ? 1 : -1), 0);
-        editClip(qobject_cast<dspx::SingingClip *>(index.data(SingingClipListModel::ClipObjectRole).value<dspx::Clip *>()));
+        auto *clip = qobject_cast<dspx::SingingClip *>(index.data(SingingClipListModel::ClipObjectRole).value<dspx::Clip *>());
+        editClip(clip);
+        return clip;
     }
 
-    void PianoRollAddOn::editTrack(dspx::Track *track) {
+    dspx::SingingClip *PianoRollAddOn::editTrack(dspx::Track *track) {
         if (!track || !track->trackList() || track->clips()->singingClipCount() == 0)
-            return;
+            return nullptr;
 
         auto panelInterface = pianoRollPanelInterface();
         auto editArea = panelInterface->pianoRollView()->property("centerEditArea").value<QQuickItem *>();
@@ -291,6 +293,7 @@ namespace VisualEditor::Internal {
         if (nearestClip) {
             editClip(nearestClip);
         }
+        return nearestClip;
     }
 
     void PianoRollAddOn::editClip(dspx::SingingClip *clip) {

@@ -30,7 +30,7 @@
 #include <visualeditor/internal/MixerAddOn.h>
 #include <visualeditor/internal/PianoRollAddOn.h>
 #include <visualeditor/internal/ProjectAddOn.h>
-#include <visualeditor/internal/ScrollAddOn.h>
+#include <visualeditor/ProjectEditorInterface.h>
 
 #include <org.diffscope.visualeditor_actions.qak.h>
 
@@ -105,7 +105,7 @@ namespace VisualEditor::Internal {
 
     void VisualEditorPlugin::initializeWindows() {
         Core::ProjectWindowInterfaceRegistry::instance()->attach<ProjectAddOn>();
-        Core::ProjectWindowInterfaceRegistry::instance()->attach<ScrollAddOn>();
+        Core::ProjectWindowInterfaceRegistry::instance()->attach<ProjectEditorInterface>();
         Core::ProjectWindowInterfaceRegistry::instance()->attach<AdditionalTrackAddOn>();
         Core::ProjectWindowInterfaceRegistry::instance()->attach<PianoRollAddOn>();
         Core::ProjectWindowInterfaceRegistry::instance()->attach<ArrangementAddOn>();

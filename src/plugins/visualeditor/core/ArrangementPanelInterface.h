@@ -7,9 +7,11 @@
 #include <QObject>
 #include <qqmlintegration.h>
 
+#include <visualeditor/EditorViewport.h>
 #include <visualeditor/visualeditorglobal.h>
 
 class QQuickItem;
+class QImage;
 
 namespace sflow {
     class TimeViewModel;
@@ -34,6 +36,7 @@ namespace VisualEditor {
 
     class PositionAlignmentManipulator;
     class AutoPageScrollingManipulator;
+    class AdditionalTrackLoader;
 
     class ArrangementPanelInterfacePrivate;
 
@@ -82,6 +85,24 @@ namespace VisualEditor {
         AutoPageScrollingManipulator *autoPageScrollingManipulator() const;
 
         QQuickItem *arrangementView() const;
+
+        AdditionalTrackLoader *additionalTrackLoader() const;
+
+        bool isShownInWorkspace() const;
+        bool isActiveInWorkspace() const;
+        QImage grabScreenshot() const;
+
+        ArrangementViewport viewport() const;
+        void setViewport(const ArrangementViewportOptions &options);
+        bool revealTimeRange(int startTick, int length = 0);
+        bool fitTimeRange(int startTick, int length);
+        bool scrollToTrack(dspx::Track *track);
+        bool scrollToPlayhead();
+        void resetZoom();
+
+        double trackListWidth() const;
+        void setTrackListWidth(double width);
+        void resetTrackListWidth();
 
         enum Tool {
             PointerTool,

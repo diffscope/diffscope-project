@@ -1523,13 +1523,12 @@ namespace VisualEditor {
         return parameterModel->find(parameterId);
     }
 
-    QString ParameterEditorContextPrivate::displayName(const QString &parameterId,
-                                                        const QString &remembered) const {
+    QString ParameterEditorContextPrivate::displayName(const QString &parameterId) const {
         if (parameterId.isEmpty())
             return VisualEditor::ParameterEditorContext::tr("None");
         if (const auto *definition = entry(parameterId))
             return definition->displayName;
-        return remembered.isEmpty() ? parameterId : remembered;
+        return parameterId;
     }
 
     ParameterEditorContext::ParameterEditorContext(ProjectViewModelContext *projectContext)
@@ -1585,8 +1584,8 @@ namespace VisualEditor {
         for (const auto *existingRow : std::as_const(rows))
             used.insert(existingRow->editingParameterId());
         d->editingParameterId = automaticParameterId(used);
-        d->editingDisplayName = displayName(d->editingParameterId, {});
-        d->referenceDisplayName = displayName({}, {});
+        d->editingDisplayName = displayName(d->editingParameterId);
+        d->referenceDisplayName = displayName({});
         rows.append(row);
         refreshRowBindings(row);
         return row;
@@ -1622,8 +1621,8 @@ namespace VisualEditor {
 
     void ParameterEditorContextPrivate::updateRowDisplayNames(ParameterEditorRow *row) {
         auto *d = ParameterEditorRowPrivate::get(row);
-        d->editingDisplayName = displayName(d->editingParameterId, d->editingDisplayName);
-        d->referenceDisplayName = displayName(d->referenceParameterId, d->referenceDisplayName);
+        d->editingDisplayName = displayName(d->editingParameterId);
+        d->referenceDisplayName = displayName(d->referenceParameterId);
     }
 
     void ParameterEditorContextPrivate::refreshRowSelection(ParameterEditorRow *row) {

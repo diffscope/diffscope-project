@@ -43,7 +43,7 @@
 #include <visualeditor/ArrangementPanelInterface.h>
 #include <visualeditor/PianoRollPanelInterface.h>
 #include <visualeditor/ProjectViewModelContext.h>
-#include <visualeditor/internal/ScrollAddOn.h>
+#include <visualeditor/ProjectEditorInterface.h>
 
 namespace VisualEditor::Internal {
     ProjectAddOn::ProjectAddOn(QObject *parent) : WindowInterfaceAddOn(parent) {
@@ -79,7 +79,7 @@ namespace VisualEditor::Internal {
         clearPendingNavigation();
         auto *window = windowHandle()->cast<Core::ProjectWindowInterface>();
         auto *document = window->projectDocumentContext()->document();
-        auto *scroll = window->getFirstObject<ScrollAddOn>();
+        auto *scroll = ProjectEditorInterface::of(window);
         const auto path = document->problemManager()->entityPath(problem.id);
         auto *selection = document->selectionModel();
         dspx::EntityObject *selectionTarget = nullptr;
@@ -183,7 +183,7 @@ namespace VisualEditor::Internal {
             return true;
         }
 
-        if (!clip && !track && tick && scroll->activeEditingArea() == ScrollAddOn::PianoRoll) {
+            if (!clip && !track && tick && scroll->activeEditingArea() == ProjectEditorInterface::PianoRoll) {
             auto *pianoRoll = PianoRollPanelInterface::of(window);
             auto *area = pianoRoll->pianoRollView()->property("centerEditArea").value<QQuickItem *>();
             if (area && area->isVisible() && area->width() > 0 && area->height() > 0) {

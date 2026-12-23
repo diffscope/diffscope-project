@@ -1,25 +1,41 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: LGPL-3.0-or-later
 
-#ifndef DIFFSCOPE_VISUAL_EDITOR_SCROLLADDON_H
-#define DIFFSCOPE_VISUAL_EDITOR_SCROLLADDON_H
+#ifndef DIFFSCOPE_VISUALEDITOR_PROJECTEDITORINTERFACE_H
+#define DIFFSCOPE_VISUALEDITOR_PROJECTEDITORINTERFACE_H
 
 #include <optional>
 
 #include <CoreApi/windowinterface.h>
 
-namespace VisualEditor::Internal {
+#include <visualeditor/visualeditorglobal.h>
 
-    class ScrollAddOn : public Core::WindowInterfaceAddOn {
+namespace Core {
+    class ProjectWindowInterface;
+}
+
+namespace VisualEditor {
+
+    class ArrangementPanelInterface;
+    class MixerPanelInterface;
+    class PianoRollPanelInterface;
+
+    class VISUAL_EDITOR_EXPORT ProjectEditorInterface : public Core::WindowInterfaceAddOn {
         Q_OBJECT
         Q_PROPERTY(ActiveEditingArea activeEditingArea READ activeEditingArea WRITE setActiveEditingArea NOTIFY activeEditingAreaChanged)
     public:
-        explicit ScrollAddOn(QObject *parent = nullptr);
-        ~ScrollAddOn() override;
+        explicit ProjectEditorInterface(QObject *parent = nullptr);
+        ~ProjectEditorInterface() override;
+
+        static ProjectEditorInterface *of(const Core::ProjectWindowInterface *windowHandle);
 
         void initialize() override;
         void extensionsInitialized() override;
         bool delayedInitialize() override;
+
+        ArrangementPanelInterface *arrangementPanelInterface() const;
+        PianoRollPanelInterface *pianoRollPanelInterface() const;
+        MixerPanelInterface *mixerPanelInterface() const;
 
         enum ActiveEditingArea {
             Arrangement,
@@ -42,4 +58,4 @@ namespace VisualEditor::Internal {
 
 }
 
-#endif //DIFFSCOPE_VISUAL_EDITOR_SCROLLADDON_H
+#endif // DIFFSCOPE_VISUALEDITOR_PROJECTEDITORINTERFACE_H

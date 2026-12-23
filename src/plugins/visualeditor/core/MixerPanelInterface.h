@@ -7,9 +7,11 @@
 #include <QObject>
 #include <qqmlintegration.h>
 
+#include <visualeditor/EditorViewport.h>
 #include <visualeditor/visualeditorglobal.h>
 
 class QQuickItem;
+class QImage;
 
 namespace sflow {
     class ScrollBehaviorViewModel;
@@ -57,6 +59,14 @@ namespace VisualEditor {
         sflow::TrackListInteractionController *masterTrackListInteractionController() const;
 
         QQuickItem *mixerView() const;
+
+        bool isShownInWorkspace() const;
+        bool isActiveInWorkspace() const;
+        QImage grabScreenshot() const;
+
+        MixerViewport viewport() const;
+        void setViewport(const MixerViewportOptions &options);
+        bool scrollToTrack(dspx::Track *track);
 
         enum Tool {
             PointerTool,

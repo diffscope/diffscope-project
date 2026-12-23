@@ -8,10 +8,12 @@
 #include <QAbstractItemModel>
 #include <qqmlintegration.h>
 
+#include <visualeditor/EditorViewport.h>
 #include <visualeditor/visualeditorglobal.h>
 
 class QQuickItem;
 class QAbstractItemModel;
+class QImage;
 
 namespace sflow {
     class TimeViewModel;
@@ -28,6 +30,7 @@ namespace sflow {
 
 namespace dspx {
     class SingingClip;
+    class Track;
 }
 
 namespace Core {
@@ -42,6 +45,7 @@ namespace VisualEditor {
 
     class PositionAlignmentManipulator;
     class AutoPageScrollingManipulator;
+    class AdditionalTrackLoader;
 
     class PianoRollPanelInterfacePrivate;
 
@@ -101,6 +105,41 @@ namespace VisualEditor {
         QQuickItem *pianoRollView() const;
         QAbstractItemModel *trackOverlaySelectorModel() const;
         QAbstractItemModel *editingClipSelectorModel() const;
+
+        AdditionalTrackLoader *additionalTrackLoader() const;
+        AdditionalTrackLoader *bottomAdditionalTrackLoader() const;
+
+        bool isShownInWorkspace() const;
+        bool isActiveInWorkspace() const;
+        QImage grabScreenshot() const;
+
+        bool isTrackSelectorVisible() const;
+        void setTrackSelectorVisible(bool visible);
+        double trackSelectorWidth() const;
+        void setTrackSelectorWidth(double width);
+        void resetTrackSelectorWidth();
+
+        dspx::SingingClip *editTrack(dspx::Track *track);
+        dspx::SingingClip *editAdjacentClip(bool next);
+        dspx::SingingClip *editAdjacentTrack(bool next);
+
+        bool isTrackOverlayVisible(dspx::Track *track) const;
+        void setTrackOverlayVisible(dspx::Track *track, bool visible);
+        QList<dspx::Track *> getVisibleOverlayTracks() const;
+
+        PianoRollViewport viewport() const;
+        void setViewport(const PianoRollViewportOptions &options);
+        bool revealRange(const PianoRollRevealTarget &target);
+        bool fitRange(const PianoRollFitTarget &target);
+        bool scrollToPlayhead();
+
+        enum ZoomAxis {
+            HorizontalZoom,
+            VerticalZoom,
+            BothZoomAxes,
+        };
+        Q_ENUM(ZoomAxis)
+        void resetZoom(ZoomAxis axis = BothZoomAxes);
 
         enum Tool {
             PointerTool,

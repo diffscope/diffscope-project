@@ -18,7 +18,7 @@ import DiffScope.VisualEditor
 QtObject {
     id: d
     required property QtObject addOn
-    required property QtObject scrollAddOn
+    required property QtObject projectEditorInterface
 
     readonly property Component mixerPanelComponent: ActionDockingPane {
         preferredSize: Qt.size(1152, 480)
@@ -32,7 +32,7 @@ QtObject {
             return {tool: d.addOn.mixerPanelInterface.tool}
         }
 
-        Docking.onActivated: d.scrollAddOn.activeEditingArea = 2
+        Docking.onActivated: d.projectEditorInterface.activeEditingArea = 2
 
         header: ToolBarContainer {
             id: toolBar

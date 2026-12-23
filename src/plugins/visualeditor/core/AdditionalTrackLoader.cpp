@@ -22,7 +22,7 @@
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
 
-namespace VisualEditor::Internal {
+namespace VisualEditor {
 
     Q_STATIC_LOGGING_CATEGORY(lcAdditionalTrackLoader, "diffscope.visualeditor.additionaltrackloader")
 
@@ -59,9 +59,43 @@ namespace VisualEditor::Internal {
         return list;
     }
 
+    QVariantMap AdditionalTrackLoader::heights() const {
+        QVariantMap result;
+        for (auto it = m_heights.cbegin(); it != m_heights.cend(); ++it)
+            result.insert(it.key(), it.value());
+        return result;
+    }
+
+    QQuickItem *AdditionalTrackLoader::item(const QString &id) const {
+        const auto it = std::ranges::find_if(m_loaded, [&id](const auto &entry) {
+            return entry.first == id;
+        });
+        return it == m_loaded.cend() ? nullptr : it->second.data();
+    }
+
+    double AdditionalTrackLoader::height(const QString &id) const {
+        const auto *trackItem = item(id);
+        if (!trackItem)
+            return -1;
+        return m_heights.value(id, trackItem->implicitHeight());
+    }
+
+    void AdditionalTrackLoader::setHeight(const QString &id, double height) {
+        if (!m_components.contains(id) || height < 0 || m_heights.value(id, -1) == height)
+            return;
+        m_heights.insert(id, height);
+        Q_EMIT heightsChanged();
+    }
+
+    void AdditionalTrackLoader::resetHeight(const QString &id) {
+        if (!m_heights.remove(id))
+            return;
+        Q_EMIT heightsChanged();
+    }
+
     void AdditionalTrackLoader::moveUp(const QString &id) {
-        auto it = std::ranges::find_if(m_loaded, [&id](const auto &p) {
-            return p.first == id;
+        auto it = std::ranges::find_if(m_loaded, [&id](const auto &entry) {
+            return entry.first == id;
         });
         if (it == m_loaded.end())
             return;
@@ -74,8 +108,8 @@ namespace VisualEditor::Internal {
     }
 
     void AdditionalTrackLoader::moveDown(const QString &id) {
-        auto it = std::ranges::find_if(m_loaded, [&id](const auto &p) {
-            return p.first == id;
+        auto it = std::ranges::find_if(m_loaded, [&id](const auto &entry) {
+            return entry.first == id;
         });
         if (it == m_loaded.end())
             return;
@@ -88,28 +122,28 @@ namespace VisualEditor::Internal {
     }
 
     void AdditionalTrackLoader::loadItem(const QString &id) {
-        if (std::ranges::any_of(m_loaded, [&id](const auto &p) { return p.first == id; }))
+        if (std::ranges::any_of(m_loaded, [&id](const auto &entry) { return entry.first == id; }))
             return;
 
-        QQuickItem *item = createItem(id, true);
-        if (!item)
+        QQuickItem *trackItem = createItem(id, true);
+        if (!trackItem)
             return;
 
-        m_loaded.emplaceBack(id, item);
+        m_loaded.emplaceBack(id, trackItem);
         Q_EMIT loadedComponentsChanged();
         Q_EMIT loadedItemsChanged();
     }
 
     void AdditionalTrackLoader::removeItem(const QString &id) {
-        auto it = std::ranges::find_if(m_loaded, [&id](const auto &p) {
-            return p.first == id;
+        auto it = std::ranges::find_if(m_loaded, [&id](const auto &entry) {
+            return entry.first == id;
         });
         if (it == m_loaded.end())
             return;
-        auto item = it->second;
+        auto trackItem = it->second;
         m_loaded.erase(it);
-        if (item)
-            item->deleteLater();
+        if (trackItem)
+            trackItem->deleteLater();
         Q_EMIT loadedComponentsChanged();
         Q_EMIT loadedItemsChanged();
     }
@@ -157,16 +191,18 @@ namespace VisualEditor::Internal {
                 qCWarning(lcAdditionalTrackLoader) << "Component" << id << "is not a QuickItem";
             return nullptr;
         }
-        auto item = qobject_cast<QQuickItem *>(object.release());
-        item->setParent(this);
-        QQmlEngine::setObjectOwnership(item, QQmlEngine::CppOwnership);
-        connect(item, &QObject::destroyed, this, [this, id] {
+        auto *trackItem = qobject_cast<QQuickItem *>(object.release());
+        trackItem->setParent(this);
+        QQmlEngine::setObjectOwnership(trackItem, QQmlEngine::CppOwnership);
+        connect(trackItem, &QObject::destroyed, this, [this, id] {
             if (m_loaded.removeIf([&](const auto &entry) { return entry.first == id && entry.second.isNull(); })) {
+                if (m_heights.remove(id))
+                    Q_EMIT heightsChanged();
                 Q_EMIT loadedComponentsChanged();
                 Q_EMIT loadedItemsChanged();
             }
         });
-        return item;
+        return trackItem;
     }
 
     bool AdditionalTrackLoader::replaceItems(const QStringList &ids) {
@@ -183,26 +219,26 @@ namespace VisualEditor::Internal {
         for (const auto &id : ids) {
             auto it = std::ranges::find_if(m_loaded, [&](const auto &entry) { return entry.first == id && entry.second; });
             const bool existing = it != m_loaded.end();
-            QPointer<QQuickItem> item = existing ? it->second.data() : createItem(id, false);
-            if (!item)
+            QPointer<QQuickItem> trackItem = existing ? it->second.data() : createItem(id, false);
+            if (!trackItem)
                 break;
             if (!existing)
-                createdItems.append(item);
-            replacement.append({id, item});
+                createdItems.append(trackItem);
+            replacement.append({id, trackItem});
         }
         if (replacement.size() != ids.size() || std::ranges::any_of(replacement, [](const auto &entry) { return entry.second.isNull(); })) {
-            for (const auto &item : createdItems)
-                if (item)
-                    item->deleteLater();
+            for (const auto &trackItem : createdItems)
+                if (trackItem)
+                    trackItem->deleteLater();
             return false;
         }
         if (m_loaded == replacement)
             return true;
 
         const auto previousItems = std::exchange(m_loaded, std::move(replacement));
-        for (const auto &[id, item] : previousItems)
-            if (item && !unique.contains(id))
-                item->deleteLater();
+        for (const auto &[id, trackItem] : previousItems)
+            if (trackItem && !unique.contains(id))
+                trackItem->deleteLater();
 
         Q_EMIT loadedComponentsChanged();
         Q_EMIT loadedItemsChanged();

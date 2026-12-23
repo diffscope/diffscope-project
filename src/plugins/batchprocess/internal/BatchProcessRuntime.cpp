@@ -1365,7 +1365,7 @@ namespace BatchProcess::Internal {
         m_interfacePrivate->beginExecution(m_engine.get());
         const auto invocation = m_runtimeHelpers.property(QStringLiteral("invokeMethod")).call({
             method->executeFunction(),
-            m_engine->toScriptValue(params.toVariantMap()),
+            m_engine->toScriptValue(params),
             runtimeModule.property(QStringLiteral("MethodLogicError")),
         });
         const auto wasInterrupted = m_engine->isInterrupted();

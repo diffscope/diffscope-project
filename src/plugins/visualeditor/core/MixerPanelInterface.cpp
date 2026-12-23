@@ -4,23 +4,57 @@
 #include "MixerPanelInterface.h"
 #include "MixerPanelInterface_p.h"
 
+#include <algorithm>
+
+#include <QEventLoop>
+#include <QImage>
 #include <QQmlComponent>
 #include <QQuickItem>
+#include <QQuickItemGrabResult>
 #include <QVariant>
 
+#include <SVSCraftQuick/DockingContext.h>
+#include <SVSCraftQuick/DockingPanel.h>
 #include <CoreApi/runtimeinterface.h>
 
 #include <ScopicFlowCore/ScrollBehaviorViewModel.h>
 #include <ScopicFlowCore/TrackListInteractionController.h>
 #include <ScopicFlowCore/TrackListLayoutViewModel.h>
 
+#include <dspxmodelORM/Model.h>
+#include <dspxmodelORM/Track.h>
+#include <dspxmodelORM/TrackList.h>
+
 #include <coreplugin/ProjectWindowInterface.h>
+#include <dspxproject/Document.h>
+#include <dspxproject/ProjectDocumentContext.h>
 
 #include <visualeditor/ProjectViewModelContext.h>
 #include <visualeditor/internal/MixerAddOn.h>
 #include <visualeditor/internal/EditorPreference.h>
 
 namespace VisualEditor {
+
+    namespace {
+
+        constexpr auto MixerPanelKey = "org.diffscope.visualeditor.panel.mixer";
+        constexpr double MixerTrackWidth = 128.0;
+
+        QImage grabQuickItem(QQuickItem *item) {
+            if (!item || !item->window() || !item->isVisible() || item->width() <= 0 || item->height() <= 0)
+                return {};
+            const auto result = item->grabToImage();
+            if (!result)
+                return {};
+            if (result->image().isNull()) {
+                QEventLoop loop;
+                QObject::connect(result.data(), &QQuickItemGrabResult::ready, &loop, &QEventLoop::quit);
+                loop.exec(QEventLoop::ExcludeUserInputEvents);
+            }
+            return result->image();
+        }
+
+    }
 
     static Qt::KeyboardModifier getModifier(Internal::EditorPreference::ScrollModifier modifier) {
         switch (modifier) {
@@ -157,6 +191,74 @@ namespace VisualEditor {
             d->tool = tool;
             Q_EMIT toolChanged();
         }
+    }
+
+    bool MixerPanelInterface::isShownInWorkspace() const {
+        Q_D(const MixerPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(MixerPanelKey)) : nullptr;
+        return panel && panel->isShown();
+    }
+
+    bool MixerPanelInterface::isActiveInWorkspace() const {
+        Q_D(const MixerPanelInterface);
+        auto *context = d->windowHandle->getFirstObject<SVS::DockingContext>();
+        auto *panel = context ? context->panel(QString::fromLatin1(MixerPanelKey)) : nullptr;
+        return panel && panel->isActive();
+    }
+
+    QImage MixerPanelInterface::grabScreenshot() const {
+        return grabQuickItem(mixerView());
+    }
+
+    MixerViewport MixerPanelInterface::viewport() const {
+        Q_D(const MixerPanelInterface);
+        MixerViewport result;
+        auto *area = d->mixerView->property("centerEditArea").value<QQuickItem *>();
+        result.viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        result.viewportHeight = area ? std::max(0.0, area->height()) : 0.0;
+        result.contentWidth = area ? std::max(0.0, area->property("contentWidth").toDouble()) : 0.0;
+        result.scrollOffset = std::max(0.0, d->trackListLayoutViewModel->viewportOffset());
+        const auto tracks = d->windowHandle->projectDocumentContext()->document()->model()->tracks()->items();
+        for (qsizetype i = 0; i < tracks.size(); ++i) {
+            const double left = i * MixerTrackWidth - result.scrollOffset;
+            if (left < result.viewportWidth && left + MixerTrackWidth > 0)
+                result.visibleTracks.append(tracks.at(i));
+        }
+        return result;
+    }
+
+    void MixerPanelInterface::setViewport(const MixerViewportOptions &options) {
+        Q_D(const MixerPanelInterface);
+        if (!options.scrollOffset)
+            return;
+        auto *area = d->mixerView->property("centerEditArea").value<QQuickItem *>();
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        const double contentWidth = area ? std::max(0.0, area->property("contentWidth").toDouble()) : 0.0;
+        const double maximum = std::max(0.0, contentWidth - viewportWidth);
+        d->trackListLayoutViewModel->setViewportOffset(std::clamp(*options.scrollOffset, 0.0, maximum));
+    }
+
+    bool MixerPanelInterface::scrollToTrack(dspx::Track *track) {
+        Q_D(const MixerPanelInterface);
+        auto *area = d->mixerView->property("centerEditArea").value<QQuickItem *>();
+        const double viewportWidth = area ? std::max(0.0, area->width()) : 0.0;
+        if (viewportWidth <= 0)
+            return false;
+        const auto tracks = d->windowHandle->projectDocumentContext()->document()->model()->tracks()->items();
+        const int index = tracks.indexOf(track);
+        if (index < 0)
+            return false;
+        const double offset = d->trackListLayoutViewModel->viewportOffset();
+        const double left = index * MixerTrackWidth - offset;
+        const double right = left + MixerTrackWidth;
+        const bool intersects = left < viewportWidth && right > 0;
+        const bool fullyVisible = left >= 0 && right <= viewportWidth;
+        const double delta = intersects && fullyVisible ? 0.0 : (left + right - viewportWidth) / 2.0;
+        const double contentWidth = area ? std::max(0.0, area->property("contentWidth").toDouble()) : 0.0;
+        const double maximum = std::max(0.0, contentWidth - viewportWidth);
+        d->trackListLayoutViewModel->setViewportOffset(std::clamp(offset + delta, 0.0, maximum));
+        return true;
     }
 
 }

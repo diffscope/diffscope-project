@@ -15,10 +15,10 @@
 #include <coreplugin/ProjectWindowInterface.h>
 
 #include <visualeditor/ArrangementPanelInterface.h>
+#include <visualeditor/AdditionalTrackLoader.h>
 #include <visualeditor/PianoRollPanelInterface.h>
+#include <visualeditor/ProjectEditorInterface.h>
 #include <visualeditor/internal/EditorPreference.h>
-#include <visualeditor/internal/AdditionalTrackLoader.h>
-#include <visualeditor/internal/ScrollAddOn.h>
 
 namespace VisualEditor::Internal {
     ArrangementAddOn::ArrangementAddOn(QObject *parent) : WindowInterfaceAddOn(parent) {
@@ -53,7 +53,7 @@ namespace VisualEditor::Internal {
             }
             auto o = component.createWithInitialProperties({
                 {"addOn", QVariant::fromValue(this)},
-                {"scrollAddOn", QVariant::fromValue(windowInterface->getFirstObject<ScrollAddOn>())},
+                {"projectEditorInterface", QVariant::fromValue(ProjectEditorInterface::of(windowInterface))},
             });
             if (!o) {
                 qFatal() << component.errorString();

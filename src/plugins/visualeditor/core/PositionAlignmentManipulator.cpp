@@ -104,6 +104,24 @@ namespace VisualEditor {
             d->timeLayoutViewModel->resetDisplayPositionAlignment();
     }
 
+    PositionAlignmentManipulator::Duration PositionAlignmentManipulator::resolvedDuration() const {
+        Q_D(const PositionAlignmentManipulator);
+        if (d->duration != Auto)
+            return d->duration;
+        if (!d->timeLayoutViewModel || d->timeLayoutViewModel->pixelDensity() <= 0)
+            return Unset;
+        const double pixelDensity = d->timeLayoutViewModel->pixelDensity();
+        return findNoteDurationInRange(d->autoDurationPositionAlignment / pixelDensity,
+                                       2.0 * d->autoDurationPositionAlignment / pixelDensity,
+                                       d->tuplet);
+    }
+
+    int PositionAlignmentManipulator::gridInterval() const {
+        Q_D(const PositionAlignmentManipulator);
+        const auto resolved = resolvedDuration();
+        return resolved == Auto || resolved == Unset ? 1 : static_cast<int>(resolved) * 2 / static_cast<int>(d->tuplet);
+    }
+
     PositionAlignmentManipulator::Tuplet PositionAlignmentManipulator::tuplet() const {
         Q_D(const PositionAlignmentManipulator);
         return d->tuplet;
@@ -140,24 +158,7 @@ namespace VisualEditor {
         if (!timeLayoutViewModel)
             return;
 
-        int newAlignment = 1; // Default value
-
-        if (duration == PositionAlignmentManipulator::Unset) {
-            newAlignment = 1;
-        } else if (duration != PositionAlignmentManipulator::Auto) {
-            // Calculate: duration * 2 / tuplet
-            newAlignment = static_cast<int>(duration) * 2 / static_cast<int>(tuplet);
-        } else {
-            // Auto mode: find appropriate note duration based on pixel density
-            double pixelDensity = timeLayoutViewModel->pixelDensity();
-            if (pixelDensity > 0) {
-                double minValue = autoDurationPositionAlignment / pixelDensity;
-                double maxValue = 2.0 * autoDurationPositionAlignment / pixelDensity;
-                
-                auto foundDuration = findNoteDurationInRange(minValue, maxValue, tuplet);
-                newAlignment = static_cast<int>(foundDuration) * 2 / static_cast<int>(tuplet);
-            }
-        }
+        const int newAlignment = q->gridInterval();
 
         if (temporarilyDisabled) {
             timeLayoutViewModel->setPositionAlignment(1);

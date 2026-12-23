@@ -36,6 +36,14 @@ Item {
 
     readonly property double bottomExpansion: pianoRollViewContainer.height - pianoRollViewContainerSplitViewport.height
 
+    function getTrackSelectorWidth() {
+        return trackOverlaySelector.SplitView.preferredWidth
+    }
+
+    function setTrackSelectorWidth(width) {
+        trackOverlaySelector.SplitView.preferredWidth = width
+    }
+
     property NoteViewModel noteBeingEdited: null
     property Item noteEditLayerBeingEdited: null
     property bool noteDrawing: false
@@ -813,9 +821,7 @@ Item {
                             required property string modelData
                             required property int index
                             SplitView.minimumHeight: 24
-                            Component.onCompleted: () => {
-                                SplitView.preferredHeight = implicitHeight
-                            }
+                            SplitView.preferredHeight: view.addOn?.bottomAdditionalTrackLoader.heights[bottomAdditionalTrackPanel.modelData] ?? implicitHeight
                             Action {
                                 id: moveUpAction
                                 enabled: bottomAdditionalTrackPanel.index !== 0

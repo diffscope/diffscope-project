@@ -9,19 +9,18 @@
 #include <CoreApi/windowinterface.h>
 
 namespace VisualEditor {
+    class AdditionalTrackLoader;
     class ArrangementPanelInterface;
     class PianoRollPanelInterface;
 }
 
 namespace VisualEditor::Internal {
 
-    class AdditionalTrackLoader;
-
     class ArrangementAddOn : public Core::WindowInterfaceAddOn {
         Q_OBJECT
         Q_PROPERTY(ArrangementPanelInterface *arrangementPanelInterface READ arrangementPanelInterface CONSTANT)
         Q_PROPERTY(PianoRollPanelInterface *pianoRollPanelInterface READ pianoRollPanelInterface CONSTANT)
-        Q_PROPERTY(AdditionalTrackLoader *additionalTrackLoader READ additionalTrackLoader CONSTANT)
+        Q_PROPERTY(VisualEditor::AdditionalTrackLoader *additionalTrackLoader READ additionalTrackLoader CONSTANT)
         Q_PROPERTY(bool altPressed READ altPressed NOTIFY altPressedChanged)
         Q_PROPERTY(QVariant selectToolIcon READ selectToolIcon NOTIFY altPressedChanged)
     public:
@@ -36,7 +35,7 @@ namespace VisualEditor::Internal {
 
         PianoRollPanelInterface *pianoRollPanelInterface() const;
 
-        AdditionalTrackLoader *additionalTrackLoader() const;
+        VisualEditor::AdditionalTrackLoader *additionalTrackLoader() const;
 
         bool eventFilter(QObject *watched, QEvent *event) override;
 

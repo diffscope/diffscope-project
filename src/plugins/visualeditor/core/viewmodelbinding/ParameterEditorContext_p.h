@@ -290,7 +290,7 @@ namespace VisualEditor {
         void refreshRowBindings(ParameterEditorRow *row);
         void clearParameterSelection();
         const ParameterDefinitionListModel::Entry *entry(const QString &parameterId) const;
-        QString displayName(const QString &parameterId, const QString &remembered) const;
+    QString displayName(const QString &parameterId) const;
 
         ParameterEditorRow *createRow();
         QString automaticParameterId(const QSet<QString> &used) const;

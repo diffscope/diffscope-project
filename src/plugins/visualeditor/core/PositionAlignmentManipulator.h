@@ -49,6 +49,8 @@ namespace VisualEditor {
         Duration duration() const;
         void setDuration(Duration duration);
         void setTemporarilyDisabled(bool disabled);
+        Duration resolvedDuration() const;
+        int gridInterval() const;
 
         enum Tuplet {
             None = 2,

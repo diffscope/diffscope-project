@@ -4,23 +4,28 @@
 #ifndef DIFFSCOPE_VISUALEDITOR_ADDITIONALTRACKLOADER_H
 #define DIFFSCOPE_VISUALEDITOR_ADDITIONALTRACKLOADER_H
 
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QPair>
 #include <QPointer>
 #include <QStringList>
 #include <QUrl>
+#include <QVariantMap>
+
+#include <visualeditor/visualeditorglobal.h>
 
 class QQuickItem;
 
-namespace VisualEditor::Internal {
+namespace VisualEditor {
 
-    class AdditionalTrackLoader : public QObject {
+    class VISUAL_EDITOR_EXPORT AdditionalTrackLoader : public QObject {
         Q_OBJECT
 
         Q_PROPERTY(QStringList components READ components CONSTANT)
         Q_PROPERTY(QStringList loadedComponents READ loadedComponents NOTIFY loadedComponentsChanged)
         Q_PROPERTY(QList<QQuickItem *> loadedItems READ loadedItems NOTIFY loadedItemsChanged)
+        Q_PROPERTY(QVariantMap heights READ heights NOTIFY heightsChanged)
 
     public:
         explicit AdditionalTrackLoader(const QString &categoryId, QObject *parent = nullptr);
@@ -31,6 +36,11 @@ namespace VisualEditor::Internal {
         QStringList components() const;
         QStringList loadedComponents() const;
         QList<QQuickItem *> loadedItems() const;
+        QVariantMap heights() const;
+
+        Q_INVOKABLE double height(const QString &id) const;
+        Q_INVOKABLE void setHeight(const QString &id, double height);
+        Q_INVOKABLE void resetHeight(const QString &id);
 
         Q_INVOKABLE void moveUp(const QString &id);
         Q_INVOKABLE void moveDown(const QString &id);
@@ -44,8 +54,10 @@ namespace VisualEditor::Internal {
     Q_SIGNALS:
         void loadedComponentsChanged();
         void loadedItemsChanged();
+        void heightsChanged();
 
     private:
+        QQuickItem *item(const QString &id) const;
         void updateComponentIdList();
         QQuickItem *createItem(const QString &id, bool reportErrors);
 
@@ -54,6 +66,7 @@ namespace VisualEditor::Internal {
         QString m_categoryId;
         QPointer<QObject> m_contextObject;
         QList<QPair<QString, QPointer<QQuickItem>>> m_loaded;
+        QHash<QString, double> m_heights;
     };
 
 }

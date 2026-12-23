@@ -43,6 +43,14 @@ Item {
         selectionLayer !== null || (clipPane?.clipCursorActive ?? false)
         || timeline.dragging || timeline.adjustingLoop || timeCursorSource !== null
 
+    function getTrackListWidth() {
+        return trackArea.SplitView.preferredWidth
+    }
+
+    function setTrackListWidth(width) {
+        trackArea.SplitView.preferredWidth = width
+    }
+
     onTimeCursorBoundByEditChanged: refreshCursorPosition()
 
     function updateSelectionCursorPosition() {
