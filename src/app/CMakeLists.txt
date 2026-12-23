@@ -97,6 +97,13 @@ qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_icons
     FILES ${_icon_images}
 )
 
+qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_fonts
+    PREFIX /diffscope/fonts
+    BASE fonts
+    FILES
+        fonts/Rubik-VariableFont_wght.ttf
+)
+
 if(LINUX)
     add_subdirectory(share/linux)
 endif()

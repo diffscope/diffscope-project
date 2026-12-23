@@ -7,7 +7,9 @@
                 "pos": [300, 240],
                 "alignment": 132,
                 "text": "@APPLICATION_DISPLAY_NAME@",
+                "fontFamily": "Rubik",
                 "fontSize": 40,
+                "fontWeight": 500,
                 "fontColor": "#dadada"
             },
             "appVersion": {

@@ -14,3 +14,8 @@ SPDX-License-Identifier = "Apache-2.0 OR CC-BY-4.0"
 path = ["share/dmg/noto-sans.ttf"]
 SPDX-FileCopyrightText = "The Noto Project Authors"
 SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["fonts/Rubik-VariableFont_wght.ttf", "fonts/OFL.txt"]
+SPDX-FileCopyrightText = "2015 The Rubik Project Authors"
+SPDX-License-Identifier = "OFL-1.1"

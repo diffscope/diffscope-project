@@ -11,6 +11,8 @@
 #include <QtCore/QLoggingCategory>
 #include <QtCore/QRegularExpression>
 #include <QtCore/QTranslator>
+#include <QtGui/QFont>
+#include <QtGui/QFontDatabase>
 #include <QtGui/QWindow>
 #include <QtNetwork/QNetworkProxyFactory>
 #include <QtWidgets/QApplication>
@@ -71,6 +73,19 @@ static void createApplicationDirectories() {
 }
 
 static QQmlEngine *engine{};
+
+static void loadBundledFonts() {
+    const auto fontId = QFontDatabase::addApplicationFont(
+        QStringLiteral(":/diffscope/fonts/Rubik-VariableFont_wght.ttf"));
+    if (fontId < 0) {
+        qWarning() << "Failed to load the bundled Rubik font";
+        return;
+    }
+    const auto families = QFontDatabase::applicationFontFamilies(fontId);
+    if (!families.isEmpty() && !families.contains(QStringLiteral("Rubik"))) {
+        QFont::insertSubstitution(QStringLiteral("Rubik"), families.constFirst());
+    }
+}
 
 static constexpr char kNoWarningLastInitialization[] = "--no-warning-last-initialization";
 static constexpr char kShowScriptWatchdogDialog[] = "--show-script-watchdog-dialog";
@@ -265,6 +280,8 @@ int main(int argc, char *argv[]) {
     a.setApplicationVersion(QStringLiteral(APPLICATION_SEMVER));
     a.setOrganizationName(QStringLiteral(APPLICATION_ORG_NAME));
     a.setOrganizationDomain(QStringLiteral(APPLICATION_ORG_DOMAIN));
+
+    loadBundledFonts();
 
     createApplicationDirectories();
 
