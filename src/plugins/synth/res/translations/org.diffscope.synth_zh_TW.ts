@@ -2,37 +2,24 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en-US">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1133"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1133"/>
         <source>Extract</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1134"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1134"/>
         <source>Panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1131"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1131"/>
         <source>Synth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1132"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1132"/>
         <source>Preferences</source>
         <translation type="unfinished"></translation>
     </message>
@@ -40,42 +27,42 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1137"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1137"/>
         <source>Control the local DiffSinger Synthesis Program service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1138"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1138"/>
         <source>Choose an extraction task for the current audio clip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1139"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1139"/>
         <source>Create an editable singing clip from the current audio clip.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1140"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1140"/>
         <source>Apply the tempo of the current audio clip to the project.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1142"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1142"/>
         <source>Split the current audio clip into separate audio tracks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1143"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1143"/>
         <source>Choose which synthesis stages to rerun for the selected clips or notes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1144"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1144"/>
         <source>Use other singers to predict pronunciation, phonemes, duration, or parameters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1141"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1141"/>
         <source>Create a singing clip with an editable pitch curve from the current audio clip.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -83,107 +70,107 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1120"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1120"/>
         <source>Synthesis Services</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1121"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1121"/>
         <source>Synthesis Status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1122"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1122"/>
         <source>&amp;Resynthesize...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1125"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1125"/>
         <source>Synthesis Actions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1115"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1115"/>
         <source>Audio Extraction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1104"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1104"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1116"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1116"/>
         <source>Extract Notes...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1117"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1117"/>
         <source>Extract Tempo...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1119"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1119"/>
         <source>Separate Audio...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1123"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1123"/>
         <source>Resynthesize with &amp;Other Singers...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1126"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1126"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1107"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1107"/>
         <source>DiffSinger Synthesis Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1114"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1114"/>
         <source>DiffSinger Synthesis Program Status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1111"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1111"/>
         <source>Restart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1109"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1109"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1110"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1110"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1108"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1108"/>
         <source>DiffSinger Synthesis Program Status Menu Item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1112"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1112"/>
         <source>Settings...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1124"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1124"/>
         <source>Synthesis Status Indicators</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1113"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1113"/>
         <source>Package Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1118"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1118"/>
         <source>Extract Pitch...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -303,6 +290,14 @@
     <message>
         <location filename="../../qml/dialogs/AudioExtractionDialog.qml" line="136"/>
         <source>Extraction status</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AudioExtractionJob</name>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob_p.h" line="65"/>
+        <source>The extraction request did not return a result.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -974,7 +969,7 @@
     <name>PackageManagerWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/PackageManagerWelcomeWizardPage.qml" line="18"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1106"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1106"/>
         <source>Package Manager</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1319,9 +1314,336 @@ X-Custom-Header-2: bar</source>
     </message>
 </context>
 <context>
+    <name>Synth::AudioExtractionInput</name>
+    <message>
+        <location filename="../../extraction/AudioExtractionTypes.cpp" line="65"/>
+        <source>The audio clip is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionTypes.cpp" line="72"/>
+        <source>The audio file for the selected clip is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionTypes.cpp" line="83"/>
+        <source>The audio region is invalid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Synth::AudioExtractionJob</name>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="98"/>
+        <source>The selected synthesis service is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="104"/>
+        <source>The selected synthesis service is disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="112"/>
+        <source>The extractor has an invalid track layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="127"/>
+        <source>The output routing is invalid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="132"/>
+        <source>Assign at least one extractor track to each output track.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="145"/>
+        <source>The service returned inconsistent extractor metadata.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="162"/>
+        <source>The extractor track layout changed. Refresh the extractors and configure the output routing again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="209"/>
+        <source>The extraction request failed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="264"/>
+        <source>The extractor returned invalid note data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="280"/>
+        <source>The extractor returned invalid beat data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="296"/>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="303"/>
+        <source>The extractor returned invalid pitch data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="323"/>
+        <source>The extractor returned no separated audio tracks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="327"/>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="334"/>
+        <source>The separated tracks do not match the extractor track layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="355"/>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="363"/>
+        <source>The extractor returned an invalid audio data URL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="378"/>
+        <source>The extractor returned an unsupported audio URL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="411"/>
+        <source>The audio download redirected to an insecure URL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="419"/>
+        <source>Could not download separated audio: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="442"/>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="511"/>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="537"/>
+        <source>Could not store separated audio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionJob.cpp" line="481"/>
+        <source>, </source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Synth::AudioExtractionService</name>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="187"/>
+        <source>%1 (Extracted notes)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="189"/>
+        <source>%1 (Extracted pitch)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="190"/>
+        <source>%1 (%2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="196"/>
+        <source>Could not insert the extracted tracks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="206"/>
+        <source>Could not insert the extracted pitch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="226"/>
+        <source>Could not insert the extracted notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="241"/>
+        <source>Could not insert the extracted clips.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="276"/>
+        <source>The requested synthesis service does not exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="278"/>
+        <source>No enabled synthesis services are available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="332"/>
+        <source>%1: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="388"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="422"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="462"/>
+        <source>The original audio clip is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="395"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="434"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="505"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="569"/>
+        <source>The extracted track insertion transaction could not be started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="405"/>
+        <source>Extracting notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="409"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="448"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="515"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="520"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="631"/>
+        <source>Could not commit the extracted tracks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="427"/>
+        <source>The extracted pitch data is invalid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="444"/>
+        <source>Extracting pitch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="467"/>
+        <source>No separated audio tracks are available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="475"/>
+        <source>Separated audio is not prepared for embedding.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="481"/>
+        <source>Embedded audio storage is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="489"/>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="630"/>
+        <source>Separating audio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="510"/>
+        <source>Some separated audio matches lossless audio in this project.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="527"/>
+        <source>Choose a writable directory for the separated audio.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="539"/>
+        <source>The separated track names produce duplicate file names.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="552"/>
+        <source>An output file appeared or changed during extraction. Start again to confirm overwriting it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="558"/>
+        <source>Destination file already exists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="588"/>
+        <source>%1
+Some files could not be restored. Backups are in %2.
+%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="601"/>
+        <source>Could not back up an existing output file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/AudioExtractionService.cpp" line="612"/>
+        <source>Could not save the separated audio files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Synth::CrossSingerResynthesisJob</name>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="455"/>
+        <source>The synthesis context is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="461"/>
+        <source>The project window is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="469"/>
+        <source>A document transaction or read lock is currently active.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="644"/>
+        <source>The synthesis task could not be queued.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="659"/>
+        <source>The synthesis task was removed before completion.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="995"/>
+        <source>The synthesis piece is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="998"/>
+        <source>Could not commit cross-singer resynthesis results.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Synth::DsspServerInterface</name>
+    <message>
+        <location filename="../../dssp/DsspServerInterface.cpp" line="144"/>
+        <source>DiffSinger Synthesis Program is not configured or cannot be found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../dssp/DsspServerInterface.cpp" line="165"/>
+        <source>Device discovery was canceled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Synth::Internal::Api::ApiClient</name>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="917"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="911"/>
         <source>The synthesis service returned data that does not match the DSSP schema: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1329,203 +1651,204 @@ X-Custom-Header-2: bar</source>
 <context>
     <name>Synth::Internal::Api::Dtos</name>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="27"/>
+        <location filename="../../internal/api/Dtos.cpp" line="28"/>
+        <location filename="../../internal/api/Dtos.cpp" line="167"/>
         <source>Expected a JSON object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="37"/>
+        <location filename="../../internal/api/Dtos.cpp" line="38"/>
         <source>Missing required field &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="49"/>
+        <location filename="../../internal/api/Dtos.cpp" line="50"/>
         <source>Field &apos;%1&apos; must be a string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="61"/>
+        <location filename="../../internal/api/Dtos.cpp" line="62"/>
         <source>Field &apos;%1&apos; must be a boolean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="73"/>
+        <location filename="../../internal/api/Dtos.cpp" line="74"/>
         <source>Field &apos;%1&apos; must be a finite number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="87"/>
+        <location filename="../../internal/api/Dtos.cpp" line="88"/>
         <source>Field &apos;%1&apos; must be an integer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="100"/>
+        <location filename="../../internal/api/Dtos.cpp" line="101"/>
         <source>Expected an array of strings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="106"/>
+        <location filename="../../internal/api/Dtos.cpp" line="107"/>
         <source>Array item must be a string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="122"/>
+        <location filename="../../internal/api/Dtos.cpp" line="123"/>
+        <location filename="../../internal/api/Dtos.cpp" line="180"/>
         <source>Expected an array of numbers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="128"/>
+        <location filename="../../internal/api/Dtos.cpp" line="129"/>
         <source>Array item must be a finite number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="151"/>
-        <location filename="../../internal/api/Dtos.cpp" line="1305"/>
+        <location filename="../../internal/api/Dtos.cpp" line="203"/>
         <source>Expected a JSON array</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="159"/>
+        <location filename="../../internal/api/Dtos.cpp" line="211"/>
         <source>Invalid array item %L1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="177"/>
+        <location filename="../../internal/api/Dtos.cpp" line="229"/>
         <source>Expected an open JSON object map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="185"/>
+        <location filename="../../internal/api/Dtos.cpp" line="237"/>
         <source>Invalid map value &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/api/Dtos.cpp" line="238"/>
+        <location filename="../../internal/api/Dtos.cpp" line="292"/>
         <source>Mix row %L1 must contain exactly %Ln value(s)</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="246"/>
+        <location filename="../../internal/api/Dtos.cpp" line="300"/>
         <source>Mix row %L1 must have a sum no greater than 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="361"/>
+        <location filename="../../internal/api/Dtos.cpp" line="446"/>
         <source>Unknown architecture parameter type &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="570"/>
+        <location filename="../../internal/api/Dtos.cpp" line="706"/>
         <source>Field &apos;singers&apos; must contain at least one item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="701"/>
+        <location filename="../../internal/api/Dtos.cpp" line="838"/>
         <source>Note position values must be non-negative</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="745"/>
-        <location filename="../../internal/api/Dtos.cpp" line="861"/>
-        <location filename="../../internal/api/Dtos.cpp" line="1431"/>
+        <location filename="../../internal/api/Dtos.cpp" line="882"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1004"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1603"/>
         <source>Field &apos;cent&apos; must be in [0, 12800]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="763"/>
+        <location filename="../../internal/api/Dtos.cpp" line="287"/>
+        <location filename="../../internal/api/Dtos.cpp" line="907"/>
         <source>Mix must be an array of arrays</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="771"/>
+        <location filename="../../internal/api/Dtos.cpp" line="916"/>
         <source>Mix values must be in [0, 1]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="796"/>
+        <location filename="../../internal/api/Dtos.cpp" line="939"/>
         <source>Duration and sample-rate constraints were violated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="883"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1026"/>
         <source>Retake position and length must be non-negative</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="981"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1122"/>
         <source>Parameter input constraints were violated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1023"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1162"/>
         <source>Audio input constraints were violated</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="333"/>
+        <location filename="../../internal/api/Dtos.cpp" line="396"/>
+        <location filename="../../internal/api/Dtos.cpp" line="418"/>
+        <location filename="../../internal/api/Dtos.cpp" line="472"/>
         <source>Invalid parameter display metadata</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="359"/>
+        <location filename="../../internal/api/Dtos.cpp" line="444"/>
         <source>Invalid parameter retake mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="406"/>
+        <location filename="../../internal/api/Dtos.cpp" line="501"/>
         <source>Invalid language conversion mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="432"/>
+        <location filename="../../internal/api/Dtos.cpp" line="530"/>
         <source>Invalid duration mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="747"/>
-        <location filename="../../internal/api/Dtos.cpp" line="863"/>
+        <location filename="../../internal/api/Dtos.cpp" line="884"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1006"/>
         <source>Invalid note kind</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="749"/>
-        <location filename="../../internal/api/Dtos.cpp" line="865"/>
+        <location filename="../../internal/api/Dtos.cpp" line="886"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1008"/>
         <source>Slur notes must have no phonemes and no gap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="903"/>
-        <location filename="../../internal/api/Dtos.cpp" line="929"/>
-        <location filename="../../internal/api/Dtos.cpp" line="1227"/>
-        <location filename="../../internal/api/Dtos.cpp" line="1540"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1046"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1072"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1389"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1712"/>
         <source>Field &apos;sampleRate&apos; must be positive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1298"/>
+        <location filename="../../internal/api/Dtos.cpp" line="172"/>
+        <location filename="../../internal/api/Dtos.cpp" line="909"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1469"/>
         <source>Field &apos;%1&apos; must be positive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1310"/>
-        <source>Array item must be a positive integer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1474"/>
-        <location filename="../../internal/api/Dtos.cpp" line="1517"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1646"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1689"/>
         <source>Field &apos;%1&apos; must be non-negative</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1519"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1691"/>
         <source>Field &apos;%1&apos; must contain at least one item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/Dtos.cpp" line="1522"/>
+        <location filename="../../internal/api/Dtos.cpp" line="1694"/>
         <source>Pitch values must be in [0, 12800]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1533,52 +1856,52 @@ X-Custom-Header-2: bar</source>
 <context>
     <name>Synth::Internal::Api::NetworkWorker</name>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="591"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="585"/>
         <source>The request timed out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="624"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="618"/>
         <source>The synthesis service returned HTTP status %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="625"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="619"/>
         <source>The synthesis service returned HTTP status %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="646"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="640"/>
         <source>The synthesis service returned an incomplete HTTP response: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="656"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="650"/>
         <source>The synthesis service request failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="663"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="657"/>
         <source>The synthesis service response did not contain an HTTP status code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="685"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="679"/>
         <source>The synthesis service returned invalid JSON: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="491"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="489"/>
         <source>The synthesis service returned an invalid streaming response</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="559"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="553"/>
         <source>The synthesis service returned a streaming error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/api/ApiClient.cpp" line="672"/>
+        <location filename="../../internal/api/ApiClient.cpp" line="666"/>
         <source>The synthesis service closed the stream before returning a result</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1617,165 +1940,71 @@ X-Custom-Header-2: bar</source>
 <context>
     <name>Synth::Internal::AudioExtractionAddOn</name>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="215"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="150"/>
         <source>Choose Separated Audio Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="294"/>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="342"/>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="471"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="229"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="277"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="362"/>
         <source>The original audio clip is no longer available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="308"/>
-        <source>The audio file for the selected clip is unavailable.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="320"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="256"/>
         <source>Choose a writable directory for the separated audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="336"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="271"/>
         <source>Overwrite Separated Audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="337"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="272"/>
         <source>The following files may be replaced by the separated tracks. Overwrite matching files?
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="482"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="373"/>
         <source>The original audio clip or project tempo changed during extraction. Try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="552"/>
-        <source>%1
-Some files could not be restored. Backups are in %2.
-%3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="565"/>
-        <source>The separated track names produce duplicate file names.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="575"/>
-        <source>An output file appeared or changed during extraction. Start again to confirm overwriting it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="580"/>
-        <source>Could not back up an existing output file.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="590"/>
-        <source>Could not save the separated audio files.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="675"/>
-        <source>%1 (Extracted notes)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="678"/>
-        <source>%1 (%2)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="684"/>
-        <source>Could not insert the extracted tracks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="714"/>
-        <source>Could not insert the extracted notes.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="729"/>
-        <source>Could not insert the extracted clips.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="614"/>
-        <source>Extracting notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="616"/>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="652"/>
-        <source>Separating audio</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="618"/>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="659"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="490"/>
         <source>Could not commit the extracted tracks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="365"/>
-        <source>The audio region exceeds the supported time range.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="399"/>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="489"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="334"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="380"/>
         <source>The audio clip or project timeline changed. Extract the tempo again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="430"/>
-        <source>The extracted tempo could not be applied.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="459"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1084"/>
         <source>Extracting tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="265"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="200"/>
         <source>Extract Tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="267"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="202"/>
         <source>Extract Pitch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="677"/>
-        <source>%1 (Extracted pitch)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="694"/>
-        <source>Could not insert the extracted pitch.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="615"/>
-        <source>Extracting pitch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="639"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="468"/>
         <source>Replace Lossless Audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="640"/>
+        <location filename="../../internal/addon/AudioExtractionAddOn.cpp" line="469"/>
         <source>Some separated audio matches lossless audio in this project. Replace the lossless copies with lossy copies for all clips that use them?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1783,193 +2012,100 @@ Some files could not be restored. Backups are in %2.
 <context>
     <name>Synth::Internal::AudioExtractionTask</name>
     <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="481"/>
-        <source>, </source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.h" line="113"/>
-        <source>The extraction request did not return a result.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="73"/>
+        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="57"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="98"/>
-        <source>%1: %2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
+        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="74"/>
         <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="122"/>
+        <source>Audio extraction service is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="94"/>
         <source>No extractors are available. Check your synthesis services.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="127"/>
-        <source>No enabled synthesis services are available.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="147"/>
-        <source>The extraction request failed.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="198"/>
-        <source>The service returned inconsistent extractor metadata.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="267"/>
-        <source>The extractor returned invalid note data.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="283"/>
-        <source>The extractor returned invalid beat data.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="299"/>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="306"/>
-        <source>The extractor returned invalid pitch data.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="328"/>
-        <source>The extractor returned no separated audio tracks.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="361"/>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="369"/>
-        <source>The extractor returned an invalid audio data URL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="383"/>
-        <source>The extractor returned an unsupported audio URL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="417"/>
-        <source>The audio download redirected to an insecure URL.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="425"/>
-        <source>Could not download separated audio: %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="448"/>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="511"/>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="532"/>
-        <source>Could not store separated audio.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="159"/>
-        <source>The extractor has an invalid track layout.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="164"/>
-        <source>The output routing is invalid.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="211"/>
-        <source>The extractor track layout changed. Refresh the extractors and configure the output routing again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="332"/>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="339"/>
-        <source>The separated tracks do not match the extractor track layout.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/extraction/AudioExtractionTask.cpp" line="169"/>
-        <source>Assign at least one extractor track to each output track.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>Synth::Internal::CommandLineTool</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="198"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="204"/>
         <source>The command exited with code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="214"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="231"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="238"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="220"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="237"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="244"/>
         <source>The command did not return valid JSON.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="216"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="222"/>
         <source>The selected command is not dspm.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="285"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="291"/>
         <source>The command reported an error.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="185"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="191"/>
         <source>The command produced no output for %L1 seconds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="255"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="261"/>
         <source>Invalid JSON at output line %L1: %2
 %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="259"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="265"/>
         <source>Output followed the final operation record:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="270"/>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="278"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="276"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="284"/>
         <source>Unexpected operation record:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="294"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="300"/>
         <source>Invalid operation summary:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="295"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="301"/>
         <source>The command completed without an operation summary.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="296"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="302"/>
         <source>The package manager returned an invalid operation result:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="87"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="431"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="483"/>
+        <source>The package manager executable is not configured or cannot be found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="93"/>
         <source>No package manager installation is selected. Configure it in Settings &gt; Synthesis &gt; Package Manager.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="92"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="98"/>
         <source>The command line tool does not exist:
 
 %1
@@ -2050,89 +2186,89 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::DsspServerManager</name>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="127"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="129"/>
         <source>Could not start DiffSinger Synthesis Program:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="403"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="414"/>
         <source>DiffSinger Synthesis Program exited abnormally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="144"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="147"/>
         <source>DiffSinger Synthesis Program exited unexpectedly (exit code %L1).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="396"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="407"/>
         <source>DiffSinger Synthesis Program is not configured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="402"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="413"/>
         <source>DiffSinger Synthesis Program is running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="400"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="411"/>
         <source>DiffSinger Synthesis Program is starting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="403"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="414"/>
         <source>DiffSinger Synthesis Program is stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="398"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="409"/>
         <source>DiffSinger Synthesis Program is stopping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="557"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="571"/>
         <source>DiffSinger Synthesis Program Stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="455"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="467"/>
         <source>DiffSinger Synthesis Program was not found:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="560"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="574"/>
         <source>Restart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="391"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="402"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="384"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="395"/>
         <source>Not Configured</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="390"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="401"/>
         <source>Running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="388"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="399"/>
         <source>Starting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="391"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="402"/>
         <source>Stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="386"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="397"/>
         <source>Stopping</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2142,60 +2278,70 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="582"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="596"/>
         <source>DiffSinger Synthesis Program Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="584"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="598"/>
         <source>DiffSinger Synthesis Program Critical</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="586"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="600"/>
         <source>DiffSinger Synthesis Program Fatal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="592"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="606"/>
         <source>Module: %1
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="274"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="277"/>
         <source>DiffSinger Synthesis Program will be stopped before this version is uninstalled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="262"/>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="340"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="130"/>
+        <source>Could not start DiffSinger Synthesis Program.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="265"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="351"/>
         <source>Could not stop device discovery.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="270"/>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="357"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="273"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="368"/>
         <source>Could not stop DiffSinger Synthesis Program.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="316"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="327"/>
         <source>Another operation is using DiffSinger Synthesis Program.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="329"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="340"/>
         <source>Stop DiffSinger Synthesis Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="330"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="341"/>
         <source>Installing or uninstalling packages requires stopping the local DiffSinger Synthesis Program. Synthesis tasks in progress will be aborted. Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dssp/DsspServerManager.cpp" line="466"/>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="468"/>
+        <source>DiffSinger Synthesis Program was not found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/dssp/DsspServerManager.cpp" line="479"/>
         <source>Configure the package directory in Settings &gt; Synthesis &gt; Package Manager instead of additional command-line arguments.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2251,55 +2397,60 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::ExtractionAudioCodec</name>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="78"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="100"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="139"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="201"/>
         <source>Could not open the source audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="83"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="102"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="197"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="145"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="187"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="190"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="193"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="203"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="207"/>
         <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="210"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="316"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="329"/>
         <source>The audio has invalid format information.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="88"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="150"/>
         <source>Could not prepare the audio for extraction.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="67"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="128"/>
         <source>Could not convert the audio format.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="108"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="224"/>
         <source>The extractor does not accept audio data URLs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="153"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="272"/>
         <source>Could not encode an audio format accepted by the extractor.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="181"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="300"/>
         <source>Could not decode the separated audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="189"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="192"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="206"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="308"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="311"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="325"/>
         <source>Could not open the separated audio for mixing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="186"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="216"/>
-        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="220"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="305"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="335"/>
+        <location filename="../../internal/extraction/ExtractionAudioCodec.cpp" line="339"/>
         <source>Could not mix the separated audio.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2307,59 +2458,59 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::MetadataRefreshController</name>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="37"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="36"/>
         <source>The synthesis service returned HTTP status %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="38"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="37"/>
         <source>The synthesis service request failed: network error %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="356"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="355"/>
         <source>The health check was canceled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="360"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="359"/>
         <source>The service does not support DSSP API version 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="486"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="493"/>
         <source>The architecture request was canceled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="491"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="498"/>
         <source>The singer request was canceled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="588"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="596"/>
         <source>Could not refresh a singer avatar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="602"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="610"/>
         <source>Could not refresh a singer background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="616"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="624"/>
         <source>Could not refresh singer demo audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="463"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="470"/>
         <source>The group request was canceled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="469"/>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="538"/>
-        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="555"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="476"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="545"/>
+        <location filename="../../internal/metadata/MetadataRefreshController.cpp" line="562"/>
         <source>The synthesis service returned inconsistent group metadata</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2367,165 +2518,177 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::OtherSingersScenario</name>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="84"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="58"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="46"/>
         <source>Pitch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="86"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="61"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="48"/>
         <source>Unnamed parameter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="184"/>
-        <source>The synthesis piece is no longer available.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="208"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="195"/>
         <source>A singer for &quot;%1&quot; is unavailable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="250"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="255"/>
         <source>Duration prediction is unavailable. New phonemes will have no timing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="252"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="257"/>
         <source>The selected singer cannot predict duration. The clip&apos;s singer will predict timing for the new phonemes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="254"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="259"/>
         <source>Duration will be skipped because the singer cannot predict it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="295"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="201"/>
         <source>%1 (cannot predict)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="324"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="344"/>
         <source>The mappings for %1 form a dependency cycle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="334"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="368"/>
         <source>Pronunciation prediction is unavailable for %Ln note(s) and will be skipped.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="336"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="370"/>
         <source>Phoneme prediction is unavailable for %Ln note(s) and will be skipped.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="338"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="372"/>
         <source>Edited pronunciation will be replaced on %Ln note(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="340"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="374"/>
         <source>Edited phonemes or timing will be replaced on %Ln note(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="347"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="376"/>
         <source>The selected singer cannot predict %1. The clip&apos;s singer will predict these parameters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="349"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="379"/>
         <source>The selected singer cannot predict %1. These parameters will be skipped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="351"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="382"/>
         <source>Edits to %1 will be replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="401"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="388"/>
+        <source>No runnable synthesis stages were selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="636"/>
         <source>No available synthesis service supports the selected singer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="583"/>
         <source>Pronunciation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="107"/>
+        <source>The synthesis context is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="125"/>
+        <source>No in-range synthesis pieces were selected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="584"/>
         <source>Phonemes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="585"/>
         <source>Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="458"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="586"/>
         <source>Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="459"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="704"/>
         <source>The prediction does not match the requested notes or parameters.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="467"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="591"/>
         <source>%1 (piece %L2 of %L3)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="586"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="609"/>
         <source>%1
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="586"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="610"/>
         <source>Prediction failed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="646"/>
+        <location filename="../../project/CrossSingerResynthesis.cpp" line="931"/>
         <source>Resynthesize with other singers</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="722"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="334"/>
         <source>Synthesis failed for %Ln piece(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="724"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="336"/>
         <source>Synthesis was canceled for %Ln piece(s).</source>
         <translation type="unfinished">
             <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="728"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="340"/>
         <source>Completed results have been kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="732"/>
+        <location filename="../../internal/addon/OtherSingersScenario.cpp" line="344"/>
         <source>Resynthesize with Other Singers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2707,88 +2870,94 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::PackageManagerController</name>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="69"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="72"/>
         <source>Dependencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="71"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="74"/>
         <source>Singers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="486"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="216"/>
+        <source>The package is no longer installed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="434"/>
         <source>Failed to get package information for %1:
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="748"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="724"/>
         <source>Package Manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="476"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="685"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="424"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="633"/>
         <source>Failed to refresh packages:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="70"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="73"/>
         <source>Other Contributions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="233"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="443"/>
+        <location filename="../../internal/packagemanager/PackageManagerUtils.cpp" line="501"/>
         <source>The command returned invalid package data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="116"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="622"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="670"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="97"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="570"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="618"/>
         <source>The package manager returned an invalid uninstall result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="623"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="571"/>
         <source>Failed to prepare package uninstallation:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="564"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="512"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="681"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="629"/>
         <source>Failed to uninstall packages:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="606"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="554"/>
         <source>Checking package dependencies...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="608"/>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="663"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="556"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="611"/>
         <source>Uninstalling packages...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="675"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="623"/>
         <source>Refreshing package information...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="647"/>
+        <location filename="../../internal/packagemanager/PackageManagerController.cpp" line="595"/>
         <source>The package manager settings have changed. Retry the operation.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2839,7 +3008,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::ParameterRuntimeRegistry</name>
     <message>
-        <location filename="../../internal/parameters/ParameterRuntimeRegistry.cpp" line="178"/>
+        <location filename="../../internal/parameters/ParameterRuntimeRegistry.cpp" line="183"/>
         <source>Invalid parameter display expression</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2855,27 +3024,27 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::ServiceStatusModel</name>
     <message>
-        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="126"/>
+        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="125"/>
         <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="128"/>
+        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="127"/>
         <source>Not checked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="130"/>
+        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="129"/>
         <source>Checking...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="132"/>
+        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="131"/>
         <source>Connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="134"/>
+        <location filename="../../internal/panel/ServiceStatusModel.cpp" line="133"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2906,7 +3075,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::SynthPlugin</name>
     <message>
-        <location filename="../../internal/SynthPlugin.cpp" line="56"/>
+        <location filename="../../internal/SynthPlugin.cpp" line="58"/>
         <source>Initializing synthesis plugin...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2914,33 +3083,33 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::SynthService</name>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="77"/>
+        <location filename="../../internal/SynthService.cpp" line="88"/>
         <source>Synthesis service unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="78"/>
-        <location filename="../../internal/SynthService.cpp" line="85"/>
+        <location filename="../../internal/SynthService.cpp" line="89"/>
+        <location filename="../../internal/SynthService.cpp" line="96"/>
         <source>%1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="84"/>
+        <location filename="../../internal/SynthService.cpp" line="95"/>
         <source>Could not refresh singer metadata</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="108"/>
+        <location filename="../../internal/SynthService.cpp" line="119"/>
         <source>The application settings service is not available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="161"/>
+        <location filename="../../internal/SynthService.cpp" line="172"/>
         <source>Service %L1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/SynthService.cpp" line="166"/>
+        <location filename="../../internal/SynthService.cpp" line="177"/>
         <source>Service identifiers must be unique</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2976,12 +3145,12 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::Internal::SynthesisPage</name>
     <message>
-        <location filename="../../internal/settings/SynthesisPage.cpp" line="19"/>
+        <location filename="../../internal/settings/SynthesisPage.cpp" line="20"/>
         <source>Synthesis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/settings/SynthesisPage.cpp" line="20"/>
+        <location filename="../../internal/settings/SynthesisPage.cpp" line="21"/>
         <source>Configure synthesis behavior and storage</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3064,99 +3233,99 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1143"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1144"/>
         <source>Audio export cannot continue while an edit is in progress. Finish or cancel the current edit and try again</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1178"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1179"/>
         <source>Audio synthesis could not be started for clip &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1192"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1193"/>
         <source>Audio export was stopped because clip &quot;%1&quot; contains a synthesis piece without completed audio</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1197"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1198"/>
         <source>Audio export was stopped because audio synthesis was canceled for a synthesis piece in clip &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1206"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1207"/>
         <source>Unknown synthesis error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1207"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1208"/>
         <source>Audio export was stopped because synthesis failed for a synthesis piece in clip &quot;%1&quot;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1484"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1485"/>
         <source>The clip has no valid singer source</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1532"/>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1643"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1533"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1644"/>
         <source>The synthesis task could not be queued</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1613"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1614"/>
         <source>No healthy service can synthesize this synthesis piece</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1884"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1885"/>
         <source>Resynthesize</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1885"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1886"/>
         <source>The following clips cannot be resynthesized because their sources are not managed by a synthesis service:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2230"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2231"/>
         <source>The pronunciation result does not match the requested score</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2232"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2233"/>
         <source>The phoneme result does not match the requested score</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2234"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2235"/>
         <source>The duration result does not match the score for the requested synthesis piece</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2466"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="2467"/>
         <source>Synthesis was canceled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1491"/>
+        <location filename="../../internal/addon/SynthesisProjectAddOn.cpp" line="1492"/>
         <source>No healthy service supports the singers selected for this clip</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="485"/>
+        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="452"/>
         <source>A slur note must immediately follow another note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="466"/>
+        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="433"/>
         <source>Some notes overlap. Move or resize the overlapping notes before synthesizing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="430"/>
+        <location filename="../../internal/scheduler/SynthesisProjectInput.cpp" line="395"/>
         <source>The synthesis piece is no longer attached to a valid clip</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3184,63 +3353,63 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="760"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="775"/>
         <source>At least two detected beats are required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="763"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="778"/>
         <source>The audio region is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="766"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="781"/>
         <source>The beat assignment is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="770"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="785"/>
         <source>The extractor returned invalid beat data.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="780"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="795"/>
         <source>At least two reliable beats are required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="784"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="799"/>
         <source>The tempo must be between 10 and 1000 BPM.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="814"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="829"/>
         <source>The selected tempo cannot align this beat. Choose another reference beat.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="846"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="852"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="873"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="898"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="861"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="867"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="888"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="913"/>
         <source>Choose a later reference position.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="808"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="823"/>
         <source>No supported tempo map satisfies the minimum segment length.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="800"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="861"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="900"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="903"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="815"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="876"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="915"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="918"/>
         <source>The extracted tempo exceeds the project time range.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="923"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="938"/>
         <source>The audio region cannot be preserved with this tempo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3255,13 +3424,13 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="831"/>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="836"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="846"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="851"/>
         <source>The assigned beat cannot be aligned without moving the audio.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/extraction/TempoExtractionPlanner.cpp" line="840"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="855"/>
         <source>Keeping the audio position would require an unsupported lead-in tempo.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3269,176 +3438,196 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::ServiceTypes</name>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="33"/>
-        <location filename="../../service/ServiceTypes.cpp" line="617"/>
+        <location filename="../../service/ServiceTypes.cpp" line="37"/>
+        <location filename="../../service/ServiceTypes.cpp" line="937"/>
         <source>Field &apos;%1&apos; must be a string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="169"/>
+        <location filename="../../service/ServiceTypes.cpp" line="228"/>
         <source>Service ID must not be null</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="171"/>
+        <location filename="../../service/ServiceTypes.cpp" line="230"/>
         <source>Service name must not be empty or contain control characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="174"/>
+        <location filename="../../service/ServiceTypes.cpp" line="233"/>
         <source>Host is invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="178"/>
+        <location filename="../../service/ServiceTypes.cpp" line="237"/>
         <source>Host does not form a valid service URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="180"/>
+        <location filename="../../service/ServiceTypes.cpp" line="239"/>
         <source>Port must be between 1 and 65535</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="182"/>
+        <location filename="../../service/ServiceTypes.cpp" line="241"/>
         <source>An API key is required when authentication is enabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="185"/>
+        <location filename="../../service/ServiceTypes.cpp" line="244"/>
         <source>API key must not contain whitespace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="188"/>
+        <location filename="../../service/ServiceTypes.cpp" line="247"/>
         <source>API key must not contain control characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="190"/>
+        <location filename="../../service/ServiceTypes.cpp" line="249"/>
         <source>Request timeout must be positive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="192"/>
+        <location filename="../../service/ServiceTypes.cpp" line="251"/>
         <source>Maximum retries must not be negative</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="194"/>
+        <location filename="../../service/ServiceTypes.cpp" line="253"/>
         <source>Concurrency limits must be positive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="196"/>
+        <location filename="../../service/ServiceTypes.cpp" line="255"/>
         <source>Concurrent tasks per type must not exceed total concurrent tasks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="198"/>
+        <location filename="../../service/ServiceTypes.cpp" line="257"/>
         <source>Health check interval must be positive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="204"/>
+        <location filename="../../service/ServiceTypes.cpp" line="263"/>
         <source>Endpoint path prefix must be an absolute URL path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="208"/>
+        <location filename="../../service/ServiceTypes.cpp" line="267"/>
         <source>Endpoint path prefix must not contain dot segments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="231"/>
+        <location filename="../../service/ServiceTypes.cpp" line="290"/>
         <source>Custom header on line %L1 is invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="265"/>
-        <location filename="../../service/ServiceTypes.cpp" line="568"/>
+        <location filename="../../service/ServiceTypes.cpp" line="324"/>
+        <location filename="../../service/ServiceTypes.cpp" line="888"/>
         <source>Result pointer must not be null</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="271"/>
+        <location filename="../../service/ServiceTypes.cpp" line="330"/>
         <source>Field &apos;id&apos; must be a string</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="279"/>
+        <location filename="../../service/ServiceTypes.cpp" line="338"/>
         <source>Field &apos;%1&apos; must be a boolean</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="288"/>
-        <location filename="../../service/ServiceTypes.cpp" line="602"/>
+        <location filename="../../service/ServiceTypes.cpp" line="347"/>
+        <location filename="../../service/ServiceTypes.cpp" line="922"/>
         <source>Field &apos;%1&apos; must be an integer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="310"/>
+        <location filename="../../service/ServiceTypes.cpp" line="369"/>
         <source>Service configuration contains a value of the wrong type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="324"/>
+        <location filename="../../service/ServiceTypes.cpp" line="383"/>
         <source>Local DSSP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="453"/>
-        <source>Invalid singer metadata</source>
+        <location filename="../../service/ServiceTypes.cpp" line="427"/>
+        <source>Invalid parameter retake mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="459"/>
-        <source>Singer language &apos;%1&apos; must be an object</source>
+        <location filename="../../service/ServiceTypes.cpp" line="434"/>
+        <source>Invalid parameter pipeline type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../service/ServiceTypes.cpp" line="465"/>
+        <source>Invalid group language metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../service/ServiceTypes.cpp" line="507"/>
+        <source>Invalid group metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../service/ServiceTypes.cpp" line="688"/>
+        <source>Invalid singer metadata</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../service/ServiceTypes.cpp" line="694"/>
+        <source>Singer language &apos;%1&apos; must be an object</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../service/ServiceTypes.cpp" line="700"/>
         <source>Singer language &apos;%1&apos;: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="572"/>
+        <location filename="../../service/ServiceTypes.cpp" line="892"/>
         <source>Field &apos;configuration&apos; must be an object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="576"/>
+        <location filename="../../service/ServiceTypes.cpp" line="896"/>
         <source>Field &apos;metadata&apos; must be an object</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="586"/>
+        <location filename="../../service/ServiceTypes.cpp" line="906"/>
         <source>Field &apos;configuration&apos; is invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="593"/>
+        <location filename="../../service/ServiceTypes.cpp" line="913"/>
         <source>Field &apos;metadata&apos; is invalid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="608"/>
-        <location filename="../../service/ServiceTypes.cpp" line="640"/>
+        <location filename="../../service/ServiceTypes.cpp" line="928"/>
+        <location filename="../../service/ServiceTypes.cpp" line="960"/>
         <source>Field &apos;%1&apos; is outside its valid range</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="627"/>
+        <location filename="../../service/ServiceTypes.cpp" line="947"/>
         <source>Field &apos;%1&apos; must be an ISO 8601 date and time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="650"/>
+        <location filename="../../service/ServiceTypes.cpp" line="970"/>
         <source>Field &apos;selectedApiVersion&apos; must not exceed &apos;maximumApiVersion&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../service/ServiceTypes.cpp" line="664"/>
+        <location filename="../../service/ServiceTypes.cpp" line="984"/>
         <source>Field &apos;metadataStale&apos; must be a boolean</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3446,80 +3635,121 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
 <context>
     <name>Synth::SynthesisTaskManager</name>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="303"/>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="590"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="312"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="612"/>
         <source>No healthy synthesis service supports the selected architecture and all required singers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="525"/>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="929"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="547"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="992"/>
         <source>The synthesis service returned HTTP status %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="528"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="550"/>
         <source>The synthesis service request failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="770"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="805"/>
         <source>The duration result does not match the requested phonemes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="920"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="983"/>
         <source>The synthesis service request failed: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="931"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="994"/>
         <source>The synthesis service returned HTTP status %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="952"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1015"/>
         <source>The synthesized audio response is empty or exceeds the configured size limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="959"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1023"/>
         <source>Could not store synthesized audio locally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="1009"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1075"/>
         <source>The synthesis service returned an invalid audio data URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="1024"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1090"/>
         <source>The synthesis service returned an unsupported audio URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="1042"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1108"/>
         <source>The synthesized audio URL redirected too many times</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="1107"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="1173"/>
         <source>The synthesized audio exceeds the configured download size limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="663"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="685"/>
         <source>Audio request contains an invalid parameter value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="788"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="823"/>
         <source>Parameter request contains an invalid value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../task/SynthesisTaskManager.cpp" line="795"/>
+        <location filename="../../task/SynthesisTaskManager.cpp" line="829"/>
         <source>The selected singer cannot predict parameter %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Synth::TempoExtraction</name>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="978"/>
+        <source>The audio clip is unavailable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="986"/>
+        <source>The audio region exceeds the supported time range.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1009"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1016"/>
+        <source>The original audio clip is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1023"/>
+        <source>The tempo plan is invalid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1030"/>
+        <source>The tempo plan contains an invalid tempo value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1050"/>
+        <source>The extracted tempo transaction could not be started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1065"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1077"/>
+        <location filename="../../extraction/TempoExtraction.cpp" line="1085"/>
+        <source>The extracted tempo could not be applied.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3527,7 +3757,7 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
     <name>SynthesisEnvironmentWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/SynthesisEnvironmentWelcomeWizardPage.qml" line="20"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1105"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synth/res/qak_org.diffscope.synth_actions.cpp" line="1105"/>
         <source>Synthesis Environment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3580,199 +3810,199 @@ Please install dspm and configure it in Settings &gt; Synthesis &gt; Package Man
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="47"/>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="375"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="58"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="387"/>
         <source>Clear Synthesis Cache</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="61"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="73"/>
         <source>Clear Selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="86"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="98"/>
         <source>Select the synthesis task caches to delete.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="92"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="104"/>
         <source>Pronunciation (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="98"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="110"/>
         <source>Phoneme (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="104"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="116"/>
         <source>Duration (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="110"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="122"/>
         <source>Parameter (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="116"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="128"/>
         <source>Audio (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="129"/>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="433"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="141"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="445"/>
         <source>Clear Synthesis Diagnostics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="135"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="147"/>
         <source>Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="147"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="159"/>
         <source>Delete all saved synthesis diagnostics from the disk?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="163"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="175"/>
         <source>Synthesis</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="176"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="188"/>
         <source>Padding added before and after each synthesis piece.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="177"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="189"/>
         <source>Base piece padding (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="195"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="207"/>
         <source>Additional leading padding added for each phoneme before a note onset.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="196"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="208"/>
         <source>Additional onset padding (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="214"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="226"/>
         <source>Minimum gap used to separate note groups into synthesis pieces and limit leading padding.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="215"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="227"/>
         <source>Piece gap threshold (ms)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="233"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="245"/>
         <source>Comma-separated lyrics treated as rests when dividing a clip into synthesis pieces.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="234"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="246"/>
         <source>Rest lyrics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="245"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="257"/>
         <source>Comma-separated, for example AP, SP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="251"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="263"/>
         <source>Number of parameter samples generated per second.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="252"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="264"/>
         <source>Parameter sample rate (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="269"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="281"/>
         <source>Number of singer-mix samples generated per second.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="270"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="282"/>
         <source>Singer mix sample rate (Hz)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="290"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="302"/>
         <source>Cache</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="303"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="315"/>
         <source>Maximum disk space used by synthesis task caches.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="304"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="316"/>
         <source>Maximum cache size (GiB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="321"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="333"/>
         <source>Number of days before an unused cache entry expires. Use 0 to disable expiry.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="322"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="334"/>
         <source>Cache expiry (days)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="339"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="351"/>
         <source>Maximum size of a synthesized audio file downloaded from a service.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="340"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="352"/>
         <source>Maximum audio download size (MiB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="357"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="369"/>
         <source>How long to reuse a service-provided synthesis environment tag before requesting a new one.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="358"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="370"/>
         <source>Environment tag lifetime (seconds)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="384"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="396"/>
         <source>Diagnostics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="397"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="409"/>
         <source>Maximum disk space used by synthesis diagnostics.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="398"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="410"/>
         <source>Maximum diagnostics size (MiB)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="415"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="427"/>
         <source>Number of days before a diagnostics file expires. Use 0 to disable expiry.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/SynthesisPage.qml" line="416"/>
+        <location filename="../../qml/settings/SynthesisPage.qml" line="428"/>
         <source>Diagnostics expiry (days)</source>
         <translation type="unfinished"></translation>
     </message>

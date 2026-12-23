@@ -28,46 +28,36 @@
 </context>
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation>版本 %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation>版权所有 © %1-%2 %3。保留所有权利。</translation>
-    </message>
 </context>
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4256"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4256"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4257"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4257"/>
         <source>Arrangement Panel</source>
         <translation>编曲面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4258"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4258"/>
         <source>Mixer Panel</source>
         <translation>混音器面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4259"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4259"/>
         <source>Piano Roll Panel</source>
         <translation>钢琴卷帘面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4260"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4260"/>
         <source>Panel</source>
         <translation>面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4261"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4261"/>
         <source>Additional Tracks</source>
         <translation type="unfinished">附加轨道</translation>
     </message>
@@ -83,157 +73,157 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4279"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4279"/>
         <source>Drag vertically to shift the pitch curve; drag horizontally to scale the pitch curve.</source>
         <translation type="unfinished">垂直拖动以平移音高曲线；水平拖动以缩放音高曲线。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4264"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4264"/>
         <source>Select, move, or resize clips.</source>
         <translation type="unfinished">选择、移动剪辑或调整其长度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4265"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4265"/>
         <source>Draw singing clips, or move and resize existing clips.</source>
         <translation type="unfinished">绘制歌声剪辑，或移动现有剪辑并调整其长度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4266"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4266"/>
         <source>Split selected clips at the pointer position.</source>
         <translation type="unfinished">在指针位置拆分选中的剪辑。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4267"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4267"/>
         <source>Select clips by area or time range.</source>
         <translation type="unfinished">按区域或时间范围选择剪辑。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4268"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4268"/>
         <source>Drag the arrangement view to scroll.</source>
         <translation type="unfinished">拖动编排视图以滚动。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4269"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4269"/>
         <source>Select tracks and adjust volume and pan.</source>
         <translation type="unfinished">选择轨道并调整音量和声像。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4270"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4270"/>
         <source>Drag the mixer view to scroll.</source>
         <translation type="unfinished">拖动混音器视图以滚动。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4271"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4271"/>
         <source>Select, move, or resize notes.</source>
         <translation type="unfinished">选择、移动音符或调整其长度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4272"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4272"/>
         <source>Draw notes, or move and resize existing notes.</source>
         <translation type="unfinished">绘制音符，或移动现有音符并调整其长度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4273"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4273"/>
         <source>Split selected notes at the pointer position.</source>
         <translation type="unfinished">在指针位置拆分选中的音符。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4274"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4274"/>
         <source>Select notes by area or time range.</source>
         <translation type="unfinished">按区域或时间范围选择音符。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4275"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4275"/>
         <source>Drag the piano roll view to scroll.</source>
         <translation type="unfinished">拖动钢琴卷帘视图以滚动。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4276"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4276"/>
         <source>Draw pitch changes freehand.</source>
         <translation type="unfinished">自由绘制音高变化。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4277"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4277"/>
         <source>Drag to draw a straight segment of the pitch curve.</source>
         <translation type="unfinished">拖动以绘制音高曲线的直线段。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4278"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4278"/>
         <source>Freeze the original pitch over the dragged time range.</source>
         <translation type="unfinished">冻结拖动时间范围内的原始音高。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4280"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4280"/>
         <source>Erase drawn pitch edits over the dragged time range.</source>
         <translation type="unfinished">擦除拖动时间范围内绘制的音高编辑。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4281"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4281"/>
         <source>Select a time range of the drawn pitch curve.</source>
         <translation type="unfinished">选择已绘制音高曲线的时间范围。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4282"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4282"/>
         <source>Select and move pitch anchors.</source>
         <translation type="unfinished">选择并移动音高锚点。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4283"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4283"/>
         <source>Add, move, or delete pitch anchors.</source>
         <translation type="unfinished">添加、移动或删除音高锚点。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4284"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4284"/>
         <source>Change how the curve connects neighboring pitch anchors.</source>
         <translation type="unfinished">更改相邻音高锚点之间的曲线连接方式。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4285"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4285"/>
         <source>Select pitch anchors by area or time range.</source>
         <translation type="unfinished">按区域或时间范围选择音高锚点。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4286"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4286"/>
         <source>Choose which additional lanes to display in the piano roll.</source>
         <translation type="unfinished">选择钢琴卷帘中显示的附加轨道。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4287"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4287"/>
         <source>Choose which editing panels to display below the piano roll.</source>
         <translation type="unfinished">选择钢琴卷帘下方显示的编辑面板。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4288"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4288"/>
         <source>Choose the time grid used to align clip edits.</source>
         <translation type="unfinished">选择用于对齐剪辑编辑的时间网格。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4289"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4289"/>
         <source>Choose a tuplet subdivision for the snap grid.</source>
         <translation type="unfinished">选择对齐网格的连音细分。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4290"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4290"/>
         <source>Scroll the arrangement by pages to follow the playhead.</source>
         <translation type="unfinished">使编排视图逐页滚动以跟随播放头。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4291"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4291"/>
         <source>Choose which additional lanes to display in the arrangement.</source>
         <translation type="unfinished">选择编排视图中显示的附加轨道。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4292"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4292"/>
         <source>Choose the time grid used to align note edits.</source>
         <translation type="unfinished">选择用于对齐音符编辑的时间网格。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4293"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4293"/>
         <source>Scroll the piano roll by pages to follow the playhead.</source>
         <translation type="unfinished">使钢琴卷帘视图逐页滚动以跟随播放头。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4294"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4294"/>
         <source>Highlight scale tones according to the project&apos;s key signatures.</source>
         <translation type="unfinished">根据工程调号突出显示音阶音。</translation>
     </message>
@@ -241,357 +231,357 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4232"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4232"/>
         <source>Absolute Timeline</source>
         <translation type="unfinished">绝对时间轴</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4204"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4204"/>
         <source>Pitch Transform Tool</source>
         <translation type="unfinished">音高变换工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4196"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4196"/>
         <source>Pointer Tool</source>
         <translation>指针工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4197"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4197"/>
         <source>Pencil Tool</source>
         <translation>铅笔工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4200"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4200"/>
         <source>Hand Tool</source>
         <translation>手型工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4213"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4213"/>
         <source>Snap</source>
         <translation>对齐</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4214"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4214"/>
         <source>Snap Duration</source>
         <translation>对齐时长</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4215"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4215"/>
         <source>Snap Tuplet</source>
         <translation>对齐连音</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4216"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4216"/>
         <source>Auto Page Scrolling</source>
         <translation>自动页面滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4211"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4211"/>
         <source>Additional Tracks</source>
         <translation>附加轨道</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4174"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4174"/>
         <source>Main Menu</source>
         <translation type="unfinished">主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4176"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4176"/>
         <source>Scroll Up</source>
         <translation>向上滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4177"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4177"/>
         <source>Scroll Down</source>
         <translation>向下滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4178"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4178"/>
         <source>Scroll Left</source>
         <translation>向左滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4179"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4179"/>
         <source>Scroll Right</source>
         <translation>向右滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4180"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4180"/>
         <source>Scroll up Page</source>
         <translation>向上滚动页面</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4181"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4181"/>
         <source>Scroll down Page</source>
         <translation>向下滚动页面</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4182"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4182"/>
         <source>Scroll Left Page</source>
         <translation>向左滚动页面</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4183"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4183"/>
         <source>Scroll Right Page</source>
         <translation>向右滚动页面</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4184"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4184"/>
         <source>Scroll to Top</source>
         <translation>滚动到顶部</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4185"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4185"/>
         <source>Scroll to Bottom</source>
         <translation>滚动到底部</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4186"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4186"/>
         <source>Scroll to Leftmost</source>
         <translation>滚动到最左</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4187"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4187"/>
         <source>Scroll to Rightmost</source>
         <translation>滚动到最右</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4188"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4188"/>
         <source>Scroll to Playback Position</source>
         <translation>滚动到回放位置</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4189"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4189"/>
         <source>Scroll to Current Item</source>
         <translation>滚动到当前项目</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4190"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4190"/>
         <source>Vertical Zoom In</source>
         <translation>垂直放大</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4191"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4191"/>
         <source>Vertical Zoom Out</source>
         <translation>垂直缩小</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4192"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4192"/>
         <source>Horizontal Zoom In</source>
         <translation>水平放大</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4193"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4193"/>
         <source>Horizontal Zoom Out</source>
         <translation>水平缩小</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4194"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4194"/>
         <source>Reset Vertical Scale</source>
         <translation>重置垂直缩放</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4195"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4195"/>
         <source>Reset Horizontal Scale</source>
         <translation>重置水平缩放</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4198"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4198"/>
         <source>Scissor Tool</source>
         <translation>剪刀工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4199"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4199"/>
         <source>Select Tool</source>
         <translation>选择工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4201"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4201"/>
         <source>Pitch Pencil Tool</source>
         <translation type="unfinished">音高铅笔工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4202"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4202"/>
         <source>Pitch Line Tool</source>
         <translation type="unfinished">音高直线工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4203"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4203"/>
         <source>Pitch Fixing Tool</source>
         <translation type="unfinished">音高固定工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4205"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4205"/>
         <source>Pitch Eraser Tool</source>
         <translation type="unfinished">音高橡皮工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4206"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4206"/>
         <source>Pitch Range Select Tool</source>
         <translation type="unfinished">音高范围选择工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4207"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4207"/>
         <source>Pitch Pointer Tool</source>
         <translation type="unfinished">音高指针工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4208"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4208"/>
         <source>Pitch Pen Tool</source>
         <translation type="unfinished">音高钢笔工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4209"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4209"/>
         <source>Pitch Convert Tool</source>
         <translation type="unfinished">音高转换工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4210"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4210"/>
         <source>Pitch Anchor Select Tool</source>
         <translation type="unfinished">音高锚点选择工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4212"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4212"/>
         <source>Bottom Panels</source>
         <translation>底部面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4217"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4217"/>
         <source>Editing Clip</source>
         <translation>编辑剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4218"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4218"/>
         <source>Highlight Scale</source>
         <translation>高亮音阶</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4219"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4219"/>
         <source>Show Track Selector</source>
         <translation>显示轨道选择器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4224"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4224"/>
         <source>Arrangement</source>
         <translation>编曲</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4225"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4225"/>
         <source>Mixer</source>
         <translation>混音器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4226"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4226"/>
         <source>Piano Roll</source>
         <translation>钢琴卷帘</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4227"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4227"/>
         <source>Additional Track Widgets</source>
         <translation>附加轨道小组件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4228"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4228"/>
         <source>Bottom Additional Track Widgets</source>
         <translation>底部附加轨道控件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4229"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4229"/>
         <source>Label</source>
         <translation>标签</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4230"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4230"/>
         <source>Tempo</source>
         <translation>曲速</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4231"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4231"/>
         <source>Key Signature</source>
         <translation>调号</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4233"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4233"/>
         <source>Clip</source>
         <translation>剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4234"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4234"/>
         <source>Phoneme</source>
         <translation>音素</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4235"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4235"/>
         <source>Parameter</source>
         <translation>参数</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4236"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4236"/>
         <source>Voice blending</source>
         <translation type="unfinished">声线融合</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4238"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4238"/>
         <source>Scroll</source>
         <translation>滚动</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4239"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4239"/>
         <source>Scroll Actions</source>
         <translation>滚动操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4240"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4240"/>
         <source>Scroll Page Actions</source>
         <translation>滚动页面操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4241"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4241"/>
         <source>Scroll to Actions</source>
         <translation>滚动到操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4242"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4242"/>
         <source>Zoom</source>
         <translation>缩放</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4243"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4243"/>
         <source>Arrangement Panel Tool Bar</source>
         <translation>编曲面板工具栏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4244"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4244"/>
         <source>Tool Actions</source>
         <translation>工具操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4245"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4245"/>
         <source>Snap Actions</source>
         <translation>对齐操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4246"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4246"/>
         <source>Piano Roll Panel Tool Bar</source>
         <translation>钢琴卷帘面板工具栏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4247"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4247"/>
         <source>Editing Clip Actions</source>
         <translation>剪辑编辑操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4248"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4248"/>
         <source>Mixer Panel Tool Bar</source>
         <translation>混音器面板工具栏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4249"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4249"/>
         <source>Arrangement Panel Timeline Tool Bar</source>
         <translation>编曲面板时间轴工具栏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4251"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4251"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">工作区面板小部件</translation>
     </message>
@@ -600,7 +590,7 @@
         <translation type="vanished">添加轨道</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4250"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4250"/>
         <source>Piano Roll Panel Timeline Tool Bar</source>
         <translation>钢琴卷帘面板时间轴工具栏</translation>
     </message>
@@ -609,27 +599,27 @@
         <translation type="vanished">新建</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4220"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4220"/>
         <source>Edit Previous Track</source>
         <translation type="unfinished">编辑上一轨道</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4221"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4221"/>
         <source>Edit Next Track</source>
         <translation type="unfinished">编辑下一轨道</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4222"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4222"/>
         <source>Edit Previous Clip</source>
         <translation type="unfinished">编辑上一剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4223"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4223"/>
         <source>Edit Next Clip</source>
         <translation type="unfinished">编辑下一剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4237"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4237"/>
         <source>Editing Target</source>
         <translation type="unfinished">编辑目标</translation>
     </message>
@@ -1189,7 +1179,7 @@
     <name>MoveAndZoomWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/MoveAndZoomWelcomeWizardPage.qml" line="20"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4175"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/visualeditor/res/qak_org.diffscope.visualeditor_actions.cpp" line="4175"/>
         <source>Move and Zoom</source>
         <translation type="unfinished">移动和缩放</translation>
     </message>
@@ -1482,32 +1472,32 @@
 <context>
     <name>PianoRollView</name>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="589"/>
+        <location filename="../../qml/PianoRollView.qml" line="597"/>
         <source>Show</source>
         <translation>显示</translation>
     </message>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="776"/>
+        <location filename="../../qml/PianoRollView.qml" line="784"/>
         <source>No clip selected</source>
         <translation>未选择剪辑</translation>
     </message>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="782"/>
+        <location filename="../../qml/PianoRollView.qml" line="790"/>
         <source>Activate a clip to edit</source>
         <translation>激活剪辑以编辑</translation>
     </message>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="822"/>
+        <location filename="../../qml/PianoRollView.qml" line="828"/>
         <source>Move Up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="829"/>
+        <location filename="../../qml/PianoRollView.qml" line="835"/>
         <source>Move Down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../../qml/PianoRollView.qml" line="835"/>
+        <location filename="../../qml/PianoRollView.qml" line="841"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -1636,7 +1626,7 @@
 <context>
     <name>VisualEditor::ClipPaneInteractionControllerProxy</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="933"/>
+        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="940"/>
         <source>Unnamed clip</source>
         <translation>未命名剪辑</translation>
     </message>
@@ -1649,22 +1639,22 @@
         <translation>移动剪辑</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="792"/>
+        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="798"/>
         <source>Adjusting clip length</source>
         <translation>调整剪辑长度</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="841"/>
+        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="848"/>
         <source>Drawing clip</source>
         <translation>绘制剪辑</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="889"/>
+        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="896"/>
         <source>Inserting singing clip</source>
         <translation type="unfinished">插入歌声剪辑</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="891"/>
+        <location filename="../../core/viewmodelbinding/ClipViewModelContextData.cpp" line="898"/>
         <source>Unnamed clip</source>
         <translation>未命名剪辑</translation>
     </message>
@@ -1672,17 +1662,17 @@
 <context>
     <name>VisualEditor::DynamicMixingEditorContext</name>
     <message>
-        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="501"/>
+        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="491"/>
         <source>Adding voice blending anchor</source>
         <translation type="unfinished">添加声线融合锚点</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="571"/>
+        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="563"/>
         <source>Editing voice blending</source>
         <translation type="unfinished">编辑声线融合</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="592"/>
+        <location filename="../../core/viewmodelbinding/DynamicMixingEditorContext.cpp" line="596"/>
         <source>Deleting voice blending anchor</source>
         <translation type="unfinished">删除声线融合锚点</translation>
     </message>
@@ -1848,27 +1838,27 @@
         <translation>移动音符</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="932"/>
+        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="939"/>
         <source>Adjusting note length</source>
         <translation>调整音符长度</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="981"/>
+        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="989"/>
         <source>Drawing note</source>
         <translation>绘制音符</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1023"/>
+        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1031"/>
         <source>Editing lyric</source>
         <translation>编辑歌词</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1066"/>
+        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1074"/>
         <source>Editing pronunciation</source>
         <translation>编辑发音</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1110"/>
+        <location filename="../../core/viewmodelbinding/NoteViewModelContextData.cpp" line="1118"/>
         <source>Inserting note</source>
         <translation type="unfinished">插入音符</translation>
     </message>
@@ -1876,8 +1866,8 @@
 <context>
     <name>VisualEditor::ParameterEditorContext</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1400"/>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1526"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1405"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="1528"/>
         <source>None</source>
         <translation type="unfinished">无</translation>
     </message>
@@ -1885,12 +1875,12 @@
 <context>
     <name>VisualEditor::ParameterViewModelBindingPrivate</name>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="987"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="981"/>
         <source>Editing parameter transform</source>
         <translation type="unfinished">编辑参数变换</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="988"/>
+        <location filename="../../core/viewmodelbinding/ParameterEditorContext.cpp" line="982"/>
         <source>Editing parameter</source>
         <translation type="unfinished">编辑参数</translation>
     </message>
@@ -1898,12 +1888,12 @@
 <context>
     <name>VisualEditor::PhonemeViewModelContextData</name>
     <message>
-        <location filename="../../core/viewmodelbinding/PhonemeViewModelContextData.cpp" line="816"/>
+        <location filename="../../core/viewmodelbinding/PhonemeViewModelContextData.cpp" line="818"/>
         <source>Moving phoneme</source>
         <translation type="unfinished">移动音素</translation>
     </message>
     <message>
-        <location filename="../../core/viewmodelbinding/PhonemeViewModelContextData.cpp" line="847"/>
+        <location filename="../../core/viewmodelbinding/PhonemeViewModelContextData.cpp" line="849"/>
         <source>Editing phoneme</source>
         <translation type="unfinished">编辑音素</translation>
     </message>

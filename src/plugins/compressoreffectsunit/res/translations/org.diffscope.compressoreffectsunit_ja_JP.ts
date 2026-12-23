@@ -2,19 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="ja_JP" sourcelanguage="en-US">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>CompressorEditor</name>
     <message>
         <location filename="../../qml/CompressorEditor.qml" line="191"/>
@@ -76,7 +63,7 @@
 <context>
     <name>CompressorEffectsUnit::Internal::CompressorEffectsUnitClass</name>
     <message>
-        <location filename="../../internal/CompressorEffectsUnit.cpp" line="376"/>
+        <location filename="../../internal/CompressorEffectsUnit.cpp" line="377"/>
         <source>Compressor</source>
         <translation type="unfinished"></translation>
     </message>

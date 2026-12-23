@@ -3,16 +3,6 @@
 <TS version="2.1" language="zh_CN" sourcelanguage="en-US">
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished">版本 %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished">版权所有 © %1-%2 %3。保留所有权利。</translation>
-    </message>
 </context>
 <context>
     <name>ReverbEditor</name>
@@ -73,7 +63,7 @@
 <context>
     <name>ReverbEffectsUnit::Internal::ReverbEffectsUnitClass</name>
     <message>
-        <location filename="../../internal/ReverbEffectsUnit.cpp" line="274"/>
+        <location filename="../../internal/ReverbEffectsUnit.cpp" line="275"/>
         <source>Reverb</source>
         <translation type="unfinished">混响</translation>
     </message>

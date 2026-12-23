@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: Team OpenVPI
 # SPDX-License-Identifier: Apache-2.0
 
+qm_import(QtLinguist)
+qm_find_qt(LinguistTools)
+
 # The icons of the application and of the project files, written at build time from the images in
 # icons/<name>. The installer of Windows takes the icon of the project files from the resources of
 # the executable, and the bundle of macOS from its resources. Linux uses the images directly.
@@ -106,4 +109,21 @@ qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_fonts
 
 if(LINUX)
     add_subdirectory(share/linux)
+endif()
+
+qm_add_translation(${PROJECT_NAME}_translations
+    LOCALES en_US zh_CN zh_TW ja_JP
+    PREFIX ${PROJECT_NAME}
+    TARGETS ${PROJECT_NAME}
+    TS_DIR ${CMAKE_CURRENT_SOURCE_DIR}/translations
+    QM_DIR ${CK_BUILD_DATA_DIR}/translations
+    TS_DEPENDS ChorusKit_UpdateTranslations
+    QM_DEPENDS ChorusKit_ReleaseTranslations
+)
+
+if(CK_ENABLE_INSTALL)
+    install(DIRECTORY ${CK_BUILD_DATA_DIR}/translations/
+        DESTINATION ${CK_INSTALL_DATA_DIR}/translations
+        FILES_MATCHING PATTERN "*.qm"
+    )
 endif()

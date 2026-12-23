@@ -2,19 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en-US">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>GainEditor</name>
     <message>
         <location filename="../../qml/GainEditor.qml" line="32"/>
@@ -41,7 +28,7 @@
 <context>
     <name>GainEffectsUnit::Internal::GainEffectsUnitClass</name>
     <message>
-        <location filename="../../internal/GainEffectsUnit.cpp" line="227"/>
+        <location filename="../../internal/GainEffectsUnit.cpp" line="228"/>
         <source>Gain</source>
         <translation type="unfinished"></translation>
     </message>

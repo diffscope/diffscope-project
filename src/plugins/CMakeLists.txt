@@ -103,7 +103,7 @@ function(diffscope_add_builtin_plugin _target)
             PREFIX
                 ${_plugin_name}
             TARGETS
-                ${CK_APPLICATION_TARGET} ${_target}
+                ${_target}
             LOCALES
                 ${_translation_locales}
             TS_DIR

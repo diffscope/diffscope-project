@@ -2,19 +2,6 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en-US">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>ChannelMapperEditor</name>
     <message>
         <location filename="../../qml/ChannelMapperEditor.qml" line="37"/>
@@ -42,7 +29,7 @@
 <context>
     <name>ChannelMapperEffectsUnit::Internal::ChannelMapperEffectsUnitClass</name>
     <message>
-        <location filename="../../internal/ChannelMapperEffectsUnit.cpp" line="278"/>
+        <location filename="../../internal/ChannelMapperEffectsUnit.cpp" line="279"/>
         <source>Channel Mapper</source>
         <translation type="unfinished"></translation>
     </message>

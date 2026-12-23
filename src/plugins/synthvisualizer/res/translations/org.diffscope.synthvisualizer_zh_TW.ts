@@ -2,22 +2,9 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW" sourcelanguage="en-US">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="182"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="182"/>
         <source>Additional Tracks</source>
         <translation type="unfinished"></translation>
     </message>
@@ -25,17 +12,17 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="175"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="175"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="176"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="176"/>
         <source>Synthesis Pieces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="177"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/synthvisualizer/res/qak_org.diffscope.synthvisualizer_actions.cpp" line="177"/>
         <source>Additional Track Widgets</source>
         <translation type="unfinished"></translation>
     </message>

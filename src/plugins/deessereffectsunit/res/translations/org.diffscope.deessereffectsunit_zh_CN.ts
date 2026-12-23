@@ -3,16 +3,6 @@
 <TS version="2.1" language="zh_CN" sourcelanguage="en-US">
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished">版本 %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished">版权所有 © %1-%2 %3。保留所有权利。</translation>
-    </message>
 </context>
 <context>
     <name>DeEsserEditor</name>
@@ -92,7 +82,7 @@
 <context>
     <name>DeEsserEffectsUnit::Internal::DeEsserEffectsUnitClass</name>
     <message>
-        <location filename="../../internal/DeEsserEffectsUnit.cpp" line="456"/>
+        <location filename="../../internal/DeEsserEffectsUnit.cpp" line="457"/>
         <source>De-Esser</source>
         <translation type="unfinished">去齿音</translation>
     </message>

@@ -253,91 +253,81 @@
         <source>&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Version: %1&lt;br&gt;Branch: %2&lt;br&gt;Commit: %3&lt;br&gt;Build date: %4&lt;br&gt;Toolchain: %5 %6 %7&lt;/p&gt;</source>
         <translation type="obsolete">&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Version: %1&lt;br&gt;Branch: %2&lt;br&gt;Commit: %3&lt;br&gt;Build date: %4&lt;br&gt;Toolchain: %5 %6 %7&lt;/p&gt;</translation>
     </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished">Version %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
-    </message>
 </context>
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6942"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6942"/>
         <source>File</source>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6943"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6943"/>
         <source>Preferences</source>
         <translation>Preferences</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6944"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6944"/>
         <source>Window</source>
         <translation>Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6945"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6945"/>
         <source>Application</source>
         <translation>Application</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6946"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6946"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6947"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6947"/>
         <source>Edit</source>
         <translation>Edit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6948"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6948"/>
         <source>Time Indicator</source>
         <translation>Time Indicator</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6949"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6949"/>
         <source>Timeline</source>
         <translation>Timeline</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6952"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6952"/>
         <source>Insert</source>
         <translation type="unfinished">Insert</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6954"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6954"/>
         <source>Core</source>
         <translation>Core</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6955"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6955"/>
         <source>Panel</source>
         <translation>Panel</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6956"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6956"/>
         <source>Widget</source>
         <translation>Widget</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6951"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6951"/>
         <source>View</source>
         <translation>View</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6950"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6950"/>
         <source>Workspace</source>
         <translation>Workspace</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6953"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6953"/>
         <source>Help</source>
         <translation>Help</translation>
     </message>
@@ -461,227 +451,227 @@
         <translation type="vanished">Show information about Qt</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6959"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6959"/>
         <source>Create a project.</source>
         <translation type="unfinished">Create a project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6960"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6960"/>
         <source>Create a project from an existing file.</source>
         <translation type="unfinished">Create a project from an existing file.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6961"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6961"/>
         <source>Open a project or switch to it if already open.</source>
         <translation type="unfinished">Open a project or switch to it if already open.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6962"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6962"/>
         <source>Choose a recently used project to open.</source>
         <translation type="unfinished">Choose a recently used project to open.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6963"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6963"/>
         <source>Save under a new name and continue editing the new file.</source>
         <translation type="unfinished">Save under a new name and continue editing the new file.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6964"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6964"/>
         <source>Save a separate copy while continuing to edit the current file.</source>
         <translation type="unfinished">Save a separate copy while continuing to edit the current file.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6965"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6965"/>
         <source>View plugin details and choose which plugins are enabled.</source>
         <translation type="unfinished">View plugin details and choose which plugins are enabled.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6966"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6966"/>
         <source>Paste timed items at the playhead or tracks after the current track.</source>
         <translation type="unfinished">Paste timed items at the playhead or tracks after the current track.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6967"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6967"/>
         <source>Select all items in the current editing scope.</source>
         <translation type="unfinished">Select all items in the current editing scope.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6968"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6968"/>
         <source>Select only the item under the editing cursor.</source>
         <translation type="unfinished">Select only the item under the editing cursor.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6969"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6969"/>
         <source>Toggle the current item&apos;s selection without clearing other selections.</source>
         <translation type="unfinished">Toggle the current item&apos;s selection without clearing other selections.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6970"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6970"/>
         <source>Browse project items in a tree and change the selection.</source>
         <translation type="unfinished">Browse project items in a tree and change the selection.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6971"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6971"/>
         <source>Move the editing cursor to the previous item without changing selection.</source>
         <translation type="unfinished">Move the editing cursor to the previous item without changing selection.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6972"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6972"/>
         <source>Move the editing cursor to the next item without changing selection.</source>
         <translation type="unfinished">Move the editing cursor to the next item without changing selection.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6973"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6973"/>
         <source>Mute or unmute the selected tracks or clips.</source>
         <translation type="unfinished">Mute or unmute the selected tracks or clips.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6974"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6974"/>
         <source>Play only the tracks marked as solo.</source>
         <translation type="unfinished">Play only the tracks marked as solo.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6975"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6975"/>
         <source>Raise the selected notes by a semitone.</source>
         <translation type="unfinished">Raise the selected notes by a semitone.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6976"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6976"/>
         <source>Lower the selected notes by a semitone.</source>
         <translation type="unfinished">Lower the selected notes by a semitone.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6977"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6977"/>
         <source>Raise the selected notes by an octave.</source>
         <translation type="unfinished">Raise the selected notes by an octave.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6978"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6978"/>
         <source>Lower the selected notes by an octave.</source>
         <translation type="unfinished">Lower the selected notes by an octave.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6979"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6979"/>
         <source>Split text into lyrics and apply them to the selected notes.</source>
         <translation type="unfinished">Split text into lyrics and apply them to the selected notes.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6980"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6980"/>
         <source>Split the selected clips or notes at the playhead.</source>
         <translation type="unfinished">Split the selected clips or notes at the playhead.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6981"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6981"/>
         <source>Merge the selected singing clips within each track.</source>
         <translation type="unfinished">Merge the selected singing clips within each track.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6982"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6982"/>
         <source>Edit notes in the current singing clip.</source>
         <translation type="unfinished">Edit notes in the current singing clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6983"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6983"/>
         <source>Choose source singers for the selected singing clips.</source>
         <translation type="unfinished">Choose source singers for the selected singing clips.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6984"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6984"/>
         <source>Display time as measures, beats, and ticks.</source>
         <translation type="unfinished">Display time as measures, beats, and ticks.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6985"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6985"/>
         <source>Display time as minutes, seconds, and milliseconds.</source>
         <translation type="unfinished">Display time as minutes, seconds, and milliseconds.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6986"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6986"/>
         <source>Jump to a position, time, or relative offset entered as text.</source>
         <translation type="unfinished">Jump to a position, time, or relative offset entered as text.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6987"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6987"/>
         <source>Fit the timeline range to project content and the loop range.</source>
         <translation type="unfinished">Fit the timeline range to project content and the loop range.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6988"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6988"/>
         <source>Edit the tempo at the playhead.</source>
         <translation type="unfinished">Edit the tempo at the playhead.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6989"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6989"/>
         <source>Edit the time signature at the playhead.</source>
         <translation type="unfinished">Edit the time signature at the playhead.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6990"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6990"/>
         <source>Edit the key signature at the playhead.</source>
         <translation type="unfinished">Edit the key signature at the playhead.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6991"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6991"/>
         <source>Set the start and end of the playback loop.</source>
         <translation type="unfinished">Set the start and end of the playback loop.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6992"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6992"/>
         <source>Choose a workspace layout for the current window.</source>
         <translation type="unfinished">Choose a workspace layout for the current window.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6993"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6993"/>
         <source>Manage saved workspace layouts.</source>
         <translation type="unfinished">Manage saved workspace layouts.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6994"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6994"/>
         <source>Choose which panels are included in the workspace.</source>
         <translation type="unfinished">Choose which panels are included in the workspace.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6995"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6995"/>
         <source>Choose which open workspace panel is active.</source>
         <translation type="unfinished">Choose which open workspace panel is active.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6996"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6996"/>
         <source>Keep the menu bar visible without pressing Alt.</source>
         <translation type="unfinished">Keep the menu bar visible without pressing Alt.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6997"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6997"/>
         <source>Add a track after the current track, or at the end if none is current.</source>
         <translation type="unfinished">Add a track after the current track, or at the end if none is current.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6998"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6998"/>
         <source>Choose the number, name, and insertion position of new tracks.</source>
         <translation type="unfinished">Choose the number, name, and insertion position of new tracks.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6999"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6999"/>
         <source>Choose an open project window to switch to.</source>
         <translation type="unfinished">Choose an open project window to switch to.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7000"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7000"/>
         <source>View global notifications.</source>
         <translation type="unfinished">View global notifications.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7001"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7001"/>
         <source>Find a command by name and run it.</source>
         <translation type="unfinished">Find a command by name and run it.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7002"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7002"/>
         <source>Check a DSPX file for format and data errors.</source>
         <translation type="unfinished">Check a DSPX file for format and data errors.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7003"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7003"/>
         <source>Choose which page to display in the home window.</source>
         <translation type="unfinished">Choose which page to display in the home window.</translation>
     </message>
@@ -689,47 +679,47 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6783"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6783"/>
         <source>&amp;New</source>
         <translation>&amp;New</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6784"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6784"/>
         <source>New from Template...</source>
         <translation type="unfinished">New from Template...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6785"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6785"/>
         <source>&amp;Open...</source>
         <translation>&amp;Open...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6786"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6786"/>
         <source>Open &amp;Recent File</source>
         <translation type="unfinished">Open &amp;Recent File</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6787"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6787"/>
         <source>&amp;Save</source>
         <translation>&amp;Save</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6788"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6788"/>
         <source>Save &amp;As...</source>
         <translation type="unfinished">Save &amp;As...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6789"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6789"/>
         <source>Save Copy As...</source>
         <translation type="unfinished">Save Copy As...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6790"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6790"/>
         <source>Se&amp;ttings...</source>
         <translation>Se&amp;ttings...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6791"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6791"/>
         <source>Pl&amp;ugins...</source>
         <translation>Pl&amp;ugins...</translation>
     </message>
@@ -738,57 +728,57 @@
         <translation type="obsolete">Metadata...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6792"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6792"/>
         <source>Show &amp;Home Window</source>
         <translation>Show &amp;Home Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6793"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6793"/>
         <source>E&amp;xit</source>
         <translation>E&amp;xit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6794"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6794"/>
         <source>Recent Files</source>
         <translation>Recent Files</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6795"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6795"/>
         <source>Recovery Files</source>
         <translation>Recovery Files</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6796"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6796"/>
         <source>Grid View</source>
         <translation>Grid View</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6797"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6797"/>
         <source>List View</source>
         <translation>List View</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6798"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6798"/>
         <source>&amp;Undo</source>
         <translation>&amp;Undo</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6799"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6799"/>
         <source>&amp;Redo</source>
         <translation>&amp;Redo</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6800"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6800"/>
         <source>Cu&amp;t</source>
         <translation>Cu&amp;t</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6801"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6801"/>
         <source>&amp;Copy</source>
         <translation>&amp;Copy</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6802"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6802"/>
         <source>&amp;Paste</source>
         <translation>&amp;Paste</translation>
     </message>
@@ -797,22 +787,22 @@
         <translation type="vanished">Paste Special...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6803"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6803"/>
         <source>&amp;Delete</source>
         <translation>&amp;Delete</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6804"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6804"/>
         <source>Select &amp;All</source>
         <translation>Select &amp;All</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6805"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6805"/>
         <source>Dese&amp;lect</source>
         <translation>Dese&amp;lect</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6806"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6806"/>
         <source>Select Current</source>
         <translation>Select Current</translation>
     </message>
@@ -953,62 +943,62 @@
         <translation type="vanished">Scroll to Current Time</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6825"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6825"/>
         <source>Show &amp;Music Time</source>
         <translation>Show &amp;Music Time</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6826"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6826"/>
         <source>Show &amp;Absolute Time</source>
         <translation>Show &amp;Absolute Time</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6827"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6827"/>
         <source>&amp;Go To...</source>
         <translation>&amp;Go To...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6828"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6828"/>
         <source>&amp;Quick Jump...</source>
         <translation>&amp;Quick Jump...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6829"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6829"/>
         <source>Go to &amp;Start</source>
         <translation>Go to &amp;Start</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6830"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6830"/>
         <source>Go to Previous Measure</source>
         <translation>Go to Previous Measure</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6831"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6831"/>
         <source>Go to Previous Beat</source>
         <translation>Go to Previous Beat</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6832"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6832"/>
         <source>Go to Previous Tick</source>
         <translation>Go to Previous Tick</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6833"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6833"/>
         <source>Go to &amp;End</source>
         <translation>Go to &amp;End</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6834"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6834"/>
         <source>Go to Next Measure</source>
         <translation>Go to Next Measure</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6835"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6835"/>
         <source>Go to Next Beat</source>
         <translation>Go to Next Beat</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6836"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6836"/>
         <source>Go to Next Tick</source>
         <translation>Go to Next Tick</translation>
     </message>
@@ -1017,17 +1007,17 @@
         <translation type="vanished">Go Inside View Range</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6843"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6843"/>
         <source>Workspace Layout...</source>
         <translation>Workspace Layout...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6849"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6849"/>
         <source>Always Show &amp;Menu Bar</source>
         <translation type="unfinished">Always Show &amp;Menu Bar</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6890"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6890"/>
         <source>Selection Indicator</source>
         <translation type="unfinished">Selection Indicator</translation>
     </message>
@@ -1036,27 +1026,27 @@
         <translation type="obsolete">Notification Error Indicator</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6907"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6907"/>
         <source>Select</source>
         <translation type="unfinished">Select</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6908"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6908"/>
         <source>Select All Actions</source>
         <translation type="unfinished">Select All Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6909"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6909"/>
         <source>Select Current Actions</source>
         <translation type="unfinished">Select Current Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6910"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6910"/>
         <source>Shift Cursor Actions</source>
         <translation type="unfinished">Shift Cursor Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6912"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6912"/>
         <source>Track Select Actions</source>
         <translation type="unfinished">Track Select Actions</translation>
     </message>
@@ -1065,32 +1055,32 @@
         <translation type="obsolete">Note Shift Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6915"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6915"/>
         <source>Bounce Actions</source>
         <translation type="unfinished">Bounce Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6916"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6916"/>
         <source>Edit Current Clip Actions</source>
         <translation type="unfinished">Edit Current Clip Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6917"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6917"/>
         <source>&amp;Timeline</source>
         <translation type="unfinished">&amp;Timeline</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6922"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6922"/>
         <source>Timeline Edit Actions</source>
         <translation type="unfinished">Timeline Edit Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6923"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6923"/>
         <source>&amp;Insert</source>
         <translation type="unfinished">&amp;Insert</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6934"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6934"/>
         <source>Home Menu</source>
         <translation type="unfinished">Home Menu</translation>
     </message>
@@ -1099,257 +1089,257 @@
         <translation type="obsolete">Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6837"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6837"/>
         <source>&amp;Reset Project Time Range</source>
         <translation>&amp;Reset Project Time Range</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6807"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6807"/>
         <source>Multiple Select Current</source>
         <translation type="unfinished">Multiple Select Current</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6808"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6808"/>
         <source>Item Selector...</source>
         <translation type="unfinished">Item Selector...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6809"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6809"/>
         <source>Shift Cursor Up</source>
         <translation type="unfinished">Shift Cursor Up</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6810"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6810"/>
         <source>Shift Cursor Down</source>
         <translation type="unfinished">Shift Cursor Down</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6811"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6811"/>
         <source>Shift Cursor Left</source>
         <translation type="unfinished">Shift Cursor Left</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6812"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6812"/>
         <source>Shift Cursor Right</source>
         <translation type="unfinished">Shift Cursor Right</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6813"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6813"/>
         <source>Mute</source>
         <translation type="unfinished">Mute</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6814"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6814"/>
         <source>Solo</source>
         <translation type="unfinished">Solo</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6815"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6815"/>
         <source>Select All Clips on Current Track</source>
         <translation type="unfinished">Select All Clips on Current Track</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6816"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6816"/>
         <source>Shift up by a Semitone</source>
         <translation type="unfinished">Shift up by a Semitone</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6817"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6817"/>
         <source>Shift down by a Semitone</source>
         <translation type="unfinished">Shift down by a Semitone</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6818"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6818"/>
         <source>Shift up by an Octave</source>
         <translation type="unfinished">Shift up by an Octave</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6819"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6819"/>
         <source>Shift down by an Octave</source>
         <translation type="unfinished">Shift down by an Octave</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6820"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6820"/>
         <source>Fill &amp;Lyrics...</source>
         <translation type="unfinished">Fill &amp;Lyrics...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6821"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6821"/>
         <source>Split</source>
         <translation type="unfinished">Split</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6822"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6822"/>
         <source>Bounce to Clip</source>
         <translation type="unfinished">Bounce to Clip</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6823"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6823"/>
         <source>Edit Current Clip</source>
         <translation type="unfinished">Edit Current Clip</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6824"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6824"/>
         <source>Edit Singers...</source>
         <translation type="unfinished">Edit Singers...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6838"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6838"/>
         <source>Edit Tempo...</source>
         <translation type="unfinished">Edit Tempo...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6839"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6839"/>
         <source>Edit Time Signature...</source>
         <translation type="unfinished">Edit Time Signature...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6840"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6840"/>
         <source>Edit Key Signature...</source>
         <translation type="unfinished">Edit Key Signature...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6841"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6841"/>
         <source>Edit Loop...</source>
         <translation type="unfinished">Edit Loop...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6842"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6842"/>
         <source>Enable Loop</source>
         <translation type="unfinished">Enable Loop</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6844"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6844"/>
         <source>Default &amp;Layout</source>
         <translation>Default &amp;Layout</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6845"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6845"/>
         <source>&amp;Custom Layouts</source>
         <translation>&amp;Custom Layouts</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6846"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6846"/>
         <source>&amp;Save Current Layout As...</source>
         <translation>&amp;Save Current Layout As...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6847"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6847"/>
         <source>&amp;All Panels</source>
         <translation>&amp;All Panels</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6861"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6861"/>
         <source>&amp;Notification List...</source>
         <translation type="unfinished">&amp;Notification List...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6891"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6891"/>
         <source>Problem Indicator</source>
         <translation type="unfinished">Problem Indicator</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6894"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6894"/>
         <source>Singers</source>
         <translation type="unfinished">Singers</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6896"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6896"/>
         <source>Problems</source>
         <translation type="unfinished">Problems</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6911"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6911"/>
         <source>Control</source>
         <translation type="unfinished">Control</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6913"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6913"/>
         <source>Transpose</source>
         <translation type="unfinished">Transpose</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6914"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6914"/>
         <source>Fill Lyrics Actions</source>
         <translation type="unfinished">Fill Lyrics Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6930"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6930"/>
         <source>Notification Actions</source>
         <translation type="unfinished">Notification Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6935"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6935"/>
         <source>Generic Item Context Menu Actions</source>
         <translation type="unfinished">Generic Item Context Menu Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6936"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6936"/>
         <source>Generic Scene Context Menu Actions</source>
         <translation type="unfinished">Generic Scene Context Menu Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6874"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6874"/>
         <source>Clip Item Context Menu</source>
         <translation type="unfinished">Clip Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6937"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6937"/>
         <source>Clip Control Actions</source>
         <translation type="unfinished">Clip Control Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6875"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6875"/>
         <source>Clip Scene Context Menu</source>
         <translation type="unfinished">Clip Scene Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6876"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6876"/>
         <source>Label Item Context Menu</source>
         <translation type="unfinished">Label Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6877"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6877"/>
         <source>Label Scene Context Menu</source>
         <translation type="unfinished">Label Scene Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6880"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6880"/>
         <source>Tempo Item Context Menu</source>
         <translation type="unfinished">Tempo Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6883"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6883"/>
         <source>Key Signature Scene Context Menu</source>
         <translation type="unfinished">Key Signature Scene Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6882"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6882"/>
         <source>Key Signature Item Context Menu</source>
         <translation type="unfinished">Key Signature Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6881"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6881"/>
         <source>Tempo Scene Context Menu</source>
         <translation type="unfinished">Tempo Scene Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6884"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6884"/>
         <source>Track Item Context Menu</source>
         <translation type="unfinished">Track Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6885"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6885"/>
         <source>Track Scene Context Menu</source>
         <translation type="unfinished">Track Scene Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6878"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6878"/>
         <source>Note Item Context Menu</source>
         <translation type="unfinished">Note Item Context Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6879"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6879"/>
         <source>Note Scene Context Menu</source>
         <translation type="unfinished">Note Scene Context Menu</translation>
     </message>
@@ -1358,127 +1348,127 @@
         <translation type="vanished">Show &amp;Menu Bar</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6850"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6850"/>
         <source>Show Too&amp;l Bar</source>
         <translation>Show Too&amp;l Bar</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6851"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6851"/>
         <source>Show &amp;Status Bar</source>
         <translation>Show &amp;Status Bar</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6852"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6852"/>
         <source>Add Track</source>
         <translation type="unfinished">Add Track</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6853"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6853"/>
         <source>Insert Track...</source>
         <translation type="unfinished">Insert Track...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6854"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6854"/>
         <source>Insert Label...</source>
         <translation type="unfinished">Insert Label...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6855"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6855"/>
         <source>Insert Singing Clip...</source>
         <translation type="unfinished">Insert Singing Clip...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6856"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6856"/>
         <source>Insert Note...</source>
         <translation type="unfinished">Insert Note...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6857"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6857"/>
         <source>&amp;Next Project Window</source>
         <translation>&amp;Next Project Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6858"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6858"/>
         <source>&amp;Previous Project Window</source>
         <translation>&amp;Previous Project Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6859"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6859"/>
         <source>Pro&amp;ject Windows</source>
         <translation>Pro&amp;ject Windows</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6860"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6860"/>
         <source>&amp;Help</source>
         <translation>&amp;Help</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6862"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6862"/>
         <source>&amp;Find Actions...</source>
         <translation>&amp;Find Actions...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6863"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6863"/>
         <source>&amp;About DiffScope</source>
         <translation>&amp;About DiffScope</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6864"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6864"/>
         <source>About &amp;Qt</source>
         <translation>About &amp;Qt</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6865"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6865"/>
         <source>Run DSPX Inspector</source>
         <translation type="unfinished">Run DSPX Inspector</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6866"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6866"/>
         <source>Main Menu</source>
         <translation>Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6867"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6867"/>
         <source>Main Tool Bar Left</source>
         <translation>Main Tool Bar Left</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6868"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6868"/>
         <source>Main Tool Bar Middle</source>
         <translation>Main Tool Bar Middle</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6869"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6869"/>
         <source>Main Tool Bar Right</source>
         <translation>Main Tool Bar Right</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6870"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6870"/>
         <source>Main Status Bar</source>
         <translation>Main Status Bar</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6871"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6871"/>
         <source>Home Panels</source>
         <translation type="unfinished">Home Panels</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6872"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6872"/>
         <source>Home Navigation</source>
         <translation>Home Navigation</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6873"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6873"/>
         <source>Home Tool</source>
         <translation>Home Tool</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6886"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6886"/>
         <source>Navigation Panels</source>
         <translation type="unfinished">Navigation Panels</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6887"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6887"/>
         <source>Preferences</source>
         <translation>Preferences</translation>
     </message>
@@ -1487,22 +1477,22 @@
         <translation type="vanished">Help</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6888"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6888"/>
         <source>Workspace Panel Widgets</source>
         <translation>Workspace Panel Widgets</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6889"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6889"/>
         <source>Status Text</source>
         <translation>Status Text</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6892"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6892"/>
         <source>Properties</source>
         <translation>Properties</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6893"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6893"/>
         <source>Plugins</source>
         <translation>Plugins</translation>
     </message>
@@ -1519,12 +1509,12 @@
         <translation type="vanished">Piano Roll</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6895"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6895"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6897"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6897"/>
         <source>Tips</source>
         <translation>Tips</translation>
     </message>
@@ -1533,32 +1523,32 @@
         <translation type="obsolete">Metadata</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6898"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6898"/>
         <source>Digital Clock</source>
         <translation>Digital Clock</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6899"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6899"/>
         <source>Tempo Time Signature Indicator</source>
         <translation type="unfinished">Tempo Time Signature Indicator</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6900"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6900"/>
         <source>&amp;File</source>
         <translation>&amp;File</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6901"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6901"/>
         <source>File Open Actions</source>
         <translation>File Open Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6902"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6902"/>
         <source>File Save Actions</source>
         <translation type="unfinished">File Save Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6903"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6903"/>
         <source>Preference Actions</source>
         <translation>Preference Actions</translation>
     </message>
@@ -1567,17 +1557,17 @@
         <translation type="obsolete">File Metadata Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6904"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6904"/>
         <source>&amp;Edit</source>
         <translation>&amp;Edit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6905"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6905"/>
         <source>Undo Actions</source>
         <translation>Undo Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6906"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6906"/>
         <source>Generic</source>
         <translation>Generic</translation>
     </message>
@@ -1610,32 +1600,32 @@
         <translation type="vanished">Timeline</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6918"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6918"/>
         <source>Time Indicator Timecode Format Actions</source>
         <translation>Time Indicator Timecode Format Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6919"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6919"/>
         <source>Timeline Go to Actions</source>
         <translation>Timeline Go to Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6920"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6920"/>
         <source>Timeline Back Navigation Actions</source>
         <translation>Timeline Back Navigation Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6921"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6921"/>
         <source>Timeline Forward Navigation Actions</source>
         <translation>Timeline Forward Navigation Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6924"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6924"/>
         <source>&amp;View</source>
         <translation>&amp;View</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6925"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6925"/>
         <source>Workspace Actions</source>
         <translation>Workspace Actions</translation>
     </message>
@@ -1644,7 +1634,7 @@
         <translation type="vanished">&amp;Workspace</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6926"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6926"/>
         <source>Workspace Layouts</source>
         <translation>Workspace Layouts</translation>
     </message>
@@ -1665,37 +1655,37 @@
         <translation type="vanished">Scroll To</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6927"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6927"/>
         <source>View Visibility Actions</source>
         <translation>View Visibility Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6928"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6928"/>
         <source>&amp;Window</source>
         <translation>&amp;Window</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6929"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6929"/>
         <source>Project Window Actions</source>
         <translation>Project Window Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6931"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6931"/>
         <source>About Actions</source>
         <translation>About Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6932"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6932"/>
         <source>Dspx Inspector Actions</source>
         <translation type="unfinished">Dspx Inspector Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6933"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6933"/>
         <source>Tool Bar Timeline Navigation Actions</source>
         <translation>Tool Bar Timeline Navigation Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6848"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6848"/>
         <source>Active &amp;Panel</source>
         <translation type="unfinished">Active &amp;Panel</translation>
     </message>
@@ -2267,7 +2257,7 @@
     <name>ColorSchemeWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/ColorSchemeWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6782"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6782"/>
         <source>Color Scheme</source>
         <translation>Color Scheme</translation>
     </message>
@@ -3168,7 +3158,7 @@ Please go to Plugins to see more details.</translation>
         <translation type="unfinished">Pitch out of range</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EditActionsAddOn.cpp" line="211"/>
+        <location filename="../../internal/addon/EditActionsAddOn.cpp" line="212"/>
         <source>Shifting note pitch</source>
         <translation type="unfinished">Shifting note pitch</translation>
     </message>
@@ -3469,105 +3459,105 @@ Please go to Plugins to see more details.</translation>
 <context>
     <name>Core::Internal::ItemSelectorListModel</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="541"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="542"/>
         <source>Tracks</source>
         <translation type="unfinished">Tracks</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="543"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="544"/>
         <source>Labels</source>
         <translation type="unfinished">Labels</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="545"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="546"/>
         <source>Tempos</source>
         <translation type="unfinished">Tempos</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="547"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="548"/>
         <source>Key Signatures</source>
         <translation type="unfinished">Key Signatures</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="549"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="550"/>
         <source>Clips</source>
         <translation type="unfinished">Clips</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="551"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="552"/>
         <source>Notes</source>
         <translation type="unfinished">Notes</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="553"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="554"/>
         <source>Parameters</source>
         <translation type="unfinished">Parameters</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="555"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="556"/>
         <source>Voice Blending</source>
         <translation type="unfinished">Voice Blending</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="557"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="558"/>
         <source>Freeform Edited</source>
         <translation type="unfinished">Freeform Edited</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="559"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="560"/>
         <source>Freeform Transform</source>
         <translation type="unfinished">Freeform Transform</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="561"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="562"/>
         <source>Anchor Edited</source>
         <translation type="unfinished">Anchor Edited</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="563"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="564"/>
         <source>Anchor Transform</source>
         <translation type="unfinished">Anchor Transform</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="566"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="567"/>
         <source>%L1. %2</source>
         <translation type="unfinished">%L1. %2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="570"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
         <source>Audio</source>
         <translation type="unfinished">Audio</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="570"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
         <source>Singing</source>
         <translation type="unfinished">Singing</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="572"/>
         <source>%1: %2</source>
         <translation type="unfinished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="583"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="603"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="607"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="584"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="604"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="608"/>
         <source>%1 (%2)</source>
         <translation type="unfinished">%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="592"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="596"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="593"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="597"/>
         <source>Position %1</source>
         <translation type="unfinished">Position %1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="602"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="603"/>
         <source>%L1 BPM</source>
         <translation type="unfinished">%L1 BPM</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="618"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="619"/>
         <source>Clip Count: %L1
 Color: %L2
 View Height: %L3
@@ -3584,7 +3574,7 @@ Mute: %6
 Solo: %7</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="628"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="629"/>
         <source>Position: %1
 Starting Offset: %2
 Clip Length: %3</source>
@@ -3593,26 +3583,26 @@ Starting Offset: %2
 Clip Length: %3</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="633"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="634"/>
         <source>
 Virtual Singer: %1</source>
         <translation type="unfinished">
 Virtual Singer: %1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="633"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="634"/>
         <source>No singer</source>
         <translation type="unfinished">No singer</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="636"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="637"/>
         <source>
 File: %1</source>
         <translation type="unfinished">
 File: %1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="646"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="647"/>
         <source>Onset Position (Relative to Clip): %1
 Duration: %2
 Language: %3
@@ -3625,7 +3615,7 @@ Pronunciation (Original): %4
 Pronunciation (Edited): %5</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="652"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="653"/>
         <source>Parameter ID: %1
 Edited Anchor Count: %L2
 Transform Anchor Count: %L3</source>
@@ -3634,34 +3624,34 @@ Edited Anchor Count: %L2
 Transform Anchor Count: %L3</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="663"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="664"/>
         <source>Value: %1
 Interpolation: %2</source>
         <translation type="unfinished">Value: %1
 Interpolation: %2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="682"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="683"/>
         <source>%1: %L2%</source>
         <translation type="unfinished">%1: %L2%</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="688"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="689"/>
         <source>Position: %1</source>
         <translation type="unfinished">Position: %1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="697"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="698"/>
         <source>Flat</source>
         <translation type="unfinished">Flat</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="698"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="699"/>
         <source>Sharp</source>
         <translation type="unfinished">Sharp</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="699"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="700"/>
         <source>Position: %1
 Tonality: %2
 Mode: %3
@@ -4112,35 +4102,35 @@ The time offset exceeds the boundary and has been adjusted to zero</translation>
 <context>
     <name>Core::Internal::SingerNameResolver</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="168"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="169"/>
         <source>No singer</source>
         <translation type="unfinished">No singer</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="177"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="261"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="178"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="262"/>
         <source>Mixed singer (%1)</source>
         <translation type="unfinished">Mixed singer (%1)</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="177"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="261"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="178"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="262"/>
         <source>, </source>
         <translation type="unfinished">, </translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="187"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="188"/>
         <source>Not available</source>
         <translation type="unfinished">Not available</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="187"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="196"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="188"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="197"/>
         <source>Custom (%1)</source>
         <translation type="unfinished">Custom (%1)</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="208"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="209"/>
         <source>Mixed singer</source>
         <translation type="unfinished">Mixed singer</translation>
     </message>
@@ -4561,13 +4551,13 @@ The file can still be opened, but it may cause potential problems.
 Do you want to continue opening it?</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="174"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="297"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="178"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="329"/>
         <source>Potential document integrity issue</source>
         <translation type="unfinished">Potential document integrity issue</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="175"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="179"/>
         <source>The document integrity check failed while saving the file. The file can still be saved, but it may not be parsed correctly when opened again.
 
 Under normal circumstances, this problem should not occur. It may be caused by defects in %1 or some plugins.
@@ -4594,49 +4584,49 @@ Do you want to continue?</translation>
         <translation type="unfinished">If you choose not to save, a copy of the current project file will be created to help recover your work in case of accidental incorrect operation.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="272"/>
         <source>Complete recovery failed</source>
         <translation type="unfinished">Complete recovery failed</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="244"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Complete recovery failed. Partial recovery will be attempted.</source>
         <translation type="unfinished">Complete recovery failed. Partial recovery will be attempted.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="260"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="289"/>
         <source>Failed to open file</source>
         <translation type="unfinished">Failed to open file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="266"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="295"/>
         <source>Failed to Load Project</source>
         <translation type="unfinished">Failed to Load Project</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="270"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="299"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="313"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="323"/>
         <source>Failed to save file</source>
         <translation type="unfinished">Failed to save file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="302"/>
         <source>Failed to restore recovery file</source>
         <translation type="unfinished">Failed to restore recovery file</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="302"/>
         <source>Cannot restore the recovery file.</source>
         <translation type="unfinished">Cannot restore the recovery file.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="313"/>
         <source>The project cannot be saved in its current state.</source>
         <translation type="unfinished">The project cannot be saved in its current state.</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="323"/>
         <source>Choose a different path for the project copy.</source>
         <translation type="unfinished">Choose a different path for the project copy.</translation>
     </message>
@@ -4655,116 +4645,116 @@ Do you want to continue opening it?</translation>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="171"/>
         <source>Replace Existing File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Replace Existing File</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="172"/>
         <source>Saving will replace the existing file “%1”.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Saving will replace the existing file “%1”.</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="319"/>
         <source>Project File Changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Project File Changed</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="320"/>
         <source>The file “%1” changed during the operation. Review the current file and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The file “%1” changed during the operation. Review the current file and try again.</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="192"/>
         <source>The project file “%1” has changed on disk. Overwriting replaces the file with the current project and discards its external changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The project file “%1” has changed on disk. Overwriting replaces the file with the current project and discards its external changes.</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save As...</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="198"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reload</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="199"/>
         <source>Overwrite</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Overwrite</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
         <source>Project File Missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Project File Missing</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
         <source>The project file “%1” has been moved or deleted on disk. Recreate it at its original location or save the current project to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The project file “%1” has been moved or deleted on disk. Recreate it at its original location or save the current project to a different file.</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="196"/>
         <source>Recreate File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recreate File</translation>
     </message>
 </context>
 <context>
     <name>Core::ProjectWindowInterface</name>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="341"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="279"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="288"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="379"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="308"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="316"/>
         <source>Operation Conflict</source>
         <translation type="unfinished">Operation Conflict</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="342"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="280"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="380"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="309"/>
         <source>Please wait until the current operation is complete before proceeding.</source>
         <translation type="unfinished">Please wait until the current operation is complete before proceeding.</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="106"/>
         <source>Project File Changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Project File Changed</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="107"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
         <source>The project file has changed on disk.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The project file has changed on disk.</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Reload</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
         <source>Overwrite</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Overwrite</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="102"/>
         <source>Project File Missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Project File Missing</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="245"/>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="103"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="245"/>
         <source>The project file has been moved or deleted on disk.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">The project file has been moved or deleted on disk.</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="104"/>
         <source>Recreate File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Recreate File</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="100"/>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Save As...</translation>
     </message>
 </context>
 <context>
@@ -5272,17 +5262,17 @@ Do you want to continue opening it?</translation>
         <translation type="unfinished">Locking an open file prevents it from being modified by other programs. Change to this option will take effect only for projects opened after the change</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="75"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="63"/>
         <source>Compress project files</source>
         <translation type="unfinished">Compress project files</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="87"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="75"/>
         <source>Enable document log</source>
         <translation type="unfinished">Enable document log</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="96"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="84"/>
         <source>The document log records edits in real time to help recover unsaved work after an unexpected exit. View and restore unsaved work in Recovery Files.</source>
         <translation type="unfinished">The document log records edits in real time to help recover unsaved work after an unexpected exit. View and restore unsaved work in Recovery Files.</translation>
     </message>
@@ -5798,32 +5788,32 @@ Do you want to continue opening it?</translation>
 <context>
     <name>ItemSelectorDialog</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="83"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="84"/>
         <source>Yes</source>
         <translation type="unfinished">Yes</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="83"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="84"/>
         <source>No</source>
         <translation type="unfinished">No</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="97"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="98"/>
         <source>None</source>
         <translation type="unfinished">None</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="99"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="100"/>
         <source>Linear</source>
         <translation type="unfinished">Linear</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="101"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="102"/>
         <source>Hermite</source>
         <translation type="unfinished">Hermite</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="116"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="117"/>
         <source>Custom Mode</source>
         <translation type="unfinished">Custom Mode</translation>
     </message>

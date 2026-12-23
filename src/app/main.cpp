@@ -73,6 +73,20 @@ static void createApplicationDirectories() {
 }
 
 static QQmlEngine *engine{};
+static QTranslator *applicationTranslator{};
+
+static void installApplicationTranslator() {
+    const auto translationsDir = ApplicationInfo::applicationLocation(ApplicationInfo::BuiltinResources) +
+                                 QStringLiteral("/translations");
+    auto *translator = new QTranslator(qApp);
+    if (!translator->load(QLocale::system(), QStringLiteral("DiffScope"), QStringLiteral("_"),
+                          translationsDir)) {
+        delete translator;
+        return;
+    }
+    QCoreApplication::installTranslator(translator);
+    applicationTranslator = translator;
+}
 
 static void loadBundledFonts() {
     const auto fontId = QFontDatabase::addApplicationFont(
@@ -203,6 +217,14 @@ public:
         RuntimeInterface::translationManager()->addTranslationPath(translationBaseDir + QStringLiteral("/appinstall/translations"));
         RuntimeInterface::translationManager()->addTranslationPath(translationBaseDir + QStringLiteral("/singercatalog/translations"));
         RuntimeInterface::translationManager()->addTranslationPath(translationBaseDir + QStringLiteral("/dspxproject/translations"));
+        RuntimeInterface::translationManager()->addTranslationPath(
+            ApplicationInfo::applicationLocation(ApplicationInfo::BuiltinResources) +
+            QStringLiteral("/translations"));
+        if (applicationTranslator) {
+            QCoreApplication::removeTranslator(applicationTranslator);
+            delete applicationTranslator;
+            applicationTranslator = nullptr;
+        }
 
         for (auto pluginSpec : ExtensionSystem::PluginManager::plugins()) {
             static QRegularExpression rx("^([a-z_][a-z0-9_]*)(\\.[a-z_][a-z0-9_]*)+$");
@@ -284,6 +306,7 @@ int main(int argc, char *argv[]) {
     loadBundledFonts();
 
     createApplicationDirectories();
+    installApplicationTranslator();
 
     QQmlEngine m_engine;
     engine = &m_engine;

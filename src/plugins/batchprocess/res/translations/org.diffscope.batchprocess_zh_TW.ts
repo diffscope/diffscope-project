@@ -2,27 +2,14 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_TW">
 <context>
-    <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="312"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="312"/>
         <source>Batchprocess</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="313"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="313"/>
         <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
@@ -30,12 +17,12 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="316"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="316"/>
         <source>Choose a batch processing task to run.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="317"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="317"/>
         <source>Refresh the batch processing menu with scripts from disk.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -43,27 +30,27 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="303"/>
         <source>Main Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="304"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="304"/>
         <source>&amp;Batch Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="305"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="305"/>
         <source>&amp;Reload Scripts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="306"/>
         <source>JavaScript Debug &amp;Console...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/batchprocess/res/qak_org.diffscope.batchprocess_actions.cpp" line="307"/>
         <source>Java Script Debug Console Actions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -71,508 +58,529 @@
 <context>
     <name>BatchProcess::FileSystemAccessInterface</name>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="195"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="196"/>
         <source>The maximum byte count must not be negative.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="199"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="209"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="200"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="210"/>
         <source>The file is larger than the requested maximum byte count.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="219"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="980"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="220"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1054"/>
         <source>Unsupported text encoding: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="224"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="225"/>
         <source>The text could not be encoded as %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="431"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="447"/>
         <source>The script does not have permission to access this path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="439"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="455"/>
         <source>The resolved path is outside the script&apos;s granted file-system permissions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="505"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="540"/>
         <source>A file-system permission request must include a non-empty reason.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="582"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="620"/>
         <source>The symbolic link target does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="586"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="624"/>
         <source>The requested path is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="590"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="628"/>
         <source>The requested file does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="614"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="651"/>
         <source>The script does not have recursive permission for this directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="622"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="659"/>
         <source>The requested directory does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="626"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1266"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="663"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1340"/>
         <source>The requested path is not a directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="634"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="671"/>
         <source>The script does not have recursive permission for the resolved directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="652"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="689"/>
         <source>The script does not have a file-system package.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="663"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="700"/>
         <source>The script package no longer exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="679"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="716"/>
         <source>Failed to create the script data directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="684"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="721"/>
         <source>The script data directory could not be resolved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="703"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="740"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="779"/>
         <source>The application temporary directory is unavailable.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="708"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="745"/>
         <source>Failed to create the script temporary-directory root.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="746"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="774"/>
+        <source>The session temporary directory is only available while a script is executing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="784"/>
+        <source>Failed to create the session temporary-directory root.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="789"/>
+        <source>Failed to create a session temporary directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="796"/>
+        <source>The session temporary directory could not be resolved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="820"/>
         <source>The authorized path is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="750"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="824"/>
         <source>The authorized file does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="773"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="847"/>
         <source>The authorized directory does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="777"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="851"/>
         <source>The authorized path is not a directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="794"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="868"/>
         <source>The file-system handle has the wrong kind for this operation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="798"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="872"/>
         <source>The file-system handle does not provide the requested access mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="802"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="876"/>
         <source>The file-system handle refers to an entry that was moved, removed, or replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="807"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="881"/>
         <source>The file-system handle now resolves outside its authorized capability scope.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="812"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="886"/>
         <source>The directory represented by this handle no longer exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="816"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="890"/>
         <source>The path represented by this handle is no longer a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="822"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="896"/>
         <source>The path represented by this handle now resolves to a different entry.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="835"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="905"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="909"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="979"/>
         <source>No destination was provided for the file status.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="850"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="924"/>
         <source>The script does not have permission to query this path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="952"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1026"/>
         <source>No destination was provided for the file contents.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="971"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1045"/>
         <source>No destination was provided for the decoded text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="985"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1059"/>
         <source>The file contains invalid %1 text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1002"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1076"/>
         <source>Atomic writing is only available with replace disposition.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1008"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1082"/>
         <source>The destination file already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1012"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1086"/>
         <source>The destination path is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1019"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1093"/>
         <source>The destination parent directory does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1023"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1097"/>
         <source>The file handle does not authorize creating the destination parent directories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1027"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1101"/>
         <source>Failed to create the destination parent directories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1036"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1110"/>
         <source>Failed to write all requested bytes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1098"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1172"/>
         <source>No destination was provided for the directory entries.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1105"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1179"/>
         <source>This directory handle does not allow recursive enumeration.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1172"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1246"/>
         <source>A child file path must be a non-empty relative path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1177"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1251"/>
         <source>The child file path escapes the directory handle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1181"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1255"/>
         <source>This directory handle only allows direct child files.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1187"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1261"/>
         <source>The child file resolves outside the directory handle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1192"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1266"/>
         <source>The requested child is not a regular file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1196"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1270"/>
         <source>The requested child file does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1215"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1289"/>
         <source>This directory handle does not allow access to child directories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1219"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1293"/>
         <source>A child directory path must be relative.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1224"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1298"/>
         <source>The child directory path escapes the directory handle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1230"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1304"/>
         <source>The requested child directory does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1234"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1308"/>
         <source>The requested child is not a directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1239"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1313"/>
         <source>The child directory resolves outside the directory handle.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1266"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1340"/>
         <source>The directory already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1276"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1350"/>
         <source>The parent directory does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1280"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1354"/>
         <source>Failed to create the directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1291"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1365"/>
         <source>A parent path is not a directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1306"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1380"/>
         <source>Failed to create the directory tree.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1337"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1424"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1411"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1498"/>
         <source>The source path does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1342"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1416"/>
         <source>Copying a directory requires recursive mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1349"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1423"/>
         <source>Recursive copy requires permission for the complete source and destination directory trees.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1353"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1427"/>
         <source>A directory cannot be copied into itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1361"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1443"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1435"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1517"/>
         <source>The destination path already exists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1366"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1448"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1440"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1522"/>
         <source>Replacing this destination would remove the source.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1372"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1454"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1446"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1528"/>
         <source>Replacing this directory requires write permission for its complete directory tree.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1431"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1505"/>
         <source>Moving a directory requires write permission for the complete source and destination directory trees.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1435"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1509"/>
         <source>A directory cannot be moved into itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1504"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1578"/>
         <source>The requested path does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1510"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1584"/>
         <source>Removing this directory requires write permission for its complete directory tree.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1521"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1595"/>
         <source>The operating system could not move this entry to the trash.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1551"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1581"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1625"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1655"/>
         <source>No destination was provided for the resolved path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1565"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1639"/>
         <source>The requested path does not exist or could not be resolved.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1587"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1661"/>
         <source>A path part contains an invalid null character.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1596"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1670"/>
         <source>The path cannot be resolved without an absolute path or a script root.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1608"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1682"/>
         <source>No destination was provided for the relative path.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1618"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1692"/>
         <source>A relative path cannot be formed between these path roots.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1680"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1754"/>
         <source>The path components are inconsistent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1699"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1773"/>
         <source>No destination was provided for the pattern result.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1723"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1736"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1797"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1810"/>
         <source>The JavaScript file-system module is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="501"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="536"/>
         <source>File-system permissions can only be requested while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="573"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="611"/>
         <source>File handles can only be created while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="604"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="642"/>
         <source>Directory handles can only be created while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="647"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="684"/>
         <source>The script package is only available while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="674"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="711"/>
         <source>The script data directory is only available while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="697"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="734"/>
         <source>The temporary directory is only available while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="737"/>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="764"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="811"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="838"/>
         <source>Authorized handles can only be created while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="790"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="864"/>
         <source>The file-system handle is no longer valid for the current script execution.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="840"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="914"/>
         <source>File status can only be queried while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1253"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1327"/>
         <source>Directories can only be created while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1319"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1393"/>
         <source>File-system entries can only be copied while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1407"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1481"/>
         <source>File-system entries can only be moved while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1488"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1562"/>
         <source>File-system entries can only be removed while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1556"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="1630"/>
         <source>Paths can only be resolved while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="714"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="751"/>
         <source>Failed to create a temporary directory for the current script execution.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="722"/>
+        <location filename="../../fsaccess/FileSystemAccessInterface.cpp" line="759"/>
         <source>The script temporary directory could not be resolved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -661,72 +669,72 @@
 <context>
     <name>BatchProcess::Internal::JavaScriptDebugConsoleDialog</name>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="558"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="555"/>
         <source>JavaScript Debug Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="570"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="567"/>
         <source>&amp;Clear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="574"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="571"/>
         <source>Filter Output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="575"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="572"/>
         <source>Filter console output</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="587"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="584"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="588"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="585"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="589"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="586"/>
         <source>Info</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="590"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="587"/>
         <source>Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="591"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="588"/>
         <source>Debug</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="600"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="597"/>
         <source>Show %1 messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="625"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="622"/>
         <source>%1 (%L2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="650"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="647"/>
         <source>Copy Message</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="650"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="647"/>
         <source>Copy All Messages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="664"/>
+        <location filename="../../internal/dialog/JavaScriptDebugConsoleDialog.cpp" line="661"/>
         <source>&amp;Output</source>
         <translation type="unfinished"></translation>
     </message>
@@ -736,6 +744,15 @@
     <message>
         <location filename="../../internal/scriptexecutionbuiltinscript/ScriptEditorSettings.cpp" line="160"/>
         <source>Failed to save editor settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BatchProcess::Internal::ScriptExecutionBuiltinScript</name>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="227"/>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="230"/>
+        <source>Script Execution</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -796,358 +813,369 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="111"/>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="119"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="113"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="121"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="129"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="137"/>
         <source>The runtime module is no longer available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="65"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="67"/>
         <source>A built-in script factory threw an unknown C++ exception.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="451"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="443"/>
         <source>Failed to create the script directory:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="459"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="451"/>
         <source>The script directory cannot be resolved:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="537"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="529"/>
         <source>The owner was destroyed while the global object factory was running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="571"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="578"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="582"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="563"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="570"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="574"/>
         <source>Engine extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="590"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="582"/>
         <source>The script package that created this require() function is no longer active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="625"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="617"/>
         <source>The global require() function is only available while a built-in script is loading or executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="629"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="621"/>
         <source>The global require() function may only load registered modules: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="698"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="709"/>
         <source>Invalid file module specifier %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="710"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="721"/>
         <source>Unsupported module extension in %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="720"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="979"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="731"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="989"/>
         <source>Module %1 resolves outside the script package.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="728"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="739"/>
         <source>Cannot find module %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="756"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="767"/>
         <source>Failed to read module %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="761"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="772"/>
         <source>Failed to parse JSON module %1 at offset %L2: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="809"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="820"/>
         <source>The script package that created this defineScript() function is no longer active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="814"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="825"/>
         <source>Script property %1 must be a string.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="818"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="829"/>
         <source>Script property %1 must be a non-empty string.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="826"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="837"/>
         <source>defineScript() requires an object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="842"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="853"/>
         <source>Script property %1 must be a string when provided.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="849"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="916"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="860"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="927"/>
         <source>Script property %1 must be an array.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="858"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="869"/>
         <source>Script action %L1 must be an object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="867"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="878"/>
         <source>Script action name %1 is duplicated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="873"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="884"/>
         <source>Action property %1 must be a boolean when provided.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="878"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="889"/>
         <source>Action property %1 must be a function.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="962"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="972"/>
         <source>The script path cannot be resolved within its root directory:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="974"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="984"/>
         <source>The script directory does not contain a regular index.js:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="987"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="997"/>
         <source>The script path is not a JavaScript file or a script package directory:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1008"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1018"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1046"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1281"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1300"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1380"/>
+        <source>The script execution was terminated because it exceeded the timeout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1027"/>
         <source>The entry module did not call defineScript().</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1030"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1057"/>
         <source>The owner was destroyed while the built-in script was loading.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1033"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1060"/>
         <source>The entry module must export the object returned by defineScript(), either directly or as module.exports.default.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1071"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1098"/>
         <source>The owner was destroyed while the built-in script factory was running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1113"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1140"/>
         <source>The built-in script factory did not return a valid script definition.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1125"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1152"/>
         <source>Script ID %1 is already loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1224"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1251"/>
         <source>Project Required</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1225"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1252"/>
         <source>The action %1 requires an open project.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1263"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1306"/>
         <source>The action returned a Promise or another thenable. Batch Process actions must complete synchronously.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../internal/ScriptPanel.cpp" line="93"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1444"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1451"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1460"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1470"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1517"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1524"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1533"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1543"/>
         <source>Batch Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1445"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1518"/>
         <source>Failed to load a built-in script:
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1452"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1525"/>
         <source>Failed to load script %1:
 
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1461"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1534"/>
         <source>Failed to initialize %1:
 
 %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1471"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1544"/>
         <source>Script %1, action %2 failed:
 
 %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1501"/>
+        <location filename="../../core/ErrorInfo.cpp" line="83"/>
         <source>The script threw a function value.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1503"/>
+        <location filename="../../core/ErrorInfo.cpp" line="85"/>
         <source>The script threw a non-Error object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1508"/>
+        <location filename="../../core/ErrorInfo.cpp" line="90"/>
         <source>The script threw an unidentified value.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1522"/>
+        <location filename="../../core/ErrorInfo.cpp" line="106"/>
         <source>Location: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="906"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="917"/>
         <source>Method metadata cannot be represented as JSON.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="138"/>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="200"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="156"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="218"/>
         <source>Translation resources are only available while a script is active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="142"/>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="204"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="160"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="222"/>
         <source>The current script has no file-system package.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="152"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="170"/>
         <source>The translation directory does not exist:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="155"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="173"/>
         <source>The translation path is not a directory:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="159"/>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="209"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="177"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="227"/>
         <source>The translation directory cannot be resolved:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="162"/>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="212"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="180"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="230"/>
         <source>The translation directory resolves outside the script package:
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="238"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="256"/>
         <source>Failed to read the translation file %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="243"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="261"/>
         <source>Failed to parse the translation file %1 at offset %L2: %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="246"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="264"/>
         <source>The translation file %1 does not contain a JSON object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="266"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="284"/>
         <source>The embedded i18next module did not return a module namespace.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="270"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="288"/>
         <source>The embedded i18next module does not export createInstance().</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="282"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="300"/>
         <source>i18next createInstance() did not return an object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="347"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="365"/>
         <source>Runtime script information is only available while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="359"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="377"/>
         <source>The current action or method is not part of the current script.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="430"/>
+        <location filename="../../internal/runtimemodule/RuntimeModuleExtension.cpp" line="473"/>
         <source>No script is currently executing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="926"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="936"/>
         <source>Script panel %L1 must be an object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="937"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="947"/>
         <source>Script panel name %1 is duplicated.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="943"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1165"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="953"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1192"/>
         <source>Panel component %1 does not resolve to a file the script can access.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1179,103 +1207,138 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="68"/>
-        <location filename="../../internal/BatchProcessRuntime.cpp" line="1358"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="107"/>
+        <location filename="../../internal/BatchProcessRuntime.cpp" line="1431"/>
         <source>The panel script is no longer active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="86"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="125"/>
         <source>Failed to translate script panel text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="99"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="138"/>
         <source>Translation arguments must be serializable as JSON.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="125"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="164"/>
         <source>Failed to invoke method %1 in script %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="137"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="176"/>
         <source>Method arguments must be a JSON object.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="147"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="186"/>
         <source>The panel window is no longer active.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="157"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="196"/>
         <source>The target script is not loaded.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/ScriptPanelContext.cpp" line="164"/>
+        <location filename="../../internal/ScriptPanelContext.cpp" line="203"/>
         <source>The target script does not define this method.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="68"/>
+        <source>Script execution is only available while the method is executing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="89"/>
+        <source>Panel layout storage is only available while the method is executing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="94"/>
+        <source>The storage service is no longer available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="101"/>
+        <source>Failed to open persistent storage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/scriptexecutionbuiltinscript/ScriptExecutionBuiltinScript.cpp" line="174"/>
+        <source>Failed to save persistent storage.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>BatchProcessPage</name>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="34"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="36"/>
         <source>Select Script Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="41"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="43"/>
         <source>Select Script Data Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="54"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="56"/>
         <source>Batch Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="63"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="67"/>
         <source>Script directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="72"/>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="112"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="76"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="144"/>
         <source>Restore Default Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="78"/>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="118"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="82"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="150"/>
         <source>Browse</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="88"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="93"/>
         <source>Scripts may perform harmful actions. Make sure you trust a script before adding it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="94"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="102"/>
+        <source>Script execution timeout (ms)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="120"/>
+        <source>Set to 0 to disable the script timeout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="126"/>
         <source>File System Access</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="103"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="135"/>
         <source>Script Data Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="127"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="159"/>
         <source>JavaScript Console</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/settings/BatchProcessPage.qml" line="137"/>
+        <location filename="../../qml/settings/BatchProcessPage.qml" line="169"/>
         <source>Maximum Retained Messages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1283,13 +1346,13 @@
 <context>
     <name>DocumentInterface</name>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="181"/>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="731"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="285"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="836"/>
         <source>The script document operation is not available in the current state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="346"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="450"/>
         <source>Cleaning up script objects</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1297,7 +1360,7 @@
 <context>
     <name>DspxProject::EditItemsScenario</name>
     <message>
-        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="1108"/>
+        <location filename="../../internal/coremodule/CoreModuleExtension.cpp" line="1368"/>
         <source>Bouncing to clip</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1330,44 +1393,54 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="274"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="296"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="305"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="572"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="277"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="299"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="308"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="616"/>
         <source>The requested access mode is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="489"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="504"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="413"/>
+        <source>The path must be absolute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="419"/>
+        <source>The path could not be converted to a file URL.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="533"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="548"/>
         <source>The maximum byte count is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="520"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="535"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="564"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="579"/>
         <source>The write disposition is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="660"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="704"/>
         <source>The JavaScript execution context is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="665"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="671"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="709"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="715"/>
         <source>The JavaScript file-system module is not installed in this engine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="685"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="729"/>
         <source>The JavaScript file-system bridge is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="709"/>
-        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="714"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="753"/>
+        <location filename="../../internal/fsmodule/FileSystemModuleExtension.cpp" line="758"/>
         <source>The value is not a file-system handle from the current JavaScript engine.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1376,13 +1449,15 @@
     <name>QPlatformTheme</name>
     <message>
         <location filename="../../qml/dialogs/ShellTextPromptDialog.qml" line="68"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="211"/>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="313"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="216"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../qml/dialogs/ShellTextPromptDialog.qml" line="75"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="215"/>
+        <location filename="../../qml/dialogs/ScriptEditorSettingsDialog.qml" line="307"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="220"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1595,87 +1670,92 @@
 <context>
     <name>ScriptExecutionPanel</name>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="125"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="134"/>
+        <source>Location: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="190"/>
         <source>Script Execution Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="137"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="202"/>
         <source>Run</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="145"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="210"/>
         <source>Editor Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="156"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="221"/>
         <source>Split Horizontally</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="166"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="231"/>
         <source>Split Vertically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="179"/>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="360"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="244"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="445"/>
         <source>Hide Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="179"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="244"/>
         <source>Show Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="242"/>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="302"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="308"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="368"/>
         <source>Script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="252"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="318"/>
         <source>Undo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="260"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="326"/>
         <source>Redo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="268"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="334"/>
         <source>Cut</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="276"/>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="336"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="342"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="410"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="284"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="350"/>
         <source>Paste</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="291"/>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="344"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="357"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="419"/>
         <source>Select All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="326"/>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="371"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="400"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="458"/>
         <source>Result</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="352"/>
+        <location filename="../../qml/panels/ScriptExecutionPanel.qml" line="434"/>
         <source>Clear Result</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1706,73 +1786,82 @@
 <context>
     <name>ShellInterface</name>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="267"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="299"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="648"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="272"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="304"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="669"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="817"/>
         <source>The application window handle is no longer valid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="290"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="295"/>
         <source>No application window is available for this operation.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="408"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="415"/>
         <source>%1
 A value is required.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="423"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="431"/>
         <source>The application window cannot host this text input dialog.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="498"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="507"/>
         <source>The application window cannot host this form dialog.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="508"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="517"/>
         <source>Music time fields require a project window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="560"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="569"/>
         <source>Open File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="574"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="608"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="587"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="625"/>
         <source>The selected file could not be authorized.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="597"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="613"/>
         <source>Save File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="621"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="641"/>
         <source>Select Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="631"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="652"/>
         <source>The selected directory could not be authorized.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="652"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="673"/>
         <source>This application window does not support window notifications.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="260"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="296"/>
-        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="638"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="821"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="825"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="830"/>
+        <source>The window could not be captured.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="265"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="301"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="659"/>
+        <location filename="../../internal/shellmodule/ShellModuleExtension.cpp" line="814"/>
         <source>Shell operations are only available while a script is executing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1788,47 +1877,47 @@ A value is required.</source>
 <context>
     <name>StorageInterface</name>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="132"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="133"/>
         <source>The storage is no longer available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="159"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="160"/>
         <source>The JavaScript storage wrapper is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="365"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="370"/>
         <source>The JavaScript execution context is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="370"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="375"/>
         <source>The JavaScript storage module is not installed in this engine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="380"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="385"/>
         <source>The JavaScript storage bridge is not available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="397"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="402"/>
         <source>The value is not a storage from the current JavaScript engine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="403"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="408"/>
         <source>The value is not a live storage from the current JavaScript engine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="489"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="494"/>
         <source>Failed to create the script storage directory.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="507"/>
+        <location filename="../../internal/storagemodule/StorageModuleExtension.cpp" line="512"/>
         <source>Failed to save persistent script storage: %1</source>
         <translation type="unfinished"></translation>
     </message>

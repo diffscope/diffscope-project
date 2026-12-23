@@ -10,26 +10,16 @@
 </context>
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation>版本 %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation>版权所有 © %1-%2 %3。保留所有权利。</translation>
-    </message>
 </context>
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="512"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="512"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="513"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="513"/>
         <source>Project</source>
         <translation>工程</translation>
     </message>
@@ -38,7 +28,7 @@
         <translation type="vanished">编辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="514"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="514"/>
         <source>Panel</source>
         <translation>面板</translation>
     </message>
@@ -46,17 +36,17 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="517"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="517"/>
         <source>Choose a file format to import as a new project.</source>
         <translation type="unfinished">选择文件格式并将其导入为新工程。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="518"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="518"/>
         <source>Choose a file format for exporting the current project.</source>
         <translation type="unfinished">选择用于导出当前工程的文件格式。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="519"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="519"/>
         <source>Choose a file format to add tracks to the current project.</source>
         <translation type="unfinished">选择文件格式以向当前工程添加轨道。</translation>
     </message>
@@ -64,12 +54,12 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="500"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="500"/>
         <source>&amp;Import</source>
         <translation>导入(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="501"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="501"/>
         <source>&amp;Export</source>
         <translation>导出(&amp;E)</translation>
     </message>
@@ -78,12 +68,12 @@
         <translation type="vanished">导入为轨道...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="499"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="499"/>
         <source>Main Menu</source>
         <translation type="unfinished">主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="502"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="502"/>
         <source>Import Tracks from File</source>
         <translation type="unfinished">从文件导入轨道</translation>
     </message>
@@ -96,27 +86,27 @@
         <translation type="vanished">选择性粘贴...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="503"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="503"/>
         <source>Import</source>
         <translation>导入</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="504"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="504"/>
         <source>Import Export Actions</source>
         <translation>导入导出操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="505"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="505"/>
         <source>Import Actions</source>
         <translation>导入操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="506"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="506"/>
         <source>Import Tracks Actions</source>
         <translation type="unfinished">导入轨道操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="507"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/importexportmanager/res/qak_org.diffscope.importexportmanager_actions.cpp" line="507"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">工作区面板小部件</translation>
     </message>

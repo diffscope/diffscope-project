@@ -3,16 +3,6 @@
 <TS version="2.1" language="en_US" sourcelanguage="en-US">
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished">Version %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
-    </message>
 </context>
 <context>
     <name>MIDIFormatConverter::Internal::MIDIFileExporter</name>

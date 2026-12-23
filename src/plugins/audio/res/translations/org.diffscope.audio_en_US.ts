@@ -10,41 +10,31 @@
 </context>
 <context>
     <name>Application</name>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation type="unfinished">Version %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation type="unfinished">Copyright © %1-%2 %3. All rights reserved.</translation>
-    </message>
 </context>
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1188"/>
         <source>Playback</source>
         <translation type="unfinished">Playback</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1189"/>
         <source>Insert</source>
         <translation type="unfinished">Insert</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1190"/>
         <source>Edit</source>
         <translation type="unfinished">Edit</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1191"/>
         <source>Export</source>
         <translation type="unfinished">Export</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1192"/>
         <source>Panel</source>
         <translation type="unfinished">Panel</translation>
     </message>
@@ -52,37 +42,37 @@
 <context>
     <name>Application::ActionDescription</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1196"/>
         <source>Start playback, or pause or stop it according to playback settings.</source>
         <translation type="unfinished">Start playback, or pause or stop it according to playback settings.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1197"/>
         <source>Choose an audio file and its position in the project.</source>
         <translation type="unfinished">Choose an audio file and its position in the project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1198"/>
         <source>Choose a different audio file for the current audio clip.</source>
         <translation type="unfinished">Choose a different audio file for the current audio clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1201"/>
         <source>Render the project mix or separate tracks to audio files.</source>
         <translation type="unfinished">Render the project mix or separate tracks to audio files.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1195"/>
         <source>Record MIDI notes into the current singing clip.</source>
         <translation type="unfinished">Record MIDI notes into the current singing clip.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1199"/>
         <source>Store the source audio in the project.</source>
         <translation type="unfinished">Store the source audio in the project.</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1200"/>
         <source>Extract embedded audio to a file and link the clip to it.</source>
         <translation type="unfinished">Extract embedded audio to a file and link the clip to it.</translation>
     </message>
@@ -90,112 +80,112 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1161"/>
         <source>Main Menu</source>
         <translation>Main Menu</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1163"/>
         <source>&amp;Play</source>
         <translation type="unfinished">&amp;Play</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1164"/>
         <source>P&amp;ause</source>
         <translation type="unfinished">P&amp;ause</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1165"/>
         <source>&amp;Stop</source>
         <translation type="unfinished">&amp;Stop</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1167"/>
         <source>Toggle Playback</source>
         <translation type="unfinished">Toggle Playback</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1168"/>
         <source>&amp;Metronome</source>
         <translation type="unfinished">&amp;Metronome</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1169"/>
         <source>Play Button</source>
         <translation type="unfinished">Play Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1170"/>
         <source>Pause Button</source>
         <translation type="unfinished">Pause Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1171"/>
         <source>Record Button</source>
         <translation type="unfinished">Record Button</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1172"/>
         <source>Insert Audio Clip...</source>
         <translation type="unfinished">Insert Audio Clip...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1173"/>
         <source>Replace Audio Clip...</source>
         <translation type="unfinished">Replace Audio Clip...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1176"/>
         <source>Export Audio...</source>
         <translation type="unfinished">Export Audio...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1177"/>
         <source>Effects (Experimental)</source>
         <translation type="unfinished">Effects (Experimental)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1178"/>
         <source>Export Audio Actions</source>
         <translation type="unfinished">Export Audio Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1179"/>
         <source>Playback Actions</source>
         <translation type="unfinished">Playback Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1180"/>
         <source>Metronome Actions</source>
         <translation type="unfinished">Metronome Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1181"/>
         <source>Embedded Audio Actions</source>
         <translation type="unfinished">Embedded Audio Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1182"/>
         <source>Audio Processing Actions</source>
         <translation type="unfinished">Audio Processing Actions</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1183"/>
         <source>Workspace Panel Widgets</source>
         <translation type="unfinished">Workspace Panel Widgets</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1166"/>
         <source>Record</source>
         <translation type="unfinished">Record</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1174"/>
         <source>Embed Audio...</source>
         <translation type="unfinished">Embed Audio...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1175"/>
         <source>Relink to File...</source>
         <translation type="unfinished">Relink to File...</translation>
     </message>
@@ -203,108 +193,108 @@
 <context>
     <name>Audio::AudioExporter</name>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="85"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="86"/>
         <source>Untitled</source>
         <translation type="unfinished">Untitled</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="385"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="334"/>
         <source>Invalid audio export configuration.</source>
         <translation type="unfinished">Invalid audio export configuration.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="388"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="337"/>
         <source>Cannot open file for writing.</source>
         <translation type="unfinished">Cannot open file for writing.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="391"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="340"/>
         <source>Audio format is not supported.</source>
         <translation type="unfinished">Audio format is not supported.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="394"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="343"/>
         <source>Cannot start audio exporting.</source>
         <translation type="unfinished">Cannot start audio exporting.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="397"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="346"/>
         <source>Audio exporting failed.</source>
         <translation type="unfinished">Audio exporting failed.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="400"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="349"/>
         <source>Cannot rename temporary files to target files.</source>
         <translation type="unfinished">Cannot rename temporary files to target files.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="403"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="352"/>
         <source>Audio exporting was cancelled.</source>
         <translation type="unfinished">Audio exporting was cancelled.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="406"/>
-        <location filename="../../audioexport/AudioExporter.cpp" line="766"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="355"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="772"/>
         <source>Unknown error.</source>
         <translation type="unfinished">Unknown error.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="494"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="443"/>
         <source>No file will be exported. Please check if any source is selected.</source>
         <translation type="unfinished">No file will be exported. Please check if any source is selected.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="497"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="446"/>
         <source>The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</source>
         <translation type="unfinished">The files to be exported contain files with duplicate names. Please check if the file name template is unique for each source.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="500"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="449"/>
         <source>The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</source>
         <translation type="unfinished">The files to be exported contain files with the same name as existing files. If continue, the existing files will be overwritten.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="503"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="452"/>
         <source>Unrecognized file name template. Please check the syntax of the file name template.</source>
         <translation type="unfinished">Unrecognized file name template. Please check the syntax of the file name template.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="506"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="455"/>
         <source>The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</source>
         <translation type="unfinished">The currently selected file type is a lossy format. To avoid loss of sound quality, please use WAV or FLAC format.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="541"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="503"/>
         <source>Audio exporting is already running.</source>
         <translation type="unfinished">Audio exporting is already running.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="629"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="599"/>
         <source>Cannot open file for writing: %1</source>
         <translation type="unfinished">Cannot open file for writing: %1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="639"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="609"/>
         <source>Format not supported: %1</source>
         <translation type="unfinished">Format not supported: %1</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="685"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="663"/>
         <source>Cannot reopen audio after exported</source>
         <translation type="unfinished">Cannot reopen audio after exported</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="691"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="669"/>
         <source>Audio export was rejected by a listener.</source>
         <translation type="unfinished">Audio export was rejected by a listener.</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="718"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="724"/>
         <source>Internal Error</source>
         <translation type="unfinished">Internal Error</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporter.cpp" line="732"/>
+        <location filename="../../audioexport/AudioExporter.cpp" line="738"/>
         <source>Cannot rename temporary files to target files</source>
         <translation type="unfinished">Cannot rename temporary files to target files</translation>
     </message>
@@ -312,39 +302,39 @@
 <context>
     <name>Audio::AudioExporterConfig</name>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="89"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="91"/>
         <source>32-bit float (IEEE 754)</source>
         <translation type="unfinished">32-bit float (IEEE 754)</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="90"/>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="96"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="92"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="98"/>
         <source>24-bit PCM</source>
         <translation type="unfinished">24-bit PCM</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="91"/>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="97"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="93"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="99"/>
         <source>16-bit PCM</source>
         <translation type="unfinished">16-bit PCM</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="92"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="94"/>
         <source>Unsigned 8-bit PCM</source>
         <translation type="unfinished">Unsigned 8-bit PCM</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="98"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="100"/>
         <source>8-bit PCM</source>
         <translation type="unfinished">8-bit PCM</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="102"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="104"/>
         <source>Vorbis</source>
         <translation type="unfinished">Vorbis</translation>
     </message>
     <message>
-        <location filename="../../audioexport/AudioExporterConfig.cpp" line="103"/>
+        <location filename="../../audioexport/AudioExporterConfig.cpp" line="105"/>
         <source>Opus</source>
         <translation type="unfinished">Opus</translation>
     </message>
@@ -352,18 +342,18 @@
 <context>
     <name>Audio::EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="363"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="418"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="385"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="440"/>
         <source>Could not encode the audio.</source>
         <translation type="unfinished">Could not encode the audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="375"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="397"/>
         <source>Could not open the source audio.</source>
         <translation type="unfinished">Could not open the source audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="381"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="403"/>
         <source>The source audio sample rate is unsupported.</source>
         <translation type="unfinished">The source audio sample rate is unsupported.</translation>
     </message>
@@ -414,7 +404,7 @@
         <translation type="unfinished">Updating audio clip digest</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="367"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="361"/>
         <source>Replacing audio clip</source>
         <translation type="unfinished">Replacing audio clip</translation>
     </message>
@@ -429,69 +419,69 @@
         <translation type="unfinished">The selection contains unavailable embedded audio.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="432"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="422"/>
         <source>Embed Audio Failed</source>
         <translation type="unfinished">Embed Audio Failed</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="454"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="444"/>
         <source>Replace Lossless Audio</source>
         <translation type="unfinished">Replace Lossless Audio</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="452"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="442"/>
         <source>Other clips using this audio will also use lossy encoding. The number of affected clips is %L1.</source>
         <translation type="unfinished">Other clips using this audio will also use lossy encoding. The number of affected clips is %L1.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="453"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="443"/>
         <source>The lossless copy will be replaced. Any clips restored by undo will use the lossy copy.</source>
         <translation type="unfinished">The lossless copy will be replaced. Any clips restored by undo will use the lossy copy.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="461"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="451"/>
         <source>Embedding audio clip</source>
         <translation type="unfinished">Embedding audio clip</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="503"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="493"/>
         <source>Audio Clip</source>
         <translation type="unfinished">Audio Clip</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="514"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="504"/>
         <source>Relink to File</source>
         <translation type="unfinished">Relink to File</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="516"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="506"/>
         <source>Audio File (*.%1)</source>
         <translation type="unfinished">Audio File (*.%1)</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="528"/>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="533"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="518"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="523"/>
         <source>Relink Failed</source>
         <translation type="unfinished">Relink Failed</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="529"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="519"/>
         <source>Choose a file with the .%1 extension.</source>
         <translation type="unfinished">Choose a file with the .%1 extension.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="534"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="524"/>
         <source>Could not extract the embedded audio.</source>
         <translation type="unfinished">Could not extract the embedded audio.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="540"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="530"/>
         <source>Relinking audio clip</source>
         <translation type="unfinished">Relinking audio clip</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="440"/>
-        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="468"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="430"/>
+        <location filename="../../internal/addon/AudioClipAddOn.cpp" line="458"/>
         <source>Could not store the embedded audio.</source>
         <translation type="unfinished">Could not store the embedded audio.</translation>
     </message>
@@ -712,44 +702,44 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::EffectsAddOn</name>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="254"/>
         <source>Track: %1</source>
         <translation type="unfinished">Track: %1</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="247"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="254"/>
         <source>Track</source>
         <translation type="unfinished">Track</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="271"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="278"/>
         <source>Another audio reading filter is already attached to this track. Effects cannot process audio on this track.</source>
         <translation type="unfinished">Another audio reading filter is already attached to this track. Effects cannot process audio on this track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="272"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="279"/>
         <source>Another audio reading filter is already attached to the master track. Effects cannot process master audio.</source>
         <translation type="unfinished">Another audio reading filter is already attached to the master track. Effects cannot process master audio.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="332"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="339"/>
         <source>Applying effect preset</source>
         <translation type="unfinished">Applying effect preset</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="389"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="401"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="396"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="408"/>
         <source>Effects are unavailable for the master track.</source>
         <translation type="unfinished">Effects are unavailable for the master track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="425"/>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="523"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="432"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="530"/>
         <source>Effects are unavailable for this track.</source>
         <translation type="unfinished">Effects are unavailable for this track.</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EffectsAddOn.cpp" line="513"/>
+        <location filename="../../internal/addon/EffectsAddOn.cpp" line="520"/>
         <source>Effects cannot be edited for multiple tracks.</source>
         <translation type="unfinished">Effects cannot be edited for multiple tracks.</translation>
     </message>
@@ -792,7 +782,7 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
         <translation type="unfinished">Moving effect</translation>
     </message>
     <message>
-        <location filename="../../internal/effects/EffectsContext.cpp" line="518"/>
+        <location filename="../../internal/effects/EffectsContext.cpp" line="521"/>
         <source>Editing effect</source>
         <translation type="unfinished">Editing effect</translation>
     </message>
@@ -1011,26 +1001,26 @@ Please go to Settings &gt; Audio and MIDI &gt; Audio Output to check the device 
 <context>
     <name>Audio::Internal::ProjectAudioAddOn</name>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="711"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="710"/>
         <source>Audio clip &quot;%1&quot; has no file specified</source>
         <translation type="unfinished">Audio clip &quot;%1&quot; has no file specified</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="714"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="713"/>
         <source>The file in audio clip &quot;%1&quot; is not found:
 %2</source>
         <translation type="unfinished">The file in audio clip &quot;%1&quot; is not found:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="719"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="718"/>
         <source>Failed to load audio file in audio clip &quot;%1&quot;:
 %2</source>
         <translation type="unfinished">Failed to load audio file in audio clip &quot;%1&quot;:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="724"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="723"/>
         <source>The file in audio clip &quot;%1&quot; has been moved.
 From: %2
 To: %3</source>
@@ -1039,21 +1029,21 @@ From: %2
 To: %3</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="733"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="732"/>
         <source>The file in audio clip &quot;%1&quot; has been changed:
 %2</source>
         <translation type="unfinished">The file in audio clip &quot;%1&quot; has been changed:
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="730"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="729"/>
         <source>No checksum is recorded for the file in audio clip &quot;%1&quot;.
 %2</source>
         <translation type="unfinished">No checksum is recorded for the file in audio clip &quot;%1&quot;.
 %2</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="706"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="705"/>
         <source>Embedded audio is unavailable in audio clip &quot;%1&quot;.</source>
         <translation type="unfinished">Embedded audio is unavailable in audio clip &quot;%1&quot;.</translation>
     </message>
@@ -1145,18 +1135,18 @@ To: %3</translation>
 <context>
     <name>Audio::Internal::WaveformSingerMetadata</name>
     <message>
-        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="27"/>
+        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="28"/>
         <source>Waveform</source>
         <translation type="unfinished">Waveform</translation>
     </message>
     <message>
-        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="31"/>
+        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="32"/>
         <source>Energy</source>
         <translation type="unfinished">Energy</translation>
     </message>
     <message>
-        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="46"/>
         <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="47"/>
+        <location filename="../../internal/waveformsinger/WaveformSingerMetadata.cpp" line="48"/>
         <source> dB</source>
         <translation type="unfinished"> dB</translation>
     </message>
@@ -1761,7 +1751,7 @@ Estimated size of each file: %3</numerusform>
     <name>AudioOutputWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/AudioOutputWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/audio/res/qak_org.diffscope.audio_actions.cpp" line="1162"/>
         <source>Audio Output</source>
         <translation>Audio Output</translation>
     </message>
@@ -1816,7 +1806,7 @@ Estimated size of each file: %3</numerusform>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="64"/>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="123"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="244"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="245"/>
         <source>Reveal in %1</source>
         <translation type="unfinished">Reveal in %1</translation>
     </message>
@@ -1842,7 +1832,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="108"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="237"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="238"/>
         <source>Update Path</source>
         <translation type="unfinished">Update Path</translation>
     </message>
@@ -1858,7 +1848,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="144"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="239"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="240"/>
         <source>Confirm the Change</source>
         <translation type="unfinished">Confirm the Change</translation>
     </message>
@@ -1869,7 +1859,7 @@ Estimated size of each file: %3</numerusform>
     </message>
     <message>
         <location filename="../../qml/propertyeditors/AudioPropertyEditor.qml" line="159"/>
-        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="241"/>
+        <location filename="../../internal/addon/ProjectAudioAddOn.cpp" line="242"/>
         <source>Confirm Current File</source>
         <translation type="unfinished">Confirm Current File</translation>
     </message>
@@ -2023,22 +2013,22 @@ Estimated size of each file: %3</numerusform>
         <translation type="unfinished">Preset name</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="179"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="178"/>
         <source>A preset with this name already exists. Overwrite it?</source>
         <translation type="unfinished">A preset with this name already exists. Overwrite it?</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="188"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="187"/>
         <source>OK</source>
         <translation type="unfinished">OK</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="197"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="196"/>
         <source>Overwrite Preset</source>
         <translation type="unfinished">Overwrite Preset</translation>
     </message>
     <message>
-        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="198"/>
+        <location filename="../../qml/dialogs/EffectsPresetDialog.qml" line="197"/>
         <source>A preset with the name &quot;%1&quot; already exists. Overwrite it?</source>
         <translation type="unfinished">A preset with the name &quot;%1&quot; already exists. Overwrite it?</translation>
     </message>
@@ -2084,27 +2074,27 @@ Estimated size of each file: %3</numerusform>
 <context>
     <name>EmbeddedAudio</name>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="558"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="580"/>
         <source>Could not store embedded audio.</source>
         <translation type="unfinished">Could not store embedded audio.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="577"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="586"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="631"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="589"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="598"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="643"/>
         <source>Could not write embedded audio to the recovery directory.</source>
         <translation type="unfinished">Could not write embedded audio to the recovery directory.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="723"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="739"/>
         <source>Could not save embedded audio with key %1.</source>
         <translation type="unfinished">Could not save embedded audio with key %1.</translation>
     </message>
     <message>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="598"/>
-        <location filename="../../audio/EmbeddedAudio.cpp" line="612"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="610"/>
+        <location filename="../../audio/EmbeddedAudio.cpp" line="624"/>
         <source>Could not load embedded audio with key %1.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Could not load embedded audio with key %1.</translation>
     </message>
 </context>
 <context>

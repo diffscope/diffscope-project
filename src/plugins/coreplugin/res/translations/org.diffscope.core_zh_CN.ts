@@ -253,91 +253,81 @@
         <source>&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Version: %1&lt;br&gt;Branch: %2&lt;br&gt;Commit: %3&lt;br&gt;Build date: %4&lt;br&gt;Toolchain: %5 %6 %7&lt;/p&gt;</source>
         <translation type="obsolete">&lt;h3&gt;Build Information&lt;/h3&gt;&lt;p&gt;Version: %1&lt;br&gt;Branch: %2&lt;br&gt;Commit: %3&lt;br&gt;Build date: %4&lt;br&gt;Toolchain: %5 %6 %7&lt;/p&gt;</translation>
     </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="125"/>
-        <source>Version %1</source>
-        <translation>版本 %1</translation>
-    </message>
-    <message>
-        <location filename="../../../../app/main.cpp" line="126"/>
-        <source>Copyright © %1-%2 %3. All rights reserved.</source>
-        <translation>版权所有 © %1-%2 %3。保留所有权利。</translation>
-    </message>
 </context>
 <context>
     <name>Application::ActionClass</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6942"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6942"/>
         <source>File</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6943"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6943"/>
         <source>Preferences</source>
         <translation>首选项</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6944"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6944"/>
         <source>Window</source>
         <translation>窗口</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6945"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6945"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6946"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6946"/>
         <source>Home</source>
         <translation>主页</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6947"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6947"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6948"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6948"/>
         <source>Time Indicator</source>
         <translation>时间指示器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6949"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6949"/>
         <source>Timeline</source>
         <translation>时间轴</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6952"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6952"/>
         <source>Insert</source>
         <translation>插入</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6954"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6954"/>
         <source>Core</source>
         <translation>核心</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6955"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6955"/>
         <source>Panel</source>
         <translation>面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6956"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6956"/>
         <source>Widget</source>
         <translation>小组件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6951"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6951"/>
         <source>View</source>
         <translation>视图</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6950"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6950"/>
         <source>Workspace</source>
         <translation>工作区</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6953"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6953"/>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
@@ -461,227 +451,227 @@
         <translation type="vanished">显示关于 Qt 的信息</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6959"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6959"/>
         <source>Create a project.</source>
         <translation type="unfinished">创建工程。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6960"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6960"/>
         <source>Create a project from an existing file.</source>
         <translation type="unfinished">从现有文件创建工程。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6961"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6961"/>
         <source>Open a project or switch to it if already open.</source>
         <translation type="unfinished">打开工程，如果已打开则切换到该工程。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6962"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6962"/>
         <source>Choose a recently used project to open.</source>
         <translation type="unfinished">选择最近使用的工程并打开。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6963"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6963"/>
         <source>Save under a new name and continue editing the new file.</source>
         <translation type="unfinished">使用新名称保存，并继续编辑新文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6964"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6964"/>
         <source>Save a separate copy while continuing to edit the current file.</source>
         <translation type="unfinished">保存独立副本，并继续编辑当前文件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6965"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6965"/>
         <source>View plugin details and choose which plugins are enabled.</source>
         <translation type="unfinished">查看插件详情并选择启用的插件。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6966"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6966"/>
         <source>Paste timed items at the playhead or tracks after the current track.</source>
         <translation type="unfinished">在播放头处粘贴带时间信息的项目，或在当前轨道之后粘贴轨道。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6967"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6967"/>
         <source>Select all items in the current editing scope.</source>
         <translation type="unfinished">选择当前编辑范围内的全部项目。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6968"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6968"/>
         <source>Select only the item under the editing cursor.</source>
         <translation type="unfinished">仅选择编辑光标所在的项目。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6969"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6969"/>
         <source>Toggle the current item&apos;s selection without clearing other selections.</source>
         <translation type="unfinished">切换当前项目的选中状态，并保留其他选择。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6970"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6970"/>
         <source>Browse project items in a tree and change the selection.</source>
         <translation type="unfinished">以树形结构浏览工程中的项目并更改选择。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6971"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6971"/>
         <source>Move the editing cursor to the previous item without changing selection.</source>
         <translation type="unfinished">将编辑光标移至上一项，不更改选择。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6972"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6972"/>
         <source>Move the editing cursor to the next item without changing selection.</source>
         <translation type="unfinished">将编辑光标移至下一项，不更改选择。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6973"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6973"/>
         <source>Mute or unmute the selected tracks or clips.</source>
         <translation type="unfinished">将选中轨道或剪辑静音或取消静音。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6974"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6974"/>
         <source>Play only the tracks marked as solo.</source>
         <translation type="unfinished">仅播放标记为独奏的轨道。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6975"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6975"/>
         <source>Raise the selected notes by a semitone.</source>
         <translation type="unfinished">将选中音符升高半音。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6976"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6976"/>
         <source>Lower the selected notes by a semitone.</source>
         <translation type="unfinished">将选中音符降低半音。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6977"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6977"/>
         <source>Raise the selected notes by an octave.</source>
         <translation type="unfinished">将选中音符升高八度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6978"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6978"/>
         <source>Lower the selected notes by an octave.</source>
         <translation type="unfinished">将选中音符降低八度。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6979"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6979"/>
         <source>Split text into lyrics and apply them to the selected notes.</source>
         <translation type="unfinished">将文本拆分为歌词并应用于选中音符。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6980"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6980"/>
         <source>Split the selected clips or notes at the playhead.</source>
         <translation type="unfinished">在播放头处拆分选中的剪辑或音符。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6981"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6981"/>
         <source>Merge the selected singing clips within each track.</source>
         <translation type="unfinished">合并各轨道内选中的歌声剪辑。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6982"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6982"/>
         <source>Edit notes in the current singing clip.</source>
         <translation type="unfinished">编辑当前歌声剪辑中的音符。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6983"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6983"/>
         <source>Choose source singers for the selected singing clips.</source>
         <translation type="unfinished">为选中的歌声剪辑选择声源歌手。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6984"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6984"/>
         <source>Display time as measures, beats, and ticks.</source>
         <translation type="unfinished">以小节、拍和刻显示时间。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6985"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6985"/>
         <source>Display time as minutes, seconds, and milliseconds.</source>
         <translation type="unfinished">以分、秒和毫秒显示时间。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6986"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6986"/>
         <source>Jump to a position, time, or relative offset entered as text.</source>
         <translation type="unfinished">跳转到以文本输入的位置、时间或相对偏移量。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6987"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6987"/>
         <source>Fit the timeline range to project content and the loop range.</source>
         <translation type="unfinished">使时间线范围适应工程内容和循环范围。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6988"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6988"/>
         <source>Edit the tempo at the playhead.</source>
         <translation type="unfinished">编辑播放头处的曲速。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6989"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6989"/>
         <source>Edit the time signature at the playhead.</source>
         <translation type="unfinished">编辑播放头处的拍号。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6990"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6990"/>
         <source>Edit the key signature at the playhead.</source>
         <translation type="unfinished">编辑播放头处的调号。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6991"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6991"/>
         <source>Set the start and end of the playback loop.</source>
         <translation type="unfinished">设置回放循环的起点和终点。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6992"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6992"/>
         <source>Choose a workspace layout for the current window.</source>
         <translation type="unfinished">为当前窗口选择工作区布局。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6993"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6993"/>
         <source>Manage saved workspace layouts.</source>
         <translation type="unfinished">管理已保存的工作区布局。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6994"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6994"/>
         <source>Choose which panels are included in the workspace.</source>
         <translation type="unfinished">选择工作区中包含的面板。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6995"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6995"/>
         <source>Choose which open workspace panel is active.</source>
         <translation type="unfinished">选择当前活动的已打开工作区面板。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6996"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6996"/>
         <source>Keep the menu bar visible without pressing Alt.</source>
         <translation type="unfinished">无需按 Alt 键即可保持菜单栏可见。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6997"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6997"/>
         <source>Add a track after the current track, or at the end if none is current.</source>
         <translation type="unfinished">在当前轨道之后添加轨道，如果没有当前轨道则添加到末尾。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6998"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6998"/>
         <source>Choose the number, name, and insertion position of new tracks.</source>
         <translation type="unfinished">选择新轨道的数量、名称和插入位置。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6999"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6999"/>
         <source>Choose an open project window to switch to.</source>
         <translation type="unfinished">选择已打开的工程窗口并切换到该窗口。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7000"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7000"/>
         <source>View global notifications.</source>
         <translation type="unfinished">查看全局通知。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7001"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7001"/>
         <source>Find a command by name and run it.</source>
         <translation type="unfinished">按名称查找命令并运行。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7002"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7002"/>
         <source>Check a DSPX file for format and data errors.</source>
         <translation type="unfinished">检查 DSPX 文件的格式和数据错误。</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7003"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="7003"/>
         <source>Choose which page to display in the home window.</source>
         <translation type="unfinished">选择主窗口中显示的页面。</translation>
     </message>
@@ -689,47 +679,47 @@
 <context>
     <name>Application::ActionText</name>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6783"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6783"/>
         <source>&amp;New</source>
         <translation>新建(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6784"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6784"/>
         <source>New from Template...</source>
         <translation>从模板新建...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6785"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6785"/>
         <source>&amp;Open...</source>
         <translation>打开(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6786"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6786"/>
         <source>Open &amp;Recent File</source>
         <translation>打开最近的文件(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6787"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6787"/>
         <source>&amp;Save</source>
         <translation>保存(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6788"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6788"/>
         <source>Save &amp;As...</source>
         <translation>另存为(&amp;A)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6789"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6789"/>
         <source>Save Copy As...</source>
         <translation>保存副本为...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6790"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6790"/>
         <source>Se&amp;ttings...</source>
         <translation>设置(&amp;T)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6791"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6791"/>
         <source>Pl&amp;ugins...</source>
         <translation>插件(&amp;P)...</translation>
     </message>
@@ -738,57 +728,57 @@
         <translation type="vanished">元数据...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6792"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6792"/>
         <source>Show &amp;Home Window</source>
         <translation>显示主窗口(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6793"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6793"/>
         <source>E&amp;xit</source>
         <translation>退出(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6794"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6794"/>
         <source>Recent Files</source>
         <translation>最近文件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6795"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6795"/>
         <source>Recovery Files</source>
         <translation>恢复文件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6796"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6796"/>
         <source>Grid View</source>
         <translation>网格视图</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6797"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6797"/>
         <source>List View</source>
         <translation>列表视图</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6798"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6798"/>
         <source>&amp;Undo</source>
         <translation>撤销(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6799"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6799"/>
         <source>&amp;Redo</source>
         <translation>重做(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6800"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6800"/>
         <source>Cu&amp;t</source>
         <translation>剪切(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6801"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6801"/>
         <source>&amp;Copy</source>
         <translation>复制(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6802"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6802"/>
         <source>&amp;Paste</source>
         <translation>粘贴(&amp;P)</translation>
     </message>
@@ -797,22 +787,22 @@
         <translation type="vanished">选择性粘贴...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6803"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6803"/>
         <source>&amp;Delete</source>
         <translation>删除(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6804"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6804"/>
         <source>Select &amp;All</source>
         <translation>全选(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6805"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6805"/>
         <source>Dese&amp;lect</source>
         <translation>取消全选(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6806"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6806"/>
         <source>Select Current</source>
         <translation>选择当前</translation>
     </message>
@@ -953,62 +943,62 @@
         <translation type="vanished">滚动到当前时间</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6825"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6825"/>
         <source>Show &amp;Music Time</source>
         <translation>显示音乐时间(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6826"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6826"/>
         <source>Show &amp;Absolute Time</source>
         <translation>显示绝对时间(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6827"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6827"/>
         <source>&amp;Go To...</source>
         <translation>跳转到(&amp;G)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6828"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6828"/>
         <source>&amp;Quick Jump...</source>
         <translation>快速跳转(&amp;Q)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6829"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6829"/>
         <source>Go to &amp;Start</source>
         <translation>转到开始(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6830"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6830"/>
         <source>Go to Previous Measure</source>
         <translation>转到上一小节</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6831"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6831"/>
         <source>Go to Previous Beat</source>
         <translation>转到上一拍</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6832"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6832"/>
         <source>Go to Previous Tick</source>
         <translation>转到上一刻</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6833"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6833"/>
         <source>Go to &amp;End</source>
         <translation>转到结束(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6834"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6834"/>
         <source>Go to Next Measure</source>
         <translation>转到下一小节</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6835"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6835"/>
         <source>Go to Next Beat</source>
         <translation>转到下一拍</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6836"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6836"/>
         <source>Go to Next Tick</source>
         <translation>转到下一刻</translation>
     </message>
@@ -1017,17 +1007,17 @@
         <translation type="vanished">转到视图区域内</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6843"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6843"/>
         <source>Workspace Layout...</source>
         <translation>工作区布局...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6849"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6849"/>
         <source>Always Show &amp;Menu Bar</source>
         <translation>始终显示菜单栏(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6890"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6890"/>
         <source>Selection Indicator</source>
         <translation>选区指示器</translation>
     </message>
@@ -1036,27 +1026,27 @@
         <translation type="vanished">通知错误指示器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6907"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6907"/>
         <source>Select</source>
         <translation>选择</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6908"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6908"/>
         <source>Select All Actions</source>
         <translation>全选操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6909"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6909"/>
         <source>Select Current Actions</source>
         <translation>选择当前操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6910"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6910"/>
         <source>Shift Cursor Actions</source>
         <translation>移动光标动作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6912"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6912"/>
         <source>Track Select Actions</source>
         <translation>轨道选择操作</translation>
     </message>
@@ -1065,32 +1055,32 @@
         <translation type="vanished">音符移动操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6915"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6915"/>
         <source>Bounce Actions</source>
         <translation>合并操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6916"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6916"/>
         <source>Edit Current Clip Actions</source>
         <translation>编辑当前剪辑操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6917"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6917"/>
         <source>&amp;Timeline</source>
         <translation>时间轴(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6922"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6922"/>
         <source>Timeline Edit Actions</source>
         <translation>时间轴编辑操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6923"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6923"/>
         <source>&amp;Insert</source>
         <translation>插入(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6934"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6934"/>
         <source>Home Menu</source>
         <translation>主窗口菜单</translation>
     </message>
@@ -1099,257 +1089,257 @@
         <translation type="vanished">窗口</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6837"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6837"/>
         <source>&amp;Reset Project Time Range</source>
         <translation>重置工程时间范围(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6807"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6807"/>
         <source>Multiple Select Current</source>
         <translation>多选当前</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6808"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6808"/>
         <source>Item Selector...</source>
         <translation type="unfinished">项目选择器...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6809"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6809"/>
         <source>Shift Cursor Up</source>
         <translation>上移光标</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6810"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6810"/>
         <source>Shift Cursor Down</source>
         <translation>下移光标</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6811"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6811"/>
         <source>Shift Cursor Left</source>
         <translation>左移光标</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6812"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6812"/>
         <source>Shift Cursor Right</source>
         <translation>右移光标</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6813"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6813"/>
         <source>Mute</source>
         <translation>静音</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6814"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6814"/>
         <source>Solo</source>
         <translation>独奏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6815"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6815"/>
         <source>Select All Clips on Current Track</source>
         <translation>选择当前轨道上的所有剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6816"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6816"/>
         <source>Shift up by a Semitone</source>
         <translation>升半音</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6817"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6817"/>
         <source>Shift down by a Semitone</source>
         <translation>降半音</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6818"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6818"/>
         <source>Shift up by an Octave</source>
         <translation>升八度</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6819"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6819"/>
         <source>Shift down by an Octave</source>
         <translation>降八度</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6820"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6820"/>
         <source>Fill &amp;Lyrics...</source>
         <translation type="unfinished">填充歌词(&amp;L)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6821"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6821"/>
         <source>Split</source>
         <translation>分割</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6822"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6822"/>
         <source>Bounce to Clip</source>
         <translation>合并到剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6823"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6823"/>
         <source>Edit Current Clip</source>
         <translation>编辑当前剪辑</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6824"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6824"/>
         <source>Edit Singers...</source>
         <translation type="unfinished">编辑歌手...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6838"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6838"/>
         <source>Edit Tempo...</source>
         <translation>编辑曲速...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6839"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6839"/>
         <source>Edit Time Signature...</source>
         <translation>编辑拍号...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6840"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6840"/>
         <source>Edit Key Signature...</source>
         <translation type="unfinished">编辑调号...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6841"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6841"/>
         <source>Edit Loop...</source>
         <translation>编辑循环...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6842"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6842"/>
         <source>Enable Loop</source>
         <translation>启用循环</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6844"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6844"/>
         <source>Default &amp;Layout</source>
         <translation>默认布局(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6845"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6845"/>
         <source>&amp;Custom Layouts</source>
         <translation>自定义布局(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6846"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6846"/>
         <source>&amp;Save Current Layout As...</source>
         <translation>另存为当前布局(&amp;S)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6847"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6847"/>
         <source>&amp;All Panels</source>
         <translation>所有面板(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6861"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6861"/>
         <source>&amp;Notification List...</source>
         <translation type="unfinished">通知列表(&amp;N)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6891"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6891"/>
         <source>Problem Indicator</source>
         <translation type="unfinished">问题指示器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6894"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6894"/>
         <source>Singers</source>
         <translation type="unfinished">歌手</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6896"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6896"/>
         <source>Problems</source>
         <translation type="unfinished">问题</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6911"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6911"/>
         <source>Control</source>
         <translation type="unfinished">控制</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6913"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6913"/>
         <source>Transpose</source>
         <translation type="unfinished">移调</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6914"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6914"/>
         <source>Fill Lyrics Actions</source>
         <translation type="unfinished">填充歌词操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6930"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6930"/>
         <source>Notification Actions</source>
         <translation type="unfinished">通知操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6935"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6935"/>
         <source>Generic Item Context Menu Actions</source>
         <translation>通用项上下文菜单操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6936"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6936"/>
         <source>Generic Scene Context Menu Actions</source>
         <translation>通用场景上下文菜单操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6874"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6874"/>
         <source>Clip Item Context Menu</source>
         <translation>剪辑项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6937"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6937"/>
         <source>Clip Control Actions</source>
         <translation>剪辑控制操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6875"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6875"/>
         <source>Clip Scene Context Menu</source>
         <translation>剪辑场景上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6876"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6876"/>
         <source>Label Item Context Menu</source>
         <translation>标签项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6877"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6877"/>
         <source>Label Scene Context Menu</source>
         <translation>标签场景上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6880"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6880"/>
         <source>Tempo Item Context Menu</source>
         <translation>曲速项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6883"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6883"/>
         <source>Key Signature Scene Context Menu</source>
         <translation>调号场景上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6882"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6882"/>
         <source>Key Signature Item Context Menu</source>
         <translation>调号项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6881"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6881"/>
         <source>Tempo Scene Context Menu</source>
         <translation>曲速场景上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6884"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6884"/>
         <source>Track Item Context Menu</source>
         <translation>轨道项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6885"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6885"/>
         <source>Track Scene Context Menu</source>
         <translation>轨道场景上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6878"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6878"/>
         <source>Note Item Context Menu</source>
         <translation>音符项上下文菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6879"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6879"/>
         <source>Note Scene Context Menu</source>
         <translation>音符场景上下文菜单</translation>
     </message>
@@ -1358,127 +1348,127 @@
         <translation type="vanished">显示菜单栏(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6850"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6850"/>
         <source>Show Too&amp;l Bar</source>
         <translation>显示工具栏(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6851"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6851"/>
         <source>Show &amp;Status Bar</source>
         <translation>显示状态栏(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6852"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6852"/>
         <source>Add Track</source>
         <translation>添加轨道</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6853"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6853"/>
         <source>Insert Track...</source>
         <translation>插入轨道...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6854"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6854"/>
         <source>Insert Label...</source>
         <translation>插入标签...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6855"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6855"/>
         <source>Insert Singing Clip...</source>
         <translation>插入歌声剪辑...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6856"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6856"/>
         <source>Insert Note...</source>
         <translation>插入音符...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6857"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6857"/>
         <source>&amp;Next Project Window</source>
         <translation>下一个工程窗口(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6858"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6858"/>
         <source>&amp;Previous Project Window</source>
         <translation>上一个工程窗口(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6859"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6859"/>
         <source>Pro&amp;ject Windows</source>
         <translation>工程窗口(&amp;J)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6860"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6860"/>
         <source>&amp;Help</source>
         <translation>帮助(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6862"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6862"/>
         <source>&amp;Find Actions...</source>
         <translation>查找操作(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6863"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6863"/>
         <source>&amp;About DiffScope</source>
         <translation>关于 DiffScope(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6864"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6864"/>
         <source>About &amp;Qt</source>
         <translation>关于 &amp;Qt</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6865"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6865"/>
         <source>Run DSPX Inspector</source>
         <translation>运行 DSPX 检查器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6866"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6866"/>
         <source>Main Menu</source>
         <translation>主菜单</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6867"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6867"/>
         <source>Main Tool Bar Left</source>
         <translation>主工具栏左</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6868"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6868"/>
         <source>Main Tool Bar Middle</source>
         <translation>主工具栏中</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6869"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6869"/>
         <source>Main Tool Bar Right</source>
         <translation>主工具栏右</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6870"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6870"/>
         <source>Main Status Bar</source>
         <translation>主状态栏</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6871"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6871"/>
         <source>Home Panels</source>
         <translation>主窗口面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6872"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6872"/>
         <source>Home Navigation</source>
         <translation>主窗口导航</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6873"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6873"/>
         <source>Home Tool</source>
         <translation>主窗口工具</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6886"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6886"/>
         <source>Navigation Panels</source>
         <translation>导航面板</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6887"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6887"/>
         <source>Preferences</source>
         <translation>首选项</translation>
     </message>
@@ -1487,22 +1477,22 @@
         <translation type="vanished">帮助</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6888"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6888"/>
         <source>Workspace Panel Widgets</source>
         <translation>工作区面板小部件</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6889"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6889"/>
         <source>Status Text</source>
         <translation>状态文本</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6892"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6892"/>
         <source>Properties</source>
         <translation>属性</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6893"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6893"/>
         <source>Plugins</source>
         <translation>插件</translation>
     </message>
@@ -1519,12 +1509,12 @@
         <translation type="vanished">钢琴卷帘</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6895"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6895"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6897"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6897"/>
         <source>Tips</source>
         <translation>提示</translation>
     </message>
@@ -1533,32 +1523,32 @@
         <translation type="vanished">元数据</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6898"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6898"/>
         <source>Digital Clock</source>
         <translation>数字时钟</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6899"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6899"/>
         <source>Tempo Time Signature Indicator</source>
         <translation>曲速拍号指示器</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6900"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6900"/>
         <source>&amp;File</source>
         <translation>文件(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6901"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6901"/>
         <source>File Open Actions</source>
         <translation>文件打开操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6902"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6902"/>
         <source>File Save Actions</source>
         <translation>文件保存操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6903"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6903"/>
         <source>Preference Actions</source>
         <translation>首选项操作</translation>
     </message>
@@ -1567,17 +1557,17 @@
         <translation type="vanished">文件元数据操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6904"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6904"/>
         <source>&amp;Edit</source>
         <translation>编辑(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6905"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6905"/>
         <source>Undo Actions</source>
         <translation>撤销操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6906"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6906"/>
         <source>Generic</source>
         <translation>通用的</translation>
     </message>
@@ -1610,32 +1600,32 @@
         <translation type="vanished">时间轴</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6918"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6918"/>
         <source>Time Indicator Timecode Format Actions</source>
         <translation>时间指示器时间码格式操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6919"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6919"/>
         <source>Timeline Go to Actions</source>
         <translation>时间轴跳转操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6920"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6920"/>
         <source>Timeline Back Navigation Actions</source>
         <translation>时间轴后退导航操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6921"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6921"/>
         <source>Timeline Forward Navigation Actions</source>
         <translation>时间轴前进导航操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6924"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6924"/>
         <source>&amp;View</source>
         <translation>视图(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6925"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6925"/>
         <source>Workspace Actions</source>
         <translation>工作区操作</translation>
     </message>
@@ -1644,7 +1634,7 @@
         <translation type="vanished">工作区(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6926"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6926"/>
         <source>Workspace Layouts</source>
         <translation>工作区布局</translation>
     </message>
@@ -1665,37 +1655,37 @@
         <translation type="vanished">滚到到</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6927"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6927"/>
         <source>View Visibility Actions</source>
         <translation>视图可见性操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6928"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6928"/>
         <source>&amp;Window</source>
         <translation>窗口(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6929"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6929"/>
         <source>Project Window Actions</source>
         <translation>工程窗口操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6931"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6931"/>
         <source>About Actions</source>
         <translation>关于操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6932"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6932"/>
         <source>Dspx Inspector Actions</source>
         <translation>DSPX 检查器操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6933"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6933"/>
         <source>Tool Bar Timeline Navigation Actions</source>
         <translation>工具栏时间轴导航操作</translation>
     </message>
     <message>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6848"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6848"/>
         <source>Active &amp;Panel</source>
         <translation type="unfinished">活动面板(&amp;P)</translation>
     </message>
@@ -2267,7 +2257,7 @@
     <name>ColorSchemeWelcomeWizardPage</name>
     <message>
         <location filename="../../qml/welcomewizardpages/ColorSchemeWelcomeWizardPage.qml" line="17"/>
-        <location filename="../../../../../cmake-build-debug/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6782"/>
+        <location filename="../../../../../cmake-build-relwithdebinfo/src/plugins/coreplugin/res/qak_org.diffscope.core_actions.cpp" line="6782"/>
         <source>Color Scheme</source>
         <translation>配色方案</translation>
     </message>
@@ -3168,7 +3158,7 @@ Please go to Plugins to see more details.</source>
         <translation>音高超出范围</translation>
     </message>
     <message>
-        <location filename="../../internal/addon/EditActionsAddOn.cpp" line="211"/>
+        <location filename="../../internal/addon/EditActionsAddOn.cpp" line="212"/>
         <source>Shifting note pitch</source>
         <translation>调整音符音高</translation>
     </message>
@@ -3469,105 +3459,105 @@ Please go to Plugins to see more details.</source>
 <context>
     <name>Core::Internal::ItemSelectorListModel</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="541"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="542"/>
         <source>Tracks</source>
         <translation type="unfinished">轨道</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="543"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="544"/>
         <source>Labels</source>
         <translation type="unfinished">标签</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="545"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="546"/>
         <source>Tempos</source>
         <translation type="unfinished">曲速</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="547"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="548"/>
         <source>Key Signatures</source>
         <translation type="unfinished">调号</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="549"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="550"/>
         <source>Clips</source>
         <translation type="unfinished">剪辑</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="551"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="552"/>
         <source>Notes</source>
         <translation type="unfinished">音符</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="553"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="554"/>
         <source>Parameters</source>
         <translation type="unfinished">参数</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="555"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="556"/>
         <source>Voice Blending</source>
         <translation type="unfinished">声线融合</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="557"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="558"/>
         <source>Freeform Edited</source>
         <translation type="unfinished">自由曲线编辑</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="559"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="560"/>
         <source>Freeform Transform</source>
         <translation type="unfinished">自由曲线变换</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="561"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="562"/>
         <source>Anchor Edited</source>
         <translation type="unfinished">锚点编辑</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="563"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="564"/>
         <source>Anchor Transform</source>
         <translation type="unfinished">锚点变换</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="566"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="567"/>
         <source>%L1. %2</source>
         <translation type="unfinished">%L1. %2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="570"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
         <source>Audio</source>
         <translation type="unfinished">音频</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="570"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
         <source>Singing</source>
         <translation type="unfinished">歌声</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="571"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="572"/>
         <source>%1: %2</source>
         <translation type="unfinished">%1：%2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="583"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="603"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="607"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="584"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="604"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="608"/>
         <source>%1 (%2)</source>
         <translation type="unfinished">%1（%2）</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="592"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="596"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="593"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="597"/>
         <source>Position %1</source>
         <translation type="unfinished">位置 %1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="602"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="603"/>
         <source>%L1 BPM</source>
         <translation type="unfinished">%L1 BPM</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="618"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="619"/>
         <source>Clip Count: %L1
 Color: %L2
 View Height: %L3
@@ -3584,7 +3574,7 @@ Solo: %7</source>
 独奏：%7</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="628"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="629"/>
         <source>Position: %1
 Starting Offset: %2
 Clip Length: %3</source>
@@ -3593,26 +3583,26 @@ Clip Length: %3</source>
 剪辑长度：%3</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="633"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="634"/>
         <source>
 Virtual Singer: %1</source>
         <translation type="unfinished">
 虚拟歌手：%1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="633"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="634"/>
         <source>No singer</source>
         <translation type="unfinished">无歌手</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="636"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="637"/>
         <source>
 File: %1</source>
         <translation type="unfinished">
 文件：%1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="646"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="647"/>
         <source>Onset Position (Relative to Clip): %1
 Duration: %2
 Language: %3
@@ -3625,7 +3615,7 @@ Pronunciation (Edited): %5</source>
 发音（编辑）：%5</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="652"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="653"/>
         <source>Parameter ID: %1
 Edited Anchor Count: %L2
 Transform Anchor Count: %L3</source>
@@ -3634,34 +3624,34 @@ Transform Anchor Count: %L3</source>
 变换锚点数量：%L3</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="663"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="664"/>
         <source>Value: %1
 Interpolation: %2</source>
         <translation type="unfinished">值：%1
 插值：%2</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="682"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="683"/>
         <source>%1: %L2%</source>
         <translation type="unfinished">%1：%L2%</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="688"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="689"/>
         <source>Position: %1</source>
         <translation type="unfinished">位置：%1</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="697"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="698"/>
         <source>Flat</source>
         <translation type="unfinished">降号</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="698"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="699"/>
         <source>Sharp</source>
         <translation type="unfinished">升号</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="699"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="700"/>
         <source>Position: %1
 Tonality: %2
 Mode: %3
@@ -4103,35 +4093,35 @@ The time offset exceeds the boundary and has been adjusted to zero</source>
 <context>
     <name>Core::Internal::SingerNameResolver</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="168"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="169"/>
         <source>No singer</source>
         <translation type="unfinished">无歌手</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="177"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="261"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="178"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="262"/>
         <source>Mixed singer (%1)</source>
         <translation type="unfinished">混合歌手（%1）</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="177"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="261"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="178"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="262"/>
         <source>, </source>
         <translation type="unfinished">，</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="187"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="188"/>
         <source>Not available</source>
         <translation type="unfinished">不可用</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="187"/>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="196"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="188"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="197"/>
         <source>Custom (%1)</source>
         <translation type="unfinished">自定义（%1）</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="208"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="209"/>
         <source>Mixed singer</source>
         <translation type="unfinished">混合歌手</translation>
     </message>
@@ -4546,13 +4536,13 @@ Do you want to continue opening it?</source>
 是否继续打开？</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="174"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="297"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="178"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="329"/>
         <source>Potential document integrity issue</source>
         <translation>潜在的文档完整性问题</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="175"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="179"/>
         <source>The document integrity check failed while saving the file. The file can still be saved, but it may not be parsed correctly when opened again.
 
 Under normal circumstances, this problem should not occur. It may be caused by defects in %1 or some plugins.
@@ -4579,49 +4569,49 @@ Do you want to continue?</source>
         <translation>如果你选择不保存，当前工程文件的副本将会被创建，以便在意外误操作时帮助你恢复工作。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="243"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="272"/>
         <source>Complete recovery failed</source>
         <translation type="unfinished">完整恢复失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="244"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
         <source>Complete recovery failed. Partial recovery will be attempted.</source>
         <translation type="unfinished">完整恢复失败。将尝试部分恢复。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="260"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="289"/>
         <source>Failed to open file</source>
         <translation>打开文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="266"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="295"/>
         <source>Failed to Load Project</source>
         <translation type="unfinished">加载工程失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="270"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="299"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="313"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="323"/>
         <source>Failed to save file</source>
         <translation>保存文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="302"/>
         <source>Failed to restore recovery file</source>
         <translation type="unfinished">还原恢复文件失败</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="273"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="302"/>
         <source>Cannot restore the recovery file.</source>
         <translation type="unfinished">无法还原恢复文件。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="284"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="313"/>
         <source>The project cannot be saved in its current state.</source>
         <translation type="unfinished">当前状态下无法保存工程。</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="291"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="323"/>
         <source>Choose a different path for the project copy.</source>
         <translation type="unfinished">请为工程副本选择其他路径。</translation>
     </message>
@@ -4640,58 +4630,58 @@ Do you want to continue opening it?</source>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="171"/>
         <source>Replace Existing File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">替换现有文件</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="172"/>
         <source>Saving will replace the existing file “%1”.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">保存将替换现有文件“%1”。</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="319"/>
         <source>Project File Changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件已更改</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="320"/>
         <source>The file “%1” changed during the operation. Review the current file and try again.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">文件“%1”在操作期间发生了更改。请检查当前文件后重试。</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="192"/>
         <source>The project file “%1” has changed on disk. Overwriting replaces the file with the current project and discards its external changes.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件“%1”已在磁盘上发生更改。覆盖将用当前工程替换该文件，并丢弃其外部更改。</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="194"/>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">另存为...</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="198"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">重新加载</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="199"/>
         <source>Overwrite</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">覆盖</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="189"/>
         <source>Project File Missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件缺失</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="191"/>
         <source>The project file “%1” has been moved or deleted on disk. Recreate it at its original location or save the current project to a different file.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件“%1”已在磁盘上被移动或删除。请将其重新创建到原位置，或将当前工程保存到其他文件。</translation>
     </message>
     <message>
         <location filename="../../project/utils/ProjectFileDialogs.cpp" line="196"/>
         <source>Recreate File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">重新创建文件</translation>
     </message>
 </context>
 <context>
@@ -4701,59 +4691,59 @@ Do you want to continue opening it?</source>
         <translation type="vanished">未命名</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="341"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="279"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="288"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="379"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="308"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="316"/>
         <source>Operation Conflict</source>
         <translation type="unfinished">操作冲突</translation>
     </message>
     <message>
-        <location filename="../../windows/ProjectWindowInterface.cpp" line="342"/>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="280"/>
+        <location filename="../../windows/ProjectWindowInterface.cpp" line="380"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="309"/>
         <source>Please wait until the current operation is complete before proceeding.</source>
         <translation type="unfinished">请等待当前操作完成后再继续。</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="106"/>
         <source>Project File Changed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件已更改</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="107"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="246"/>
         <source>The project file has changed on disk.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件已在磁盘上发生更改。</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
         <source>Reload</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">重新加载</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="108"/>
         <source>Overwrite</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">覆盖</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="102"/>
         <source>Project File Missing</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件缺失</translation>
     </message>
     <message>
-        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="245"/>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="103"/>
+        <location filename="../../project/utils/ProjectFileDialogs.cpp" line="245"/>
         <source>The project file has been moved or deleted on disk.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">工程文件已在磁盘上被移动或删除。</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="104"/>
         <source>Recreate File</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">重新创建文件</translation>
     </message>
     <message>
         <location filename="../../windows/ProjectWindowInterface.cpp" line="100"/>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">另存为...</translation>
     </message>
 </context>
 <context>
@@ -5252,17 +5242,17 @@ Do you want to continue opening it?</source>
         <translation>锁定已打开的文件可防止其他程序对其进行修改。此选项的更改仅对更改后打开的工程生效</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="75"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="63"/>
         <source>Compress project files</source>
         <translation type="unfinished">压缩工程文件</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="87"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="75"/>
         <source>Enable document log</source>
         <translation type="unfinished">启用文档日志</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/FileBackupPage.qml" line="96"/>
+        <location filename="../../qml/settings/FileBackupPage.qml" line="84"/>
         <source>The document log records edits in real time to help recover unsaved work after an unexpected exit. View and restore unsaved work in Recovery Files.</source>
         <translation type="unfinished">文档日志实时记录编辑操作，以帮助在意外退出后恢复未保存的工作。可在“恢复文件”中查看和恢复未保存的工作。</translation>
     </message>
@@ -5777,32 +5767,32 @@ Do you want to continue opening it?</source>
 <context>
     <name>ItemSelectorDialog</name>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="83"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="84"/>
         <source>Yes</source>
         <translation type="unfinished">是</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="83"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="84"/>
         <source>No</source>
         <translation type="unfinished">否</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="97"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="98"/>
         <source>None</source>
         <translation type="unfinished">无</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="99"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="100"/>
         <source>Linear</source>
         <translation type="unfinished">线性</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="101"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="102"/>
         <source>Hermite</source>
         <translation type="unfinished">埃尔米特</translation>
     </message>
     <message>
-        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="116"/>
+        <location filename="../../internal/itemselector/ItemSelectorListModel.cpp" line="117"/>
         <source>Custom Mode</source>
         <translation type="unfinished">自定义调式</translation>
     </message>
