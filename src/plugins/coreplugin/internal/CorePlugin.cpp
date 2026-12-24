@@ -162,7 +162,7 @@ namespace Core::Internal {
     static constexpr char kFatalWithoutPlugins[] = "--fatal-without-plugins";
     static constexpr char kNoWarningPluginError[] = "--no-warning-plugin-error";
 
-    static WindowInterface *initializeGui(const QStringList &options, const QString &workingDirectory, const QStringList &args) {
+    static WindowInterface *initializeGui(const QStringList &options, const QString &workingDirectory, const QStringList &args, bool fromRemoteCommand) {
         qCDebug(lcCorePlugin) << "Initializing GUI" << options << args;
         if (options.contains(kOpenSettingsArg)) {
             qCInfo(lcCorePlugin) << "Open settings dialog with command line args";
@@ -179,7 +179,7 @@ namespace Core::Internal {
             }
         }
         auto windowInterface = CoreInterface::windowSystem()->firstWindow();
-        if (!windowInterface || options.contains(kNewProjectArg)) {
+        if (!windowInterface || options.contains(kNewProjectArg) || (fromRemoteCommand && args.isEmpty())) {
             windowInterface = nullptr;
             if (options.contains(kNewProjectArg) || (BehaviorPreference::startupBehavior() & BehaviorPreference::SB_CreateNewProject)) {
                 qCInfo(lcCorePlugin) << "Create new project on startup";
@@ -255,7 +255,7 @@ namespace Core::Internal {
         CoreInterface::fileOpenDispatcher()->setReady(true);
         // TODO plugin arguments
         auto args = QApplication::arguments();
-        auto windowInterface = initializeGui(args, QDir::currentPath(), ExtensionSystem::PluginManager::arguments());
+        auto windowInterface = initializeGui(args, QDir::currentPath(), ExtensionSystem::PluginManager::arguments(), false);
         auto win = windowInterface->window();
         class ExposedListener : public QObject {
         public:
@@ -281,7 +281,7 @@ namespace Core::Internal {
     }
 
     QObject *CorePlugin::remoteCommand(const QStringList &options, const QString &workingDirectory, const QStringList &args) {
-        initializeGui(options, workingDirectory, args);
+        initializeGui(options, workingDirectory, args, true);
         return nullptr;
     }
 
