@@ -31,8 +31,9 @@ PianoRollProblemLayer {
                 height: layer.viewport.height
                 visible: Boolean(modelData.clipModel) && width > 0
                     && x + width > 0 && x < layer.viewport.width
-                color: modelData.problems[0].severity === DocumentProblems.Error ? Theme.errorColor : Theme.warningColor
-                opacity: 0.125
+                color: modelData.problems[0].severity === DocumentProblems.Error
+                    ? VisualEditorTheme.problemErrorOverlayColor
+                    : VisualEditorTheme.problemWarningOverlayColor
             }
         }
     }

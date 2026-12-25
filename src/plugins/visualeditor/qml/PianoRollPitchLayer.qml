@@ -64,13 +64,19 @@ Item {
                 const ratio = timePixelDensity / EditorPreference.autoPitchCurveDisplayPixelDensityThreshold
                 return Math.max(0.0, Math.min(1.0, 2 * Math.log2(ratio)))
             }
+            readonly property color effectivePitchCurveColor: enabled
+                ? VisualEditorTheme.pitchCurveColor
+                : VisualEditorTheme.pitchPassiveColorChange.apply(VisualEditorTheme.pitchCurveColor)
+            readonly property color effectivePitchOriginalCurveColor: enabled
+                ? VisualEditorTheme.pitchOriginalCurveColor
+                : VisualEditorTheme.pitchPassiveColorChange.apply(VisualEditorTheme.pitchOriginalCurveColor)
             x: 0
             width: parent.width
             y: key128CenterY
             height: key0CenterY - key128CenterY
             visible: (binding?.available ?? false) && (enabled || noteEditPitchCurveVisible)
             enabled: pitchLayer.pianoRollPanelInterface?.pitchToolActive ?? false
-            opacity: enabled ? 1.0 : 0.5 * noteEditPitchCurveOpacityFactor
+            opacity: enabled ? 1.0 : noteEditPitchCurveOpacityFactor
             freeParameterViewModel: pitchLayer.projectViewModelContext?.parameterEditorContext.pitchMovePreview
                 ?? binding?.freeEdited ?? null
             anchorParameterViewModel: binding?.anchorEdited ?? null
@@ -82,7 +88,9 @@ Item {
             interactionController: binding?.interactionController ?? null
             timeViewModel: pitchProxyTimeViewModel
             timeLayoutViewModel: pitchLayer.pianoRollPanelInterface?.timeLayoutViewModel ?? null
-            Theme.accentColor: Theme.foregroundPrimaryColor
+            accentColor: effectivePitchCurveColor
+            curveColor: effectivePitchCurveColor
+            dimmedCurveColor: effectivePitchOriginalCurveColor
         }
     }
 }

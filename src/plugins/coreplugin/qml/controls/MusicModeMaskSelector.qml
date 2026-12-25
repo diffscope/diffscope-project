@@ -11,6 +11,8 @@ import SVSCraft
 import SVSCraft.UIComponents
 import SVSCraft.UIComponents.impl
 
+import DiffScope.Core
+
 Item {
     id: control
     implicitWidth: 200
@@ -114,8 +116,8 @@ Item {
             checked: Boolean(control.cMask & (1 << index))
             text: modelData.name
             background: Rectangle {
-                color: [0, 2, 4, 5, 7, 9, 11].includes(button.index) ? "#f8f9fa" : "#212529"
-                border.color: Theme.borderColor
+                color: [0, 2, 4, 5, 7, 9, 11].includes(button.index) ? CoreInterface.clavierColorSchema.whiteKeyColor : CoreInterface.clavierColorSchema.blackKeyColor
+                border.color: Theme.controlBorderColor
                 border.width: 1
                 Rectangle {
                     width: 8
@@ -124,7 +126,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: 8
-                    color: button.index === control.tonality ? Theme.accentColor : [0, 2, 4, 5, 7, 9, 11].includes(button.index) ? "#252525" : "#dadada"
+                    color: button.index === control.tonality ? Theme.accentColor : [0, 2, 4, 5, 7, 9, 11].includes(button.index) ? CoreInterface.clavierColorSchema.whiteKeyTextColor : CoreInterface.clavierColorSchema.blackKeyTextColor
                     visible: button.checked
                 }
                 bottomLeftRadius: 4

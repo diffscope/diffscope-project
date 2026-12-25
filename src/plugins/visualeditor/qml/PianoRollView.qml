@@ -628,9 +628,20 @@ Item {
                 anchors.fill: parent
                 spacing: 0
                 ToolBar {
+                    id: timelineToolBar
                     Layout.fillWidth: true
                     Layout.preferredHeight: timeline.height
                     padding: 4
+                    background: Rectangle {
+                        implicitHeight: 32
+                        color: SFPalette.timelineBackgroundColor
+                        Rectangle {
+                            width: parent.width
+                            height: 1
+                            anchors.bottom: parent.bottom
+                            color: Theme.dividerStrokeColor(timelineToolBar.ThemedItem.dividerStroke)
+                        }
+                    }
                     ToolBarContainer {
                         id: toolBar
                         anchors.fill: parent
@@ -772,7 +783,7 @@ Item {
                             Rectangle {
                                 id: noClipMessageLayer
                                 anchors.fill: parent
-                                color: Qt.rgba(Theme.backgroundPrimaryColor.r, Theme.backgroundPrimaryColor.g, Theme.backgroundPrimaryColor.b, 0.5 * Theme.backgroundPrimaryColor.a)
+                                color: VisualEditorTheme.outsideClipOverlayColor
                                 visible: !view.pianoRollPanelInterface?.editingClip
                                 clip: true
                                 Item {
@@ -844,7 +855,7 @@ Item {
                             }
                             Rectangle {
                                 anchors.fill: parent
-                                color: Theme.backgroundPrimaryColor
+                                color: VisualEditorTheme.additionalTrackBottomBackgroundColor
                                 opacity: EditorPreference.bottomPanelOpacity
                             }
                             ColumnLayout {
@@ -854,8 +865,8 @@ Item {
                                 readonly property Item header: T.Pane {
                                     implicitHeight: 25
                                     Layout.fillWidth: true
-                                    background:Rectangle {
-                                        color: Theme.backgroundPrimaryColor
+                                    background: Rectangle {
+                                        color: VisualEditorTheme.additionalTrackHeaderBackgroundColor
                                     }
                                     RowLayout {
                                         anchors.fill: parent

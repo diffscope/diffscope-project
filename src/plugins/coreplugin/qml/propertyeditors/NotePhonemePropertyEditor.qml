@@ -164,8 +164,8 @@ PropertyEditorGroupBox {
                             color: Theme.foregroundPrimaryColor
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
-                            selectionColor: Theme.accentColor
-                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                            selectionColor: Theme.textSelectionColor
+                            selectedTextColor: Theme.accentForegroundPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.start.toLocaleString()
@@ -174,8 +174,8 @@ PropertyEditorGroupBox {
                             color: Theme.foregroundPrimaryColor
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
-                            selectionColor: Theme.accentColor
-                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                            selectionColor: Theme.textSelectionColor
+                            selectedTextColor: Theme.accentForegroundPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.language
@@ -184,8 +184,8 @@ PropertyEditorGroupBox {
                             color: Theme.foregroundPrimaryColor
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
-                            selectionColor: Theme.accentColor
-                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                            selectionColor: Theme.textSelectionColor
+                            selectedTextColor: Theme.accentForegroundPrimaryColor
                         }
                         TextEdit {
                             text: phonemeRow.model.onset ? qsTr("Yes") : qsTr("No")
@@ -194,8 +194,8 @@ PropertyEditorGroupBox {
                             color: Theme.foregroundPrimaryColor
                             horizontalAlignment: Qt.AlignHCenter
                             readOnly: true
-                            selectionColor: Theme.accentColor
-                            selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                            selectionColor: Theme.textSelectionColor
+                            selectedTextColor: Theme.accentForegroundPrimaryColor
                         }
                     }
                     delegate: editor.readOnly ? readonlyComponent : editableComponent

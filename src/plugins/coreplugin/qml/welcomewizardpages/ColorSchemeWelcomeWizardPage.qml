@@ -122,7 +122,7 @@ WelcomeWizardPage {
                         implicitWidth: 32
                         implicitHeight: 32
                         color: colorButton.enabled ? colorButton.modelData : Theme.controlDisabledColorChange.apply(colorButton.modelData)
-                        border.color: colorButton.checked ? Theme.foregroundColor(SVS.FL_Primary, colorButtonBackground.hasAccentBackground) : Theme.borderColor
+                        border.color: colorButton.checked ? Theme.foregroundColor(SVS.FL_Primary, colorButtonBackground.effectiveControlType) : Theme.controlBorderColor
                         border.width: colorButton.checked ? 2 : 1
                         radius: width / 2
                     }

@@ -39,7 +39,7 @@ Dialog {
                 text: qsTr("Track Color %L1").arg(index + 1)
                 background: Rectangle {
                     color: modelData
-                    border.color: control.checked ? Theme.foregroundPrimaryColor : Theme.borderColor
+                    border.color: control.checked ? Theme.foregroundPrimaryColor : Theme.controlBorderColor
                     border.width: control.checked ? 2 : 1
                 }
                 onClicked: {

@@ -13,6 +13,8 @@
 
 #include <QAKCore/actionregistry.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
 
@@ -20,6 +22,8 @@
 #include <synthvisualizer/internal/SynthesisPieceTrackAddOn.h>
 #include <synthvisualizer/internal/SynthesisVisualizationPage.h>
 #include <synthvisualizer/internal/SynthesisVisualizerSettings.h>
+#include <synthvisualizer/internal/SynthVisualizerColorSchemeProvider.h>
+#include <synthvisualizer/internal/SynthVisualizerTheme.h>
 
 #include <org.diffscope.synthvisualizer_actions.qak.h>
 
@@ -30,6 +34,8 @@ namespace SynthVisualizer::Internal {
 
     bool SynthVisualizerPlugin::initialize(const QStringList &, QString *) {
         new SynthesisVisualizerSettings(this);
+        new SynthVisualizerTheme(this);
+        Core::CoreInterface::colorSchemeManager()->registerProvider(new SynthVisualizerColorSchemeProvider(this));
         Core::RuntimeInterface::translationManager()->addTranslationPath(
             pluginSpec()->location() + QStringLiteral("/translations")
         );

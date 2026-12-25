@@ -7,6 +7,8 @@ add_subdirectory(uishell)
 
 add_subdirectory(notifications)
 
+add_subdirectory(colorscheme)
+
 add_subdirectory(appinstall)
 
 add_subdirectory(transactional)

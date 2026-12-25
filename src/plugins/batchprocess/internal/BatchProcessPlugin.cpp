@@ -15,6 +15,8 @@
 
 #include <QAKCore/actionregistry.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/HomeWindowInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
@@ -26,8 +28,10 @@
 #include <batchprocess/ShellInterface.h>
 #include <batchprocess/StorageInterface.h>
 #include <batchprocess/internal/BatchProcessAddOn.h>
+#include <batchprocess/internal/BatchProcessColorSchemeProvider.h>
 #include <batchprocess/internal/BatchProcessPage.h>
 #include <batchprocess/internal/BatchProcessSettings.h>
+#include <batchprocess/internal/BatchProcessTheme.h>
 #include <batchprocess/internal/CoreModuleExtension.h>
 #include <batchprocess/internal/FileSystemModuleExtension.h>
 #include <batchprocess/internal/IntlExtension.h>
@@ -57,6 +61,8 @@ namespace BatchProcess::Internal {
         Core::RuntimeInterface::translationManager()->addTranslationPath(pluginSpec()->location() + QStringLiteral("/translations"));
 
         new BatchProcessSettings(this);
+        new BatchProcessTheme(this);
+        Core::CoreInterface::colorSchemeManager()->registerProvider(new BatchProcessColorSchemeProvider(this));
         auto batchProcessInterface = new BatchProcessInterface(this);
         auto consoleInterface = new JavaScriptConsoleInterface(this);
         auto fileSystemAccessInterface = new FileSystemAccessInterface(this);

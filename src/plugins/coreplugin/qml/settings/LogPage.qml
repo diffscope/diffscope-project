@@ -194,8 +194,8 @@ ScrollView {
                         color: Theme.foregroundColor(ThemedItem.foregroundLevel)
                         Accessible.role: Accessible.StaticText
                         Accessible.name: text
-                        selectionColor: Theme.accentColor
-                        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                        selectionColor: Theme.textSelectionColor
+                        selectedTextColor: Theme.accentForegroundPrimaryColor
                     }
                     Button {
                         text: qsTr("Open in %1").arg(DesktopServices.fileManagerName)

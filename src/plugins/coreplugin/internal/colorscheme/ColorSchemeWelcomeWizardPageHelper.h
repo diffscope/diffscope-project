@@ -4,14 +4,11 @@
 #ifndef DIFFSCOPE_COREPLUGIN_COLORSCHEMEWELCOMEWIZARDPAGEHELPER_H
 #define DIFFSCOPE_COREPLUGIN_COLORSCHEMEWELCOMEWIZARDPAGEHELPER_H
 
+#include <QObject>
+#include <QVariantList>
 #include <qqmlintegration.h>
 
-#include <QObject>
-#include <QVariant>
-
 namespace Core::Internal {
-
-    class ColorSchemeCollection;
 
     class ColorSchemeWelcomeWizardPageHelper : public QObject {
         Q_OBJECT
@@ -24,7 +21,6 @@ namespace Core::Internal {
         explicit ColorSchemeWelcomeWizardPageHelper(QObject *parent = nullptr);
         ~ColorSchemeWelcomeWizardPageHelper() override;
 
-        static QVariantList internalPresets();
         QVariantList previewPresets() const;
         Q_INVOKABLE void applyInternalPreset(int index);
 
@@ -40,11 +36,10 @@ namespace Core::Internal {
         void currentAccentColorIndexChanged();
 
     private:
-        ColorSchemeCollection *m_colorSchemeCollection{};
         int m_currentPresetIndex{-1};
         int m_currentAccentColorIndex{-1};
     };
 
-} // Core
+}
 
-#endif //DIFFSCOPE_COREPLUGIN_COLORSCHEMEWELCOMEWIZARDPAGEHELPER_H
+#endif // DIFFSCOPE_COREPLUGIN_COLORSCHEMEWELCOMEWIZARDPAGEHELPER_H

@@ -20,6 +20,10 @@ class QQmlEngine;
 class QJSEngine;
 class QWindow;
 
+namespace ColorScheme {
+    class ColorSchemeManager;
+}
+
 namespace DspxProject {
     class CheckerRegistry;
     class Document;
@@ -48,6 +52,7 @@ namespace Core {
         class CorePlugin;
     }
 
+    class ClavierColorSchema;
     class FileOpenDispatcher;
     class ProjectWindowInterface;
     class PropertyEditorManager;
@@ -73,7 +78,9 @@ namespace Core {
         Q_DECLARE_PRIVATE(CoreInterface)
         Q_PROPERTY(QAK::ActionRegistry *actionRegistry READ actionRegistry CONSTANT)
         Q_PROPERTY(QAK::ActionContext *actionContext READ actionContext CONSTANT)
+        Q_PROPERTY(ColorScheme::ColorSchemeManager *colorSchemeManager READ colorSchemeManager CONSTANT)
         Q_PROPERTY(TrackColorSchema *trackColorSchema READ trackColorSchema CONSTANT)
+        Q_PROPERTY(ClavierColorSchema *clavierColorSchema READ clavierColorSchema CONSTANT)
         Q_PROPERTY(SingerCatalog::DefaultLyricManager *defaultLyricManager READ defaultLyricManager CONSTANT)
         Q_PROPERTY(SingerCatalog::SingerRegistry *singerRegistry READ singerRegistry CONSTANT)
         Q_PROPERTY(MixedSingerPresets *mixedSingerPresets READ mixedSingerPresets CONSTANT)
@@ -91,7 +98,10 @@ namespace Core {
         static DspxProject::CheckerRegistry *dspxCheckerRegistry();
         static DspxProject::DocumentPersistenceHookRegistry *dspxPersistenceHookRegistry();
 
+        static ColorScheme::ColorSchemeManager *colorSchemeManager();
+
         static TrackColorSchema *trackColorSchema();
+        static ClavierColorSchema *clavierColorSchema();
 
         static SingerCatalog::DefaultLyricManager *defaultLyricManager();
 

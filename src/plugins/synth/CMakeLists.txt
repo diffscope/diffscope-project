@@ -39,6 +39,7 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
     QT_INCLUDE_PRIVATE
         Core
     LINKS
+        colorscheme
         dspxproject
         ExtensionSystem::ExtensionSystem
         ChorusKit::AppCore

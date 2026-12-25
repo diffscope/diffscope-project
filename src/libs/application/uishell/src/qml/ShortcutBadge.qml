@@ -18,7 +18,7 @@ Rectangle {
     implicitWidth: label.implicitWidth + horizontalPadding * 2
     implicitHeight: label.implicitHeight + verticalPadding * 2
     color: Theme.buttonColor
-    border.color: Theme.borderColor
+    border.color: Theme.controlBorderColor
     radius: 2
     Accessible.role: Accessible.StaticText
     Accessible.name: text

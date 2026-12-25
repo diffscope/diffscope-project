@@ -121,12 +121,12 @@ QtObject {
                                 ? "image://fluent-system-icons/warning"
                                 : ""
                             sourceSize: Qt.size(14, 14)
-                            color: Theme.foregroundColor(SVS.FL_Primary, delegateItem.hasAccentBackground)
+                            color: Theme.foregroundColor(SVS.FL_Primary, delegateItem.effectiveControlType)
                         }
                         Label {
                             Layout.fillWidth: true
                             text: delegateItem.displayName
-                            ThemedItem.foregroundLevel: delegateItem.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                            ThemedItem.controlType: delegateItem.effectiveControlType
                             font: delegateItem.font
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignVCenter
@@ -382,37 +382,24 @@ QtObject {
             readonly property var editingTrackViewModel:
                 projectViewModelContext?.getTrackViewItemFromDocumentItem(
                     contextObject?.editingClip?.clipSequence?.track ?? null) ?? null
-            readonly property color activeCurveColor: editingTrackViewModel?.color ?? Theme.accentColor
-            readonly property color dimmedEditingColor: Qt.rgba(
-                activeCurveColor.r, activeCurveColor.g, activeCurveColor.b,
-                activeCurveColor.a * (2.0 / 3.0))
-            readonly property color foregroundCurveColor: Theme.foregroundPrimaryColor
-            readonly property color finalCurveColor: Theme.foregroundSecondaryColor
-            readonly property color transformCurveColor: Qt.rgba(
-                foregroundCurveColor.r, foregroundCurveColor.g, foregroundCurveColor.b,
-                foregroundCurveColor.a * 0.8125)
-            readonly property color transformDisplayCurveColor: Qt.rgba(
-                transformCurveColor.r, transformCurveColor.g, transformCurveColor.b,
-                transformCurveColor.a * 0.5)
-            readonly property color referenceCurveColor: Qt.rgba(
-                foregroundCurveColor.r, foregroundCurveColor.g, foregroundCurveColor.b,
-                foregroundCurveColor.a * 0.375)
-            readonly property color finalFillColor: Qt.rgba(
-                activeCurveColor.r, activeCurveColor.g, activeCurveColor.b,
-                activeCurveColor.a * 0.125)
-            readonly property color referenceFillColor: Qt.rgba(
-                referenceCurveColor.r, referenceCurveColor.g, referenceCurveColor.b,
-                referenceCurveColor.a / 3.0)
+            readonly property color activeTrackColor: editingTrackViewModel?.color ?? Theme.accentColor
+            readonly property color activeCurveColor:
+                VisualEditorTheme.parameterActiveCurveColorChange.apply(activeTrackColor)
+            readonly property color dimmedEditingColor:
+                VisualEditorTheme.parameterActiveDimmedCurveColorChange.apply(activeTrackColor)
+            readonly property color finalCurveColor: VisualEditorTheme.parameterFinalCurveColor
+            readonly property color transformCurveColor: VisualEditorTheme.parameterTransformCurveColor
+            readonly property color transformDisplayCurveColor: VisualEditorTheme.parameterTransformPassiveCurveColor
+            readonly property color referenceCurveColor: VisualEditorTheme.parameterReferenceCurveColor
+            readonly property color finalFillColor:
+                VisualEditorTheme.parameterFinalFillColorChange.apply(activeCurveColor)
             readonly property real activeFillSupplementAlpha:
-                (activeCurveColor.a * 0.125) / (1.0 - activeCurveColor.a * 0.125)
+                finalFillColor.a >= 1.0 ? 1.0 : finalFillColor.a / (1.0 - finalFillColor.a)
             readonly property color activeFillSupplementColor: Qt.rgba(
-                activeCurveColor.r, activeCurveColor.g, activeCurveColor.b,
+                finalFillColor.r, finalFillColor.g, finalFillColor.b,
                 activeFillSupplementAlpha)
-            readonly property color transparentCurveColor: Qt.rgba(
-                foregroundCurveColor.r, foregroundCurveColor.g, foregroundCurveColor.b, 0.0)
-            readonly property color defaultReferenceColor: Qt.rgba(
-                foregroundCurveColor.r, foregroundCurveColor.g, foregroundCurveColor.b,
-                foregroundCurveColor.a * 0.5)
+            readonly property color referenceFillColor: VisualEditorTheme.parameterReferenceFillColor
+            readonly property color transparentCurveColor: "transparent"
 
             function resetController(controller) {
                 if (!controller)
@@ -652,8 +639,8 @@ QtObject {
                 editLayer: ScopicFlowInternal.ParameterEditorContent.FinalLayer
                 curveColor: parameterRow.finalCurveColor
                 dimmedCurveColor: parameterRow.finalCurveColor
-                fillColor: parameterRow.finalFillColor
-                dimmedFillColor: parameterRow.finalFillColor
+                fillColor: parameterRow.activeFillSupplementColor
+                dimmedFillColor: parameterRow.activeFillSupplementColor
                 accentColor: parameterRow.finalCurveColor
                 referenceColor: parameterRow.finalCurveColor
                 selectedAnchorColor: parameterRow.finalCurveColor
@@ -725,9 +712,8 @@ QtObject {
                 interactionController: parameterRow.editingBinding?.interactionController ?? null
                 timeViewModel: proxyTimeViewModel
                 timeLayoutViewModel: contextObject?.timeLayoutViewModel ?? null
-                Theme.accentColor: parameterRow.activeCurveColor
-                Theme.foregroundSecondaryColor: parameterRow.dimmedEditingColor
-                SFPalette.scaleSecondaryColor: parameterRow.defaultReferenceColor
+                accentColor: parameterRow.activeCurveColor
+                dimmedCurveColor: parameterRow.dimmedEditingColor
             }
 
             ParameterEditor {
@@ -742,10 +728,9 @@ QtObject {
                 interactionController: parameterRow.editingBinding?.transformInteractionController ?? null
                 timeViewModel: proxyTimeViewModel
                 timeLayoutViewModel: contextObject?.timeLayoutViewModel ?? null
-                Theme.accentColor: parameterRow.activeCurveColor
-                Theme.foregroundPrimaryColor: parameterRow.transformCurveColor
-                Theme.foregroundSecondaryColor: parameterRow.transformCurveColor
-                SFPalette.scaleSecondaryColor: parameterRow.defaultReferenceColor
+                accentColor: parameterRow.activeCurveColor
+                curveColor: parameterRow.transformCurveColor
+                dimmedCurveColor: parameterRow.transformCurveColor
             }
 
             ViewLayerHost {
@@ -817,11 +802,7 @@ QtObject {
                             || (!(contextObject?.mouseTrackingDisabled ?? true)
                                 && parameterRow.parameterHovered))
                         && scale.valueIndicatorDisplayString.length > 0
-                    color: Qt.rgba(
-                        Theme.backgroundPrimaryColor.r,
-                        Theme.backgroundPrimaryColor.g,
-                        Theme.backgroundPrimaryColor.b,
-                        Theme.backgroundPrimaryColor.a * 0.5)
+                    color: VisualEditorTheme.parameterValueIndicatorBackgroundColor
 
                     Label {
                         id: valueIndicatorLabel

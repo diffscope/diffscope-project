@@ -243,7 +243,7 @@ T.Button {
         Binding {
             target: singerCard.background
             property: "border.color"
-            value: control.visualFocus ? Theme.navigationColor : Theme.borderColor
+            value: control.visualFocus ? Theme.navigationColor : Theme.controlBorderColor
         }
 
         image: Item {

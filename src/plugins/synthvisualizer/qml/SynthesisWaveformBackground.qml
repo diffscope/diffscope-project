@@ -27,8 +27,7 @@ Loader {
         clipViewModel: control.clipViewModel
         startTick: control.ViewLayer.pianoRollPanelInterface?.timeViewModel?.start ?? 0
         pixelDensity: control.ViewLayer.pianoRollPanelInterface?.timeLayoutViewModel?.pixelDensity ?? 0
-        foregroundColor: waveforms.trackViewModel?.color ?? Theme.accentColor
+        foregroundColor: SynthVisualizerTheme.backgroundWaveformColorChange.apply(waveforms.trackViewModel?.color ?? Theme.accentColor)
         normalizeAmplitude: true
-        waveformOpacity: 0.25
     }
 }

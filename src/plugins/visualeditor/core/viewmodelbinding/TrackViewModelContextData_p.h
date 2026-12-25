@@ -116,6 +116,7 @@ namespace VisualEditor {
         void onItemColorIndicatorClicked(QQuickItem *trackListItem, int index);
 
         QColor trackColorForId(int colorId) const;
+        void applyTrackColors(sflow::TrackViewModel *viewItem, int colorId) const;
         void updateAllTrackColors();
 
         void selectAllClipsOnTrack(int index);

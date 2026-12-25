@@ -217,7 +217,7 @@ QtObject {
                 control.dynamicMixingContext?.interactionController ?? null
             timeViewModel: proxyTimeViewModel
             timeLayoutViewModel: control.contextObject?.timeLayoutViewModel ?? null
-            colors: control.colors.map(c => Qt.rgba(c.r, c.g, c.b, c.a * 0.25))
+            colors: control.colors.map(c => VisualEditorTheme.dynamicMixingFillColorChange.apply(c))
         }
 
         Label {

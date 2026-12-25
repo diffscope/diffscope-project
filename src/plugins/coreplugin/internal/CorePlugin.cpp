@@ -40,6 +40,8 @@
 #include <SVSCraftQuick/MessageBox.h>
 #include <SVSCraftQuick/Theme.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <dspxproject/CheckerRegistry.h>
 #include <dspxproject/DocumentPersistenceHookRegistry.h>
 #include <loadapi/initroutine.h>
@@ -60,8 +62,8 @@
 #include <coreplugin/internal/AppearancePage.h>
 #include <coreplugin/internal/BehaviorPreference.h>
 #include <coreplugin/internal/CloseSaveCheckAddOn.h>
-#include <coreplugin/internal/ColorSchemeCollection.h>
 #include <coreplugin/internal/ColorSchemePage.h>
+#include <coreplugin/internal/CoreColorSchemeProvider.h>
 #include <coreplugin/internal/DocumentPage.h>
 #include <coreplugin/internal/EditActionsAddOn.h>
 #include <coreplugin/internal/FileBackupPage.h>
@@ -291,6 +293,14 @@ namespace Core::Internal {
 
     void CorePlugin::initializeSingletons() {
         new CoreInterface(this);
+        auto *colorSchemeManager = CoreInterface::colorSchemeManager();
+        colorSchemeManager->setUserPresetsDirectory(
+            QDir(ApplicationInfo::applicationLocation(ApplicationInfo::Data)).filePath(QStringLiteral("colorschemes"))
+        );
+        colorSchemeManager->registerProvider(new CoreColorSchemeProvider(this));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("dark"), QStringLiteral(":/diffscope/coreplugin/colorschemes/dark.json"));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("light"), QStringLiteral(":/diffscope/coreplugin/colorschemes/light.json"));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("high-contrast"), QStringLiteral(":/diffscope/coreplugin/colorschemes/high-contrast.json"));
         auto *checkerRegistry = CoreInterface::dspxCheckerRegistry();
         checkerRegistry->registerChecker(new ProjectEditorChecker(checkerRegistry));
         auto *persistenceHookRegistry = CoreInterface::dspxPersistenceHookRegistry();
@@ -473,9 +483,9 @@ namespace Core::Internal {
     }
 
     void CorePlugin::initializeColorScheme() {
-        ColorSchemeCollection collection;
-        collection.load();
-        collection.apply();
+        auto *colorSchemeManager = CoreInterface::colorSchemeManager();
+        CoreColorSchemeProvider::loadPersistedState(colorSchemeManager);
+        colorSchemeManager->apply();
     }
 
     void CorePlugin::initializeJumpList() {

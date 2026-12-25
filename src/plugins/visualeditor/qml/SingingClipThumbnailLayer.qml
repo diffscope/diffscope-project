@@ -15,6 +15,11 @@ Item {
     readonly property ClipViewModel clipViewModel: ViewLayer.clipViewModel
     readonly property PianoRollPanelInterface pianoRollPanelInterface: ViewLayer.pianoRollPanelInterface
     readonly property ProjectViewModelContext projectViewModelContext: ViewLayer.windowHandle?.ProjectViewModelContext.context ?? null
+    readonly property TrackViewModel trackViewModel: projectViewModelContext?.trackListViewModel?.items[clipViewModel?.trackIndex ?? -1] ?? null
+    readonly property color clipBaseColor: (clipViewModel?.mute ?? false)
+        ? SFPalette.clipMuteColor
+        : (trackViewModel?.color ?? Theme.accentColor)
+    readonly property color clipThumbnailColor: VisualEditorTheme.clipThumbnailColorChange.apply(clipBaseColor)
 
     visible: Boolean(clipViewModel?.associatedNoteSequence)
 
@@ -25,7 +30,7 @@ Item {
         clip: true
         NoteThumbnail {
             id: noteThumbnail
-            color: Theme.foregroundOnAccentPrimaryColor
+            color: d.clipThumbnailColor
             noteSequenceViewModel: d.clipViewModel?.associatedNoteSequence ?? null
             x: (-d.clipViewModel?.clipStart ?? 0) * horizontalFactor
             y: -0.5 * (127 - maxKey + 128 - minKey) + 0.5 * noteThumbnailViewport.height
@@ -70,8 +75,8 @@ Item {
             }
         }
         Rectangle {
-            readonly property color baseColor: Theme.foregroundOnAccentPrimaryColor
-            color: Qt.rgba(baseColor.r, baseColor.g, baseColor.b, 0.25 * baseColor.a)
+            readonly property color baseColor: d.clipThumbnailColor
+            color: VisualEditorTheme.clipViewportFillColorChange.apply(baseColor)
             border.color: baseColor
             anchors.fill: parent
         }

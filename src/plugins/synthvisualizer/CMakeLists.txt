@@ -16,12 +16,14 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         Qml
         Quick
     LINKS
+        colorscheme
         dspxproject
         ExtensionSystem::ExtensionSystem
         ChorusKit::AppCore
         QAKCore
         QAKQuick
         svscraft::Core
+        svscraft::Gui
         svscraft::Quick
         talcs::Format
         dspxmodelORM

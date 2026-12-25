@@ -7,7 +7,6 @@ import QtQuick.Layouts
 
 import SVSCraft
 import SVSCraft.UIComponents
-
 import dev.sjimo.ScopicFlow
 
 import DiffScope.CompressorEffectsUnit
@@ -48,20 +47,18 @@ ColumnLayout {
 
             Layout.fillHeight: true
             Layout.fillWidth: true
-            border.color: Theme.borderColor
+            border.color: Theme.containerBorderColor
             border.width: 1
-            color: Theme.backgroundTertiaryColor
+            color: AudioTheme.graphBackgroundColor
             radius: 0
 
             Canvas {
                 id: graph
 
-                readonly property color activeFillColor: Qt.rgba(
-                    Theme.accentColor.r, Theme.accentColor.g,
-                    Theme.accentColor.b, Theme.accentColor.a * 0.18)
-                readonly property color guideColor: Theme.borderColor
-                readonly property color inputColor: Theme.foregroundSecondaryColor
-                readonly property color outputColor: Theme.accentColor
+                readonly property color activeFillColor: AudioTheme.graphSpectrumFillColor
+                readonly property color guideColor: AudioTheme.graphGridColor
+                readonly property color inputColor: AudioTheme.graphReferenceCurveColor
+                readonly property color outputColor: AudioTheme.graphActiveCurveColor
                 readonly property double maximumDb: 0
                 readonly property double minimumDb: -96
 
@@ -219,7 +216,7 @@ ColumnLayout {
             Rectangle {
                 anchors.left: parent.left
                 anchors.right: parent.right
-                color: Theme.foregroundPrimaryColor
+                color: AudioTheme.graphThresholdLineColor
                 height: 1
                 y: Math.round((1 - levelMeterArea.normalizedThreshold)
                               * (levelMeterArea.height - height))

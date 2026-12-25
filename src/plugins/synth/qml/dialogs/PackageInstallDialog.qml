@@ -117,7 +117,8 @@ Window {
                         ThemedItem.controlType: highlighted ? SVS.CT_Accent : SVS.CT_Normal
                         Accessible.name: model.filePath + "\n" + model.packageLabel
                         Accessible.description: statusText
-                        readonly property color statusColor: hasAccentBackground ? Theme.foregroundOnAccentSecondaryColor :
+                        readonly property color statusColor: effectiveControlType !== SVS.CT_Normal
+                                                            ? Theme.foregroundColor(SVS.FL_Secondary, effectiveControlType) :
                                                             error ? Theme.errorColor :
                                                             warning ? Theme.warningColor : Theme.foregroundSecondaryColor
                         background: ButtonRectangle {
@@ -134,7 +135,7 @@ Window {
                                 Label {
                                     Layout.fillWidth: true
                                     text: packageDelegate.model.filePath
-                                    ThemedItem.foregroundLevel: packageDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                                    ThemedItem.controlType: packageDelegate.effectiveControlType
                                     textFormat: Text.PlainText
                                     font.weight: Font.DemiBold
                                     elide: Text.ElideMiddle
@@ -144,7 +145,8 @@ Window {
                                     text: packageDelegate.model.packageLabel
                                     textFormat: Text.PlainText
                                     elide: Text.ElideRight
-                                    ThemedItem.foregroundLevel: packageDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
+                                    ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                    ThemedItem.controlType: packageDelegate.effectiveControlType
                                 }
                             }
 
@@ -176,7 +178,7 @@ Window {
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 1
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                 }
 
                 RowLayout {

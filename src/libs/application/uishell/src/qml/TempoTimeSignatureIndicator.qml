@@ -28,7 +28,7 @@ Item {
         anchors.fill: parent
         visible: control.backgroundVisible
         color: Theme.backgroundTertiaryColor
-        border.color: Theme.borderColor
+        border.color: Theme.controlBorderColor
         radius: 4
     }
 

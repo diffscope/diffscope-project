@@ -18,6 +18,7 @@ namespace DeEsserEffectsUnit::Internal {
         QML_ELEMENT
         Q_PROPERTY(DeEsserEffectsUnit *effectsUnit READ effectsUnit WRITE setEffectsUnit NOTIFY effectsUnitChanged)
         Q_PROPERTY(QColor spectrumColor READ spectrumColor WRITE setSpectrumColor NOTIFY spectrumColorChanged)
+        Q_PROPERTY(QColor spectrumStrokeColor READ spectrumStrokeColor WRITE setSpectrumStrokeColor NOTIFY spectrumStrokeColorChanged)
 
     public:
         explicit DeEsserSpectrumGraph(QQuickItem *parent = nullptr);
@@ -27,10 +28,13 @@ namespace DeEsserEffectsUnit::Internal {
         void setEffectsUnit(DeEsserEffectsUnit *effectsUnit);
         QColor spectrumColor() const;
         void setSpectrumColor(const QColor &color);
+        QColor spectrumStrokeColor() const;
+        void setSpectrumStrokeColor(const QColor &color);
 
     Q_SIGNALS:
         void effectsUnitChanged();
         void spectrumColorChanged();
+        void spectrumStrokeColorChanged();
 
     protected:
         QSGNode *updatePaintNode(QSGNode *oldNode,
@@ -41,6 +45,7 @@ namespace DeEsserEffectsUnit::Internal {
     private:
         QPointer<DeEsserEffectsUnit> m_effectsUnit;
         QColor m_spectrumColor;
+        QColor m_spectrumStrokeColor;
     };
 
 }

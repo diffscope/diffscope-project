@@ -16,5 +16,6 @@ IconImage {
     source: "image://fluent-system-icons/" + (severity === DocumentProblems.Error ? "error_circle"
         : severity === DocumentProblems.Warning ? "warning" : "info")
         + "?size=" + size + (regular ? "&style=regular" : "")
-    color: severity === DocumentProblems.Error ? Theme.errorColor : Theme.warningColor
+    color: severity === DocumentProblems.Error ? Theme.errorColor
+        : severity === DocumentProblems.Warning ? Theme.warningColor : Theme.infoColor
 }

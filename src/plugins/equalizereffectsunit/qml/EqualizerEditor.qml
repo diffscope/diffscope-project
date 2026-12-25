@@ -80,10 +80,10 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.minimumHeight: 120
         Layout.preferredHeight: 120
-        border.color: Theme.borderColor
+        border.color: Theme.containerBorderColor
         border.width: 1
         clip: true
-        color: Theme.backgroundTertiaryColor
+        color: AudioTheme.graphBackgroundColor
         radius: 0
 
         Item {
@@ -98,11 +98,10 @@ ColumnLayout {
             EqualizerGraph {
                 anchors.fill: parent
                 effectsUnit: editor.effectsUnit
-                guideColor: Theme.borderColor
-                responseColor: Theme.foregroundPrimaryColor
-                spectrumColor: Qt.rgba(
-                    Theme.accentColor.r, Theme.accentColor.g,
-                    Theme.accentColor.b, Theme.accentColor.a * 0.18)
+                guideColor: AudioTheme.graphGridColor
+                responseColor: AudioTheme.graphResponseCurveColor
+                spectrumColor: AudioTheme.graphSpectrumFillColor
+                spectrumStrokeColor: AudioTheme.graphSpectrumStrokeColor
             }
 
             MouseArea {
@@ -161,7 +160,7 @@ ColumnLayout {
                         color: controlPoint.pointColor
                         border.color: controlPoint.selected
                             ? Theme.foregroundPrimaryColor
-                            : Theme.borderColor
+                            : Theme.controlBorderColor
                         border.width: controlPoint.selected ? 2 : 1
                     }
 

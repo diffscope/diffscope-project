@@ -90,10 +90,10 @@ ColumnLayout {
 
             Layout.fillHeight: true
             Layout.fillWidth: true
-            border.color: Theme.borderColor
+            border.color: Theme.containerBorderColor
             border.width: 1
             clip: true
-            color: Theme.backgroundTertiaryColor
+            color: AudioTheme.graphBackgroundColor
             radius: 0
 
             Item {
@@ -108,20 +108,15 @@ ColumnLayout {
                 DeEsserSpectrumGraph {
                     anchors.fill: parent
                     effectsUnit: editor.effectsUnit
-                    spectrumColor: Qt.rgba(
-                        Theme.accentColor.r, Theme.accentColor.g,
-                        Theme.accentColor.b, Theme.accentColor.a * 0.18)
+                    spectrumColor: AudioTheme.graphSpectrumFillColor
+                    spectrumStrokeColor: AudioTheme.graphSpectrumStrokeColor
                 }
 
                 Rectangle {
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    color: Qt.rgba(
-                        Theme.foregroundPrimaryColor.r,
-                        Theme.foregroundPrimaryColor.g,
-                        Theme.foregroundPrimaryColor.b,
-                        Theme.foregroundPrimaryColor.a * 0.12)
+                    color: AudioTheme.graphInactiveMaskColor
                     width: Math.max(0, editor.xFromFrequency(editor.leftFrequencyHz))
                     z: 1
                 }
@@ -130,11 +125,7 @@ ColumnLayout {
                     anchors.right: parent.right
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    color: Qt.rgba(
-                        Theme.foregroundPrimaryColor.r,
-                        Theme.foregroundPrimaryColor.g,
-                        Theme.foregroundPrimaryColor.b,
-                        Theme.foregroundPrimaryColor.a * 0.12)
+                    color: AudioTheme.graphInactiveMaskColor
                     width: Math.max(
                         0, parent.width
                             - editor.xFromFrequency(editor.rightFrequencyHz))
@@ -148,7 +139,7 @@ ColumnLayout {
                                   - width * 0.5)
                     width: 2
                     height: parent.height
-                    color: Theme.foregroundPrimaryColor
+                    color: AudioTheme.graphThresholdLineColor
                     z: 2
 
                     MouseArea {
@@ -194,7 +185,7 @@ ColumnLayout {
                                   - width * 0.5)
                     width: 2
                     height: parent.height
-                    color: Theme.foregroundPrimaryColor
+                    color: AudioTheme.graphThresholdLineColor
                     z: 2
 
                     MouseArea {
@@ -288,7 +279,7 @@ ColumnLayout {
             Rectangle {
                 anchors.left: parent.left
                 anchors.right: parent.right
-                color: Theme.foregroundPrimaryColor
+                color: AudioTheme.graphThresholdLineColor
                 height: 1
                 y: Math.round((1 - levelMeterArea.normalizedThreshold)
                               * (levelMeterArea.height - height))

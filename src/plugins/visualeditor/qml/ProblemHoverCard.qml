@@ -177,8 +177,8 @@ Item {
                                 selectByMouse: true
                                 activeFocusOnTab: true
                                 color: Theme.foregroundPrimaryColor
-                                selectionColor: Theme.accentColor
-                                selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+                                selectionColor: Theme.textSelectionColor
+                                selectedTextColor: Theme.accentForegroundPrimaryColor
                                 font: Theme.font
                                 Accessible.role: Accessible.StaticText
                                 Accessible.name: text
@@ -191,7 +191,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 1
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                     visible: details.hasFooter
                 }
 

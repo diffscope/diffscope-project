@@ -15,6 +15,11 @@ Loader {
 
     readonly property ClipViewModel clipViewModel: ViewLayer.clipViewModel
     readonly property ProjectViewModelContext projectViewModelContext: ViewLayer.windowHandle?.ProjectViewModelContext.context ?? null
+    readonly property TrackViewModel trackViewModel: projectViewModelContext?.trackListViewModel?.items[clipViewModel?.trackIndex ?? -1] ?? null
+    readonly property color clipBaseColor: (clipViewModel?.mute ?? false)
+        ? SFPalette.clipMuteColor
+        : (trackViewModel?.color ?? Theme.accentColor)
+    readonly property color clipThumbnailColor: VisualEditorTheme.clipThumbnailColorChange.apply(clipBaseColor)
     readonly property DspxModel.AudioClip audioClip: {
         const clip = clipViewModel ? projectViewModelContext?.getClipDocumentItemFromViewItem(clipViewModel) : null
         return clip?.kind === DspxModel.Clip.Audio ? clip : null
@@ -32,6 +37,6 @@ Loader {
         projectWindowInterface: thumbnailLoader.ViewLayer.windowHandle
         viewportOffset: thumbnailLoader.visibleClipRect.x * ticksPerPixel
         viewportLength: thumbnailLoader.visibleClipRect.width * ticksPerPixel
-        color: Theme.foregroundOnAccentPrimaryColor
+        color: thumbnailLoader.clipThumbnailColor
     }
 }

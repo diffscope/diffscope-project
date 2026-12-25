@@ -3,24 +3,47 @@
 
 #include "ColorSchemePage.h"
 
-#include <QApplication>
 #include <QLoggingCategory>
 #include <QQmlComponent>
 #include <QQmlEngine>
-#include <QRegularExpression>
+#include <QWindow>
 
 #include <CoreApi/runtimeinterface.h>
 
-#include <SVSCraftQuick/Theme.h>
+#include <SVSCraftQuick/MessageBox.h>
 
-#include <coreplugin/internal/ColorSchemeCollection.h>
+#include <colorscheme/ColorSchemeManager.h>
+#include <colorscheme/ColorSchemePresetInfo.h>
+
+#include <coreplugin/CoreInterface.h>
+#include <coreplugin/internal/CoreColorSchemeProvider.h>
 
 namespace Core::Internal {
 
     Q_STATIC_LOGGING_CATEGORY(lcColorSchemePage, "diffscope.core.colorscheme")
 
-    ColorSchemePage::ColorSchemePage(QObject *parent) : ISettingPage("org.diffscope.core.ColorScheme", parent) {
-        m_collection = new ColorSchemeCollection(this);
+    namespace {
+
+        QString localizedPresetName(const ColorScheme::ColorSchemePresetInfo &info) {
+            if (!info.isBuiltIn()) {
+                return info.name();
+            }
+            if (info.id() == u"dark") {
+                return ColorSchemePage::tr("DiffScope Dark");
+            }
+            if (info.id() == u"light") {
+                return ColorSchemePage::tr("DiffScope Light");
+            }
+            if (info.id() == u"high-contrast") {
+                return ColorSchemePage::tr("DiffScope High Contrast");
+            }
+            return info.name();
+        }
+
+    }
+
+    ColorSchemePage::ColorSchemePage(QObject *parent)
+        : ISettingPage("org.diffscope.core.ColorScheme", parent) {
         setTitle(tr("Color Scheme"));
         setDescription(tr("Configure the colors and visual effects of various components"));
     }
@@ -28,6 +51,7 @@ namespace Core::Internal {
     ColorSchemePage::~ColorSchemePage() {
         delete m_widget;
     }
+
     bool ColorSchemePage::matches(const QString &word) {
         return ISettingPage::matches(word) || widgetMatches(word);
     }
@@ -37,16 +61,16 @@ namespace Core::Internal {
     }
 
     QObject *ColorSchemePage::widget() {
-        if (m_widget)
+        if (m_widget) {
             return m_widget;
+        }
         qCDebug(lcColorSchemePage) << "Creating widget";
         QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "ColorSchemePage");
         if (component.isError()) {
             qFatal() << component.errorString();
         }
         m_widget = component.createWithInitialProperties({
-            {"pageHandle", QVariant::fromValue(this)},
-            {"collection", QVariant::fromValue(m_collection)},
+            {QStringLiteral("pageHandle"), QVariant::fromValue(this)},
         });
         if (!m_widget) {
             qFatal() << component.errorString();
@@ -54,286 +78,244 @@ namespace Core::Internal {
         m_widget->setParent(this);
         return m_widget;
     }
+
     void ColorSchemePage::beginSetting() {
         qCInfo(lcColorSchemePage) << "Beginning setting";
         widget();
-        m_collection->load();
+        auto *manager = CoreInterface::colorSchemeManager();
+        manager->reloadUserPresets();
+        m_selectedPresetId = manager->currentPresetId();
+        m_showingUnsaved = manager->hasRuntimeOverride();
+        m_selectedUnsaved = m_showingUnsaved;
+        syncPresetsModel();
+        m_started = true;
         m_widget->setProperty("started", true);
         ISettingPage::beginSetting();
     }
+
     bool ColorSchemePage::accept() {
         qCInfo(lcColorSchemePage) << "Accepting";
-        m_collection->save();
-        m_collection->apply();
+        auto *manager = CoreInterface::colorSchemeManager();
+        if (!m_selectedUnsaved && !m_selectedPresetId.isEmpty() && manager->hasPreset(m_selectedPresetId)) {
+            manager->setCurrentPresetId(m_selectedPresetId);
+            manager->clearRuntimeOverride();
+        }
+        CoreColorSchemeProvider::savePersistedState(manager);
+        manager->apply();
         return ISettingPage::accept();
     }
 
     void ColorSchemePage::endSetting() {
         qCInfo(lcColorSchemePage) << "Ending setting";
-        m_widget->setProperty("started", false);
+        m_started = false;
+        if (m_widget) {
+            m_widget->setProperty("started", false);
+        }
         ISettingPage::endSetting();
     }
 
-    static QString colorToRgba(const QColor &color) {
-        return QStringLiteral("rgba(%1, %2, %3, %4)").arg(color.red()).arg(color.green()).arg(color.blue()).arg(color.alphaF());
+    QVariantList ColorSchemePage::presets() const {
+        return m_presets;
     }
 
-    QString ColorSchemePage::colorChangeProperties(const SVS::ColorChange &colorChange) {
-        struct A {
-            qintptr data;
-            int type;
-        };
-        QStringList ret;
-        for (const auto &filter : colorChange) {
-            auto [data, type] = std::bit_cast<A>(filter);
-            switch (type) {
-                case 0: { // Alpha
-                    ret << tr("Alpha: %L1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 1: { // Saturation
-                    ret << tr("Saturation (HSV): %L1")
-                               .arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 2: { // Value
-                    ret << tr("Value: %L1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 3: { // HslSaturation
-                    ret << tr("Saturation (HSL): %L1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 4: { // Lightness
-                    ret << tr("Lightness: %L1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 5: { // Lighter
-                    ret << tr("QColor::lighter(): %L1").arg(static_cast<int>(data));
-                    break;
-                }
-                case 6: { // TopBlend
-                    ret << tr("Top Blend: %1").arg(colorToRgba(QColor::fromRgba(static_cast<QRgb>(data))));
-                    break;
-                }
-                case 7: { // BottomBlend
-                    ret << tr("Bottom Blend: %1").arg(colorToRgba(QColor::fromRgba(static_cast<QRgb>(data))));
-                    break;
-                }
-                case 8: { // OkLabLighter
-                    ret << tr("OkLab Lighter: %L1").arg(std::bit_cast<double>(data));
-                    break;
+    int ColorSchemePage::selectedPresetIndex() const {
+        if (m_selectedUnsaved) {
+            for (int i = 0; i < m_presets.size(); ++i) {
+                if (m_presets.at(i).toMap().value(QStringLiteral("unsaved")).toBool()) {
+                    return i;
                 }
             }
         }
-        return ret.join("\n");
-    }
-    QString ColorSchemePage::colorChangePropertiesEditText(const SVS::ColorChange &colorChange) {
-        struct A {
-            qintptr data;
-            int type;
-        };
-        QStringList ret;
-        for (const auto &filter : colorChange) {
-            auto [data, type] = std::bit_cast<A>(filter);
-            switch (type) {
-                case 0: { // Alpha
-                    ret << QStringLiteral("alpha: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 1: { // Saturation
-                    ret << QStringLiteral("saturation: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 2: { // Value
-                    ret << QStringLiteral("value: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 3: { // HslSaturation
-                    ret << QStringLiteral("hsl-saturation: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 4: { // Lightness
-                    ret << QStringLiteral("lightness: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
-                case 5: { // Lighter
-                    ret << QStringLiteral("lighter: %1").arg(static_cast<int>(data));
-                    break;
-                }
-                case 6: { // TopBlend
-                    ret << QStringLiteral("top-blend: %1").arg(colorToRgba(QColor::fromRgba(static_cast<QRgb>(data))));
-                    break;
-                }
-                case 7: { // BottomBlend
-                    ret << QStringLiteral("bottom-blend: %1").arg(colorToRgba(QColor::fromRgba(static_cast<QRgb>(data))));
-                    break;
-                }
-                case 8: { // OkLabLighter
-                    ret << QStringLiteral("oklab-lighter: %1").arg(std::bit_cast<double>(data));
-                    break;
-                }
+        for (int i = 0; i < m_presets.size(); ++i) {
+            const auto entry = m_presets.at(i).toMap();
+            if (!entry.value(QStringLiteral("unsaved")).toBool()
+                && entry.value(QStringLiteral("id")).toString() == m_selectedPresetId) {
+                return i;
             }
         }
-        return ret.join("\n");
+        return m_presets.isEmpty() ? -1 : 0;
     }
 
-    static QColor parseColor(const QString &colorStr) {
-        QString str = colorStr.trimmed();
-
-        QColor namedColor(str);
-        if (namedColor.isValid()) {
-            return namedColor;
+    QString ColorSchemePage::selectedPresetName() const {
+        const int idx = selectedPresetIndex();
+        if (idx < 0 || idx >= m_presets.size()) {
+            return {};
         }
+        return m_presets.at(idx).toMap().value(QStringLiteral("name")).toString();
+    }
 
-        QRegularExpression rgbRegex(R"(^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$)");
-        QRegularExpressionMatch match = rgbRegex.match(str);
+    bool ColorSchemePage::isSelectedPresetBuiltIn() const {
+        const int idx = selectedPresetIndex();
+        if (idx < 0 || idx >= m_presets.size()) {
+            return true;
+        }
+        return m_presets.at(idx).toMap().value(QStringLiteral("builtIn")).toBool();
+    }
 
-        if (match.hasMatch()) {
-            bool rOk, gOk, bOk;
-            int r = match.captured(1).toInt(&rOk);
-            int g = match.captured(2).toInt(&gOk);
-            int b = match.captured(3).toInt(&bOk);
+    bool ColorSchemePage::isSelectedPresetUnsaved() const {
+        const int idx = selectedPresetIndex();
+        if (idx < 0 || idx >= m_presets.size()) {
+            return false;
+        }
+        return m_presets.at(idx).toMap().value(QStringLiteral("unsaved")).toBool();
+    }
 
-            if (!rOk || !gOk || !bOk || r < 0 || r > 255 || g < 0 || g > 255 || b < 0 || b > 255) {
-                return QColor(); // Invalid RGB values
-            }
-
-            if (match.capturedLength(4) > 0) {
-                bool aOk;
-                double a = match.captured(4).toDouble(&aOk);
-                if (!aOk || a < 0.0 || a > 1.0) {
-                    return QColor();
-                }
-                return QColor(r, g, b, static_cast<int>(a * 255));
+    void ColorSchemePage::selectPreset(int index) {
+        if (index < 0 || index >= m_presets.size()) {
+            return;
+        }
+        const auto entry = m_presets.at(index).toMap();
+        const bool isUnsaved = entry.value(QStringLiteral("unsaved")).toBool();
+        const QString newId = entry.value(QStringLiteral("id")).toString();
+        if (isUnsaved == m_selectedUnsaved && (isUnsaved || newId == m_selectedPresetId)) {
+            return;
+        }
+        if (isUnsaved) {
+            m_selectedUnsaved = true;
+            Q_EMIT selectedPresetChanged();
+        } else {
+            m_selectedPresetId = newId;
+            m_selectedUnsaved = false;
+            if (m_showingUnsaved) {
+                m_showingUnsaved = false;
+                syncPresetsModel();
             } else {
-                return QColor(r, g, b);
+                Q_EMIT selectedPresetChanged();
             }
         }
-
-        return {};
+        if (m_started) {
+            markDirty();
+        }
     }
 
-    SVS::ColorChange ColorSchemePage::propertiesEditTextToColorChange(const QString &text) {
-        SVS::ColorChange ret;
-
-        QStringList declarations = text.split('\n');
-        int lineNumber = 1;
-
-        for (const QString &declaration : declarations) {
-            QString decl = declaration.trimmed();
-            if (decl.isEmpty()) {
-                lineNumber++;
-                continue;
-            }
-
-            int colonIndex = decl.indexOf(':');
-            if (colonIndex <= 0) {
-                RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Missing colon in declaration").arg(lineNumber));
-                return {};
-            }
-
-            QString propertyName = decl.left(colonIndex).trimmed();
-            QString propertyValue = decl.mid(colonIndex + 1).trimmed();
-
-            if (propertyName.isEmpty()) {
-                RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Empty property name").arg(lineNumber));
-                return {};
-            }
-
-            if (propertyValue.isEmpty()) {
-                RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Empty property value").arg(lineNumber));
-                return {};
-            }
-
-            if (propertyName == "alpha") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'alpha' value").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::AlphaColorFilter(value));
-            } else if (propertyName == "saturation") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'saturation' value").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::SaturationColorFilter(value));
-            } else if (propertyName == "value") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'value' value").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::ValueColorFilter(value));
-            } else if (propertyName == "hsl-saturation") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'hsl-saturation' value").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::HslSaturationColorFilter(value));
-            } else if (propertyName == "lightness") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'lightness' value").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::LightnessColorFilter(value));
-            } else if (propertyName == "lighter") {
-                bool ok;
-                int value = propertyValue.toInt(&ok);
-                if (!ok || value <= 0) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'lighter' value (must be a positive integer)").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::LighterColorChange(value));
-            } else if (propertyName == "top-blend") {
-                QColor color = parseColor(propertyValue);
-                if (!color.isValid()) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid color value for 'top-blend'").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::TopBlendColorFilter(color));
-            } else if (propertyName == "bottom-blend") {
-                QColor color = parseColor(propertyValue);
-                if (!color.isValid()) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid color value for 'bottom-blend'").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::BottomBlendColorFilter(color));
-            } else if (propertyName == "oklab-lighter") {
-                bool ok;
-                double value = propertyValue.toDouble(&ok);
-                if (!ok || value <= 0) {
-                    RuntimeInterface::qmlEngine()->throwError(tr("Syntax error at line %L1: Invalid 'oklab-lighter' value (must be a positive number)").arg(lineNumber));
-                    return {};
-                }
-                ret.append(SVS::OkLabLighterColorChange(value));
-            } else {
-                RuntimeInterface::qmlEngine()->throwError(
-                    tr("Syntax error at line %L1: Unknown property '%2'").arg(lineNumber).arg(propertyName)
-                );
-                return {};
-            }
-
-            lineNumber++;
+    bool ColorSchemePage::presetExists(const QString &name) const {
+        const QString trimmed = name.trimmed();
+        if (trimmed.isEmpty()) {
+            return false;
         }
+        const auto infos = CoreInterface::colorSchemeManager()->presets();
+        for (const auto &info : infos) {
+            if (!info.isBuiltIn() && info.name() == trimmed) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-        return ret;
+    void ColorSchemePage::savePresetAs(QWindow *window, const QString &name) {
+        auto *manager = CoreInterface::colorSchemeManager();
+        QString savedId;
+        QString errorMessage;
+        if (!manager->saveUserPreset(m_selectedPresetId, name, m_selectedUnsaved, &savedId, &errorMessage)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Save Preset"), errorMessage);
+            return;
+        }
+        m_selectedPresetId = savedId;
+        m_showingUnsaved = false;
+        m_selectedUnsaved = false;
+        syncPresetsModel();
+        if (m_started) {
+            markDirty();
+        }
+    }
+
+    void ColorSchemePage::renameSelectedPreset(QWindow *window, const QString &newName) {
+        auto *manager = CoreInterface::colorSchemeManager();
+        QString errorMessage;
+        if (!manager->renameUserPreset(m_selectedPresetId, newName, &errorMessage)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Rename Preset"), errorMessage);
+            return;
+        }
+        syncPresetsModel();
+        if (m_started) {
+            markDirty();
+        }
+    }
+
+    void ColorSchemePage::removeSelectedPreset(QWindow *window) {
+        auto *manager = CoreInterface::colorSchemeManager();
+        const bool wasActive = m_selectedPresetId == manager->currentPresetId();
+        QString errorMessage;
+        if (!manager->removeUserPreset(m_selectedPresetId, &errorMessage)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Delete Preset"), errorMessage);
+            return;
+        }
+        m_selectedPresetId = manager->currentPresetId();
+        m_showingUnsaved = false;
+        m_selectedUnsaved = false;
+        syncPresetsModel();
+        if (wasActive) {
+            CoreColorSchemeProvider::savePersistedState(manager);
+            manager->apply();
+        }
+        if (m_started) {
+            markDirty();
+        }
+    }
+
+    void ColorSchemePage::importPreset(QWindow *window, const QUrl &fileUrl) {
+        auto *manager = CoreInterface::colorSchemeManager();
+        QString importedId;
+        QString errorMessage;
+        if (!manager->importPresetFromFile(fileUrl.toLocalFile(), &importedId, &errorMessage)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Import Preset"), errorMessage);
+            return;
+        }
+        m_selectedPresetId = importedId;
+        m_showingUnsaved = false;
+        m_selectedUnsaved = false;
+        syncPresetsModel();
+        if (m_started) {
+            markDirty();
+        }
+    }
+
+    void ColorSchemePage::exportPreset(QWindow *window, const QUrl &fileUrl) const {
+        if (m_selectedUnsaved) {
+            return;
+        }
+        auto *manager = CoreInterface::colorSchemeManager();
+        QString errorMessage;
+        if (!manager->exportPresetToFile(m_selectedPresetId, fileUrl.toLocalFile(), &errorMessage, false)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Export Preset"), errorMessage);
+        }
     }
 
     bool ColorSchemePage::widgetMatches(const QString &word) {
         widget();
-        auto matcher = m_widget->property("matcher").value<QObject *>();
+        auto *matcher = m_widget->property("matcher").value<QObject *>();
         bool ret = false;
         QMetaObject::invokeMethod(matcher, "matches", qReturnArg(ret), word);
         return ret;
     }
+
+    void ColorSchemePage::syncPresetsModel() {
+        auto *manager = CoreInterface::colorSchemeManager();
+        const auto infos = manager->presets();
+        QVariantList list;
+        list.reserve(infos.size() + (m_showingUnsaved ? 1 : 0));
+        for (const auto &info : infos) {
+            list.append(QVariantMap{
+                {QStringLiteral("id"), info.id()},
+                {QStringLiteral("name"), localizedPresetName(info)},
+                {QStringLiteral("builtIn"), info.isBuiltIn()},
+                {QStringLiteral("unsaved"), false},
+            });
+        }
+        if (m_showingUnsaved) {
+            list.append(QVariantMap{
+                {QStringLiteral("id"), QString{}},
+                {QStringLiteral("name"), tr("(Unsaved preset)")},
+                {QStringLiteral("builtIn"), true},
+                {QStringLiteral("unsaved"), true},
+            });
+        }
+        m_presets = std::move(list);
+        if (!m_selectedUnsaved && !manager->hasPreset(m_selectedPresetId) && !infos.isEmpty()) {
+            m_selectedPresetId = infos.first().id();
+        }
+        Q_EMIT presetsChanged();
+        Q_EMIT selectedPresetChanged();
+    }
+
 }

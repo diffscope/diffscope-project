@@ -37,6 +37,7 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         QuickControls2
         QuickTemplates2
     LINKS
+        colorscheme
         dspxproject
         ExtensionSystem::ExtensionSystem
         ChorusKit::AppCore
@@ -81,4 +82,12 @@ qt_add_resources(${PROJECT_NAME} logos
     PREFIX /diffscope/coreplugin/logos
     BASE res/logos
     FILES ${_res_logos}
+)
+
+file(GLOB _res_colorschemes res/colorschemes/*.json)
+
+qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_colorschemes
+    PREFIX /diffscope/coreplugin/colorschemes
+    BASE res/colorschemes
+    FILES ${_res_colorschemes}
 )

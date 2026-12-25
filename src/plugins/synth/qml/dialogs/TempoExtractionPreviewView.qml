@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import SVSCraft
 import SVSCraft.UIComponents
 
+import DiffScope.Audio
 import DiffScope.Synth
 
 ColumnLayout {
@@ -69,7 +70,7 @@ ColumnLayout {
                     anchors.right: parent.right
                     width: 5
                     height: 1
-                    color: Theme.borderColor
+                    color: AudioTheme.graphGridColor
                 }
                 Label {
                     anchors.right: tick.left
@@ -154,7 +155,7 @@ ColumnLayout {
                     Layout.preferredWidth: 1
                     Layout.fillHeight: true
                     visible: !tempoSettings.stacked
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                 }
                 StackLayout {
                     id: tempoPages
@@ -455,7 +456,7 @@ ColumnLayout {
                 anchors.fill: parent
                 waveformMipmap: view.preview.waveform
                 waveformOffset: (view.preview.viewStart - view.preview.begin) * view.preview.waveformRate
-                color: Theme.foregroundSecondaryColor
+                color: AudioTheme.graphReferenceCurveColor
                 waveformSections: [{
                     start: 0,
                     end: 1,
@@ -467,8 +468,8 @@ ColumnLayout {
                 preview: view.preview
                 plot: TempoExtractionPlot.Beats
                 candidateVisible: candidateBox.checked
-                color: Qt.rgba(Theme.accentColor.r, Theme.accentColor.g, Theme.accentColor.b, Theme.accentColor.a * 0.45)
-                detectedColor: Theme.foregroundPrimaryColor
+                color: SynthTheme.tempoPlotCandidateBeatColor
+                detectedColor: SynthTheme.tempoPlotDetectedBeatColor
             }
             Playhead {
                 preview: view.preview
@@ -532,7 +533,7 @@ ColumnLayout {
                 anchors.fill: parent
                 preview: view.preview
                 plot: TempoExtractionPlot.Tempo
-                color: Theme.accentColor
+                color: AudioTheme.graphActiveCurveColor
                 Accessible.role: Accessible.Graphic
                 Accessible.name: qsTr("Extracted Tempo")
                 HoverHandler {
@@ -583,8 +584,8 @@ ColumnLayout {
                 anchors.fill: parent
                 preview: view.preview
                 plot: TempoExtractionPlot.Deviation
-                color: Theme.accentColor
-                gridColor: Theme.borderColor
+                color: AudioTheme.graphActiveCurveColor
+                gridColor: AudioTheme.graphGridColor
                 Accessible.role: Accessible.Graphic
                 Accessible.name: qsTr("Beat Deviation")
             }

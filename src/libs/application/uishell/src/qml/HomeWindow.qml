@@ -292,8 +292,7 @@ Window {
                                         horizontalAlignment: Text.AlignHCenter
                                         font.pixelSize: 10
                                         text: button.pane.badgeNumber.toLocaleString()
-                                        ThemedItem.foregroundLevel: button.pane.badgeType === SVS.CT_Normal
-                                                                   ? SVS.FL_Primary : SVS.FL_OnAccentPrimary
+                                        ThemedItem.controlType: button.pane.badgeType
                                     }
                                 }
                                 onClicked: () => {

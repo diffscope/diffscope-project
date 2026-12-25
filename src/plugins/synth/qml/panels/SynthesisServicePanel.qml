@@ -90,7 +90,7 @@ QtObject {
                         property bool expanded: false
                         readonly property int taskCount: model.taskCount
                         readonly property bool hasTasks: taskCount > 0
-                        readonly property color statusColor: model.healthStatus === 4 ? Theme.errorColor : model.healthStatus === 3 ? Theme.accentColor : model.healthStatus === 2 ? Theme.warningColor : Theme.foregroundSecondaryColor
+                        readonly property color statusColor: model.healthStatus === 4 ? Theme.errorColor : model.healthStatus === 3 ? Theme.successColor : model.healthStatus === 2 ? Theme.warningColor : Theme.foregroundSecondaryColor
                         readonly property string statusDetails: {
                             let lines = [];
                             if (model.lastHealthCheck)
@@ -113,7 +113,7 @@ QtObject {
                         background: Rectangle {
                             color: Theme.backgroundSecondaryColor
                             border.width: 1
-                            border.color: Theme.borderColor
+                            border.color: Theme.containerBorderColor
                             radius: 4
                         }
 
@@ -215,7 +215,7 @@ QtObject {
                                 visible: serviceDelegate.expanded && serviceDelegate.hasTasks
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 1
-                                color: Theme.borderColor
+                                color: Theme.separatorColor
                             }
 
                             ColumnLayout {

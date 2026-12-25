@@ -133,7 +133,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: 1
-                        color: Theme.borderColor
+                        color: Theme.separatorColor
                     }
 
                     RowLayout {

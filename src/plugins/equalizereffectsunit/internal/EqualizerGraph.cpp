@@ -82,7 +82,8 @@ namespace EqualizerEffectsUnit::Internal {
                              float width,
                              float height,
                              const QColor &responseColor,
-                             const QColor &spectrumColor) {
+                             const QColor &spectrumColor,
+                             const QColor &spectrumStrokeColor) {
                 const QSizeF size(width, height);
                 if (m_size != size || m_spectrum != spectrum) {
                     m_spectrum = spectrum;
@@ -122,9 +123,12 @@ namespace EqualizerEffectsUnit::Internal {
                     markDirty(QSGNode::DirtyGeometry);
                 }
                 m_size = size;
-                if (m_responseColor != responseColor || m_spectrumColor != spectrumColor) {
+                if (m_responseColor != responseColor
+                    || m_spectrumColor != spectrumColor
+                    || m_spectrumStrokeColor != spectrumStrokeColor) {
                     m_responseColor = responseColor;
                     m_spectrumColor = spectrumColor;
+                    m_spectrumStrokeColor = spectrumStrokeColor;
                     markDirty(QSGNode::DirtyMaterial);
                 }
                 setBoundingRect(QRectF(QPointF(), size).adjusted(-1, -1, 1, 1));
@@ -134,10 +138,8 @@ namespace EqualizerEffectsUnit::Internal {
             void paint(QPainter *painter) override {
                 painter->setRenderHint(QPainter::Antialiasing);
                 painter->fillPath(m_spectrumFill, m_spectrumColor);
-                QColor spectrumLineColor = m_spectrumColor;
-                spectrumLineColor.setAlphaF(std::min(1.0, spectrumLineColor.alphaF() * 2.0));
                 painter->setBrush(Qt::NoBrush);
-                QPen spectrumPen(spectrumLineColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
+                QPen spectrumPen(m_spectrumStrokeColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
                 spectrumPen.setCosmetic(true);
                 painter->setPen(spectrumPen);
                 painter->drawPath(m_spectrumLine);
@@ -156,6 +158,7 @@ namespace EqualizerEffectsUnit::Internal {
             QSizeF m_size;
             QColor m_responseColor;
             QColor m_spectrumColor;
+            QColor m_spectrumStrokeColor;
         };
 
         class EqualizerGraphSoftwareNode : public QSGTransformNode {
@@ -176,14 +179,15 @@ namespace EqualizerEffectsUnit::Internal {
                              float height,
                              const QColor &guideColor,
                              const QColor &responseColor,
-                             const QColor &spectrumColor) {
+                             const QColor &spectrumColor,
+                             const QColor &spectrumStrokeColor) {
                 const std::array<double, 3> guideFrequencies{100.0, 1000.0, 10000.0};
                 for (int index = 0; index < 3; ++index) {
                     const float x = xFromFrequency(guideFrequencies.at(static_cast<std::size_t>(index)), width);
                     updateGuide(guides.at(static_cast<std::size_t>(index)), QRectF(x - 0.5, 0, 1, height), guideColor);
                 }
                 updateGuide(guides.at(3), QRectF(0, height * 0.5f - 0.5, width, 1), guideColor);
-                curves->synchronize(response, spectrum, width, height, responseColor, spectrumColor);
+                curves->synchronize(response, spectrum, width, height, responseColor, spectrumColor, spectrumStrokeColor);
             }
 
             std::array<QSGRectangleNode *, 4> guides{};
@@ -297,6 +301,19 @@ namespace EqualizerEffectsUnit::Internal {
         Q_EMIT spectrumColorChanged();
     }
 
+    QColor EqualizerGraph::spectrumStrokeColor() const {
+        return m_spectrumStrokeColor;
+    }
+
+    void EqualizerGraph::setSpectrumStrokeColor(const QColor &color) {
+        if (m_spectrumStrokeColor == color) {
+            return;
+        }
+        m_spectrumStrokeColor = color;
+        update();
+        Q_EMIT spectrumStrokeColorChanged();
+    }
+
     QSGNode *EqualizerGraph::updatePaintNode(
         QSGNode *oldNode, UpdatePaintNodeData *) {
         const float graphWidth = static_cast<float>(width());
@@ -309,6 +326,12 @@ namespace EqualizerEffectsUnit::Internal {
             : std::array<float, equalizerSpectrumBinCount>{};
         if (!m_effectsUnit) {
             spectrum.fill(-96.0f);
+        }
+
+        QColor effectiveStrokeColor = m_spectrumStrokeColor;
+        if (!effectiveStrokeColor.isValid()) {
+            effectiveStrokeColor = m_spectrumColor;
+            effectiveStrokeColor.setAlphaF(std::min(1.0, effectiveStrokeColor.alphaF() * 2.0));
         }
 
         const bool software = window()
@@ -325,7 +348,8 @@ namespace EqualizerEffectsUnit::Internal {
                               graphHeight,
                               m_guideColor,
                               m_responseColor,
-                              m_spectrumColor);
+                              m_spectrumColor,
+                              effectiveStrokeColor);
             return node;
         }
 
@@ -377,9 +401,7 @@ namespace EqualizerEffectsUnit::Internal {
 
         setMaterialColor(node->guides, m_guideColor);
         setMaterialColor(node->spectrumFill, m_spectrumColor);
-        QColor spectrumLineColor = m_spectrumColor;
-        spectrumLineColor.setAlphaF(std::min(1.0, spectrumLineColor.alphaF() * 2.0));
-        setMaterialColor(node->spectrumLine, spectrumLineColor);
+        setMaterialColor(node->spectrumLine, effectiveStrokeColor);
         setMaterialColor(node->responseLine, m_responseColor);
         return node;
     }

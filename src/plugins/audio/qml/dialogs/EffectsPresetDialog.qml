@@ -102,7 +102,7 @@ Dialog {
                         }
                         contentItem: Label {
                             text: presetDelegate.modelData
-                            ThemedItem.foregroundLevel: presetDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                            ThemedItem.controlType: presetDelegate.effectiveControlType
                             elide: Text.ElideRight
                         }
                         onClicked: presetList.currentIndex = index
@@ -119,7 +119,7 @@ Dialog {
                 Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 1
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                 }
 
                 RowLayout {

@@ -208,7 +208,7 @@ Window {
                                 checked: dialog.session.selectedTrack === trackDelegate.index
                                 enabled: trackDelegate.selectable
                                 text: trackDelegate.displayText
-                                ThemedItem.foregroundLevel: trackDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                                ThemedItem.controlType: trackDelegate.effectiveControlType
                                 onClicked: dialog.session.selectedTrack = trackDelegate.index
                             }
 
@@ -218,7 +218,9 @@ Window {
                                 Layout.rightMargin: trackDelegate.mirrored ? 32 : 0
                                 visible: !trackDelegate.selectable
                                 text: trackDelegate.warningText
-                                color: trackDelegate.hasAccentBackground ? Theme.foregroundOnAccentSecondaryColor : Theme.warningColor
+                                color: trackDelegate.effectiveControlType !== SVS.CT_Normal
+                                    ? Theme.foregroundColor(SVS.FL_Secondary, trackDelegate.effectiveControlType)
+                                    : Theme.warningColor
                                 wrapMode: Text.Wrap
                             }
                         }
@@ -286,7 +288,7 @@ Window {
 
                                         Label {
                                             text: filterTag.modelData
-                                            color: Theme.foregroundOnAccentPrimaryColor
+                                            color: Theme.accentForegroundPrimaryColor
                                         }
 
                                         ToolButton {

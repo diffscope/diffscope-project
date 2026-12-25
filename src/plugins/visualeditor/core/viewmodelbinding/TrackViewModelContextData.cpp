@@ -377,7 +377,7 @@ namespace VisualEditor {
         trackSelectionModel = document->selectionModel()->trackSelectionModel();
 
         trackColorSchema = Core::CoreInterface::trackColorSchema();
-        connect(trackColorSchema, &Core::TrackColorSchema::colorsChanged, this, [=, this](const QList<QColor> &) {
+        connect(trackColorSchema, &Core::TrackColorSchema::schemaChanged, this, [=, this] {
             updateAllTrackColors();
         });
 
@@ -439,11 +439,7 @@ namespace VisualEditor {
         trackDocumentItemMap.insert(viewItem, item);
 
         connect(item, &dspx::Track::colorIdChanged, viewItem, [=, this](int colorId) {
-            const QColor color = trackColorForId(colorId);
-            if (viewItem->color() == color) {
-                return;
-            }
-            viewItem->setColor(color);
+            applyTrackColors(viewItem, colorId);
         });
         connect(item, &dspx::Track::nameChanged, viewItem, [=] {
             if (viewItem->name() == item->name()) {
@@ -530,7 +526,7 @@ namespace VisualEditor {
         viewItem->setSolo(item->solo());
         viewItem->setGain(toDecibel(item->gain()));
         viewItem->setPan(item->pan());
-        viewItem->setColor(trackColorForId(item->colorId()));
+        applyTrackColors(viewItem, item->colorId());
 
         trackListViewModel->insertItem(index, viewItem);
     }
@@ -888,24 +884,20 @@ namespace VisualEditor {
     }
 
     QColor TrackViewModelContextData::trackColorForId(int colorId) const {
-        const auto colors = trackColorSchema->colors();
-        if (colors.isEmpty()) {
-            return QColor();
-        }
+        return trackColorSchema->colorAt(colorId);
+    }
 
-        const int paletteSize = colors.size();
-        int normalizedId = colorId % paletteSize;
-        if (normalizedId < 0) {
-            normalizedId += paletteSize;
-        }
-        return colors.at(normalizedId);
+    void TrackViewModelContextData::applyTrackColors(sflow::TrackViewModel *viewItem, int colorId) const {
+        viewItem->setColor(trackColorSchema->colorAt(colorId));
+        viewItem->setForegroundPrimaryColor(trackColorSchema->foregroundPrimaryColorAt(colorId));
+        viewItem->setForegroundSecondaryColor(trackColorSchema->foregroundSecondaryColorAt(colorId));
     }
 
     void TrackViewModelContextData::updateAllTrackColors() {
         for (auto it = trackViewItemMap.cbegin(); it != trackViewItemMap.cend(); ++it) {
             auto track = it.key();
             auto viewItem = it.value();
-            viewItem->setColor(trackColorForId(track->colorId()));
+            applyTrackColors(viewItem, track->colorId());
         }
     }
 

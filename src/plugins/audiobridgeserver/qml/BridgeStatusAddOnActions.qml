@@ -24,7 +24,7 @@ ActionCollection {
         Control {
             id: indicator
 
-            readonly property color foregroundColor: Theme.foregroundOnAccentPrimaryColor
+            readonly property color foregroundColor: Theme.accentForegroundPrimaryColor
 
             visible: root.windowHandle?.managed ?? false
             Layout.topMargin: 2

@@ -20,6 +20,7 @@ namespace EqualizerEffectsUnit::Internal {
         Q_PROPERTY(QColor guideColor READ guideColor WRITE setGuideColor NOTIFY guideColorChanged)
         Q_PROPERTY(QColor responseColor READ responseColor WRITE setResponseColor NOTIFY responseColorChanged)
         Q_PROPERTY(QColor spectrumColor READ spectrumColor WRITE setSpectrumColor NOTIFY spectrumColorChanged)
+        Q_PROPERTY(QColor spectrumStrokeColor READ spectrumStrokeColor WRITE setSpectrumStrokeColor NOTIFY spectrumStrokeColorChanged)
 
     public:
         explicit EqualizerGraph(QQuickItem *parent = nullptr);
@@ -34,12 +35,15 @@ namespace EqualizerEffectsUnit::Internal {
         void setResponseColor(const QColor &color);
         QColor spectrumColor() const;
         void setSpectrumColor(const QColor &color);
+        QColor spectrumStrokeColor() const;
+        void setSpectrumStrokeColor(const QColor &color);
 
     Q_SIGNALS:
         void effectsUnitChanged();
         void guideColorChanged();
         void responseColorChanged();
         void spectrumColorChanged();
+        void spectrumStrokeColorChanged();
 
     protected:
         QSGNode *updatePaintNode(QSGNode *oldNode,
@@ -52,6 +56,7 @@ namespace EqualizerEffectsUnit::Internal {
         QColor m_guideColor;
         QColor m_responseColor;
         QColor m_spectrumColor;
+        QColor m_spectrumStrokeColor;
     };
 
 }

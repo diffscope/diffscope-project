@@ -81,7 +81,7 @@ Window {
 
         highlighted: control.selected || control.current
 
-        readonly property color baseForegroundColor: control.highlighted ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor
+        readonly property color baseForegroundColor: control.highlighted ? Theme.accentForegroundPrimaryColor : Theme.foregroundPrimaryColor
         readonly property color foregroundColor: !control.enabled ? Theme.foregroundDisabledColorChange.apply(baseForegroundColor) :
                                                  control.down ? Theme.foregroundPressedColorChange.apply(baseForegroundColor) :
                                                  control.hovered ? Theme.foregroundHoveredColorChange.apply(baseForegroundColor) :

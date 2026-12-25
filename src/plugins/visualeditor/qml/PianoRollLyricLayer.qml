@@ -108,7 +108,7 @@ Item {
                     return Qt.rgba(background.r, background.g, background.b, hoverProgress)
                 }
                 border.color: {
-                    const stroke = Theme.borderColor
+                    const stroke = Theme.controlBorderColor
                     return Qt.rgba(stroke.r, stroke.g, stroke.b, stroke.a * hoverProgress)
                 }
 

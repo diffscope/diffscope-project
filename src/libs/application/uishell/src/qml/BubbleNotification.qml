@@ -35,7 +35,7 @@ Item {
         id: backgroundArea
         anchors.fill: parent
         color: Theme.backgroundTertiaryColor
-        border.color: dialog.handle?.icon === SVS.Warning ? Theme.warningColor : dialog.handle?.icon === SVS.Critical ? Theme.errorColor : dialog.handle?.icon === SVS.Success || dialog.handle?.icon === SVS.Tip ? Theme.accentColor : Theme.borderColor
+        border.color: dialog.handle?.icon === SVS.Warning ? Theme.warningColor : dialog.handle?.icon === SVS.Critical ? Theme.errorColor : dialog.handle?.icon === SVS.Success ? Theme.successColor : dialog.handle?.icon === SVS.Tip ? Theme.infoColor : Theme.containerBorderColor
         border.width: 2
         radius: 4
     }
@@ -55,7 +55,7 @@ Item {
                 Layout.alignment: Qt.AlignTop
                 Layout.preferredWidth: 24
                 Layout.preferredHeight: 24
-                color: dialog.handle?.icon === SVS.Warning ? Theme.warningColor : dialog.handle?.icon === SVS.Critical ? Theme.errorColor : dialog.handle?.icon === SVS.Success || dialog.handle?.icon === SVS.Tip ? Theme.accentColor : Theme.foregroundPrimaryColor
+                color: dialog.handle?.icon === SVS.Warning ? Theme.warningColor : dialog.handle?.icon === SVS.Critical ? Theme.errorColor : dialog.handle?.icon === SVS.Success ? Theme.successColor : dialog.handle?.icon === SVS.Tip ? Theme.infoColor : Theme.foregroundPrimaryColor
                 source: `image://fluent-system-icons/${dialog.handle?.icon === SVS.Information ? "info" : dialog.handle?.icon === SVS.Warning ? "warning" : dialog.handle?.icon === SVS.Critical ? "dismiss_circle" : dialog.handle?.icon === SVS.Question ? "question_circle" : dialog.handle?.icon === SVS.Success ? "checkmark_circle" : "info_sparkle"}?size=24&style=regular`
                 sourceSize.width: 24
                 sourceSize.height: 24

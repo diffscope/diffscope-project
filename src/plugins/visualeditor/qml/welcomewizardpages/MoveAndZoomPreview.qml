@@ -78,7 +78,7 @@ Item {
 
         anchors.fill: parent
 
-        readonly property color backgroundColor: SFPalette.editAreaPrimaryColor
+        readonly property color backgroundColor: SFPalette.arrangementBackgroundColor
         readonly property color lineColor: SFPalette.scaleSecondaryColor
         property double startX: preview.startX
         property double startY: preview.startY

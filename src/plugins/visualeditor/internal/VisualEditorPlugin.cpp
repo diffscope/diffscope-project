@@ -16,7 +16,7 @@
 #include <QAKCore/actionregistry.h>
 #include <QAKQuick/quickpresentation.h>
 
-#include <ScopicFlowCore/Palette.h>
+#include <colorscheme/ColorSchemeManager.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/HomeWindowInterface.h>
@@ -30,6 +30,8 @@
 #include <visualeditor/internal/MixerAddOn.h>
 #include <visualeditor/internal/PianoRollAddOn.h>
 #include <visualeditor/internal/ProjectAddOn.h>
+#include <visualeditor/internal/VisualEditorColorSchemeProvider.h>
+#include <visualeditor/internal/VisualEditorTheme.h>
 #include <visualeditor/ProjectEditorInterface.h>
 
 #include <org.diffscope.visualeditor_actions.qak.h>
@@ -89,8 +91,14 @@ namespace VisualEditor::Internal {
 
     void VisualEditorPlugin::initializeSingletons() {
         new EditorPreference(this);
+        new VisualEditorTheme(this);
         Core::RuntimeInterface::instance()->addObject(new ViewLayerRegistry(this));
-        Core::RuntimeInterface::instance()->addObject("org.diffscope.visualeditor.sfdefaultpalette", sflow::Palette::defaultPalette());
+
+        auto *colorSchemeManager = Core::CoreInterface::colorSchemeManager();
+        colorSchemeManager->registerProvider(new VisualEditorColorSchemeProvider(this));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("dark"), QStringLiteral(":/diffscope/visualeditor/colorschemes/dark.json"));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("light"), QStringLiteral(":/diffscope/visualeditor/colorschemes/light.json"));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("high-contrast"), QStringLiteral(":/diffscope/visualeditor/colorschemes/high-contrast.json"));
     }
 
     void VisualEditorPlugin::initializeEditorPreference() {

@@ -30,12 +30,14 @@ diffscope_add_builtin_plugin(${PROJECT_NAME}
         QuickControls2
         QuickTemplates2
     LINKS
+        colorscheme
         dspxproject
         ExtensionSystem::ExtensionSystem
         ChorusKit::AppCore
         uishell
         QAKCore
         QAKQuick
+        svscraft::Gui
         svscraft::Quick
         svscraft::QmlExtras
         dspxmodelCore
@@ -58,4 +60,12 @@ qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_icons
     PREFIX /diffscope/visualeditor/icons
     BASE res/icons
     FILES ${_res_icons}
+)
+
+file(GLOB _res_colorschemes res/colorschemes/*.json)
+
+qt_add_resources(${PROJECT_NAME} ${PROJECT_NAME}_colorschemes
+    PREFIX /diffscope/visualeditor/colorschemes
+    BASE res/colorschemes
+    FILES ${_res_colorschemes}
 )

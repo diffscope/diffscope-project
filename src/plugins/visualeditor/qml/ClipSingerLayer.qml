@@ -20,6 +20,11 @@ Item {
 
     readonly property ClipViewModel clipViewModel: ViewLayer.clipViewModel
     readonly property ProjectViewModelContext projectViewModelContext: ViewLayer.windowHandle?.ProjectViewModelContext.context ?? null
+    readonly property TrackViewModel trackViewModel: projectViewModelContext?.trackListViewModel?.items[clipViewModel?.trackIndex ?? -1] ?? null
+    readonly property color clipBaseColor: (clipViewModel?.mute ?? false)
+        ? SFPalette.clipMuteColor
+        : (trackViewModel?.color ?? Theme.accentColor)
+    readonly property color clipThumbnailColor: VisualEditorTheme.clipThumbnailColorChange.apply(clipBaseColor)
 
     readonly property QtObject documentClip: projectViewModelContext?.getClipDocumentItemFromViewItem(clipViewModel) ?? null
     readonly property QtObject singingClip: documentClip?.kind === DspxModel.Clip.Singing ? documentClip : null
@@ -93,7 +98,7 @@ Item {
         id: dropBackground
         anchors.fill: parent
         visible: singerDropArea.containsDrag
-        color: Theme.backgroundQuaternaryColor
+        color: VisualEditorTheme.clipDropHighlightColor
         opacity: 0
         SequentialAnimation {
             running: singerDropArea.containsDrag
@@ -102,7 +107,7 @@ Item {
                 target: dropBackground
                 property: "opacity"
                 from: 0
-                to: 0.5
+                to: 1.0
                 duration: Theme.visualEffectAnimationDuration
                 easing.type: Easing.InOutCubic
             }
@@ -110,7 +115,7 @@ Item {
             NumberAnimation {
                 target: dropBackground
                 property: "opacity"
-                from: 0.5
+                from: 1.0
                 to: 0
                 duration: Theme.visualEffectAnimationDuration
                 easing.type: Easing.InOutCubic
@@ -123,7 +128,7 @@ Item {
         width: Math.min(implicitWidth, Math.max(0, d.width - 16))
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 4
-        color: Theme.foregroundOnAccentPrimaryColor
+        color: d.clipThumbnailColor
         elide: Text.ElideRight
         font: Theme.font
         text: singerDropArea.containsDrag ? qsTr("Drop to set singer") : d.singerName

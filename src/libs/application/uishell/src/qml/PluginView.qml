@@ -125,7 +125,7 @@ Item {
             toolBar: RowLayout {
                 IconLabel {
                     icon.source: `image://fluent-system-icons/${pluginCard.modelData.hasError ? "dismiss_circle" : !pluginCard.modelData.running ? "subtract_circle" : pluginCard.modelData.required ? "checkmark_lock" : "checkmark_circle"}`
-                    icon.color: pluginCard.modelData.hasError ? Theme.errorColor : !pluginCard.modelData.running ? Theme.foregroundSecondaryColor : Theme.accentColor
+                    icon.color: pluginCard.modelData.hasError ? Theme.errorColor : !pluginCard.modelData.running ? Theme.foregroundSecondaryColor : Theme.successColor
                 }
                 Switch {
                     enabled: !pluginCard.modelData.required
@@ -150,7 +150,7 @@ Item {
             }
             font.pixelSize: 11
             contentItem: Text {
-                color: Theme.foregroundOnAccentPrimaryColor
+                color: Theme.accentForegroundPrimaryColor
                 font: restartButton.font
                 horizontalAlignment: Text.AlignHCenter
                 text: restartButton.text
@@ -166,8 +166,8 @@ Item {
         color: Theme.foregroundColor(ThemedItem.foregroundLevel)
         Accessible.role: Accessible.StaticText
         Accessible.name: text
-        selectionColor: Theme.accentColor
-        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+        selectionColor: Theme.textSelectionColor
+        selectedTextColor: Theme.accentForegroundPrimaryColor
     }
     component InfoCard: Frame {
         id: card
@@ -178,7 +178,7 @@ Item {
         background: Rectangle {
             color: Theme.backgroundPrimaryColor
             border.width: 1
-            border.color: Theme.borderColor
+            border.color: Theme.containerBorderColor
             radius: 4
         }
         ColumnLayout {
@@ -293,7 +293,7 @@ Item {
                 }
                 IconLabel {
                     icon.source: `image://fluent-system-icons/${d.pluginSpec?.hasError ? "dismiss_circle" : !d.pluginSpec?.running ? "subtract_circle" : d.pluginSpec?.required ? "checkmark_lock" : "checkmark_circle"}`
-                    icon.color: d.pluginSpec?.hasError ? Theme.errorColor : !d.pluginSpec?.running ? Theme.foregroundSecondaryColor : Theme.accentColor
+                    icon.color: d.pluginSpec?.hasError ? Theme.errorColor : !d.pluginSpec?.running ? Theme.foregroundSecondaryColor : Theme.successColor
                     text: d.pluginSpec?.hasError ? qsTr("Plugin status: Error") : !d.pluginSpec?.running ? qsTr("Plugin status: Not loaded") : qsTr("Plugin status: Loaded")
                 }
                 Button {
@@ -344,7 +344,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                 }
             }
         }
@@ -377,7 +377,7 @@ Item {
                             background: Rectangle {
                                 color: Theme.backgroundPrimaryColor
                                 border.width: 1
-                                border.color: Theme.borderColor
+                                border.color: Theme.containerBorderColor
                                 radius: 4
                             }
                             RowLayout {

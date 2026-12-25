@@ -119,7 +119,7 @@ Item {
                     anchors.fill: parent
                     color: "transparent"
                     border.width: 1
-                    border.color: Theme.borderColor
+                    border.color: Theme.containerBorderColor
                 }
             }
             Label {

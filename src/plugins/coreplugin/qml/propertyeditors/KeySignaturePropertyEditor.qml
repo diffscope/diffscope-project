@@ -154,7 +154,7 @@ PropertyEditorGroupBox {
                         color: "transparent"
                         radius: 4
                         border.width: 1
-                        border.color: Theme.borderColor
+                        border.color: Theme.controlBorderColor
                     }
                 }
             }

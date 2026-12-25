@@ -5,6 +5,8 @@ import QtQuick
 
 import dev.sjimo.ScopicFlow
 
+import DiffScope.Audio
+
 Item {
     id: meter
 
@@ -21,7 +23,7 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        color: SFPalette.levelMeterColor
+        color: AudioTheme.meterBackgroundColor
 
         Rectangle {
             anchors.fill: parent
@@ -29,26 +31,26 @@ Item {
                 orientation: Gradient.Vertical
                 GradientStop {
                     color: meter.segmented
-                        ? (meter.reversed ? SFPalette.levelLowColor : SFPalette.levelHighColor)
-                        : SFPalette.levelHighColor
+                        ? (meter.reversed ? AudioTheme.meterLowColor : AudioTheme.meterHighColor)
+                        : AudioTheme.meterGainReductionColor
                     position: 0
                 }
                 GradientStop {
                     color: meter.segmented
-                        ? (meter.reversed ? SFPalette.levelLowColor : SFPalette.levelMediumColor)
-                        : SFPalette.levelHighColor
+                        ? (meter.reversed ? AudioTheme.meterLowColor : AudioTheme.meterMediumColor)
+                        : AudioTheme.meterGainReductionColor
                     position: 0.35
                 }
                 GradientStop {
                     color: meter.segmented
-                        ? (meter.reversed ? SFPalette.levelMediumColor : SFPalette.levelLowColor)
-                        : SFPalette.levelHighColor
+                        ? (meter.reversed ? AudioTheme.meterMediumColor : AudioTheme.meterLowColor)
+                        : AudioTheme.meterGainReductionColor
                     position: 0.65
                 }
                 GradientStop {
                     color: meter.segmented
-                        ? (meter.reversed ? SFPalette.levelHighColor : SFPalette.levelLowColor)
-                        : SFPalette.levelHighColor
+                        ? (meter.reversed ? AudioTheme.meterHighColor : AudioTheme.meterLowColor)
+                        : AudioTheme.meterGainReductionColor
                     position: 1
                 }
             }
@@ -59,7 +61,7 @@ Item {
             anchors.right: parent.right
             anchors.top: meter.reversed ? undefined : parent.top
             anchors.bottom: meter.reversed ? parent.bottom : undefined
-            color: SFPalette.levelMeterColor
+            color: AudioTheme.meterBackgroundColor
             height: (1 - meter.normalizedValue) * parent.height
         }
     }

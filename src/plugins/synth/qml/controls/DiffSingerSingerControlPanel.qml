@@ -120,7 +120,7 @@ ScrollView {
                                                      : cardHover.hovered ? Theme.controlHoveredColorChange.apply(Theme.backgroundSecondaryColor)
                                                                          : Theme.backgroundSecondaryColor
                             border.width: 1
-                            border.color: speakerOption.checked ? Theme.accentColor : Theme.borderColor
+                            border.color: speakerOption.checked ? Theme.accentColor : Theme.controlBorderColor
 
                             Behavior on color {
                                 ColorAnimation {

@@ -64,7 +64,8 @@ namespace DeEsserEffectsUnit::Internal {
             void synchronize(const std::array<float, deEsserSpectrumBinCount> &spectrum,
                              float width,
                              float height,
-                             const QColor &color) {
+                             const QColor &color,
+                             const QColor &strokeColor) {
                 const QSizeF size(width, height);
                 if (m_size != size || m_spectrum != spectrum) {
                     m_spectrum = spectrum;
@@ -90,8 +91,9 @@ namespace DeEsserEffectsUnit::Internal {
                     m_size = size;
                     markDirty(QSGNode::DirtyGeometry);
                 }
-                if (m_color != color) {
+                if (m_color != color || m_strokeColor != strokeColor) {
                     m_color = color;
+                    m_strokeColor = strokeColor;
                     markDirty(QSGNode::DirtyMaterial);
                 }
                 setBoundingRect(QRectF(QPointF(), size).adjusted(-1, -1, 1, 1));
@@ -101,10 +103,8 @@ namespace DeEsserEffectsUnit::Internal {
             void paint(QPainter *painter) override {
                 painter->setRenderHint(QPainter::Antialiasing);
                 painter->fillPath(m_fillPath, m_color);
-                QColor lineColor = m_color;
-                lineColor.setAlphaF(std::min(1.0, lineColor.alphaF() * 2.0));
                 painter->setBrush(Qt::NoBrush);
-                QPen pen(lineColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
+                QPen pen(m_strokeColor, 1, Qt::SolidLine, Qt::FlatCap, Qt::MiterJoin);
                 pen.setCosmetic(true);
                 painter->setPen(pen);
                 painter->drawPath(m_linePath);
@@ -116,6 +116,7 @@ namespace DeEsserEffectsUnit::Internal {
             QPainterPath m_linePath;
             QSizeF m_size;
             QColor m_color;
+            QColor m_strokeColor;
         };
 
         void setMaterialColor(QSGGeometryNode *node, const QColor &color) {
@@ -173,6 +174,19 @@ namespace DeEsserEffectsUnit::Internal {
         Q_EMIT spectrumColorChanged();
     }
 
+    QColor DeEsserSpectrumGraph::spectrumStrokeColor() const {
+        return m_spectrumStrokeColor;
+    }
+
+    void DeEsserSpectrumGraph::setSpectrumStrokeColor(const QColor &color) {
+        if (m_spectrumStrokeColor == color) {
+            return;
+        }
+        m_spectrumStrokeColor = color;
+        update();
+        Q_EMIT spectrumStrokeColorChanged();
+    }
+
     QSGNode *DeEsserSpectrumGraph::updatePaintNode(
         QSGNode *oldNode, UpdatePaintNodeData *) {
         const float graphWidth = static_cast<float>(width());
@@ -184,6 +198,12 @@ namespace DeEsserEffectsUnit::Internal {
             spectrum.fill(meterFloorDb);
         }
 
+        QColor effectiveStrokeColor = m_spectrumStrokeColor;
+        if (!effectiveStrokeColor.isValid()) {
+            effectiveStrokeColor = m_spectrumColor;
+            effectiveStrokeColor.setAlphaF(std::min(1.0, effectiveStrokeColor.alphaF() * 2.0));
+        }
+
         const bool software = window()
             && window()->rendererInterface()->graphicsApi() == QSGRendererInterface::Software;
         if (software) {
@@ -192,7 +212,7 @@ namespace DeEsserEffectsUnit::Internal {
                 delete oldNode;
                 node = new DeEsserSpectrumGraphSoftwareNode(this);
             }
-            node->synchronize(spectrum, graphWidth, graphHeight, m_spectrumColor);
+            node->synchronize(spectrum, graphWidth, graphHeight, m_spectrumColor, effectiveStrokeColor);
             return node;
         }
 
@@ -219,10 +239,7 @@ namespace DeEsserEffectsUnit::Internal {
         node->spectrumLine->markDirty(QSGNode::DirtyGeometry);
 
         setMaterialColor(node->spectrumFill, m_spectrumColor);
-        QColor spectrumLineColor = m_spectrumColor;
-        spectrumLineColor.setAlphaF(
-            std::min(1.0, spectrumLineColor.alphaF() * 2.0));
-        setMaterialColor(node->spectrumLine, spectrumLineColor);
+        setMaterialColor(node->spectrumLine, effectiveStrokeColor);
         return node;
     }
 

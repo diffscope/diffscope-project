@@ -19,7 +19,7 @@ Item {
     required property real pixelDensity
     required property color foregroundColor
     required property bool normalizeAmplitude
-    required property real waveformOpacity
+    property real waveformOpacity: 1.0
     property rect viewport: Qt.rect(0, 0, width, height)
 
     readonly property var documentClip: projectViewModelContext?.getClipDocumentItemFromViewItem(clipViewModel) ?? null

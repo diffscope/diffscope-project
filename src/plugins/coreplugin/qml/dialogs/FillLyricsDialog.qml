@@ -60,7 +60,7 @@ Dialog {
             Rectangle {
                 Layout.fillWidth: true
                 height: 1
-                color: Theme.borderColor
+                color: Theme.separatorColor
             }
         }
 
@@ -108,7 +108,7 @@ Dialog {
                                 background: Rectangle {
                                     color: Theme.textFieldColor
                                     border.width: 1
-                                    border.color: (previewRepeater.previewTruncateToSelection && previewFrame.index >= dialog.noteCount) ? Theme.warningColor : Theme.borderColor
+                                    border.color: (previewRepeater.previewTruncateToSelection && previewFrame.index >= dialog.noteCount) ? Theme.warningColor : Theme.controlBorderColor
                                 }
                             }
                         }

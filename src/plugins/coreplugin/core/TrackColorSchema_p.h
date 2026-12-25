@@ -14,8 +14,10 @@ namespace Core {
     class TrackColorSchemaPrivate {
         Q_DECLARE_PUBLIC(TrackColorSchema)
     public:
-        TrackColorSchema *q_ptr;
+        TrackColorSchema *q_ptr = nullptr;
         QList<QColor> colors;
+        QList<QColor> foregroundPrimaryColors;
+        QList<QColor> foregroundSecondaryColors;
     };
 
 }

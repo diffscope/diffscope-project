@@ -16,6 +16,8 @@
 #include <QAKCore/actionregistry.h>
 #include <QAKQuick/quickpresentation.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/FileOpenDispatcher.h>
 #include <coreplugin/HomeWindowInterface.h>
@@ -36,7 +38,9 @@
 #include <synth/internal/PackageManagerPage.h>
 #include <synth/internal/PackageManagerSettings.h>
 #include <synth/internal/ServicesPage.h>
+#include <synth/internal/SynthColorSchemeProvider.h>
 #include <synth/internal/SynthService.h>
+#include <synth/internal/SynthTheme.h>
 #include <synth/internal/SynthesisPage.h>
 #include <synth/internal/SynthesisProjectAddOn.h>
 #include <synth/internal/SynthesisServicePanelAddOn.h>
@@ -58,6 +62,8 @@ namespace Synth::Internal {
         Core::RuntimeInterface::splash()->showMessage(tr("Initializing synthesis plugin..."));
 
         qCInfo(lcSynthPlugin) << "Initializing";
+        new SynthTheme(this);
+        Core::CoreInterface::colorSchemeManager()->registerProvider(new SynthColorSchemeProvider(this));
         m_service = new SynthService(this);
         if (!m_service->initialize(errorMessage)) {
             qCCritical(lcSynthPlugin) << "Initialization failed"

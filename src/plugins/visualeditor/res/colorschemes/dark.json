@@ -1,0 +1,14 @@
+{
+    "values": {
+        "editor.arrangement.background": "#333740",
+        "editor.track.itemSelectedChange": "topBlend(#ffffff11)",
+        "editor.grid.bar": "#000000",
+        "editor.indicator.cursor": "#00bfffbf",
+        "editor.clip.muted": "#7c7c7c",
+        "editor.pianoRoll.whiteKeyRow": "#444954",
+        "editor.pianoRoll.blackKeyRow": "#333740",
+        "editor.pianoRoll.whiteKeyRowHighlight": "@editor.pianoRoll.whiteKeyRow | topBlend(@ui.accent | alpha(0.25))",
+        "editor.pianoRoll.blackKeyRowHighlight": "@editor.pianoRoll.blackKeyRow | topBlend(@ui.accent | alpha(0.25))",
+        "editor.meter.background": "#111112"
+    }
+}

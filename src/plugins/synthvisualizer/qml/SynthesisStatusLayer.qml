@@ -29,7 +29,7 @@ Loader {
             projectViewModelContext?.getTrackViewItemFromDocumentItem(
                 control.panelInterface?.editingClip?.clipSequence?.track ?? null) ?? null
 
-        Theme.accentColor: editingTrackViewModel?.color ?? control.Theme.accentColor
+        readonly property color readyColor: editingTrackViewModel?.color ?? Theme.accentColor
 
         SynthesisPieceModel {
             id: pieceModel
@@ -57,7 +57,7 @@ Loader {
                 width: control.ViewLayer.timeViewport.xForTick(startTick + Math.round(duration)) - x
                 height: 2
                 visible: width > 0 && x < statusLayer.width && x + width > 0
-                color: ready ? Theme.accentColor : failed ? Theme.errorColor : Theme.controlColor(SVS.CT_Normal)
+                color: ready ? statusLayer.readyColor : failed ? SynthVisualizerTheme.statusFailedColor : SynthVisualizerTheme.statusPendingColor
 
                 Rectangle {
                     id: pulseOverlay
@@ -65,7 +65,7 @@ Loader {
                     readonly property int animationDuration: Theme.visualEffectAnimationDuration * 2
 
                     anchors.fill: parent
-                    color: Theme.foregroundSecondaryColor
+                    color: SynthVisualizerTheme.statusPulseColor
                     opacity: 0
                     visible: status.active && animationDuration > 0
 

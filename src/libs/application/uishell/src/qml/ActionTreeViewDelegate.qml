@@ -16,8 +16,8 @@ T.TreeViewDelegate {
     required property var model
     readonly property var modelIndex: actionTreeView.index(row, 0)
     readonly property real contentIndent: !isTreeNode ? 0 : depth * indentation + (indicator ? indicator.width + spacing : 0)
-    readonly property color primaryTextColor: effectiveTextColor(highlighted ? Theme.foregroundOnAccentPrimaryColor : Theme.foregroundPrimaryColor)
-    readonly property color secondaryTextColor: effectiveTextColor(highlighted ? Theme.foregroundOnAccentSecondaryColor : Theme.foregroundSecondaryColor)
+    readonly property color primaryTextColor: effectiveTextColor(highlighted ? Theme.accentForegroundPrimaryColor : Theme.foregroundPrimaryColor)
+    readonly property color secondaryTextColor: effectiveTextColor(highlighted ? Theme.accentForegroundSecondaryColor : Theme.foregroundSecondaryColor)
 
     function effectiveTextColor(baseColor: color): color {
         if (!enabled)

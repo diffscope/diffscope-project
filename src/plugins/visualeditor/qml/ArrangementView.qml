@@ -242,9 +242,20 @@ Item {
                 anchors.fill: parent
                 spacing: 0
                 ToolBar {
+                    id: timelineToolBar
                     Layout.fillWidth: true
                     Layout.preferredHeight: timeline.height
                     padding: 4
+                    background: Rectangle {
+                        implicitHeight: 32
+                        color: SFPalette.timelineBackgroundColor
+                        Rectangle {
+                            width: parent.width
+                            height: 1
+                            anchors.bottom: parent.bottom
+                            color: Theme.dividerStrokeColor(timelineToolBar.ThemedItem.dividerStroke)
+                        }
+                    }
                     ToolBarContainer {
                         id: toolBar
                         anchors.fill: parent

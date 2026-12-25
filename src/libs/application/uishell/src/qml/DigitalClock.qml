@@ -22,7 +22,7 @@ T.Button {
     background: Rectangle {
         visible: control.backgroundVisible
         color: Theme.backgroundTertiaryColor
-        border.color: Theme.borderColor
+        border.color: Theme.controlBorderColor
         radius: 4
     }
 
@@ -51,7 +51,7 @@ T.Button {
             anchors.topMargin: 4
             anchors.bottomMargin: 4
             width: 1
-            color: Theme.borderColor
+            color: Theme.separatorColor
         }
 
         TimeLabel {

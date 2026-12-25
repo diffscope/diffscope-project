@@ -195,7 +195,7 @@ Window {
                                 Layout.alignment: Qt.AlignHCenter
                                 color: Theme.backgroundSecondaryColor
                                 border.width: sourceButton.highlighted ? 2 : 1
-                                border.color: sourceButton.highlighted ? Theme.accentColor : Theme.borderColor
+                                border.color: sourceButton.highlighted ? Theme.accentColor : Theme.controlBorderColor
                                 radius: 3
 
                                 SingerAvatar {
@@ -368,7 +368,7 @@ Window {
                                 Layout.alignment: Qt.AlignHCenter
                                 color: Theme.backgroundSecondaryColor
                                 border.width: addButton.highlighted ? 2 : 1
-                                border.color: addButton.highlighted ? Theme.accentColor : Theme.borderColor
+                                border.color: addButton.highlighted ? Theme.accentColor : Theme.controlBorderColor
                                 radius: 3
 
                                 IconLabel {

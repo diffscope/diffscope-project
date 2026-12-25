@@ -38,6 +38,8 @@
 #include <SVSCraftCore/SVSCraftNamespace.h>
 #include <SVSCraftQuick/Theme.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <dspxproject/CheckerRegistry.h>
 #include <dspxproject/Document.h>
 #include <dspxproject/DocumentPersistenceHookRegistry.h>
@@ -48,6 +50,7 @@
 #include <notifications/NotificationMessage.h>
 #include <notifications/NotificationModel.h>
 
+#include <coreplugin/ClavierColorSchema.h>
 #include <coreplugin/FileOpenDispatcher.h>
 #include <coreplugin/HomeWindowInterface.h>
 #include <coreplugin/MixedSingerPresets.h>
@@ -73,7 +76,9 @@ namespace Core {
         QAK::ActionContext *actionContext = nullptr;
         DspxProject::CheckerRegistry *dspxCheckerRegistry;
         DspxProject::DocumentPersistenceHookRegistry *dspxPersistenceHookRegistry = nullptr;
+        ColorScheme::ColorSchemeManager *colorSchemeManager;
         TrackColorSchema *trackColorSchema;
+        ClavierColorSchema *clavierColorSchema;
         SingerCatalog::DefaultLyricManager *defaultLyricManager;
         SingerCatalog::SingerRegistry *singerRegistry;
         MixedSingerPresets *mixedSingerPresets;
@@ -90,7 +95,9 @@ namespace Core {
             actionContext = new QAK::ActionContext(actionRegistry, q);
             dspxCheckerRegistry = new DspxProject::CheckerRegistry(q);
             dspxPersistenceHookRegistry = new DspxProject::DocumentPersistenceHookRegistry(q);
+            colorSchemeManager = new ColorScheme::ColorSchemeManager(q);
             trackColorSchema = new TrackColorSchema(q);
+            clavierColorSchema = new ClavierColorSchema(q);
             singerRegistry = new SingerCatalog::SingerRegistry(q);
             defaultLyricManager = new SingerCatalog::DefaultLyricManager(singerRegistry, q);
             mixedSingerPresets = new MixedSingerPresets(q);
@@ -151,9 +158,19 @@ namespace Core {
         return instance()->d_func()->dspxPersistenceHookRegistry;
     }
 
+    ColorScheme::ColorSchemeManager *CoreInterface::colorSchemeManager() {
+        Q_ASSERT(instance());
+        return instance()->d_func()->colorSchemeManager;
+    }
+
     TrackColorSchema *CoreInterface::trackColorSchema() {
         Q_ASSERT(instance());
         return instance()->d_func()->trackColorSchema;
+    }
+
+    ClavierColorSchema *CoreInterface::clavierColorSchema() {
+        Q_ASSERT(instance());
+        return instance()->d_func()->clavierColorSchema;
     }
 
     SingerCatalog::DefaultLyricManager *CoreInterface::defaultLyricManager() {

@@ -204,7 +204,7 @@ Frame {
             implicitWidth: lyricText.implicitWidth + 12
             implicitHeight: 28
             color: cell.highlighted ? Theme.controlCheckedColorChange.apply(Theme.buttonColor) : Theme.backgroundPrimaryColor
-            border.color: cell.highlighted ? Theme.accentColor : Theme.borderColor
+            border.color: cell.highlighted ? Theme.accentColor : Theme.controlBorderColor
             border.width: 2
             radius: 4
             Text {
@@ -313,7 +313,7 @@ Frame {
                         Rectangle {
                             Layout.fillWidth: true
                             implicitHeight: 1
-                            color: Theme.borderColor
+                            color: Theme.separatorColor
                         }
                     }
                     Menu {

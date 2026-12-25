@@ -120,8 +120,8 @@ Item {
         color: Theme.foregroundColor(ThemedItem.foregroundLevel)
         Accessible.role: Accessible.StaticText
         Accessible.name: text
-        selectionColor: Theme.accentColor
-        selectedTextColor: Theme.foregroundOnAccentPrimaryColor
+        selectionColor: Theme.textSelectionColor
+        selectedTextColor: Theme.accentForegroundPrimaryColor
     }
     component InfoCard: Frame {
         id: card
@@ -133,7 +133,7 @@ Item {
         background: Rectangle {
             color: Theme.backgroundPrimaryColor
             border.width: 1
-            border.color: Theme.borderColor
+            border.color: Theme.containerBorderColor
             radius: 4
         }
         RowLayout {
@@ -303,7 +303,7 @@ Item {
                 Rectangle {
                     Layout.fillWidth: true
                     height: 1
-                    color: Theme.borderColor
+                    color: Theme.separatorColor
                 }
             }
         }
@@ -351,7 +351,7 @@ Item {
                                                 Layout.alignment: Qt.AlignHCenter
                                                 color: Theme.backgroundTertiaryColor
                                                 border.width: 1
-                                                border.color: singerButton.highlighted ? Theme.accentColor : Theme.borderColor
+                                                border.color: singerButton.highlighted ? Theme.accentColor : Theme.controlBorderColor
                                                 Impl.IconImage {
                                                     anchors.centerIn: parent
                                                     source: "image://fluent-system-icons/mic?size=48&style=regular"
@@ -390,7 +390,7 @@ Item {
                     Rectangle {
                         Layout.fillHeight: true
                         width: 1
-                        color: Theme.borderColor
+                        color: Theme.separatorColor
                     }
                     StackLayout {
                         Layout.fillHeight: true
@@ -425,7 +425,7 @@ Item {
                                                         Layout.alignment: Qt.AlignHCenter
                                                         color: Theme.backgroundTertiaryColor
                                                         border.width: 1
-                                                        border.color: Theme.borderColor
+                                                        border.color: Theme.containerBorderColor
                                                         Impl.IconImage {
                                                             anchors.centerIn: parent
                                                             source: "image://fluent-system-icons/mic?size=48&style=regular"

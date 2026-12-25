@@ -23,16 +23,20 @@
 #include <TalcsDevice/AudioDriverManager.h>
 #include <TalcsDevice/OutputContext.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+
 #include <notifications/NotificationMessage.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
 #include <dspxproject/DocumentPersistenceHookRegistry.h>
 
+#include <audio/AudioTheme.h>
 #include <audio/EffectsUnitCollection.h>
 #include <audio/MidiInputContext.h>
 #include <audio/internal/AudioAndMidiPage.h>
 #include <audio/internal/AudioClipAddOn.h>
+#include <audio/internal/AudioColorSchemeProvider.h>
 #include <audio/internal/AudioExporterPresets.h>
 #include <audio/internal/AudioOutputPage.h>
 #include <audio/internal/AudioPreference.h>
@@ -70,6 +74,8 @@ namespace Audio::Internal {
         Core::CoreInterface::actionRegistry()->addExtension(::audioActionExtension());
         Core::RuntimeInterface::splash()->showMessage(tr("Initializing audio plugin..."));
         qCInfo(lcAudioPlugin) << "Initializing";
+        new AudioTheme(this);
+        Core::CoreInterface::colorSchemeManager()->registerProvider(new AudioColorSchemeProvider(this));
         initializeAudioPreference();
         initializeAudioExporterPresets();
         initializeEffects();

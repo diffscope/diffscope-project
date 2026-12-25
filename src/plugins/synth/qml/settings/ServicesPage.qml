@@ -119,7 +119,7 @@ Item {
                                         text: serviceDelegate.model.name.length > 0
                                               ? serviceDelegate.model.name
                                               : qsTr("Unnamed service")
-                                        ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentPrimary : SVS.FL_Primary
+                                        ThemedItem.controlType: serviceDelegate.effectiveControlType
                                         font.weight: Font.DemiBold
                                         elide: Text.ElideRight
                                     }
@@ -127,13 +127,15 @@ Item {
                                         Layout.fillWidth: true
                                         text: serviceDelegate.model.baseUrl
                                         elide: Text.ElideMiddle
-                                        ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
+                                        ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                        ThemedItem.controlType: serviceDelegate.effectiveControlType
                                     }
                                 }
                                 Label {
                                     visible: !serviceDelegate.model.enabled
                                     text: qsTr("Disabled")
-                                    ThemedItem.foregroundLevel: serviceDelegate.hasAccentBackground ? SVS.FL_OnAccentSecondary : SVS.FL_Secondary
+                                    ThemedItem.foregroundLevel: SVS.FL_Secondary
+                                    ThemedItem.controlType: serviceDelegate.effectiveControlType
                                 }
                             }
                             onClicked: serviceList.currentIndex = index
@@ -150,7 +152,7 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         implicitHeight: 1
-                        color: Theme.borderColor
+                        color: Theme.separatorColor
                     }
 
                     RowLayout {

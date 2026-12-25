@@ -59,7 +59,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             radius: 6
-            color: Theme.borderColor
+            color: Theme.controlBorderColor
         }
 
         Item {
@@ -133,7 +133,7 @@ Item {
                 height: track.height + 4
                 radius: 1
                 color: handleMouseArea.containsMouse || handleMouseArea.pressed
-                       ? Theme.accentColor : Theme.borderColor
+                       ? Theme.accentColor : Theme.controlBorderColor
             }
 
             MouseArea {

@@ -47,6 +47,10 @@ ColumnLayout {
                     id: container
                     Layout.fillWidth: true
                     Layout.preferredHeight: layout.item?.height ?? 0
+                    Rectangle {
+                        anchors.fill: parent
+                        color: VisualEditorTheme.additionalTrackHeaderBackgroundColor
+                    }
                     readonly property Action moveUpAction: Action {
                         enabled: layout.index !== 0
                         text: qsTr("Move Up")
