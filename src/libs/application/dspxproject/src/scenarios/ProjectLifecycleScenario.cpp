@@ -137,11 +137,6 @@ namespace DspxProject {
         return d->openProject(parent, path, false, {});
     }
 
-    void ProjectLifecycleScenario::openFiles(const QStringList &paths, QWindow *parent) {
-        Q_D(ProjectLifecycleScenario);
-        d->openFiles(paths, parent);
-    }
-
     ProjectDocumentContext *ProjectLifecycleScenario::newProjectForWindow(ProjectDocumentContext *current, QWindow *parent) {
         Q_D(ProjectLifecycleScenario);
         const auto options = d->strategy->projectLifecycleOptions();
@@ -152,11 +147,6 @@ namespace DspxProject {
     ProjectDocumentContext *ProjectLifecycleScenario::newProjectFromTemplateForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent) {
         Q_D(ProjectLifecycleScenario);
         return d->openProject(parent, path, true, {}, current);
-    }
-
-    void ProjectLifecycleScenario::openFileForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent) {
-        Q_D(ProjectLifecycleScenario);
-        d->openFiles(path.isEmpty() ? QStringList() : QStringList{path}, parent, current);
     }
 
     ProjectDocumentContext *ProjectLifecycleScenario::openProjectForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent) {
@@ -172,20 +162,6 @@ namespace DspxProject {
     ProjectDocumentContext *ProjectLifecycleScenario::recoverProjectForWindow(ProjectDocumentContext *current, ProjectRecoverySource source, const QString &path, const QString &name, QWindow *parent) {
         Q_D(ProjectLifecycleScenario);
         return d->recoverProject(source, path, name, parent, current);
-    }
-
-    void ProjectLifecycleScenarioPrivate::openFiles(const QStringList &paths, QWindow *parent, ProjectDocumentContext *current) {
-        if (!paths.isEmpty()) {
-            strategy->dispatchFiles(paths, parent, current);
-            return;
-        }
-        const QPointer<QWindow> parentWindow(parent);
-        const QPointer<ProjectDocumentContext> currentProject(current);
-        const ProjectPathRequest request{.purpose = ProjectPathRequest::Open, .cancelOnDestroyed = current};
-        const auto path = strategy->requestPath(request, parentWindow);
-        if (!path.isEmpty() && (!current || (currentProject && parentWindow))) {
-            strategy->dispatchFiles({path}, parentWindow, currentProject);
-        }
     }
 
     ProjectDocumentContext *ProjectLifecycleScenarioPrivate::openProject(QWindow *parent, QString path, bool asTemplate, const QString &name, ProjectDocumentContext *current) {

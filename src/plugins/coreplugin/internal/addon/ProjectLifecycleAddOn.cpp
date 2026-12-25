@@ -74,9 +74,9 @@ namespace Core::Internal {
         auto *scenario = CoreInterface::projectLifecycleScenario();
         auto *window = windowHandle()->window();
         if (auto *current = projectContextForOpening())
-            scenario->openFileForWindow(current, {}, window);
+            scenario->openProjectForWindow(current, {}, window);
         else
-            scenario->openFiles({}, window);
+            scenario->openProject({}, window);
     }
 
 }

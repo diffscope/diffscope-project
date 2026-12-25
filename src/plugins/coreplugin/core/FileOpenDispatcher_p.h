@@ -6,12 +6,17 @@
 
 #include <coreplugin/FileOpenDispatcher.h>
 
+#include <QMetaObject>
 #include <QPointer>
 #include <QQueue>
 #include <QSharedPointer>
 #include <QWindow>
 
+#include <coreplugin/FileOpenConflictGroup.h>
+#include <coreplugin/FileOpenContext.h>
+#include <coreplugin/FileOpenSelectionRequest.h>
 #include <coreplugin/IFileOpenHandler.h>
+#include <coreplugin/IFileOpenSelector.h>
 
 namespace Core {
 
@@ -26,11 +31,15 @@ namespace Core {
     public:
         QStringList filePaths;
         QPointer<QWindow> parentWindow;
-        QPointer<DspxProject::ProjectDocumentContext> currentProject;
         bool hadParentWindow = false;
         bool planned = false;
-        QList<QSharedPointer<FileOpenHandlerRegistration>> handlers;
-        QList<qsizetype> owners;
+        FileOpenContext context;
+        QList<QSharedPointer<FileOpenHandlerRegistration>> registrations;
+        QList<QSharedPointer<FileOpenHandlerRegistration>> referencedHandlers;
+        QList<QSharedPointer<FileOpenHandlerRegistration>> owners;
+        QList<QList<QSharedPointer<FileOpenHandlerRegistration>>> surviving;
+        QList<QList<QSharedPointer<FileOpenHandlerRegistration>>> conflictRegistrations;
+        QList<FileOpenConflictGroup> conflictGroups;
 
         bool isValid() const;
     };
@@ -42,12 +51,24 @@ namespace Core {
         QList<QSharedPointer<FileOpenHandlerRegistration>> handlers;
         QList<QPointer<FileOpenPlan>> plans;
         QQueue<QSharedPointer<FileOpenRequest>> pendingRequests;
+        QPointer<IFileOpenSelector> defaultSelector;
+        QMetaObject::Connection defaultSelectorDestroyedConnection;
+        QPointer<FileOpenSelectionRequest> activeSelection;
+        QSharedPointer<FileOpenRequest> activeRequest;
+        bool selectionCompleted = false;
+        bool selectionAccepted = false;
+        QList<int> selectionResult;
+        bool continuationScheduled = false;
         bool ready = true;
         bool processing = false;
 
         void unregisterRegistration(QSharedPointer<FileOpenHandlerRegistration> registration);
+        void scheduleProcessing();
         void processRequests();
-        void dispatch(const QSharedPointer<FileOpenRequest> &request);
+        void collectAndFilter(FileOpenRequest &request);
+        void beginSelection(const QSharedPointer<FileOpenRequest> &request);
+        void applySelection(FileOpenRequest &request, const QList<int> &selectedOptionIndexes);
+        void execute(const QSharedPointer<FileOpenRequest> &request);
         bool submit(const QSharedPointer<FileOpenRequest> &request);
     };
 

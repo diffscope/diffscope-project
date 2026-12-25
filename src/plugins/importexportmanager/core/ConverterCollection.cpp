@@ -3,6 +3,8 @@
 
 #include "ConverterCollection.h"
 
+#include <QObject>
+
 #include <importexportmanager/FileConverter.h>
 
 namespace ImportExportManager {
@@ -20,7 +22,7 @@ namespace ImportExportManager {
         m_instance = nullptr;
     }
 
-    ConverterCollection * ConverterCollection::instance() {
+    ConverterCollection *ConverterCollection::instance() {
         return m_instance;
     }
 
@@ -29,7 +31,16 @@ namespace ImportExportManager {
     }
 
     void ConverterCollection::addFileConverter(FileConverter *converter) {
+        if (!converter || s_fileConverters.contains(converter)) {
+            return;
+        }
         s_fileConverters.append(converter);
+        QObject::connect(converter, &QObject::destroyed, [converter] {
+            s_fileConverters.removeAll(converter);
+        });
+        if (m_instance) {
+            Q_EMIT m_instance->fileConverterAdded(converter);
+        }
     }
 
 }

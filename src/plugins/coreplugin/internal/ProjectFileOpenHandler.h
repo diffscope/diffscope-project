@@ -6,10 +6,6 @@
 
 #include <coreplugin/IFileOpenHandler.h>
 
-namespace DspxProject {
-    class ProjectDocumentContext;
-}
-
 namespace Core::Internal {
 
     class ProjectFileOpenHandler : public IFileOpenHandler {
@@ -18,9 +14,18 @@ namespace Core::Internal {
         explicit ProjectFileOpenHandler(QObject *parent = nullptr);
         ~ProjectFileOpenHandler() override;
 
-        QSet<qsizetype> preflight(const QStringList &filePaths, QWindow *parentWindow) const override;
-        QSet<qsizetype> openFiles(const QStringList &filePaths, QWindow *parentWindow) override;
-        QSet<qsizetype> openFiles(const QStringList &filePaths, QWindow *parentWindow, DspxProject::ProjectDocumentContext *currentProject);
+        FileOpenMatch match(const QStringList &filePaths, const FileOpenContext &context) const override;
+        void open(const QStringList &filePaths, const FileOpenContext &context) override;
+    };
+
+    class ExternalProjectFileOpenHandler : public IFileOpenHandler {
+        Q_OBJECT
+    public:
+        explicit ExternalProjectFileOpenHandler(QObject *parent = nullptr);
+        ~ExternalProjectFileOpenHandler() override;
+
+        FileOpenMatch match(const QStringList &filePaths, const FileOpenContext &context) const override;
+        void open(const QStringList &filePaths, const FileOpenContext &context) override;
     };
 
 }

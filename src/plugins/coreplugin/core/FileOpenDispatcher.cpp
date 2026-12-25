@@ -4,22 +4,23 @@
 #include "FileOpenDispatcher.h"
 #include "FileOpenDispatcher_p.h"
 
+#include <optional>
 #include <utility>
 
 #include <QDir>
+#include <QHash>
 #include <QLoggingCategory>
 #include <QQmlEngine>
 #include <QScopedValueRollback>
 #include <QThread>
 
+#include <CoreApi/windowinterface.h>
 #include <CoreApi/windowsystem.h>
 
-#include <dspxproject/ProjectDocumentContext.h>
-
 #include <coreplugin/CoreInterface.h>
-#include <coreplugin/ProjectWindowInterface.h>
-#include <coreplugin/internal/ProjectFileOpenHandler.h>
+#include <coreplugin/FileOpenMatch.h>
 #include <coreplugin/private/FileOpenPlan_p.h>
+#include <coreplugin/private/FileOpenSelectionRequest_p.h>
 
 namespace Core {
 
@@ -56,11 +57,9 @@ namespace Core {
         if (hadParentWindow && !parentWindow) {
             return false;
         }
-        if (planned) {
-            for (const auto &registration : handlers) {
-                if (!registration->active || !registration->handler) {
-                    return false;
-                }
+        for (const auto &registration : referencedHandlers) {
+            if (!registration->active || !registration->handler) {
+                return false;
             }
         }
         return true;
@@ -79,60 +78,311 @@ namespace Core {
                 plan->invalidate();
             }
         }
+        if (activeRequest && !activeRequest->isValid() && activeSelection && activeSelection->isActive()) {
+            activeSelection->cancel();
+        }
     }
 
-    void FileOpenDispatcherPrivate::processRequests() {
-        if (!ready || processing) {
+    void FileOpenDispatcherPrivate::collectAndFilter(FileOpenRequest &request) {
+        const qsizetype fileCount = request.filePaths.size();
+        QList<std::optional<FileOpenMatchRank>> bestRanks(fileCount);
+        QList<QSet<qsizetype>> claimed(request.registrations.size());
+        QHash<FileOpenHandlerRegistration *, FileOpenMatch> matches;
+        for (qsizetype handlerIndex = 0; handlerIndex < request.registrations.size(); ++handlerIndex) {
+            const auto &registration = request.registrations.at(handlerIndex);
+            if (!registration->active || !registration->handler) {
+                continue;
+            }
+            auto result = registration->handler->match(request.filePaths, request.context);
+            if (!registration->active || !registration->handler) {
+                continue;
+            }
+            const auto indexes = checkedIndexes(result.indexes, fileCount);
+            if (indexes.isEmpty()) {
+                continue;
+            }
+            claimed[handlerIndex] = indexes;
+            matches.insert(registration.data(), result);
+            for (const auto index : indexes) {
+                auto &bestRank = bestRanks[index];
+                if (!bestRank || result.rank < *bestRank) {
+                    bestRank = result.rank;
+                }
+            }
+        }
+
+        QList<QList<QSharedPointer<FileOpenHandlerRegistration>>> surviving(fileCount);
+        for (qsizetype handlerIndex = 0; handlerIndex < request.registrations.size(); ++handlerIndex) {
+            if (claimed.at(handlerIndex).isEmpty()) {
+                continue;
+            }
+            const auto &registration = request.registrations.at(handlerIndex);
+            const auto rank = matches.value(registration.data()).rank;
+            for (const auto index : claimed.at(handlerIndex)) {
+                const auto &bestRank = bestRanks.at(index);
+                if (bestRank && rank == *bestRank) {
+                    surviving[index].append(registration);
+                }
+            }
+        }
+
+        QList<QSharedPointer<FileOpenHandlerRegistration>> owners(fileCount);
+        QList<QSharedPointer<FileOpenHandlerRegistration>> referencedHandlers;
+        QSet<FileOpenHandlerRegistration *> referencedSet;
+        QList<QList<QSharedPointer<FileOpenHandlerRegistration>>> conflictRegistrations;
+        QList<FileOpenConflictGroup> conflictGroups;
+        const auto addReferenced = [&](const QSharedPointer<FileOpenHandlerRegistration> &registration) {
+            if (!referencedSet.contains(registration.data())) {
+                referencedSet.insert(registration.data());
+                referencedHandlers.append(registration);
+            }
+        };
+        for (qsizetype fileIndex = 0; fileIndex < fileCount; ++fileIndex) {
+            const auto &survivors = surviving.at(fileIndex);
+            if (survivors.isEmpty()) {
+                continue;
+            }
+            if (survivors.size() == 1) {
+                owners[fileIndex] = survivors.first();
+                addReferenced(survivors.first());
+                continue;
+            }
+            for (const auto &registration : survivors) {
+                addReferenced(registration);
+            }
+            qsizetype groupIndex = -1;
+            for (qsizetype index = 0; index < conflictRegistrations.size(); ++index) {
+                if (conflictRegistrations.at(index) == survivors) {
+                    groupIndex = index;
+                    break;
+                }
+            }
+            if (groupIndex < 0) {
+                groupIndex = conflictGroups.size();
+                conflictRegistrations.append(survivors);
+                FileOpenConflictGroup group;
+                for (const auto &registration : survivors) {
+                    const auto metadata = matches.value(registration.data());
+                    FileOpenOption option;
+                    option.title = metadata.title;
+                    option.description = metadata.description;
+                    option.icon = metadata.icon;
+                    group.options.append(option);
+                }
+                conflictGroups.append(group);
+            }
+            conflictGroups[groupIndex].fileIndexes.append(fileIndex);
+            conflictGroups[groupIndex].filePaths.append(request.filePaths.at(fileIndex));
+        }
+
+        request.surviving = surviving;
+        request.owners = owners;
+        request.referencedHandlers = referencedHandlers;
+        request.conflictRegistrations = conflictRegistrations;
+        request.conflictGroups = conflictGroups;
+    }
+
+    void FileOpenDispatcherPrivate::beginSelection(const QSharedPointer<FileOpenRequest> &request) {
+        Q_Q(FileOpenDispatcher);
+        auto data = new FileOpenSelectionRequestPrivate;
+        data->context = request->context;
+        data->conflictGroups = request->conflictGroups;
+        data->accepted = [this, request](const QList<int> &selectedOptionIndexes) {
+            if (activeRequest != request) {
+                return;
+            }
+            selectionCompleted = true;
+            selectionAccepted = true;
+            selectionResult = selectedOptionIndexes;
+            if (!processing) {
+                scheduleProcessing();
+            }
+        };
+        data->canceled = [this, request] {
+            if (activeRequest != request) {
+                return;
+            }
+            selectionCompleted = true;
+            selectionAccepted = false;
+            selectionResult.clear();
+            if (!processing) {
+                scheduleProcessing();
+            }
+        };
+        activeSelection = new FileOpenSelectionRequest(*data, q);
+
+        if (auto *parentWindow = request->parentWindow.data()) {
+            QObject::connect(parentWindow, &QObject::destroyed, activeSelection.data(), [this, request] {
+                if (activeRequest == request && activeSelection && activeSelection->isActive()) {
+                    activeSelection->cancel();
+                }
+            });
+        }
+
+        QList<QPointer<IFileOpenSelector>> selectors;
+        if (auto *windowInterface = request->context.windowInterface()) {
+            if (auto *windowSelector = windowInterface->getFirstObject<IFileOpenSelector>()) {
+                selectors.append(windowSelector);
+            }
+        }
+        if (defaultSelector) {
+            selectors.append(defaultSelector);
+        }
+        bool selectionDeferred = false;
+        for (const auto &selectorGuard : std::as_const(selectors)) {
+            if (selectionCompleted) {
+                break;
+            }
+            auto *selector = selectorGuard.data();
+            auto *selection = activeSelection.data();
+            if (!selector || !selection) {
+                continue;
+            }
+            const auto destructionConnection = QObject::connect(selector, &QObject::destroyed, selection, [this, request] {
+                if (activeRequest == request && activeSelection && activeSelection->isActive()) {
+                    activeSelection->cancel();
+                }
+            });
+            const bool taken = selector->select(selection);
+            if (selectionCompleted) {
+                break;
+            }
+            if (taken) {
+                selectionDeferred = true;
+                break;
+            }
+            QObject::disconnect(destructionConnection);
+        }
+
+        if (!selectionCompleted && !selectionDeferred && activeSelection && activeSelection->isActive()) {
+            qCWarning(lcFileOpenDispatcher) << "No file open selector handled the request; choosing the first option for every conflict group.";
+            QList<int> defaults;
+            defaults.reserve(request->conflictGroups.size());
+            for (qsizetype index = 0; index < request->conflictGroups.size(); ++index) {
+                defaults.append(0);
+            }
+            activeSelection->accept(defaults);
+        }
+    }
+
+    void FileOpenDispatcherPrivate::applySelection(FileOpenRequest &request, const QList<int> &selectedOptionIndexes) {
+        for (qsizetype groupIndex = 0; groupIndex < request.conflictGroups.size(); ++groupIndex) {
+            const auto optionIndex = selectedOptionIndexes.at(groupIndex);
+            const auto &registration = request.conflictRegistrations.at(groupIndex).at(optionIndex);
+            const auto &group = request.conflictGroups.at(groupIndex);
+            for (const auto fileIndex : group.fileIndexes) {
+                request.owners[fileIndex] = registration;
+            }
+        }
+        QList<QSharedPointer<FileOpenHandlerRegistration>> chosenHandlers;
+        QSet<FileOpenHandlerRegistration *> chosenSet;
+        for (const auto &owner : std::as_const(request.owners)) {
+            if (owner && !chosenSet.contains(owner.data())) {
+                chosenSet.insert(owner.data());
+                chosenHandlers.append(owner);
+            }
+        }
+        request.referencedHandlers = chosenHandlers;
+    }
+
+    void FileOpenDispatcherPrivate::execute(const QSharedPointer<FileOpenRequest> &request) {
+        if (!request->isValid()) {
             return;
         }
-        QScopedValueRollback guard(processing, true);
-        while (ready && !pendingRequests.isEmpty()) {
-            auto request = pendingRequests.dequeue();
-            if (!request->planned) {
-                request->handlers = handlers;
-            }
-            if (request->isValid()) {
-                dispatch(request);
-            }
-        }
-    }
-
-    void FileOpenDispatcherPrivate::dispatch(const QSharedPointer<FileOpenRequest> &request) {
-        QList<qsizetype> remaining;
-        for (qsizetype index = 0; index < request->filePaths.size(); ++index) {
-            remaining.append(index);
-        }
-        for (qsizetype handlerIndex = 0; handlerIndex < request->handlers.size() && !remaining.isEmpty(); ++handlerIndex) {
-            const auto registration = request->handlers.at(handlerIndex);
+        for (const auto &registration : std::as_const(request->registrations)) {
             if (!registration->active || !registration->handler) {
                 continue;
             }
             QStringList batch;
-            QList<qsizetype> originalIndexes;
-            for (const auto index : remaining) {
-                if (!request->planned || request->owners.at(index) < 0 || request->owners.at(index) == handlerIndex) {
-                    batch.append(request->filePaths.at(index));
-                    originalIndexes.append(index);
+            for (qsizetype fileIndex = 0; fileIndex < request->filePaths.size(); ++fileIndex) {
+                if (request->owners.at(fileIndex) == registration) {
+                    batch.append(request->filePaths.at(fileIndex));
                 }
             }
             if (batch.isEmpty()) {
                 continue;
             }
-            auto *projectHandler = request->currentProject
-                ? qobject_cast<Internal::ProjectFileOpenHandler *>(registration->handler.data())
-                : nullptr;
-            const auto indexes = projectHandler
-                ? projectHandler->openFiles(batch, request->parentWindow, request->currentProject)
-                : registration->handler->openFiles(batch, request->parentWindow);
-            const auto claimed = checkedIndexes(indexes, batch.size());
-            QSet<qsizetype> consumed;
-            for (qsizetype index = 0; index < originalIndexes.size(); ++index) {
-                const auto originalIndex = originalIndexes.at(index);
-                if (claimed.contains(index) || (request->planned && request->owners.at(originalIndex) == handlerIndex)) {
-                    consumed.insert(originalIndex);
+            registration->handler->open(batch, request->context);
+        }
+    }
+
+    void FileOpenDispatcherPrivate::scheduleProcessing() {
+        Q_Q(FileOpenDispatcher);
+        if (continuationScheduled) {
+            return;
+        }
+        continuationScheduled = true;
+        QMetaObject::invokeMethod(q, [this] {
+            continuationScheduled = false;
+            processRequests();
+        }, Qt::QueuedConnection);
+    }
+
+    void FileOpenDispatcherPrivate::processRequests() {
+        if (!ready || processing || continuationScheduled) {
+            return;
+        }
+        if (activeSelection && !selectionCompleted) {
+            return;
+        }
+        QScopedValueRollback guard(processing, true);
+        while (ready) {
+            if (activeRequest) {
+                if (!selectionCompleted) {
+                    break;
                 }
+                auto request = activeRequest;
+                activeRequest.clear();
+                selectionCompleted = false;
+                if (activeSelection) {
+                    const auto selection = activeSelection;
+                    activeSelection.clear();
+                    selection->deleteLater();
+                }
+                if (!request->isValid() || !selectionAccepted) {
+                    selectionAccepted = false;
+                    selectionResult.clear();
+                    continue;
+                }
+                selectionAccepted = false;
+                applySelection(*request, selectionResult);
+                selectionResult.clear();
+                if (!request->isValid()) {
+                    continue;
+                }
+                execute(request);
+                continue;
             }
-            remaining.removeIf([&consumed](qsizetype index) { return consumed.contains(index); });
+
+            QSharedPointer<FileOpenRequest> request;
+            while (!pendingRequests.isEmpty()) {
+                auto candidate = pendingRequests.dequeue();
+                if (!candidate->isValid()) {
+                    continue;
+                }
+                if (!candidate->planned) {
+                    candidate->registrations = handlers;
+                    collectAndFilter(*candidate);
+                    if (!candidate->isValid()) {
+                        continue;
+                    }
+                }
+                request = candidate;
+                break;
+            }
+            if (!request) {
+                break;
+            }
+            if (request->conflictGroups.isEmpty()) {
+                execute(request);
+                continue;
+            }
+
+            activeRequest = request;
+            selectionCompleted = false;
+            selectionAccepted = false;
+            selectionResult.clear();
+            beginSelection(request);
         }
     }
 
@@ -159,7 +409,7 @@ namespace Core {
         if (!handler || handler->thread() != thread()) {
             return false;
         }
-        for (const auto &registration : d->handlers) {
+        for (const auto &registration : std::as_const(d->handlers)) {
             if (registration->handler == handler) {
                 return false;
             }
@@ -182,19 +432,38 @@ namespace Core {
         }
         for (const auto &registration : std::as_const(d->handlers)) {
             if (registration->handler == handler) {
-                const auto removedRegistration = registration;
-                d->unregisterRegistration(removedRegistration);
+                d->unregisterRegistration(registration);
                 return true;
             }
         }
         return false;
     }
 
-    void FileOpenDispatcher::openFiles(const QStringList &filePaths, QWindow *parentWindow) {
-        openFiles(filePaths, parentWindow, nullptr);
+    void FileOpenDispatcher::setDefaultSelector(IFileOpenSelector *selector) {
+        Q_D(FileOpenDispatcher);
+        Q_ASSERT(QThread::currentThread() == thread());
+        if (d->defaultSelector == selector) {
+            return;
+        }
+        if (d->defaultSelectorDestroyedConnection) {
+            QObject::disconnect(d->defaultSelectorDestroyedConnection);
+        }
+        d->defaultSelector = selector;
+        if (selector) {
+            d->defaultSelectorDestroyedConnection = connect(selector, &QObject::destroyed, this, [this] {
+                Q_D(FileOpenDispatcher);
+                d->defaultSelector.clear();
+                d->defaultSelectorDestroyedConnection = {};
+            });
+        }
     }
 
-    void FileOpenDispatcher::openFiles(const QStringList &filePaths, QWindow *parentWindow, DspxProject::ProjectDocumentContext *currentProject) {
+    IFileOpenSelector *FileOpenDispatcher::defaultSelector() const {
+        Q_D(const FileOpenDispatcher);
+        return d->defaultSelector.data();
+    }
+
+    void FileOpenDispatcher::openFiles(const QStringList &filePaths, QWindow *parentWindow) {
         Q_D(FileOpenDispatcher);
         Q_ASSERT(QThread::currentThread() == thread());
         auto request = QSharedPointer<FileOpenRequest>::create();
@@ -204,7 +473,8 @@ namespace Core {
         }
         request->parentWindow = parentWindow;
         request->hadParentWindow = parentWindow != nullptr;
-        request->currentProject = currentProject;
+        auto *windowInterface = parentWindow ? CoreInterface::windowSystem()->findWindow(parentWindow) : nullptr;
+        request->context = FileOpenContext(FileOpenOrigin::External, parentWindow, windowInterface);
         d->pendingRequests.enqueue(request);
         d->processRequests();
     }
@@ -222,38 +492,17 @@ namespace Core {
         request->filePaths = absoluteFilePaths(paths);
         request->parentWindow = parentWindow;
         request->hadParentWindow = parentWindow != nullptr;
+        auto *windowInterface = parentWindow ? CoreInterface::windowSystem()->findWindow(parentWindow) : nullptr;
+        request->context = FileOpenContext(FileOpenOrigin::Drop, parentWindow, windowInterface);
         request->planned = true;
-        if (parentWindow && urls.size() == 1 && request->filePaths.size() == 1) {
-            auto *project = qobject_cast<ProjectWindowInterface *>(CoreInterface::windowSystem()->findWindow(parentWindow));
-            if (project && !project->isManaged())
-                request->currentProject = project->projectDocumentContext();
-        }
-        request->handlers = d->handlers;
-        for (qsizetype index = 0; index < request->filePaths.size(); ++index) {
-            request->owners.append(-1);
-        }
+        request->registrations = d->handlers;
         bool accepted = false;
         if (d->ready) {
-            for (qsizetype handlerIndex = 0; handlerIndex < request->handlers.size(); ++handlerIndex) {
-                if (!request->isValid()) {
-                    break;
-                }
-                QStringList batch;
-                QList<qsizetype> originalIndexes;
-                for (qsizetype index = 0; index < request->filePaths.size(); ++index) {
-                    if (request->owners.at(index) < 0) {
-                        batch.append(request->filePaths.at(index));
-                        originalIndexes.append(index);
-                    }
-                }
-                if (batch.isEmpty()) {
-                    break;
-                }
-                const auto &registration = request->handlers.at(handlerIndex);
-                const auto indexes = checkedIndexes(registration->handler->preflight(batch, request->parentWindow), batch.size());
-                for (const auto index : indexes) {
-                    request->owners[originalIndexes.at(index)] = handlerIndex;
+            d->collectAndFilter(*request);
+            for (qsizetype index = 0; index < request->filePaths.size(); ++index) {
+                if (!request->surviving.at(index).isEmpty()) {
                     accepted = true;
+                    break;
                 }
             }
         }

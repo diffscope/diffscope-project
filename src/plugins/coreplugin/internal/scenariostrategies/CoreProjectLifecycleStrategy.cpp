@@ -24,7 +24,6 @@
 #include <SVSCraftQuick/MessageBox.h>
 
 #include <coreplugin/CoreInterface.h>
-#include <coreplugin/FileOpenDispatcher.h>
 #include <coreplugin/HomeWindowInterface.h>
 #include <coreplugin/ProjectFileDialogs.h>
 #include <coreplugin/ProjectWindowInterface.h>
@@ -126,10 +125,6 @@ namespace Core::Internal {
 
     QString CoreProjectLifecycleStrategy::recoveryCopyPath() {
         return QDir(recoveryRootPath()).filePath(QStringLiteral("latest_unsaved_project.dspx"));
-    }
-
-    void CoreProjectLifecycleStrategy::dispatchFiles(const QStringList &paths, QWindow *parent, DspxProject::ProjectDocumentContext *current) {
-        CoreInterface::fileOpenDispatcher()->openFiles(paths, parent, current);
     }
 
     CoreProjectLifecycleStrategy::OpenDestination CoreProjectLifecycleStrategy::chooseOpenDestination(QWindow *parent) {

@@ -258,9 +258,9 @@ namespace Core::Internal {
         auto *scenario = CoreInterface::projectLifecycleScenario();
         auto *window = windowHandle()->window();
         if (auto *project = qobject_cast<ProjectWindowInterface *>(windowHandle()); project && !project->isManaged())
-            scenario->openFileForWindow(project->projectDocumentContext(), path, window);
+            scenario->openProjectForWindow(project->projectDocumentContext(), path, window);
         else
-            scenario->openFiles({path}, window);
+            scenario->openProject(path, window);
     }
 
     void RecentFileAddOn::removeRecentFile(int index) {

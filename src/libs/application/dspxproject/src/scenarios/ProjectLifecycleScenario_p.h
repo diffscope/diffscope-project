@@ -22,7 +22,6 @@ namespace DspxProject {
         using SaveMode = ProjectDocumentContextPrivate::SaveMode;
         enum class SaveIntent { Normal, ResolveExternalChange, BeforeClose };
 
-        void openFiles(const QStringList &paths, QWindow *parent, ProjectDocumentContext *current = nullptr);
         ProjectDocumentContext *openProject(QWindow *parent, QString path, bool asTemplate, const QString &name, ProjectDocumentContext *current = nullptr);
         ProjectDocumentContext *recoverProject(ProjectRecoverySource source, const QString &path, const QString &name, QWindow *parent, ProjectDocumentContext *current = nullptr);
         ProjectDocumentContext *newProjectFromModel(QWindow *parent, const opendspx::Model &model, const QString &name, bool fileBacked, const QString &recoverySourceDirectory = {}, ProjectDocumentContext *current = nullptr);

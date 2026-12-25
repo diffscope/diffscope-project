@@ -9,9 +9,9 @@
 #include <QSet>
 #include <QStringList>
 
+#include <coreplugin/FileOpenContext.h>
+#include <coreplugin/FileOpenMatch.h>
 #include <coreplugin/coreglobal.h>
-
-class QWindow;
 
 namespace Core {
 
@@ -24,12 +24,8 @@ namespace Core {
         explicit IFileOpenHandler(QObject *parent = nullptr);
         ~IFileOpenHandler() override;
 
-        // Returns accepted indexes without side effects. The default implementation accepts no files.
-        virtual QSet<qsizetype> preflight(const QStringList &filePaths, QWindow *parentWindow) const;
-
-        // Returns claimed indexes in this batch, including failed or canceled operations.
-        // Handles every file assigned by preflight. Unassigned files may also be claimed.
-        virtual QSet<qsizetype> openFiles(const QStringList &filePaths, QWindow *parentWindow) = 0;
+        virtual FileOpenMatch match(const QStringList &filePaths, const FileOpenContext &context) const = 0;
+        virtual void open(const QStringList &filePaths, const FileOpenContext &context) = 0;
 
     private:
         QScopedPointer<IFileOpenHandlerPrivate> d_ptr;

@@ -4,6 +4,7 @@
 #ifndef CONVERTERCOLLECTION_H
 #define CONVERTERCOLLECTION_H
 
+#include <QList>
 #include <QObject>
 
 #include <importexportmanager/importexportmanagerglobal.h>
@@ -26,10 +27,12 @@ namespace ImportExportManager {
         static QList<FileConverter *> fileConverters();
         static void addFileConverter(FileConverter *converter);
 
+    Q_SIGNALS:
+        void fileConverterAdded(FileConverter *converter);
+
     private:
         friend class Internal::ImportExportManagerPlugin;
         explicit ConverterCollection(QObject *parent);
-
     };
 
 }

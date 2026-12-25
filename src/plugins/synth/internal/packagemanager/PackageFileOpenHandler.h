@@ -16,8 +16,8 @@ namespace Synth::Internal {
         explicit PackageFileOpenHandler(PackageManagerController *packageManager, QObject *parent = nullptr);
         ~PackageFileOpenHandler() override;
 
-        QSet<qsizetype> preflight(const QStringList &filePaths, QWindow *parentWindow) const override;
-        QSet<qsizetype> openFiles(const QStringList &filePaths, QWindow *parentWindow) override;
+        Core::FileOpenMatch match(const QStringList &filePaths, const Core::FileOpenContext &context) const override;
+        void open(const QStringList &filePaths, const Core::FileOpenContext &context) override;
 
     private:
         PackageManagerController *m_packageManager;

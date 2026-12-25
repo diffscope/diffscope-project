@@ -134,8 +134,6 @@ namespace DspxProject {
         virtual void presentProject(std::unique_ptr<ProjectDocumentContext> context) = 0;
         /** Records the project in recent files, optionally capturing a thumbnail. */
         virtual void recordRecentFile(ProjectDocumentContext *context, bool captureThumbnail) = 0;
-        /** Dispatches paths, with an optional current context for a project open. */
-        virtual void dispatchFiles(const QStringList &paths, QWindow *parent, ProjectDocumentContext *current) = 0;
         /** Returns the destination for a project opened from the parent project window. */
         virtual OpenDestination chooseOpenDestination(QWindow *parent) = 0;
 

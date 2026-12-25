@@ -13,10 +13,6 @@ namespace Core {
 
     IFileOpenHandler::~IFileOpenHandler() = default;
 
-    QSet<qsizetype> IFileOpenHandler::preflight(const QStringList &, QWindow *) const {
-        return {};
-    }
-
 }
 
 #include "moc_IFileOpenHandler.cpp"

@@ -6,6 +6,10 @@
 
 #include <extensionsystem/iplugin.h>
 
+namespace ImportExportManager {
+    class FileConverter;
+}
+
 namespace ImportExportManager::Internal {
 
     class ImportExportManagerPlugin : public ExtensionSystem::IPlugin {
@@ -18,6 +22,9 @@ namespace ImportExportManager::Internal {
         bool initialize(const QStringList &arguments, QString *errorMessage) override;
         void extensionsInitialized() override;
         bool delayedInitialize() override;
+
+    private:
+        void handleFileConverterAdded(FileConverter *converter);
     };
 
 }

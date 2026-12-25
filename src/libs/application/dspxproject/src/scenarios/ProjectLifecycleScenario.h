@@ -86,8 +86,6 @@ namespace DspxProject {
          * Requests a path if empty. Returns nullptr on cancellation, failure, or a concurrent open.
          */
         Q_INVOKABLE ProjectDocumentContext *openProject(const QString &path, QWindow *parent = nullptr);
-        /** Dispatches paths through the strategy, requesting a single path if the list is empty. */
-        Q_INVOKABLE void openFiles(const QStringList &paths, QWindow *parent = nullptr);
 
         /**
          * Restores and presents a project from a copy or document log directory.
@@ -107,8 +105,6 @@ namespace DspxProject {
         /** Creates and opens a default project with the strategy's destination choice. */
         ProjectDocumentContext *newProjectForWindow(ProjectDocumentContext *current, QWindow *parent);
         ProjectDocumentContext *newProjectFromTemplateForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent);
-        /** Dispatches a single file from the current project window, requesting a path if empty. */
-        void openFileForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent);
         ProjectDocumentContext *openProjectForWindow(ProjectDocumentContext *current, const QString &path, QWindow *parent);
         ProjectDocumentContext *newProjectFromModelForWindow(ProjectDocumentContext *current, const opendspx::Model &model, const QString &name, QWindow *parent);
         ProjectDocumentContext *recoverProjectForWindow(ProjectDocumentContext *current, ProjectRecoverySource source, const QString &path, const QString &name, QWindow *parent);

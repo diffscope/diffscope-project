@@ -4,14 +4,12 @@
 #ifndef DIFFSCOPE_IMPORT_EXPORT_MANAGER_FILEIMPORTEXPORTADDON_H
 #define DIFFSCOPE_IMPORT_EXPORT_MANAGER_FILEIMPORTEXPORTADDON_H
 
+#include <QString>
+
 #include <CoreApi/windowinterface.h>
 
 namespace ImportExportManager {
     class FileConverter;
-}
-
-namespace opendspx {
-    struct Model;
 }
 
 namespace ImportExportManager::Internal {
@@ -38,7 +36,7 @@ namespace ImportExportManager::Internal {
         bool isHomeWindow() const;
 
     private:
-        bool execImportToModel(FileConverter *converter, opendspx::Model &model, QString &path) const;
+        QString chooseImportPath(FileConverter *converter) const;
     };
 
 }

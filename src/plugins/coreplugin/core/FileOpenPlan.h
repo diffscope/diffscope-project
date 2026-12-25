@@ -27,7 +27,7 @@ namespace Core {
     public:
         ~FileOpenPlan() override;
 
-        // Returns whether at least one file was accepted during preflight.
+        // Returns whether at least one handler matched a file during drop preparation.
         bool acceptsDrop() const;
         // Returns whether this unsubmitted plan retains its handlers and target window.
         bool isValid() const;

@@ -16,29 +16,31 @@ namespace Synth::Internal {
 
     PackageFileOpenHandler::~PackageFileOpenHandler() = default;
 
-    QSet<qsizetype> PackageFileOpenHandler::preflight(const QStringList &filePaths, QWindow *) const {
-        QSet<qsizetype> indexes;
+    Core::FileOpenMatch PackageFileOpenHandler::match(const QStringList &filePaths, const Core::FileOpenContext &) const {
+        Core::FileOpenMatch result;
         for (qsizetype index = 0; index < filePaths.size(); ++index) {
             if (filePaths.at(index).endsWith(QStringLiteral(".dspk"), Qt::CaseInsensitive)) {
-                indexes.insert(index);
+                result.indexes.insert(index);
             }
         }
-        return indexes;
+        if (!result.indexes.isEmpty()) {
+            result.title = tr("Install Packages");
+            result.description = tr("Install the selected packages");
+            result.rank = Core::FileOpenMatchRank::Primary;
+        }
+        return result;
     }
 
-    QSet<qsizetype> PackageFileOpenHandler::openFiles(const QStringList &filePaths, QWindow *parentWindow) {
-        QSet<qsizetype> indexes;
+    void PackageFileOpenHandler::open(const QStringList &filePaths, const Core::FileOpenContext &context) {
         QList<QUrl> files;
-        for (qsizetype index = 0; index < filePaths.size(); ++index) {
-            if (filePaths.at(index).endsWith(QStringLiteral(".dspk"), Qt::CaseInsensitive)) {
-                indexes.insert(index);
-                files.append(QUrl::fromLocalFile(filePaths.at(index)));
+        for (const auto &path : filePaths) {
+            if (path.endsWith(QStringLiteral(".dspk"), Qt::CaseInsensitive)) {
+                files.append(QUrl::fromLocalFile(path));
             }
         }
         if (!files.isEmpty()) {
-            m_packageManager->installPackages(files, parentWindow);
+            m_packageManager->installPackages(files, context.parentWindow());
         }
-        return indexes;
     }
 
 }

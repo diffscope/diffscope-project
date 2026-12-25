@@ -9,6 +9,8 @@
 
 #include <CoreApi/runtimeinterface.h>
 
+#include <coreplugin/internal/QuickPickFileOpenSelector.h>
+
 namespace Core::Internal {
     FileDropAddOn::FileDropAddOn(QObject *parent) : WindowInterfaceAddOn(parent) {
     }
@@ -18,6 +20,7 @@ namespace Core::Internal {
         if (!window) {
             qFatal("FileDropAddOn requires a QQuickWindow");
         }
+        windowHandle()->addObject(new QuickPickFileOpenSelector(windowHandle(), this));
         QQmlComponent component(RuntimeInterface::qmlEngine(), "DiffScope.Core", "FileDropArea");
         if (component.isError()) {
             qFatal() << component.errorString();

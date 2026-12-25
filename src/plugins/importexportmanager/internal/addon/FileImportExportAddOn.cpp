@@ -4,20 +4,17 @@
 #include "FileImportExportAddOn.h"
 
 #include <algorithm>
-#include <iterator>
 #include <ranges>
-#include <vector>
 
 #include <QDir>
-#include <QEventLoop>
+#include <QFileDialog>
 #include <QFileInfo>
 #include <QLoggingCategory>
 #include <QPointer>
 #include <QQmlComponent>
-#include <QWindow>
-#include <QFileDialog>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QWindow>
 
 #include <CoreApi/filelocker.h>
 #include <CoreApi/runtimeinterface.h>
@@ -27,27 +24,16 @@
 
 #include <opendspx/model.h>
 
-#include <SVSCraftQuick/MessageBox.h>
-
 #include <dspxmodelORM/Model.h>
-#include <dspxmodelORM/TempoSequence.h>
-#include <dspxmodelORM/TimeSignatureSequence.h>
-#include <dspxmodelORM/Track.h>
-#include <dspxmodelORM/TrackList.h>
+#include <dspxproject/Document.h>
+#include <dspxproject/ProjectDocumentContext.h>
 
-#include <coreplugin/CoreInterface.h>
 #include <coreplugin/HomeWindowInterface.h>
 #include <coreplugin/ProjectWindowInterface.h>
-#include <coreplugin/SingerSettings.h>
-#include <dspxproject/ProjectDocumentContext.h>
-#include <dspxproject/ProjectLifecycleScenario.h>
-#include <dspxproject/Document.h>
 
 #include <importexportmanager/ConverterCollection.h>
 #include <importexportmanager/FileConverter.h>
-#include <importexportmanager/internal/DspxFileImporter.h>
-
-#include <transactional/TransactionController.h>
+#include <importexportmanager/internal/FileImportFlow.h>
 
 namespace ImportExportManager::Internal {
 
@@ -148,112 +134,56 @@ namespace ImportExportManager::Internal {
     }
 
     void FileImportExportAddOn::execImport(FileConverter *converter) const {
-        qCInfo(lcFileImportExportAddOn) << "Exec import" << converter << converter->name();
-        const QPointer<Core::WindowInterface> origin(windowHandle());
-        opendspx::Model model;
-        QString path;
-        if (!execImportToModel(converter, model, path) || !origin) {
+        if (!converter) {
             return;
         }
-        auto *scenario = Core::CoreInterface::projectLifecycleScenario();
-        const auto name = QFileInfo(path).baseName() + QStringLiteral(".dspx");
-        auto *window = origin->window();
-        if (auto *project = qobject_cast<Core::ProjectWindowInterface *>(origin.data()); project && !project->isManaged())
-            scenario->newProjectFromModelForWindow(project->projectDocumentContext(), model, name, window);
-        else
-            scenario->newProjectFromModel(model, name, window);
+        qCInfo(lcFileImportExportAddOn) << "Exec import" << converter << converter->name();
+        if (!converter->runPreExecCheck()) {
+            qCInfo(lcFileImportExportAddOn) << "Import pre-exec check failed";
+            return;
+        }
+        const QPointer<Core::WindowInterface> origin(windowHandle());
+        const auto path = chooseImportPath(converter);
+        if (path.isEmpty() || !origin) {
+            return;
+        }
+        FileImportFlow::importAsNewProject(converter, path, origin->window(), origin.data());
     }
 
     void FileImportExportAddOn::execImportTracks(FileConverter *converter) const {
+        if (!converter) {
+            return;
+        }
+        const QPointer<Core::ProjectWindowInterface> projectWindow(qobject_cast<Core::ProjectWindowInterface *>(windowHandle()));
+        if (!projectWindow) {
+            return;
+        }
         qCInfo(lcFileImportExportAddOn) << "Exec import tracks" << converter << converter->name();
-        opendspx::Model importedModel;
-        QString path;
-        if (!execImportToModel(converter, importedModel, path)) {
-            return;
-        }
-
-        Q_ASSERT(qobject_cast<Core::ProjectWindowInterface *>(windowHandle()));
-        auto projectWindow = windowHandle()->cast<Core::ProjectWindowInterface>();
-        auto document = projectWindow->projectDocumentContext()->document();
-        Core::TransactionController::ScopedReadLock readLock(document->transactionController());
-        if (!readLock) {
-            qCWarning(lcFileImportExportAddOn) << "Could not acquire a document read lock.";
-            projectWindow->sendOperationConflictNotification();
-            return;
-        }
-        auto model = document->model();
-        auto trackList = model->tracks();
-        const bool replaceTimeline = SVS::MessageBox::question(
-                                         Core::RuntimeInterface::qmlEngine(),
-                                         windowHandle()->window(),
-                                         tr("Replace tempo and time signature"),
-                                         tr("Do you want to replace the current tempo and time signature with those from the imported file?")
-                                     ) == SVS::SVSCraft::Yes;
-
-        if (!readLock)
-            return;
-        readLock.release();
-        document->transactionController()->beginScopedTransaction(tr("Importing tracks"), [=, &importedModel] {
-            if (replaceTimeline) {
-                model->tempos()->fromOpenDSPX(importedModel.content.timeline.tempos);
-                model->timeSignatures()->fromOpenDSPX(importedModel.content.timeline.timeSignatures);
-            }
-
-            const int insertionIndex = trackList->size();
-            int offset = 0;
-            for (const auto &trackData : importedModel.content.tracks) {
-                auto track = model->createTrack();
-                track->fromOpenDSPX(trackData);
-                if (!trackList->insertItem(insertionIndex + offset, track)) {
-                    model->destroyItem(track);
-                    return false;
-                }
-                ++offset;
-            }
-            return true;
-        }, [projectWindow] {
-            qCWarning(lcFileImportExportAddOn) << "Failed to import tracks because the transaction could not start.";
-            projectWindow->sendOperationConflictNotification();
-        });
-    }
-
-    bool FileImportExportAddOn::execImportToModel(FileConverter *converter, opendspx::Model &model, QString &path) const {
-        const QPointer<QWindow> parentWindow(windowHandle()->window());
         if (!converter->runPreExecCheck()) {
             qCInfo(lcFileImportExportAddOn) << "Import pre-exec check failed";
-            return false;
+            return;
         }
+        const auto path = chooseImportPath(converter);
+        if (path.isEmpty() || !projectWindow) {
+            return;
+        }
+        FileImportFlow::importTracks(converter, path, projectWindow.data());
+    }
+
+    QString FileImportExportAddOn::chooseImportPath(FileConverter *converter) const {
         auto state = Core::RuntimeInterface::state();
         state->beginGroup(QStringLiteral("org.diffscope.importexportmanager.fileDialog"));
         auto defaultDir = state->value(QStringLiteral("defaultImportExportDir"), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation)).toString();
         state->endGroup();
-        path = QFileDialog::getOpenFileName(nullptr, tr("Import File"), defaultDir, converter->fileDialogFilters().join(";;"));
+        const auto path = QFileDialog::getOpenFileName(nullptr, tr("Import File"), defaultDir, converter->fileDialogFilters().join(";;"));
         if (path.isEmpty()) {
             qCInfo(lcFileImportExportAddOn) << "Import canceled: file not selected";
-            return false;
+            return {};
         }
         state->beginGroup(QStringLiteral("org.diffscope.importexportmanager.fileDialog"));
         state->setValue(QStringLiteral("defaultImportExportDir"), QFileInfo(path).absolutePath());
         state->endGroup();
-        if (!parentWindow || !converter->execImport(path, model, parentWindow)) {
-            qCInfo(lcFileImportExportAddOn) << "Import failed or canceled";
-            return false;
-        }
-        if (!qobject_cast<DspxFileImporter *>(converter)) {
-            const auto sources = Core::SingerSettings::defaultSinger().toOpenDSPX();
-            if (sources) {
-                for (const auto &track : model.content.tracks) {
-                    for (const auto &clip : track.clips) {
-                        if (!clip || clip->type != opendspx::Clip::Type::Singing)
-                            continue;
-                        auto &singingClip = static_cast<opendspx::SingingClip &>(*clip);
-                        if (!singingClip.sources)
-                            singingClip.sources = sources;
-                    }
-                }
-            }
-        }
-        return true;
+        return path;
     }
 
     void FileImportExportAddOn::execExport(FileConverter *converter) const {

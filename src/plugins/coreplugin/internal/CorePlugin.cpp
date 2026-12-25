@@ -75,6 +75,7 @@
 #include <coreplugin/internal/KeymapPage.h>
 #include <coreplugin/internal/LogPage.h>
 #include <coreplugin/internal/MenuPage.h>
+#include <coreplugin/internal/MessageBoxFileOpenSelector.h>
 #include <coreplugin/internal/NotificationAddOn.h>
 #include <coreplugin/internal/PlatformJumpListHelper.h>
 #include <coreplugin/internal/ProblemsAddOn.h>
@@ -234,7 +235,10 @@ namespace Core::Internal {
         }
         checkLastRun();
         checkPlugins();
-        CoreInterface::fileOpenDispatcher()->registerHandler(new ProjectFileOpenHandler(this));
+        auto *fileOpenDispatcher = CoreInterface::fileOpenDispatcher();
+        fileOpenDispatcher->registerHandler(new ProjectFileOpenHandler(this));
+        fileOpenDispatcher->registerHandler(new ExternalProjectFileOpenHandler(this));
+        fileOpenDispatcher->setDefaultSelector(new MessageBoxFileOpenSelector(this));
 
         auto fileOpenEventSource = RuntimeInterface::fileOpenEventSource();
         const auto openPendingFiles = [fileOpenEventSource] {
