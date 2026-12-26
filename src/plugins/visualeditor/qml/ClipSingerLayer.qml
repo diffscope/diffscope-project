@@ -11,12 +11,9 @@ import SVSCraft.UIComponents
 import DiffScope.DspxModel as DspxModel
 import DiffScope.Core
 import DiffScope.SingerCatalog
-import DiffScope.DspxProject as DspxProject
 
 Item {
     id: d
-
-    readonly property string sourcesPickerModelMimeType: "application/x.diffscope.sourcespickermodel"
 
     readonly property ClipViewModel clipViewModel: ViewLayer.clipViewModel
     readonly property ProjectViewModelContext projectViewModelContext: ViewLayer.windowHandle?.ProjectViewModelContext.context ?? null
@@ -27,7 +24,7 @@ Item {
     readonly property color clipThumbnailColor: VisualEditorTheme.clipThumbnailColorChange.apply(clipBaseColor)
 
     readonly property QtObject documentClip: projectViewModelContext?.getClipDocumentItemFromViewItem(clipViewModel) ?? null
-    readonly property QtObject singingClip: documentClip?.kind === DspxModel.Clip.Singing ? documentClip : null
+    readonly property DspxModel.SingingClip singingClip: documentClip?.kind === DspxModel.Clip.Singing ? documentClip : null
     readonly property var singerIds: flattenSingerIds(clipSingerIdProvider.singerTree)
     readonly property string singerName: {
         if (!singingClip?.sources || singerIds.length === 0)
@@ -69,58 +66,11 @@ Item {
         singerId: d.singerIds.length === 1 ? d.singerIds[0] : ""
     }
 
-    SourcesPickerModel {
-        id: sourcesPickerModel
-    }
-
-    readonly property DspxProject.EditSourcesScenario editSourcesScenario: projectViewModelContext?.windowHandle?.editSourcesScenario ?? null
-
-    DropArea {
+    SingerDropArea {
         id: singerDropArea
         anchors.fill: parent
-        keys: [d.sourcesPickerModelMimeType]
-        onDropped: drop => {
-            if (!d.singingClip) {
-                drop.accepted = false
-                return
-            }
-            const data = drop.getDataAsArrayBuffer(d.sourcesPickerModelMimeType)
-            if (!sourcesPickerModel.deserialize(data)) {
-                drop.accepted = false
-                return
-            }
-            d.editSourcesScenario?.applySources(d.projectViewModelContext.windowHandle.window, sourcesPickerModel.sourcesSelection(), [d.singingClip])
-            drop.acceptProposedAction()
-        }
-    }
-
-    Rectangle {
-        id: dropBackground
-        anchors.fill: parent
-        visible: singerDropArea.containsDrag
-        color: VisualEditorTheme.clipDropHighlightColor
-        opacity: 0
-        SequentialAnimation {
-            running: singerDropArea.containsDrag
-            loops: Animation.Infinite
-            NumberAnimation {
-                target: dropBackground
-                property: "opacity"
-                from: 0
-                to: 1.0
-                duration: Theme.visualEffectAnimationDuration
-                easing.type: Easing.InOutCubic
-            }
-
-            NumberAnimation {
-                target: dropBackground
-                property: "opacity"
-                from: 1.0
-                to: 0
-                duration: Theme.visualEffectAnimationDuration
-                easing.type: Easing.InOutCubic
-            }
-        }
+        windowHandle: d.ViewLayer.windowHandle
+        singingClip: d.singingClip
     }
 
     Label {
@@ -131,6 +81,6 @@ Item {
         color: d.clipThumbnailColor
         elide: Text.ElideRight
         font: Theme.font
-        text: singerDropArea.containsDrag ? qsTr("Drop to set singer") : d.singerName
+        text: singerDropArea.dragActive ? qsTr("Drop to set singer") : d.singerName
     }
 }

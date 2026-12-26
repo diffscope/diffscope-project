@@ -73,6 +73,7 @@ namespace VisualEditor::Internal {
         registerLayer(ViewLayerPoint::PianoRollContent, "PianoRollPitchLayer");
         registerLayer(ViewLayerPoint::PianoRollContent, "PianoRollClipRangeLayer");
         registerLayer(ViewLayerPoint::PianoRollForeground, "PianoRollProblemForeground");
+        registerLayer(ViewLayerPoint::PianoRollForeground, "PianoRollSingerDropLayer");
         registerLayer(ViewLayerPoint::PianoRollTimelineForeground, "EditorTimelineLoopIndicatorLayer");
         registerLayer(ViewLayerPoint::PianoRollTimelineForeground, "EditorTimelinePlayheadLayer");
         registerLayer(ViewLayerPoint::ArrangementContent, "ArrangementClipEditLayer");

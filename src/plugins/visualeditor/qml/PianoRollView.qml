@@ -60,6 +60,8 @@ Item {
     readonly property PianoRollPitchLayer pitchLayer:
         contentLayers.items.find(item => item instanceof PianoRollPitchLayer) ?? null
     readonly property ParameterEditor pitchEditor: pitchLayer?.editor ?? null
+    readonly property PianoRollSingerDropLayer singerDropLayer:
+        foregroundLayers.items.find(item => item instanceof PianoRollSingerDropLayer) ?? null
     property double unalignedClavierCursorPosition: -1.0
     property var timeCursorSources: []
 
@@ -815,6 +817,7 @@ Item {
                                 bottomExpansion: view.bottomExpansion
                             }
                             ViewLayerHost {
+                                id: foregroundLayers
                                 width: parent.width
                                 height: pianoRollViewContainerSplitViewport.height
                                 point: ViewLayer.PianoRollForeground

@@ -11,8 +11,10 @@ Item {
     id: singerBackgroundLayer
 
     readonly property PianoRollPanelInterface pianoRollPanelInterface: ViewLayer.pianoRollPanelInterface
+    readonly property SourcesPickerModel previewSources:
+        pianoRollPanelInterface?.pianoRollView?.singerDropLayer?.previewSources ?? null
     readonly property var singerBackgroundIds:
-        flattenUniqueSingerIds(singerBackgroundIdProvider.singerTree)
+        flattenUniqueSingerIds(previewSources?.singerTree ?? singerBackgroundIdProvider.singerTree)
 
     function flattenUniqueSingerIds(singerTree) {
         const singerIds = []
@@ -94,7 +96,7 @@ Item {
                 SingerInfoProvider {
                     id: singerInfoProvider
                     registry: CoreInterface.singerRegistry
-                    architectureId: singerBackgroundIdProvider.architectureId
+                    architectureId: singerBackgroundLayer.previewSources?.architectureId ?? singerBackgroundIdProvider.architectureId
                     singerId: singerBackgroundImage.modelData
                 }
             }
