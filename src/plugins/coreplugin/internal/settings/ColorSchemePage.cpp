@@ -3,9 +3,13 @@
 
 #include "ColorSchemePage.h"
 
+#include <algorithm>
+
 #include <QLoggingCategory>
 #include <QQmlComponent>
 #include <QQmlEngine>
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <QWindow>
 
 #include <CoreApi/runtimeinterface.h>
@@ -14,6 +18,7 @@
 
 #include <colorscheme/ColorSchemeManager.h>
 #include <colorscheme/ColorSchemePresetInfo.h>
+#include <colorscheme/ColorSchemeSnapshot.h>
 
 #include <coreplugin/CoreInterface.h>
 #include <coreplugin/internal/CoreColorSchemeProvider.h>
@@ -38,6 +43,38 @@ namespace Core::Internal {
                 return ColorSchemePage::tr("DiffScope High Contrast");
             }
             return info.name();
+        }
+
+        QVariantMap preview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
+            QVariantMap result{
+                {QStringLiteral("theme"), CoreColorSchemeProvider::themePreview(snapshot)},
+                {QStringLiteral("tracks"), CoreColorSchemeProvider::trackColors(snapshot)},
+            };
+            if (snapshot.contains(QStringLiteral("editor.arrangement.background"))) {
+                result.insert(QStringLiteral("palette"), QVariantMap{
+                    {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
+                    {QStringLiteral("accentForegroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.accent.primary"))},
+                    {QStringLiteral("splitterColor"), snapshot.color(QStringLiteral("ui.splitter"))},
+                    {QStringLiteral("timelineBackgroundColor"), snapshot.color(QStringLiteral("editor.timeline.background"))},
+                    {QStringLiteral("timelineMajorTickColor"), snapshot.color(QStringLiteral("editor.timeline.majorTick"))},
+                    {QStringLiteral("timelineMinorTickColor"), snapshot.color(QStringLiteral("editor.timeline.minorTick"))},
+                    {QStringLiteral("playheadPrimaryColor"), snapshot.color(QStringLiteral("editor.indicator.playheadPrimary"))},
+                    {QStringLiteral("arrangementBackgroundColor"), snapshot.color(QStringLiteral("editor.arrangement.background"))},
+                    {QStringLiteral("trackDividerColor"), snapshot.color(QStringLiteral("editor.arrangement.trackDivider"))},
+                    {QStringLiteral("trackListBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.background"))},
+                    {QStringLiteral("trackListItemBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.itemBackground"))},
+                    {QStringLiteral("whiteKeyColor"), snapshot.color(QStringLiteral("music.clavier.whiteKey"))},
+                    {QStringLiteral("blackKeyColor"), snapshot.color(QStringLiteral("music.clavier.blackKey"))},
+                    {QStringLiteral("editAreaPrimaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.blackKeyRow"))},
+                    {QStringLiteral("editAreaSecondaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.whiteKeyRow"))},
+                    {QStringLiteral("pianoRollOctaveLineColor"), snapshot.color(QStringLiteral("editor.pianoRoll.octaveLine"))},
+                    {QStringLiteral("scalePrimaryColor"), snapshot.color(QStringLiteral("editor.grid.bar"))},
+                    {QStringLiteral("scaleSecondaryColor"), snapshot.color(QStringLiteral("editor.grid.beat"))},
+                    {QStringLiteral("scaleTertiaryColor"), snapshot.color(QStringLiteral("editor.grid.subdivision"))},
+                    {QStringLiteral("clipThumbnailColorChange"), QVariant::fromValue(snapshot.colorChange(QStringLiteral("editor.clip.bodyChange")))},
+                });
+            }
+            return result;
         }
 
     }
@@ -82,13 +119,9 @@ namespace Core::Internal {
     void ColorSchemePage::beginSetting() {
         qCInfo(lcColorSchemePage) << "Beginning setting";
         widget();
-        auto *manager = CoreInterface::colorSchemeManager();
-        manager->reloadUserPresets();
-        m_selectedPresetId = manager->currentPresetId();
-        m_showingUnsaved = manager->hasRuntimeOverride();
-        m_selectedUnsaved = m_showingUnsaved;
+        m_draft = CoreInterface::colorSchemeManager()->createPresetDraft(this);
+        m_selectedPresetId = m_draft->hasRuntimeOverride() ? QString{} : m_draft->currentPresetId();
         syncPresetsModel();
-        m_started = true;
         m_widget->setProperty("started", true);
         ISettingPage::beginSetting();
     }
@@ -96,21 +129,35 @@ namespace Core::Internal {
     bool ColorSchemePage::accept() {
         qCInfo(lcColorSchemePage) << "Accepting";
         auto *manager = CoreInterface::colorSchemeManager();
-        if (!m_selectedUnsaved && !m_selectedPresetId.isEmpty() && manager->hasPreset(m_selectedPresetId)) {
-            manager->setCurrentPresetId(m_selectedPresetId);
-            manager->clearRuntimeOverride();
+        QString errorMessage;
+        if (!manager->commitPresetDraft(m_draft, &errorMessage)) {
+            SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), static_cast<QQuickItem *>(m_widget)->window(), tr("Failed to Save Preset"), errorMessage);
+            return false;
         }
+        if (!m_selectedPresetId.isEmpty()) {
+            m_draft->setCurrentPresetId(m_selectedPresetId);
+            if (m_draft->hasRuntimeOverride()) {
+                m_draft->clearRuntimeOverride();
+                syncPresetsModel();
+            }
+        }
+        manager->setCurrentPresetId(m_draft->currentPresetId());
+        manager->setRuntimeOverride(m_draft->runtimeOverrideVariables(), m_draft->runtimeOverrideValues());
         CoreColorSchemeProvider::savePersistedState(manager);
-        manager->apply();
+        if (manager->evaluateCurrent() != manager->currentSnapshot()) {
+            manager->apply();
+        }
         return ISettingPage::accept();
     }
 
     void ColorSchemePage::endSetting() {
         qCInfo(lcColorSchemePage) << "Ending setting";
-        m_started = false;
-        if (m_widget) {
-            m_widget->setProperty("started", false);
-        }
+        m_widget->setProperty("started", false);
+        m_presets.clear();
+        Q_EMIT presetsChanged();
+        Q_EMIT selectedPresetChanged();
+        delete m_draft;
+        m_draft = nullptr;
         ISettingPage::endSetting();
     }
 
@@ -119,164 +166,122 @@ namespace Core::Internal {
     }
 
     int ColorSchemePage::selectedPresetIndex() const {
-        if (m_selectedUnsaved) {
-            for (int i = 0; i < m_presets.size(); ++i) {
-                if (m_presets.at(i).toMap().value(QStringLiteral("unsaved")).toBool()) {
-                    return i;
-                }
-            }
-        }
         for (int i = 0; i < m_presets.size(); ++i) {
-            const auto entry = m_presets.at(i).toMap();
-            if (!entry.value(QStringLiteral("unsaved")).toBool()
-                && entry.value(QStringLiteral("id")).toString() == m_selectedPresetId) {
+            if (m_presets.at(i).toMap().value(QStringLiteral("id")).toString() == m_selectedPresetId) {
                 return i;
             }
         }
-        return m_presets.isEmpty() ? -1 : 0;
+        return -1;
     }
 
-    QString ColorSchemePage::selectedPresetName() const {
-        const int idx = selectedPresetIndex();
-        if (idx < 0 || idx >= m_presets.size()) {
-            return {};
-        }
-        return m_presets.at(idx).toMap().value(QStringLiteral("name")).toString();
-    }
-
-    bool ColorSchemePage::isSelectedPresetBuiltIn() const {
-        const int idx = selectedPresetIndex();
-        if (idx < 0 || idx >= m_presets.size()) {
-            return true;
-        }
-        return m_presets.at(idx).toMap().value(QStringLiteral("builtIn")).toBool();
-    }
-
-    bool ColorSchemePage::isSelectedPresetUnsaved() const {
-        const int idx = selectedPresetIndex();
-        if (idx < 0 || idx >= m_presets.size()) {
-            return false;
-        }
-        return m_presets.at(idx).toMap().value(QStringLiteral("unsaved")).toBool();
+    QStringList ColorSchemePage::accentNames() const {
+        return {
+            tr("Violet"), tr("Magenta"), tr("Rose"), tr("Red"), tr("Orange"), tr("Yellow"),
+            tr("Yellow Green"), tr("Green"), tr("Spring Green"), tr("Cyan"), tr("Azure"),
+        };
     }
 
     void ColorSchemePage::selectPreset(int index) {
         if (index < 0 || index >= m_presets.size()) {
             return;
         }
-        const auto entry = m_presets.at(index).toMap();
-        const bool isUnsaved = entry.value(QStringLiteral("unsaved")).toBool();
-        const QString newId = entry.value(QStringLiteral("id")).toString();
-        if (isUnsaved == m_selectedUnsaved && (isUnsaved || newId == m_selectedPresetId)) {
+        const QString id = m_presets.at(index).toMap().value(QStringLiteral("id")).toString();
+        if (id == m_selectedPresetId) {
             return;
         }
-        if (isUnsaved) {
-            m_selectedUnsaved = true;
-            Q_EMIT selectedPresetChanged();
-        } else {
-            m_selectedPresetId = newId;
-            m_selectedUnsaved = false;
-            if (m_showingUnsaved) {
-                m_showingUnsaved = false;
-                syncPresetsModel();
-            } else {
-                Q_EMIT selectedPresetChanged();
-            }
-        }
-        if (m_started) {
-            markDirty();
-        }
+        m_selectedPresetId = id;
+        Q_EMIT selectedPresetChanged();
+        markDirty();
     }
 
-    bool ColorSchemePage::presetExists(const QString &name) const {
-        const QString trimmed = name.trimmed();
-        if (trimmed.isEmpty()) {
-            return false;
-        }
-        const auto infos = CoreInterface::colorSchemeManager()->presets();
-        for (const auto &info : infos) {
-            if (!info.isBuiltIn() && info.name() == trimmed) {
-                return true;
-            }
-        }
-        return false;
+    bool ColorSchemePage::nameExists(const QString &name) const {
+        return std::ranges::any_of(m_presets, [&name](const QVariant &preset) {
+            return preset.toMap().value(QStringLiteral("name")).toString() == name;
+        });
     }
 
-    void ColorSchemePage::savePresetAs(QWindow *window, const QString &name) {
-        auto *manager = CoreInterface::colorSchemeManager();
+    QVariantMap ColorSchemePage::accentPreview(const QString &presetId, int accentIndex) const {
+        const auto overrides = CoreColorSchemeProvider::accentOverrides(m_draft->evaluatePreset(presetId), accentIndex);
+        return preview(m_draft->evaluatePreset(presetId, overrides.variables, overrides.values));
+    }
+
+    void ColorSchemePage::savePresetAs(QWindow *window, int index, int accentIndex) {
+        const auto entry = m_presets.at(index).toMap();
+        const QString origin = entry.value(QStringLiteral("name")).toString();
+        const QString baseName = accentIndex == 0 ? tr("%1 - Copy").arg(origin) : tr("%1 - %2").arg(origin, accentNames().at(accentIndex - 1));
+        QString name = baseName;
+        for (int suffix = 2; nameExists(name); ++suffix) {
+            name = tr("%1 (%L2)").arg(baseName).arg(suffix);
+        }
+
+        const QString id = entry.value(QStringLiteral("id")).toString();
         QString savedId;
         QString errorMessage;
-        if (!manager->saveUserPreset(m_selectedPresetId, name, m_selectedUnsaved, &savedId, &errorMessage)) {
+        bool saved;
+        if (accentIndex == 0) {
+            saved = m_draft->saveUserPreset(id.isEmpty() ? m_draft->currentPresetId() : id, name, id.isEmpty(), &savedId, &errorMessage);
+        } else {
+            const auto overrides = CoreColorSchemeProvider::accentOverrides(m_draft->evaluatePreset(id), accentIndex);
+            saved = m_draft->saveUserPreset(id, name, overrides.variables, overrides.values, &savedId, &errorMessage);
+        }
+        if (!saved) {
             SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Save Preset"), errorMessage);
             return;
         }
-        m_selectedPresetId = savedId;
-        m_showingUnsaved = false;
-        m_selectedUnsaved = false;
-        syncPresetsModel();
-        if (m_started) {
-            markDirty();
-        }
+        selectAddedPreset(savedId);
     }
 
-    void ColorSchemePage::renameSelectedPreset(QWindow *window, const QString &newName) {
-        auto *manager = CoreInterface::colorSchemeManager();
+    void ColorSchemePage::renamePreset(QWindow *window, const QString &id, const QString &newName) {
+        const QString name = newName.trimmed();
+        if (name.isEmpty() || name == m_draft->presetInfo(id).name()) {
+            return;
+        }
+        if (nameExists(name)) {
+            SVS::MessageBox::warning(RuntimeInterface::qmlEngine(), window, tr("Failed to Rename Preset"), tr("A preset with this name already exists."));
+            return;
+        }
         QString errorMessage;
-        if (!manager->renameUserPreset(m_selectedPresetId, newName, &errorMessage)) {
+        if (!m_draft->renameUserPreset(id, name, &errorMessage)) {
             SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Rename Preset"), errorMessage);
             return;
         }
         syncPresetsModel();
-        if (m_started) {
-            markDirty();
-        }
+        markDirty();
     }
 
-    void ColorSchemePage::removeSelectedPreset(QWindow *window) {
-        auto *manager = CoreInterface::colorSchemeManager();
-        const bool wasActive = m_selectedPresetId == manager->currentPresetId();
+    void ColorSchemePage::removePreset(QWindow *window, const QString &id) {
         QString errorMessage;
-        if (!manager->removeUserPreset(m_selectedPresetId, &errorMessage)) {
+        if (!m_draft->removeUserPreset(id, &errorMessage)) {
             SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Delete Preset"), errorMessage);
             return;
         }
-        m_selectedPresetId = manager->currentPresetId();
-        m_showingUnsaved = false;
-        m_selectedUnsaved = false;
+        if (m_selectedPresetId == id || (m_selectedPresetId.isEmpty() && !m_draft->hasRuntimeOverride())) {
+            m_selectedPresetId = m_draft->hasRuntimeOverride() ? QString{} : m_draft->currentPresetId();
+        }
         syncPresetsModel();
-        if (wasActive) {
-            CoreColorSchemeProvider::savePersistedState(manager);
-            manager->apply();
-        }
-        if (m_started) {
-            markDirty();
-        }
+        markDirty();
     }
 
     void ColorSchemePage::importPreset(QWindow *window, const QUrl &fileUrl) {
-        auto *manager = CoreInterface::colorSchemeManager();
         QString importedId;
         QString errorMessage;
-        if (!manager->importPresetFromFile(fileUrl.toLocalFile(), &importedId, &errorMessage)) {
+        if (!m_draft->importPresetFromFile(fileUrl.toLocalFile(), &importedId, &errorMessage)) {
             SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Import Preset"), errorMessage);
             return;
         }
-        m_selectedPresetId = importedId;
-        m_showingUnsaved = false;
-        m_selectedUnsaved = false;
-        syncPresetsModel();
-        if (m_started) {
-            markDirty();
-        }
+        selectAddedPreset(importedId);
     }
 
-    void ColorSchemePage::exportPreset(QWindow *window, const QUrl &fileUrl) const {
-        if (m_selectedUnsaved) {
-            return;
-        }
-        auto *manager = CoreInterface::colorSchemeManager();
+    void ColorSchemePage::selectAddedPreset(const QString &id) {
+        m_selectedPresetId = id;
+        syncPresetsModel();
+        Q_EMIT presetAdded();
+        markDirty();
+    }
+
+    void ColorSchemePage::exportPreset(QWindow *window, const QString &id, const QUrl &fileUrl) const {
         QString errorMessage;
-        if (!manager->exportPresetToFile(m_selectedPresetId, fileUrl.toLocalFile(), &errorMessage, false)) {
+        if (!m_draft->exportPresetToFile(id, fileUrl.toLocalFile(), &errorMessage, false)) {
             SVS::MessageBox::critical(RuntimeInterface::qmlEngine(), window, tr("Failed to Export Preset"), errorMessage);
         }
     }
@@ -290,30 +295,29 @@ namespace Core::Internal {
     }
 
     void ColorSchemePage::syncPresetsModel() {
-        auto *manager = CoreInterface::colorSchemeManager();
-        const auto infos = manager->presets();
+        const auto infos = m_draft->presets();
         QVariantList list;
-        list.reserve(infos.size() + (m_showingUnsaved ? 1 : 0));
+        list.reserve(infos.size() + 1);
         for (const auto &info : infos) {
             list.append(QVariantMap{
                 {QStringLiteral("id"), info.id()},
                 {QStringLiteral("name"), localizedPresetName(info)},
                 {QStringLiteral("builtIn"), info.isBuiltIn()},
                 {QStringLiteral("unsaved"), false},
+                {QStringLiteral("preview"), preview(m_draft->evaluatePreset(info.id()))},
             });
         }
-        if (m_showingUnsaved) {
-            list.append(QVariantMap{
+        if (m_draft->hasRuntimeOverride()) {
+            const auto builtInCount = infos.size() - m_draft->userPresetOrder().size();
+            list.insert(builtInCount, QVariantMap{
                 {QStringLiteral("id"), QString{}},
-                {QStringLiteral("name"), tr("(Unsaved preset)")},
-                {QStringLiteral("builtIn"), true},
+                {QStringLiteral("name"), localizedPresetName(m_draft->presetInfo(m_draft->currentPresetId()))},
+                {QStringLiteral("builtIn"), false},
                 {QStringLiteral("unsaved"), true},
+                {QStringLiteral("preview"), preview(m_draft->evaluateCurrent())},
             });
         }
         m_presets = std::move(list);
-        if (!m_selectedUnsaved && !manager->hasPreset(m_selectedPresetId) && !infos.isEmpty()) {
-            m_selectedPresetId = infos.first().id();
-        }
         Q_EMIT presetsChanged();
         Q_EMIT selectedPresetChanged();
     }

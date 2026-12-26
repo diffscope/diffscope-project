@@ -4,13 +4,14 @@
 #include "ColorSchemeManager.h"
 #include "ColorSchemeManager_p.h"
 
-#include <algorithm>
+#include <utility>
 
 #include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
+#include <QScopeGuard>
 #include <QSet>
 #include <QUuid>
 
@@ -38,20 +39,57 @@ namespace ColorScheme {
             return stem.isEmpty() ? QStringLiteral("color-scheme") : stem;
         }
 
+        bool readFile(const QString &filePath, QByteArray *bytes, QString *errorMessage) {
+            QFile file(filePath);
+            if (file.open(QIODevice::ReadOnly)) {
+                *bytes = file.readAll();
+                if (file.error() == QFileDevice::NoError) {
+                    return true;
+                }
+            }
+            if (errorMessage) {
+                *errorMessage = ColorSchemeManager::tr("Failed to read '%1'. %2").arg(filePath, file.errorString());
+            }
+            return false;
+        }
+
+        bool writeFile(const QString &filePath, const QByteArray &payload, QString *errorMessage) {
+            QSaveFile outFile(filePath);
+            if (!outFile.open(QIODevice::WriteOnly)) {
+                if (errorMessage) {
+                    *errorMessage = QStringLiteral("Failed to write '%1': %2").arg(filePath, outFile.errorString());
+                }
+                return false;
+            }
+            if (outFile.write(payload) != payload.size() || !outFile.commit()) {
+                if (errorMessage) {
+                    *errorMessage = QStringLiteral("Failed to save '%1': %2").arg(filePath, outFile.errorString());
+                }
+                return false;
+            }
+            return true;
+        }
+
+        bool removeDocument(const QString &filePath, QString *errorMessage) {
+            if (QFile::remove(filePath)) {
+                return true;
+            }
+            if (errorMessage) {
+                *errorMessage = QStringLiteral("Failed to remove '%1'").arg(filePath);
+            }
+            return false;
+        }
+
         bool loadJsonDocumentFromFile(
             const QString &filePath,
             RawSchemeDocument *outDoc,
             QList<ColorSchemeDiagnostic> *diagnostics,
             QString *errorMessage,
             bool requireMetadata) {
-            QFile file(filePath);
-            if (!file.open(QIODevice::ReadOnly)) {
-                if (errorMessage) {
-                    *errorMessage = QStringLiteral("Failed to open '%1': %2").arg(filePath, file.errorString());
-                }
+            QByteArray bytes;
+            if (!readFile(filePath, &bytes, errorMessage)) {
                 return false;
             }
-            const QByteArray bytes = file.readAll();
             if (!ColorSchemeEvaluator::parseSchemeDocumentFromJson(bytes, filePath, outDoc, diagnostics, requireMetadata)) {
                 if (errorMessage && diagnostics && !diagnostics->isEmpty()) {
                     *errorMessage = diagnostics->first().toString();
@@ -126,8 +164,8 @@ namespace ColorScheme {
         if (!builtInPresetOrder.isEmpty()) {
             return builtInPresetOrder.first();
         }
-        if (!userPresets.isEmpty()) {
-            return userPresets.constBegin().key();
+        if (!userPresetOrder.isEmpty()) {
+            return userPresetOrder.first();
         }
         return {};
     }
@@ -157,6 +195,46 @@ namespace ColorScheme {
             ++suffix;
         }
         return candidate;
+    }
+
+    bool ColorSchemeManagerPrivate::writeUserPreset(RawSchemeDocument &doc, QString *errorMessage) const {
+        if (userPresetsDirectory.isEmpty()) {
+            if (errorMessage) {
+                *errorMessage = QStringLiteral("User presets directory is not configured");
+            }
+            return false;
+        }
+        const QDir dir(userPresetsDirectory);
+        if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
+            if (errorMessage) {
+                *errorMessage = QStringLiteral("Failed to create user presets directory '%1'").arg(userPresetsDirectory);
+            }
+            return false;
+        }
+
+        if (doc.filePath.isEmpty()) {
+            doc.filePath = generateUniqueUserPresetFilePath(doc.name);
+        }
+        return writeFile(doc.filePath, ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc), errorMessage);
+    }
+
+    bool ColorSchemeManagerPrivate::storeUserPreset(RawSchemeDocument doc, QString *savedPresetId, QString *errorMessage) {
+        Q_Q(ColorSchemeManager);
+        const QString id = doc.id;
+        doc.builtIn = false;
+        doc.filePath = userPresets.value(id).filePath;
+        if (!originalUserPresets && !writeUserPreset(doc, errorMessage)) {
+            return false;
+        }
+        if (!userPresets.contains(id)) {
+            userPresetOrder.append(id);
+        }
+        userPresets.insert(id, std::move(doc));
+        if (savedPresetId) {
+            *savedPresetId = id;
+        }
+        Q_EMIT q->presetsChanged();
+        return true;
     }
 
     bool ColorSchemeManagerPrivate::buildExportDocument(
@@ -301,10 +379,14 @@ namespace ColorScheme {
         }
         d->userPresetsDirectory = directoryPath;
         Q_EMIT userPresetsDirectoryChanged();
-        reloadUserPresets();
+        reloadUserPresets({});
     }
 
     void ColorSchemeManager::reloadUserPresets() {
+        reloadUserPresets(userPresetOrder());
+    }
+
+    void ColorSchemeManager::reloadUserPresets(QStringList order) {
         Q_D(ColorSchemeManager);
         d->userPresets.clear();
         if (!d->userPresetsDirectory.isEmpty()) {
@@ -330,11 +412,108 @@ namespace ColorScheme {
                         continue;
                     }
                     doc.builtIn = false;
+                    order.append(doc.id);
                     d->userPresets.insert(doc.id, std::move(doc));
                 }
             }
         }
+        order.removeDuplicates();
+        order.removeIf([d](const QString &id) {
+            return !d->userPresets.contains(id);
+        });
+        d->userPresetOrder = std::move(order);
         Q_EMIT presetsChanged();
+    }
+
+    QStringList ColorSchemeManager::userPresetOrder() const {
+        Q_D(const ColorSchemeManager);
+        return d->userPresetOrder;
+    }
+
+    ColorSchemeManager *ColorSchemeManager::createPresetDraft(QObject *parent) const {
+        Q_D(const ColorSchemeManager);
+        auto *draft = new ColorSchemeManager(parent);
+        auto *data = draft->d_func();
+        data->entries = d->entries;
+        data->entryById = d->entryById;
+        data->builtInPresetOrder = d->builtInPresetOrder;
+        data->builtInPresets = d->builtInPresets;
+        data->fragments = d->fragments;
+        data->currentPresetId = d->currentPresetId;
+        data->overrideVariables = d->overrideVariables;
+        data->overrideValues = d->overrideValues;
+        data->userPresetsDirectory = d->userPresetsDirectory;
+        draft->reloadUserPresets(d->userPresetOrder);
+        if (!draft->hasPreset(data->currentPresetId)) {
+            data->currentPresetId = data->defaultFallbackPresetId();
+            draft->clearRuntimeOverride();
+        }
+        data->originalUserPresets = data->userPresets;
+        return draft;
+    }
+
+    bool ColorSchemeManager::commitPresetDraft(ColorSchemeManager *draft, QString *errorMessage) {
+        Q_D(ColorSchemeManager);
+        auto *data = draft->d_func();
+        Q_ASSERT(data->originalUserPresets && data->userPresetsDirectory == d->userPresetsDirectory);
+        const auto &originals = *data->originalUserPresets;
+        QHash<QString, QByteArray> backups;
+        QStringList created;
+        auto rollback = qScopeGuard([&] {
+            QString error;
+            for (const auto &path : std::as_const(created)) {
+                if (!removeDocument(path, &error)) {
+                    qWarning().noquote() << error;
+                }
+            }
+            for (auto it = backups.cbegin(); it != backups.cend(); ++it) {
+                if (!writeFile(it.key(), it.value(), &error)) {
+                    qWarning().noquote() << error;
+                }
+            }
+        });
+
+        auto presets = data->userPresets;
+        for (const auto &id : std::as_const(data->userPresetOrder)) {
+            if (originals.contains(id)) {
+                continue;
+            }
+            auto &doc = presets[id];
+            if (!d->writeUserPreset(doc, errorMessage)) {
+                return false;
+            }
+            created.append(doc.filePath);
+        }
+        for (const auto &original : originals) {
+            auto it = presets.find(original.id);
+            if (it != presets.end() && *it == original) {
+                continue;
+            }
+            QByteArray bytes;
+            if (!readFile(original.filePath, &bytes, errorMessage)) {
+                return false;
+            }
+            if (it == presets.end()) {
+                if (!removeDocument(original.filePath, errorMessage)) {
+                    return false;
+                }
+            } else {
+                it->filePath = original.filePath;
+                if (!d->writeUserPreset(*it, errorMessage)) {
+                    return false;
+                }
+            }
+            backups.insert(original.filePath, std::move(bytes));
+        }
+        rollback.dismiss();
+        data->userPresets = std::move(presets);
+        data->originalUserPresets = data->userPresets;
+        if (d->userPresetOrder != data->userPresetOrder || d->userPresets != data->userPresets) {
+            d->userPresetOrder = data->userPresetOrder;
+            d->userPresets = data->userPresets;
+            Q_EMIT presetsChanged();
+        }
+        return true;
     }
 
     QList<ColorSchemePresetInfo> ColorSchemeManager::presets() const {
@@ -355,21 +534,15 @@ namespace ColorScheme {
             }
         }
 
-        QList<ColorSchemePresetInfo> userList;
-        userList.reserve(d->userPresets.size());
-        for (auto it = d->userPresets.constBegin(); it != d->userPresets.constEnd(); ++it) {
-            userList.append(ColorSchemePresetInfo(
+        for (const QString &id : d->userPresetOrder) {
+            const auto it = d->userPresets.constFind(id);
+            result.append(ColorSchemePresetInfo(
                 it->id,
                 it->name,
                 d->resolveAppearance(it->id, allDocs),
                 false,
                 it->filePath));
         }
-        std::sort(userList.begin(), userList.end(), [](const ColorSchemePresetInfo &a, const ColorSchemePresetInfo &b) {
-            const int cmp = QString::compare(a.name(), b.name(), Qt::CaseInsensitive);
-            return cmp != 0 ? cmp < 0 : a.id() < b.id();
-        });
-        result.append(userList);
         return result;
     }
 
@@ -496,50 +669,14 @@ namespace ColorScheme {
         QString *importedPresetId,
         QString *errorMessage) {
         Q_D(ColorSchemeManager);
-        if (d->userPresetsDirectory.isEmpty()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("User presets directory is not configured");
-            }
-            return false;
-        }
         RawSchemeDocument doc;
         QList<ColorSchemeDiagnostic> diagnostics;
         if (!loadJsonDocumentFromFile(filePath, &doc, &diagnostics, errorMessage, true)) {
             return false;
         }
 
-        const QDir dir(d->userPresetsDirectory);
-        if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to create user presets directory '%1'").arg(d->userPresetsDirectory);
-            }
-            return false;
-        }
-
         doc.id = d->generateUniqueUserPresetId(doc.id);
-        doc.builtIn = false;
-        const QString targetPath = d->generateUniqueUserPresetFilePath(doc.name);
-
-        QSaveFile outFile(targetPath);
-        if (!outFile.open(QIODevice::WriteOnly)) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to write '%1': %2").arg(targetPath, outFile.errorString());
-            }
-            return false;
-        }
-        const QByteArray payload = ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc);
-        if (outFile.write(payload) != payload.size() || !outFile.commit()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to save '%1': %2").arg(targetPath, outFile.errorString());
-            }
-            return false;
-        }
-
-        if (importedPresetId) {
-            *importedPresetId = doc.id;
-        }
-        reloadUserPresets();
-        return true;
+        return d->storeUserPreset(std::move(doc), importedPresetId, errorMessage);
     }
 
     bool ColorSchemeManager::exportPresetToFile(
@@ -553,21 +690,7 @@ namespace ColorScheme {
             return false;
         }
 
-        QSaveFile outFile(filePath);
-        if (!outFile.open(QIODevice::WriteOnly)) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to write '%1': %2").arg(filePath, outFile.errorString());
-            }
-            return false;
-        }
-        const QByteArray payload = ColorSchemeEvaluator::serializeSchemeDocumentToJson(exportDoc);
-        if (outFile.write(payload) != payload.size() || !outFile.commit()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to save '%1': %2").arg(filePath, outFile.errorString());
-            }
-            return false;
-        }
-        return true;
+        return writeFile(filePath, ColorSchemeEvaluator::serializeSchemeDocumentToJson(exportDoc), errorMessage);
     }
 
     bool ColorSchemeManager::saveUserPreset(
@@ -577,12 +700,20 @@ namespace ColorScheme {
         QString *savedPresetId,
         QString *errorMessage) {
         Q_D(ColorSchemeManager);
-        if (d->userPresetsDirectory.isEmpty()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("User presets directory is not configured");
-            }
-            return false;
+        if (includeRuntimeOverride && sourcePresetId == d->currentPresetId) {
+            return saveUserPreset(sourcePresetId, name, d->overrideVariables, d->overrideValues, savedPresetId, errorMessage);
         }
+        return saveUserPreset(sourcePresetId, name, {}, {}, savedPresetId, errorMessage);
+    }
+
+    bool ColorSchemeManager::saveUserPreset(
+        const QString &sourcePresetId,
+        const QString &name,
+        const QHash<QString, QString> &overrideVariables,
+        const QHash<QString, QString> &overrideValues,
+        QString *savedPresetId,
+        QString *errorMessage) {
+        Q_D(ColorSchemeManager);
         const QString trimmed = name.trimmed();
         if (trimmed.isEmpty()) {
             if (errorMessage) {
@@ -592,55 +723,24 @@ namespace ColorScheme {
         }
 
         RawSchemeDocument doc;
-        if (!d->buildExportDocument(sourcePresetId, includeRuntimeOverride, &doc, errorMessage)) {
+        if (!d->buildExportDocument(sourcePresetId, false, &doc, errorMessage)) {
             return false;
         }
+        doc.variables.insert(overrideVariables);
+        doc.values.insert(overrideValues);
 
-        const QDir dir(d->userPresetsDirectory);
-        if (!dir.exists() && !dir.mkpath(QStringLiteral("."))) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to create user presets directory '%1'").arg(d->userPresetsDirectory);
-            }
-            return false;
-        }
-
-        QString existingId;
-        QString targetPath;
-        for (auto it = d->userPresets.constBegin(); it != d->userPresets.constEnd(); ++it) {
-            if (it->name == trimmed) {
-                existingId = it.key();
-                targetPath = it->filePath;
+        doc.name = trimmed;
+        doc.id.clear();
+        for (const auto &existing : std::as_const(d->userPresets)) {
+            if (existing.name == trimmed) {
+                doc.id = existing.id;
                 break;
             }
         }
-
-        doc.id = existingId.isEmpty() ? d->generateUniqueUserPresetId({}) : existingId;
-        doc.name = trimmed;
-        doc.builtIn = false;
-        if (targetPath.isEmpty()) {
-            targetPath = d->generateUniqueUserPresetFilePath(trimmed);
+        if (doc.id.isEmpty()) {
+            doc.id = d->generateUniqueUserPresetId({});
         }
-
-        QSaveFile outFile(targetPath);
-        if (!outFile.open(QIODevice::WriteOnly)) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to write '%1': %2").arg(targetPath, outFile.errorString());
-            }
-            return false;
-        }
-        const QByteArray payload = ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc);
-        if (outFile.write(payload) != payload.size() || !outFile.commit()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to save '%1': %2").arg(targetPath, outFile.errorString());
-            }
-            return false;
-        }
-
-        if (savedPresetId) {
-            *savedPresetId = doc.id;
-        }
-        reloadUserPresets();
-        return true;
+        return d->storeUserPreset(std::move(doc), savedPresetId, errorMessage);
     }
 
     bool ColorSchemeManager::renameUserPreset(
@@ -669,37 +769,18 @@ namespace ColorScheme {
             return false;
         }
 
-        for (auto conflictIt = d->userPresets.constBegin(); conflictIt != d->userPresets.constEnd(); ++conflictIt) {
-            if (conflictIt.key() != presetId && conflictIt->name == trimmed) {
-                if (!QFile::remove(conflictIt->filePath)) {
-                    if (errorMessage) {
-                        *errorMessage = QStringLiteral("Failed to overwrite '%1'").arg(conflictIt->filePath);
-                    }
-                    return false;
+        for (const auto &existing : std::as_const(d->userPresets)) {
+            if (existing.id != presetId && existing.name == trimmed) {
+                if (errorMessage) {
+                    *errorMessage = tr("A preset with this name already exists.");
                 }
-                break;
+                return false;
             }
         }
 
         RawSchemeDocument updated = *it;
         updated.name = trimmed;
-        QSaveFile outFile(updated.filePath);
-        if (!outFile.open(QIODevice::WriteOnly)) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to write '%1': %2").arg(updated.filePath, outFile.errorString());
-            }
-            return false;
-        }
-        const QByteArray payload = ColorSchemeEvaluator::serializeSchemeDocumentToJson(updated);
-        if (outFile.write(payload) != payload.size() || !outFile.commit()) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to save '%1': %2").arg(updated.filePath, outFile.errorString());
-            }
-            return false;
-        }
-
-        reloadUserPresets();
-        return true;
+        return d->storeUserPreset(std::move(updated), nullptr, errorMessage);
     }
 
     bool ColorSchemeManager::removeUserPreset(
@@ -720,20 +801,17 @@ namespace ColorScheme {
             return false;
         }
 
-        const QString filePath = it->filePath;
-        if (!QFile::remove(filePath)) {
-            if (errorMessage) {
-                *errorMessage = QStringLiteral("Failed to remove '%1'").arg(filePath);
-            }
+        if (!d->originalUserPresets && !removeDocument(it->filePath, errorMessage)) {
             return false;
         }
 
-        const bool wasCurrent = d->currentPresetId == presetId;
-        reloadUserPresets();
-        if (wasCurrent) {
-            d->currentPresetId = d->defaultFallbackPresetId();
-            Q_EMIT currentPresetChanged();
+        d->userPresets.remove(presetId);
+        d->userPresetOrder.removeOne(presetId);
+        if (d->currentPresetId == presetId) {
+            setCurrentPresetId(d->defaultFallbackPresetId());
+            clearRuntimeOverride();
         }
+        Q_EMIT presetsChanged();
         return true;
     }
 

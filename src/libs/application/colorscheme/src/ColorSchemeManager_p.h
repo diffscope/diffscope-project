@@ -6,6 +6,8 @@
 
 #include <colorscheme/ColorSchemeManager.h>
 
+#include <optional>
+
 #include <QHash>
 #include <QList>
 #include <QStringList>
@@ -25,6 +27,8 @@ namespace ColorScheme {
         QString defaultFallbackPresetId() const;
         QString generateUniqueUserPresetId(const QString &preferredId) const;
         QString generateUniqueUserPresetFilePath(const QString &baseName) const;
+        bool writeUserPreset(RawSchemeDocument &doc, QString *errorMessage) const;
+        bool storeUserPreset(RawSchemeDocument doc, QString *savedPresetId, QString *errorMessage);
         bool buildExportDocument(
             const QString &presetId,
             bool includeRuntimeOverride,
@@ -39,7 +43,9 @@ namespace ColorScheme {
         QStringList builtInPresetOrder;
         QHash<QString, RawSchemeDocument> builtInPresets;
         QHash<QString, QList<RawSchemeDocument>> fragments;
+        QStringList userPresetOrder;
         QHash<QString, RawSchemeDocument> userPresets;
+        std::optional<QHash<QString, RawSchemeDocument>> originalUserPresets;
 
         QString userPresetsDirectory;
         QString currentPresetId;

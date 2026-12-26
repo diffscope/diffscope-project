@@ -5,11 +5,17 @@
 #define DIFFSCOPE_COREPLUGIN_COLORSCHEMEPAGE_H
 
 #include <QString>
+#include <QStringList>
 #include <QUrl>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QWindow>
 
 #include <CoreApi/isettingpage.h>
+
+namespace ColorScheme {
+    class ColorSchemeManager;
+}
 
 namespace Core::Internal {
 
@@ -17,9 +23,7 @@ namespace Core::Internal {
         Q_OBJECT
         Q_PROPERTY(QVariantList presets READ presets NOTIFY presetsChanged)
         Q_PROPERTY(int selectedPresetIndex READ selectedPresetIndex NOTIFY selectedPresetChanged)
-        Q_PROPERTY(QString selectedPresetName READ selectedPresetName NOTIFY selectedPresetChanged)
-        Q_PROPERTY(bool selectedPresetBuiltIn READ isSelectedPresetBuiltIn NOTIFY selectedPresetChanged)
-        Q_PROPERTY(bool selectedPresetUnsaved READ isSelectedPresetUnsaved NOTIFY selectedPresetChanged)
+        Q_PROPERTY(QStringList accentNames READ accentNames CONSTANT)
     public:
         explicit ColorSchemePage(QObject *parent = nullptr);
         ~ColorSchemePage() override;
@@ -33,32 +37,31 @@ namespace Core::Internal {
 
         QVariantList presets() const;
         int selectedPresetIndex() const;
-        QString selectedPresetName() const;
-        bool isSelectedPresetBuiltIn() const;
-        bool isSelectedPresetUnsaved() const;
+        QStringList accentNames() const;
 
         Q_INVOKABLE void selectPreset(int index);
-        Q_INVOKABLE bool presetExists(const QString &name) const;
-        Q_INVOKABLE void savePresetAs(QWindow *window, const QString &name);
-        Q_INVOKABLE void renameSelectedPreset(QWindow *window, const QString &newName);
-        Q_INVOKABLE void removeSelectedPreset(QWindow *window);
+        Q_INVOKABLE QVariantMap accentPreview(const QString &presetId, int accentIndex) const;
+        Q_INVOKABLE void savePresetAs(QWindow *window, int index, int accentIndex);
+        Q_INVOKABLE void renamePreset(QWindow *window, const QString &id, const QString &newName);
+        Q_INVOKABLE void removePreset(QWindow *window, const QString &id);
         Q_INVOKABLE void importPreset(QWindow *window, const QUrl &fileUrl);
-        Q_INVOKABLE void exportPreset(QWindow *window, const QUrl &fileUrl) const;
+        Q_INVOKABLE void exportPreset(QWindow *window, const QString &id, const QUrl &fileUrl) const;
 
     Q_SIGNALS:
         void presetsChanged();
         void selectedPresetChanged();
+        void presetAdded();
 
     private:
         bool widgetMatches(const QString &word);
+        bool nameExists(const QString &name) const;
+        void selectAddedPreset(const QString &id);
         void syncPresetsModel();
 
         QObject *m_widget = nullptr;
+        ColorScheme::ColorSchemeManager *m_draft = nullptr;
         QVariantList m_presets;
         QString m_selectedPresetId;
-        bool m_showingUnsaved = false;
-        bool m_selectedUnsaved = false;
-        bool m_started = false;
     };
 
 }

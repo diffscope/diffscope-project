@@ -9,6 +9,7 @@
 #include <QObject>
 #include <QScopedPointer>
 #include <QString>
+#include <QStringList>
 #include <qqmlintegration.h>
 
 #include <colorscheme/ColorSchemeEntry.h>
@@ -43,6 +44,10 @@ namespace ColorScheme {
         QString userPresetsDirectory() const;
         void setUserPresetsDirectory(const QString &directoryPath);
         Q_INVOKABLE void reloadUserPresets();
+        void reloadUserPresets(QStringList order);
+        QStringList userPresetOrder() const;
+        ColorSchemeManager *createPresetDraft(QObject *parent) const;
+        bool commitPresetDraft(ColorSchemeManager *draft, QString *errorMessage);
 
         QList<ColorSchemePresetInfo> presets() const;
         Q_INVOKABLE ColorScheme::ColorSchemePresetInfo presetInfo(const QString &presetId) const;
@@ -86,6 +91,13 @@ namespace ColorScheme {
             bool includeRuntimeOverride = false,
             QString *savedPresetId = nullptr,
             QString *errorMessage = nullptr);
+        bool saveUserPreset(
+            const QString &sourcePresetId,
+            const QString &name,
+            const QHash<QString, QString> &overrideVariables,
+            const QHash<QString, QString> &overrideValues,
+            QString *savedPresetId,
+            QString *errorMessage);
         bool renameUserPreset(
             const QString &presetId,
             const QString &newName,

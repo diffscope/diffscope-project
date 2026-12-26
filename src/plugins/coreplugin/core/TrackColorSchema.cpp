@@ -27,17 +27,17 @@ namespace Core {
         d->q_ptr = this;
         d->colors = {
             QColor::fromRgb(0x5566ff),
-            QColor::fromRgb(0x8f50ef),
-            QColor::fromRgb(0xb641c3),
-            QColor::fromRgb(0xc64291),
-            QColor::fromRgb(0xcf4553),
-            QColor::fromRgb(0xae693a),
-            QColor::fromRgb(0x887f2d),
-            QColor::fromRgb(0x668a2e),
-            QColor::fromRgb(0x3b9331),
-            QColor::fromRgb(0x319257),
-            QColor::fromRgb(0x2f8d84),
-            QColor::fromRgb(0x3c84b4),
+            QColor::fromRgb(0x994ce8),
+            QColor::fromRgb(0xc333b5),
+            QColor::fromRgb(0xdd1b71),
+            QColor::fromRgb(0xe12b00),
+            QColor::fromRgb(0xb36700),
+            QColor::fromRgb(0x967a00),
+            QColor::fromRgb(0x6e8900),
+            QColor::fromRgb(0x00954d),
+            QColor::fromRgb(0x009082),
+            QColor::fromRgb(0x008ca0),
+            QColor::fromRgb(0x0084c8),
         };
         d->foregroundPrimaryColors = QList<QColor>(d->colors.size(), QColor::fromRgb(0xfcfcfc));
         d->foregroundSecondaryColors = QList<QColor>(d->colors.size(), QColor::fromRgba(0xa0fcfcfc));

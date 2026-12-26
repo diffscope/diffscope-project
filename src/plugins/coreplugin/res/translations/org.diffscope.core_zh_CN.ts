@@ -1825,40 +1825,22 @@
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="133"/>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="275"/>
-        <source>OK</source>
-        <translation>确定</translation>
-    </message>
-    <message>
         <location filename="../../qml/settings/ColorSchemePage.qml" line="152"/>
         <source>Preview</source>
         <translation>预览</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="223"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="253"/>
         <source>Built-in</source>
         <translation>内置</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="256"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="288"/>
         <source>Preset name</source>
         <translation>预设名称</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="266"/>
-        <source>Presets with the same name will be overwritten.</source>
-        <translation>同名预设将被覆盖。</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="293"/>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="302"/>
-        <source>Color scheme files (*.dat)</source>
-        <translation>配色方案文件 (*.dat)</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="293"/>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="302"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="39"/>
         <source>All files (*)</source>
         <translation>所有文件 (*)</translation>
     </message>
@@ -2218,39 +2200,54 @@
         <translation>剪辑缩略图颜色变化</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="616"/>
-        <source>Preset</source>
-        <translation>预设</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="636"/>
-        <source>Preset Actions</source>
-        <translation>预设操作</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="640"/>
-        <source>Save As...</source>
-        <translation>另存为...</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="648"/>
-        <source>Rename...</source>
-        <translation>重命名...</translation>
-    </message>
-    <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="656"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="366"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="663"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="67"/>
         <source>Import from File...</source>
         <translation>从文件导入...</translation>
     </message>
     <message>
-        <location filename="../../qml/settings/ColorSchemePage.qml" line="670"/>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="356"/>
         <source>Export to File...</source>
         <translation>导出到文件...</translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="39"/>
+        <source>Color scheme files (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="253"/>
+        <source>Unsaved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="265"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="350"/>
+        <source>Save As</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="371"/>
+        <source>Delete Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="371"/>
+        <source>Delete &quot;%1&quot;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../qml/settings/ColorSchemePage.qml" line="319"/>
+        <source>Create Preset with %1 Accent</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2828,12 +2825,12 @@
 <context>
     <name>Core::Internal::ColorSchemePage</name>
     <message>
-        <location filename="../../internal/settings/ColorSchemePage.cpp" line="24"/>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="84"/>
         <source>Color Scheme</source>
         <translation>配色方案</translation>
     </message>
     <message>
-        <location filename="../../internal/settings/ColorSchemePage.cpp" line="25"/>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="85"/>
         <source>Configure the colors and visual effects of various components</source>
         <translation>配置各组件的颜色和视觉效果</translation>
     </message>
@@ -2946,6 +2943,123 @@
         <location filename="../../internal/settings/ColorSchemePage.cpp" line="321"/>
         <source>Syntax error at line %L1: Unknown property &apos;%2&apos;</source>
         <translation>第 %L1 行语法错误：未知属性“%2”</translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="37"/>
+        <source>DiffScope Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="40"/>
+        <source>DiffScope Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="43"/>
+        <source>DiffScope High Contrast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Violet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Magenta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Rose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Red</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Orange</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="179"/>
+        <source>Yellow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="180"/>
+        <source>Yellow Green</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="180"/>
+        <source>Green</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="180"/>
+        <source>Spring Green</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="180"/>
+        <source>Cyan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="180"/>
+        <source>Azure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="211"/>
+        <source>%1 - Copy</source>
+        <translation>%1 - 副本</translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="211"/>
+        <source>%1 - %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="214"/>
+        <source>%1 (%L2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="134"/>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="228"/>
+        <source>Failed to Save Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="240"/>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="245"/>
+        <source>Failed to Rename Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="240"/>
+        <source>A preset with this name already exists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="255"/>
+        <source>Failed to Delete Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="269"/>
+        <source>Failed to Import Preset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/settings/ColorSchemePage.cpp" line="285"/>
+        <source>Failed to Export Preset</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

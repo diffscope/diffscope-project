@@ -3,6 +3,7 @@
 
 #include "CoreColorSchemeProvider.h"
 
+#include <QColor>
 #include <QSettings>
 
 #include <CoreApi/runtimeinterface.h>
@@ -22,6 +23,7 @@ namespace Core::Internal {
 
         constexpr const char *kSettingsGroup = "org.diffscope.core.colorScheme";
         constexpr const char *kCurrentPresetIdKey = "currentPresetId";
+        constexpr const char *kUserPresetOrderKey = "userPresetOrder";
         constexpr const char *kOverrideVariablesKey = "overrideVariables";
         constexpr const char *kOverrideValuesKey = "overrideValues";
 
@@ -42,6 +44,71 @@ namespace Core::Internal {
             return result;
         }
 
+        QString colorToCssHex(const QColor &color) {
+            if (color.alpha() == 255) {
+                return QStringLiteral("#%1%2%3")
+                    .arg(color.red(), 2, 16, QLatin1Char('0'))
+                    .arg(color.green(), 2, 16, QLatin1Char('0'))
+                    .arg(color.blue(), 2, 16, QLatin1Char('0'));
+            }
+            return QStringLiteral("#%1%2%3%4")
+                .arg(color.red(), 2, 16, QLatin1Char('0'))
+                .arg(color.green(), 2, 16, QLatin1Char('0'))
+                .arg(color.blue(), 2, 16, QLatin1Char('0'))
+                .arg(color.alpha(), 2, 16, QLatin1Char('0'));
+        }
+
+    }
+
+    QVariantMap CoreColorSchemeProvider::themePreview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
+        return {
+            {QStringLiteral("accentColor"), snapshot.color(QStringLiteral("ui.accent"))},
+            {QStringLiteral("buttonColor"), snapshot.color(QStringLiteral("ui.control.button"))},
+            {QStringLiteral("textFieldColor"), snapshot.color(QStringLiteral("ui.control.textField"))},
+            {QStringLiteral("borderColor"), snapshot.color(QStringLiteral("ui.border.container"))},
+            {QStringLiteral("backgroundPrimaryColor"), snapshot.color(QStringLiteral("ui.background.primary"))},
+            {QStringLiteral("backgroundSecondaryColor"), snapshot.color(QStringLiteral("ui.background.secondary"))},
+            {QStringLiteral("backgroundTertiaryColor"), snapshot.color(QStringLiteral("ui.background.tertiary"))},
+            {QStringLiteral("backgroundQuaternaryColor"), snapshot.color(QStringLiteral("ui.background.quaternary"))},
+            {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
+            {QStringLiteral("foregroundSecondaryColor"), snapshot.color(QStringLiteral("ui.foreground.secondary"))},
+        };
+    }
+
+    QVariantList CoreColorSchemeProvider::trackColors(const ColorScheme::ColorSchemeSnapshot &snapshot) {
+        QVariantList colors;
+        colors.reserve(12);
+        for (int i = 0; i < 12; ++i) {
+            colors.append(snapshot.color(QStringLiteral("music.track.%1.color").arg(i)));
+        }
+        return colors;
+    }
+
+    CoreColorSchemeProvider::AccentOverrides CoreColorSchemeProvider::accentOverrides(const ColorScheme::ColorSchemeSnapshot &snapshot, int index) {
+        AccentOverrides result;
+        result.variables.insert(
+            QStringLiteral("accent"),
+            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.color").arg(index))));
+        result.values.insert(
+            QStringLiteral("ui.foreground.accent.primary"),
+            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.primary").arg(index))));
+        result.values.insert(
+            QStringLiteral("ui.foreground.accent.secondary"),
+            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.secondary").arg(index))));
+
+        for (int i = 0; i < 12; ++i) {
+            const int src = (i + index) % 12;
+            result.values.insert(
+                QStringLiteral("music.track.%1.color").arg(i),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.color").arg(src))));
+            result.values.insert(
+                QStringLiteral("music.track.%1.foreground.primary").arg(i),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.primary").arg(src))));
+            result.values.insert(
+                QStringLiteral("music.track.%1.foreground.secondary").arg(i),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.secondary").arg(src))));
+        }
+        return result;
     }
 
     CoreColorSchemeProvider::CoreColorSchemeProvider(QObject *parent)
@@ -126,8 +193,8 @@ namespace Core::Internal {
         };
 
         static const QList<QRgb> kDefaultTrackColors = {
-            0x5566ff, 0x8f50ef, 0xb641c3, 0xc64291, 0xcf4553, 0xae693a,
-            0x887f2d, 0x668a2e, 0x3b9331, 0x319257, 0x2f8d84, 0x3c84b4,
+            0x5566ff, 0x994ce8, 0xc333b5, 0xdd1b71, 0xe12b00, 0xb36700,
+            0x967a00, 0x6e8900, 0x00954d, 0x009082, 0x008ca0, 0x0084c8,
         };
         for (int i = 0; i < kDefaultTrackColors.size(); ++i) {
             const QColor fallback = QColor::fromRgb(kDefaultTrackColors.at(i));
@@ -254,7 +321,17 @@ namespace Core::Internal {
         const QVariantMap valuesMap = settings->value(QLatin1String(kOverrideValuesKey)).toMap();
         settings->endGroup();
 
-        manager->reloadUserPresets();
+        auto *state = RuntimeInterface::state();
+        state->beginGroup(QLatin1String(kSettingsGroup));
+        const auto order = state->value(QLatin1String(kUserPresetOrderKey)).toStringList();
+        state->endGroup();
+        connect(manager, &ColorScheme::ColorSchemeManager::presetsChanged, manager, [manager] {
+            auto *state = RuntimeInterface::state();
+            state->beginGroup(QLatin1String(kSettingsGroup));
+            state->setValue(QLatin1String(kUserPresetOrderKey), manager->userPresetOrder());
+            state->endGroup();
+        });
+        manager->reloadUserPresets(order);
         manager->setCurrentPresetId(manager->hasPreset(presetId) ? presetId : QStringLiteral("dark"));
         manager->setRuntimeOverride(variantMapToStringHash(varsMap), variantMapToStringHash(valuesMap));
     }

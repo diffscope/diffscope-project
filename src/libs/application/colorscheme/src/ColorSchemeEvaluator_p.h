@@ -27,6 +27,8 @@ namespace ColorScheme {
         QHash<QString, QString> values;
         QString filePath;
         bool builtIn = false;
+
+        bool operator==(const RawSchemeDocument &) const = default;
     };
 
     class ColorSchemeEvaluator {
