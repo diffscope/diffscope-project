@@ -4,6 +4,7 @@
 #ifndef DIFFSCOPE_AUDIO_VISUALIZER_CLAVIERMIDIPREVIEWADDON_H
 #define DIFFSCOPE_AUDIO_VISUALIZER_CLAVIERMIDIPREVIEWADDON_H
 
+#include <QList>
 #include <QPointer>
 #include <QtTypes>
 
@@ -26,6 +27,7 @@ namespace AudioVisualizer::Internal {
 
     private:
         QPointer<Audio::MidiInputContext> m_inputContext;
+        QList<int> m_pressedKeys;
         const quint64 m_sourceId;
     };
 

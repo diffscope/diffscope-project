@@ -3,6 +3,8 @@
 
 #include "ClavierMidiPreviewAddOn.h"
 
+#include <utility>
+
 #include <QQuickItem>
 
 #include <ScopicFlowCore/ClavierInteractionController.h>
@@ -12,6 +14,7 @@
 #include <coreplugin/ProjectWindowInterface.h>
 
 #include <audio/MidiInputContext.h>
+#include <audiovisualizer/internal/NotePreviewSettings.h>
 #include <visualeditor/PianoRollPanelInterface.h>
 
 namespace AudioVisualizer::Internal {
@@ -40,12 +43,30 @@ namespace AudioVisualizer::Internal {
 
         static constexpr int previewChannel = 1;
         static constexpr quint8 previewVelocity = 100;
+
+        if (auto *settings = NotePreviewSettings::instance()) {
+            connect(settings, &NotePreviewSettings::optionsChanged, this, [this] {
+                if (NotePreviewSettings::instance()->options().clavierEnabled || m_pressedKeys.isEmpty())
+                    return;
+                const auto keys = std::exchange(m_pressedKeys, {});
+                if (!m_inputContext)
+                    return;
+                for (const int key : keys)
+                    m_inputContext->submitPreviewEvent({talcs::MidiMessage::noteOff(previewChannel, key), m_sourceId});
+            });
+        }
+
         const auto controller = pianoRoll->clavierInteractionController();
         connect(controller, &sflow::ClavierInteractionController::pressed, this, [this](QQuickItem *, int key) {
-            if (m_inputContext)
-                m_inputContext->submitPreviewEvent({talcs::MidiMessage::noteOn(previewChannel, key, previewVelocity), m_sourceId});
+            const auto *settings = NotePreviewSettings::instance();
+            if (!settings || !settings->options().clavierEnabled || !m_inputContext)
+                return;
+            m_pressedKeys.append(key);
+            m_inputContext->submitPreviewEvent({talcs::MidiMessage::noteOn(previewChannel, key, previewVelocity), m_sourceId});
         });
         connect(controller, &sflow::ClavierInteractionController::released, this, [this](QQuickItem *, int key) {
+            if (!m_pressedKeys.removeOne(key))
+                return;
             if (m_inputContext)
                 m_inputContext->submitPreviewEvent({talcs::MidiMessage::noteOff(previewChannel, key), m_sourceId});
         });
