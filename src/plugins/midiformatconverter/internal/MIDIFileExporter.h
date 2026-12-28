@@ -6,6 +6,10 @@
 
 #include <importexportmanager/FileConverter.h>
 
+namespace opendspx {
+    class MidiIntermediateData;
+}
+
 namespace MIDIFormatConverter::Internal {
 
     class MIDIFileExporter : public ImportExportManager::FileConverter {
@@ -15,6 +19,8 @@ namespace MIDIFormatConverter::Internal {
         ~MIDIFileExporter() override;
 
         bool execExport(const QString &path, const opendspx::Model &model, QWindow *window) override;
+
+        static opendspx::MidiIntermediateData convertModel(const opendspx::Model &model, const QByteArray &encoding, bool separateClips);
     };
 
 }

@@ -90,9 +90,7 @@ namespace MIDIFormatConverter::Internal {
         const QByteArray selectedEncoding = encodingComboBox->currentData().toByteArray();
         const bool separateClips = separateCheckBox->isChecked();
 
-        auto intermediateData = opendspx::MidiConverter::convertDspxToIntermediate(model, [selectedEncoding](const std::string &text) {
-            return MIDITextCodecConverter::encode(QString::fromStdString(text), selectedEncoding).toStdString();
-        }, {480, separateClips});
+        const auto intermediateData = convertModel(model, selectedEncoding, separateClips);
         std::stringstream out(std::ios::out);
         opendspx::MidiConverter::convertIntermediateToMidi(out, intermediateData);
         auto data = QByteArray::fromStdString(out.str());
@@ -109,6 +107,12 @@ namespace MIDIFormatConverter::Internal {
             return false;
         }
         return true;
+    }
+
+    opendspx::MidiIntermediateData MIDIFileExporter::convertModel(const opendspx::Model &model, const QByteArray &encoding, bool separateClips) {
+        return opendspx::MidiConverter::convertDspxToIntermediate(model, [&encoding](const std::string &text) {
+            return MIDITextCodecConverter::encode(QString::fromStdString(text), encoding).toStdString();
+        }, {480, separateClips});
     }
 
 }

@@ -5,6 +5,64 @@
     <name>Application</name>
 </context>
 <context>
+    <name>Application::ActionClass</name>
+    <message>
+        <location filename="../org.diffscope.midiformatconverter_actions.xml" line="19"/>
+        <source>MIDI Format Converter</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Application::ActionText</name>
+    <message>
+        <location filename="../org.diffscope.midiformatconverter_actions.xml" line="19"/>
+        <source>Drag MIDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../org.diffscope.midiformatconverter_actions.xml" line="20"/>
+        <source>MIDI Status Indicators</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DragMIDIActions</name>
+    <message>
+        <location filename="../../qml/DragMIDIActions.qml" line="28"/>
+        <source>Drag the selected tracks, clips, or notes to another application as a MIDI file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>DragMIDIPage</name>
+    <message>
+        <location filename="../../qml/DragMIDIPage.qml" line="30"/>
+        <source>Text encoding</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MIDIFormatConverter::Internal::DragMIDIAddOn</name>
+    <message>
+        <location filename="../../internal/DragMIDIAddOn.cpp" line="206"/>
+        <source>Failed to Save MIDI File</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MIDIFormatConverter::Internal::DragMIDIPage</name>
+    <message>
+        <location filename="../../internal/DragMIDIPage.cpp" line="20"/>
+        <source>Drag MIDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../internal/DragMIDIPage.cpp" line="21"/>
+        <source>Choose the text encoding for track names and lyrics in dragged MIDI files</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MIDIFormatConverter::Internal::MIDIFileExporter</name>
     <message>
         <location filename="../../internal/MIDIFileExporter.cpp" line="36"/>
