@@ -1,6 +1,8 @@
 {
     "transpose": {
         "title": "Transpose",
+        "transaction_one": "Transposing {{count}} note",
+        "transaction_other": "Transposing {{count}} notes",
         "description": "Transposes notes in the selected singing clips or the selected notes by a number of semitones.",
         "selectionWarning": "Select one or more singing clips containing notes, or select one or more notes.",
         "rangeWarningTitle": "Transposition Failed",

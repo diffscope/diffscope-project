@@ -805,9 +805,10 @@ namespace VisualEditor {
     }
 
     void NoteViewModelContextData::onMoveCommittingStateEntered() {
-        const auto result = Core::CoreInterface::moveNotes(document, noteMoves(), moveMode, movePitchFollow);
+        const auto moves = noteMoves();
+        const auto result = Core::CoreInterface::moveNotes(document, moves, moveMode, movePitchFollow);
         if (result == Core::NoteMoveResult::Changed)
-            document->transactionController()->commitTransaction(moveTransactionId, tr("Moving note"));
+            document->transactionController()->commitTransaction(moveTransactionId, tr("Moving %Ln note(s)", nullptr, static_cast<int>(moves.size())));
         else
             document->transactionController()->abortTransaction(moveTransactionId);
         moveTransactionId = {};
@@ -936,7 +937,7 @@ namespace VisualEditor {
                 return true;
             };
             const auto written = document->beginScopedBatch(writeAdjustments);
-            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting note length")))
+            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting length of %Ln note(s)", nullptr, static_cast<int>(lengthUpdatedNotes.size()))))
                 document->transactionController()->abortTransaction(adjustTransactionId);
         }
         adjustTransactionId = {};

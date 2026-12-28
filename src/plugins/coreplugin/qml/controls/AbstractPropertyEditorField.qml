@@ -42,6 +42,7 @@ ColumnLayout {
         const id = transactionId
         transactionId = 0
         const controller = d.windowHandle.projectDocumentContext.document.transactionController
+        const name = d.transactionName
         const changed = !moveNotesOnCommit || (pendingNotePlacement !== undefined
             && d.windowHandle.moveNotesForPropertyEditor(placementNotes, key, pendingNotePlacement))
         pendingNotePlacement = undefined
@@ -50,7 +51,7 @@ ColumnLayout {
             controller.abortTransaction(id)
             return false
         }
-        return controller.commitTransaction(id, d.transactionName)
+        return controller.commitTransaction(id, name)
     }
     function abortTransaction() {
         if (!transactionId)

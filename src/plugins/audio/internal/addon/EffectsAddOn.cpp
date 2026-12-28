@@ -336,7 +336,7 @@ namespace Audio::Internal {
         auto *document = windowInterface->projectDocumentContext()->document();
         bool applied = false;
         const bool transactionStarted = document->transactionController()->beginScopedTransaction(
-            tr("Applying effect preset"), [context, array, &applied] {
+            tr("Applying effect preset with %Ln effect(s)", nullptr, static_cast<int>(array.size())), [context, array, &applied] {
                 const auto oldItems = context->audioDSPList()->items();
                 context->audioDSPList()->fromOpenDSPX(array);
                 for (auto *oldItem : oldItems) {

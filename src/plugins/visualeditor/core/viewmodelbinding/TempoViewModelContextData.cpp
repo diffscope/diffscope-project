@@ -325,7 +325,7 @@ namespace VisualEditor {
             document->selectionModel()->select(entry.item, command, dspx::SelectionModel::ST_Tempo);
             first = false;
         }
-        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving tempo"));
+        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving %Ln tempo(s)", nullptr, static_cast<int>(entries.size())));
         moveTransactionId = {};
     }
 

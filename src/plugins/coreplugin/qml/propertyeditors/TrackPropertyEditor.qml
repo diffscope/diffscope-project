@@ -12,11 +12,22 @@ import SVSCraft.UIComponents
 import SVSCraft.UIComponents.impl
 
 import DiffScope.UIShell
+import DiffScope.DspxModel.SelectionModel as DspxSelectionModel
 
 PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int targetCount: {
+        const selectionModel = propertyMapper?.selectionModel ?? null
+        if (!selectionModel)
+            return 0
+        if (selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Track)
+            return selectionModel.selectedCount
+        if (selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip)
+            return selectionModel.clipSelectionModel.clipSequencesWithSelectedItems.length
+        return 1
+    }
     title: qsTr("Basic")
     ColumnLayout {
         width: parent.width
@@ -25,7 +36,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "name"
             label: qsTr("Name")
-            transactionName: qsTr("Renaming track")
+            transactionName: qsTr("Renaming %Ln track(s)", "", groupBox.targetCount)
         }
         AbstractPropertyEditorField {
             id: colorField
@@ -33,7 +44,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "colorId"
             label: qsTr("Color")
-            transactionName: qsTr("Picking track color")
+            transactionName: qsTr("Picking color of %Ln track(s)", "", groupBox.targetCount)
             FormGroup {
                 Layout.fillWidth: true
                 label: colorField.label

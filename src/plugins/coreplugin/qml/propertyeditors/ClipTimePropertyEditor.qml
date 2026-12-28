@@ -11,11 +11,20 @@ import SVSCraft.UIComponents
 import SVSCraft.UIComponents.impl
 
 import DiffScope.UIShell
+import DiffScope.DspxModel.SelectionModel as DspxSelectionModel
 
 PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int mappedClipCount: {
+        const selectionModel = propertyMapper?.selectionModel ?? null
+        if (!selectionModel)
+            return 0
+        return selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
+            ? selectionModel.selectedCount
+            : 1
+    }
     title: qsTr("Time")
     ColumnLayout {
         id: columnLayout
@@ -25,7 +34,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "position"
             label: qsTr("Position")
-            transactionName: qsTr("Editing clip position")
+            transactionName: qsTr("Editing position of %Ln clip(s)", "", groupBox.mappedClipCount)
         }
         MusicTimeOffsetPropertyEditorField {
             windowHandle: groupBox.windowHandle
@@ -33,7 +42,7 @@ PropertyEditorGroupBox {
             key: "clipStart"
             label: qsTr("Starting offset")
             to: ((groupBox.propertyMapper?.length ?? 0) === 0 ? 2147483647 : groupBox.propertyMapper.length) - (groupBox.propertyMapper?.clipLength ?? 0)
-            transactionName: qsTr("Editing clip starting offset")
+            transactionName: qsTr("Editing starting offset of %Ln clip(s)", "", groupBox.mappedClipCount)
         }
         MusicTimeOffsetPropertyEditorField {
             windowHandle: groupBox.windowHandle
@@ -42,14 +51,14 @@ PropertyEditorGroupBox {
             label: qsTr("Clip length")
             from: 1
             to: ((groupBox.propertyMapper?.length ?? 0) === 0 ? 2147483647 : groupBox.propertyMapper.length) - (groupBox.propertyMapper?.clipStart ?? 0)
-            transactionName: qsTr("Editing clip length")
+            transactionName: qsTr("Editing length of %Ln clip(s)", "", groupBox.mappedClipCount)
         }
         AbstractPropertyEditorField {
             id: lengthFixedField
             windowHandle: groupBox.windowHandle
             propertyMapper: groupBox.propertyMapper
             key: "lengthFixed"
-            transactionName: qsTr("Editing clip length")
+            transactionName: qsTr("Editing length of %Ln clip(s)", "", groupBox.mappedClipCount)
             FormGroup {
                 Layout.fillWidth: true
                 label: qsTr("Maximum length")

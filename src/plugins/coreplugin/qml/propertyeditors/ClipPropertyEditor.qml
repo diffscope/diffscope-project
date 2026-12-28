@@ -19,6 +19,14 @@ PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int mappedClipCount: {
+        const selectionModel = propertyMapper?.selectionModel ?? null
+        if (!selectionModel)
+            return 0
+        return selectionModel.selectionType === DspxSelectionModel.SelectionModel.ST_Clip
+            ? selectionModel.selectedCount
+            : 1
+    }
     title: qsTr("Basic")
     ColumnLayout {
         width: parent.width
@@ -27,7 +35,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "name"
             label: qsTr("Name")
-            transactionName: qsTr("Renaming clip")
+            transactionName: qsTr("Renaming %Ln clip(s)", "", groupBox.mappedClipCount)
         }
         FormGroup {
             Layout.fillWidth: true
@@ -54,7 +62,8 @@ PropertyEditorGroupBox {
                 return false
             }
             function commitTransaction() {
-                groupBox.windowHandle.projectDocumentContext.document.transactionController.commitTransaction(transactionId, "Changing associated track of clip")
+                groupBox.windowHandle.projectDocumentContext.document.transactionController.commitTransaction(
+                    transactionId, qsTr("Changing associated track of %Ln clip(s)", "", groupBox.mappedClipCount))
                 transactionId = 0
             }
             rowItem: ToolButton {

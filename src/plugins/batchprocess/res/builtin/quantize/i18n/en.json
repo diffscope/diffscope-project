@@ -1,6 +1,8 @@
 {
     "quantize": {
         "title": "Quantize",
+        "transaction_one": "Quantizing {{count}} note",
+        "transaction_other": "Quantizing {{count}} notes",
         "description": "Quantizes the start positions and lengths of notes in the selected singing clips or the selected notes.",
         "selectionWarning": "Select one or more singing clips containing notes, or select one or more notes.",
         "gridLabel": "Grid size",

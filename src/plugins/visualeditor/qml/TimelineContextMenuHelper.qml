@@ -100,7 +100,7 @@ QtObject {
                     helper.document.model.timeSignatures.removeItem(item)
                     helper.document.model.destroyItem(item)
                 }
-                helper.document.transactionController.commitTransaction(transactionId, "Remove time signature")
+                helper.document.transactionController.commitTransaction(transactionId, qsTr("Removing time signature"))
             }
         }
         MenuSeparator {

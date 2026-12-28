@@ -175,7 +175,7 @@ module.exports = defineScript({
                 }
 
                 if (transaction.moveNotes(changes))
-                    transaction.commit(t("quantize.title"));
+                    transaction.commit(t("quantize.transaction", { count: changes.length }));
                 else
                     transaction.abort();
 

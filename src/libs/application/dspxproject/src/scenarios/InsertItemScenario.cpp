@@ -130,7 +130,7 @@ namespace DspxProject {
         if (!targetDocument)
             return;
         const int colorCount = d->options.trackColorCount();
-        targetDocument->transactionController()->beginScopedTransaction(tr("Inserting track"), [=, &newTracks, &success] {
+        targetDocument->transactionController()->beginScopedTransaction(tr("Inserting %Ln track(s)", nullptr, insertionCount), [=, &newTracks, &success] {
             for (int i = 0; i < insertionCount; ++i) {
                 auto track = model->createTrack();
                 track->fromOpenDSPX(opendspx::Track{});

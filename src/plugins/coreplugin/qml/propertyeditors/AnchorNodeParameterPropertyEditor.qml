@@ -56,7 +56,7 @@ PropertyEditorGroupBox {
         if (!transactionId)
             return
         windowHandle.projectDocumentContext.document.transactionController.commitTransaction(
-            transactionId, qsTr("Editing parameter anchor"))
+            transactionId, qsTr("Editing %Ln parameter anchor(s)", "", selectionModel?.selectedCount ?? 0))
         transactionId = 0
     }
 

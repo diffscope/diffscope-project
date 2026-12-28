@@ -1,6 +1,7 @@
 {
     "quantize": {
         "title": "量化",
+        "transaction_other": "正在量化 {{count}} 個音符",
         "description": "量化所選歌聲剪輯中的音符或所選音符的起始位置和時長。",
         "selectionWarning": "請選取一個或多個包含音符的歌聲剪輯，或選取一個或多個音符。",
         "gridLabel": "量化大小",

@@ -747,7 +747,7 @@ namespace VisualEditor {
         if (!moveChanged) {
             document->transactionController()->abortTransaction(moveTransactionId);
         } else {
-            document->transactionController()->commitTransaction(moveTransactionId, tr("Moving clip"));
+            document->transactionController()->commitTransaction(moveTransactionId, tr("Moving %Ln clip(s)", nullptr, static_cast<int>(moveUpdatedClips.size())));
         }
         moveTransactionId = {};
         moveChanged = false;
@@ -795,7 +795,7 @@ namespace VisualEditor {
                 return true;
             };
             const auto written = document->beginScopedBatch(writeAdjustments);
-            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting clip length")))
+            if (!written || !document->transactionController()->commitTransaction(adjustTransactionId, tr("Adjusting length of %Ln clip(s)", nullptr, static_cast<int>(lengthUpdatedClips.size()))))
                 document->transactionController()->abortTransaction(adjustTransactionId);
         }
         adjustTransactionId = {};

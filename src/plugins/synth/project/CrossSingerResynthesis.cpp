@@ -928,7 +928,7 @@ namespace Synth {
         {
             const QScopedValueRollback guard(controller->m_internalCommit, true);
             if (changed) {
-                if (!tx->commitTransaction(transaction, QCoreApplication::translate("Synth::Internal::OtherSingersScenario", "Resynthesize with other singers"))) {
+                if (!tx->commitTransaction(transaction, QCoreApplication::translate("Synth::Internal::OtherSingersScenario", "Resynthesizing %Ln clip(s) with other singers", nullptr, static_cast<int>(compiledPlans.size())))) {
                     tx->abortTransaction(transaction);
                     return false;
                 }

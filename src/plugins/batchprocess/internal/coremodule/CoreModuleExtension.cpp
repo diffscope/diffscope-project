@@ -40,6 +40,7 @@
 #include <dspxmodelORM/FreeValueDataArray.h>
 #include <dspxmodelORM/Handle.h>
 #include <dspxmodelORM/Note.h>
+#include <dspxmodelSelectionModel/ClipSelectionModel.h>
 #include <dspxmodelSelectionModel/FreeParameterSelectionModel.h>
 #include <dspxmodelSelectionModel/SelectionModel.h>
 
@@ -1291,7 +1292,7 @@ namespace BatchProcess::Internal {
             }
             const bool freeParameter = doc->selectionModel()->selectionType() == dspx::SelectionModel::ST_FreeParameter;
             bool changed = false;
-            if (!controller->beginScopedTransaction(DspxProject::ClipboardEditScenario::deleteTransactionName(doc), [&] {
+            if (!controller->beginScopedTransaction(DspxProject::ClipboardEditScenario::deleteTransactionName(doc, doc->selectionModel()->selectedCount()), [&] {
                     changed = doc->deleteSelection();
                     return changed;
                 })) {
@@ -1335,7 +1336,7 @@ namespace BatchProcess::Internal {
                 return failure(QStringLiteral("invalidData"), operation);
             }
             std::optional<DspxProject::Document::PasteResult> result;
-            if (!controller->beginScopedTransaction(DspxProject::ClipboardEditScenario::pasteTransactionName(destination->type()), [&] {
+            if (!controller->beginScopedTransaction(DspxProject::ClipboardEditScenario::pasteTransactionName(data), [&] {
                     if (target && doc->pastePosition(data, reference, *destination) == position) {
                         result = doc->paste(data, position, *destination);
                     }
@@ -1365,7 +1366,8 @@ namespace BatchProcess::Internal {
             if (!doc->canSafelyBounce()) {
                 return failure(QStringLiteral("invalidData"), operation);
             }
-            if (!controller->beginScopedTransaction(QCoreApplication::translate("DspxProject::EditItemsScenario", "Bouncing to clip"), [doc] {
+            const int bounceCount = doc->selectionModel()->clipSelectionModel()->selectedSingingClipCount();
+            if (!controller->beginScopedTransaction(QCoreApplication::translate("DspxProject::EditItemsScenario", "Bouncing %Ln clip(s) to clip", nullptr, bounceCount), [doc] {
                     return doc->bounceToClip();
                 })) {
                 return failure(QStringLiteral("transactionConflict"), operation);

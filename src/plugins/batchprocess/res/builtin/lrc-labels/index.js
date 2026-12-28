@@ -127,7 +127,7 @@ function importLrc() {
         const position = timeline.fromMilliseconds(Math.max(0, projectMilliseconds));
         labels.create({ position, text });
     }
-    transaction.commit(title);
+    transaction.commit(t("lrcLabels.import.transaction", { count: result.entries.length }));
 }
 
 function exportLrc() {

@@ -216,7 +216,7 @@ namespace AudioVisualizer::Internal {
                 window->sendNotification(SVS::SVSCraft::Critical, tr("Audio import failed"), tr("The audio clips could not be inserted."));
                 return;
             }
-            document->transactionController()->commitTransaction(transaction, tr("Importing audio files"));
+            document->transactionController()->commitTransaction(transaction, tr("Importing %Ln audio file(s)", nullptr, static_cast<int>(clips.size())));
             qCDebug(lcAudioFileDropAddOn) << "Committed dropped audio clips" << clips.size();
             bool first = true;
             for (auto clip : std::as_const(clips)) {

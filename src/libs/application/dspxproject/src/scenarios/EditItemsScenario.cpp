@@ -91,7 +91,7 @@ namespace DspxProject {
         if (!targetValid()) {
             return;
         }
-        document->transactionController()->beginScopedTransaction(tr("Bouncing to clip"), [&] {
+        document->transactionController()->beginScopedTransaction(tr("Bouncing %Ln clip(s) to clip", nullptr, clipSelection->selectedSingingClipCount()), [&] {
             if (!targetValid()) {
                 return false;
             }

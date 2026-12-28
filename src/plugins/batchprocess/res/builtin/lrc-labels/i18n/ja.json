@@ -16,6 +16,7 @@
         },
         "import": {
             "title": "LRCをラベルとしてインポート",
+            "transaction_other": "{{count}} 個のラベルをインポートしています",
             "description": "LRCファイルのタイムスタンプ付き歌詞をプロジェクトのラベルとしてインポートします。",
             "openTitle": "LRC歌詞ファイルを開く",
             "failureTitle": "LRCのインポートに失敗しました",

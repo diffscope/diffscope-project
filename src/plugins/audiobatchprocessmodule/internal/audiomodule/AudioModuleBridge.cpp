@@ -218,8 +218,8 @@ namespace AudioBatchProcessModule::Internal {
             return window ? window->projectDocumentContext()->document() : nullptr;
         }
 
-        QString undoName(const char *name) {
-            return QCoreApplication::translate("Audio::Internal::AudioClipAddOn", name);
+        QString undoName(const char *name, int count = -1) {
+            return QCoreApplication::translate("Audio::Internal::AudioClipAddOn", name, nullptr, count);
         }
 
         void setOutputFormat(FormatIO &io, const Encoding &format, double sampleRate, int channels) {
@@ -572,7 +572,7 @@ namespace AudioBatchProcessModule::Internal {
             conflicts.append(store->conflict(audio));
         }
         lock.release();
-        const auto result = store->apply(prepared, conflicts, undoName("Embedding audio clip"), [&targets](const QList<dspx::AudioPathInfo> &paths) {
+        const auto result = store->apply(prepared, conflicts, undoName("Embedding %Ln audio clip(s)", static_cast<int>(prepared.size())), [&targets](const QList<dspx::AudioPathInfo> &paths) {
             for (qsizetype index = 0; index < paths.size(); ++index) {
                 targets.at(index)->setPath(paths.at(index));
             }

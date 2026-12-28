@@ -16,6 +16,7 @@ PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int itemCount: propertyMapper?.selectionModel?.selectedCount ?? 0
     title: qsTr("Basic")
     ColumnLayout {
         width: parent.width
@@ -33,7 +34,7 @@ PropertyEditorGroupBox {
             windowHandle: groupBox.windowHandle
             propertyMapper: groupBox.propertyMapper
             key: ""
-            transactionName: qsTr("Editing key signature")
+            transactionName: qsTr("Editing %Ln key signature(s)", "", groupBox.itemCount)
             MusicModeMaskSelector {
                 id: modeSelector
                 readonly property int modelMode: groupBox.propertyMapper?.mode ?? 0
@@ -61,7 +62,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "tonality"
             label: qsTr("Tonality")
-            transactionName: qsTr("Editing key signature tonality")
+            transactionName: qsTr("Editing tonality of %Ln key signature(s)", "", groupBox.itemCount)
             FormGroup {
                 Layout.fillWidth: true
                 label: tonalityField.label
@@ -83,7 +84,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "mode"
             label: qsTr("Mode")
-            transactionName: qsTr("Editing key signature mode")
+            transactionName: qsTr("Editing mode of %Ln key signature(s)", "", groupBox.itemCount)
             FormGroup {
                 Layout.fillWidth: true
                 label: modeField.label
@@ -107,7 +108,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "accidentalType"
             label: qsTr("Accidental type")
-            transactionName: qsTr("Editing key signature accidental type")
+            transactionName: qsTr("Editing accidental type of %Ln key signature(s)", "", groupBox.itemCount)
             FormGroup {
                 Layout.fillWidth: true
                 label: accidentalTypeField.label

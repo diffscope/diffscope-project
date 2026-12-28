@@ -172,10 +172,11 @@ ActionCollection {
         }
         onTriggered: trigger => {
             let selectionType = d.windowHandle?.projectDocumentContext.document.selectionModel.selectionType
+            const count = d.windowHandle?.projectDocumentContext.document.selectionModel.selectedCount ?? 0
             if (selectionType === DspxSelectionModel.SelectionModel.ST_Track) {
-                d.setPropertyInTransaction(trackPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute"))
+                d.setPropertyInTransaction(trackPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute for %Ln track(s)", "", count))
             } else {
-                d.setPropertyInTransaction(clipPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute"))
+                d.setPropertyInTransaction(clipPropertyMapper, "mute", trigger.requestedChecked, qsTr("Toggling mute for %Ln clip(s)", "", count))
             }
         }
     }
@@ -186,7 +187,8 @@ ActionCollection {
         checkable: true
         checked: Boolean(trackPropertyMapper.solo)
         onTriggered: trigger => {
-            d.setPropertyInTransaction(trackPropertyMapper, "solo", trigger.requestedChecked, qsTr("Toggling solo"))
+            const count = d.windowHandle?.projectDocumentContext.document.selectionModel.selectedCount ?? 0
+            d.setPropertyInTransaction(trackPropertyMapper, "solo", trigger.requestedChecked, qsTr("Toggling solo for %Ln track(s)", "", count))
         }
     }
     RuntimeAction {

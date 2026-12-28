@@ -1081,7 +1081,7 @@ namespace Synth {
         clip->setClipStart(plan.clipStart);
         clip->setClipLength(plan.clipLength);
         clip->setLength(plan.length);
-        if (!controller->commitTransaction(transaction, QCoreApplication::translate("Synth::Internal::AudioExtractionAddOn", "Extracting tempo")))
+        if (!controller->commitTransaction(transaction, QCoreApplication::translate("Synth::Internal::AudioExtractionAddOn", "Extracting %Ln tempo change(s)", nullptr, plan.fittedCount)))
             return abort(QCoreApplication::translate("Synth::TempoExtraction", "The extracted tempo could not be applied."));
         result.status = AudioExtractionApplyResult::Applied;
         return result;

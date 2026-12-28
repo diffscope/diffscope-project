@@ -59,10 +59,10 @@ namespace DspxProject {
         /** Deletes the selection in a transaction and returns whether data changed. */
         Q_INVOKABLE bool deleteSelection() const;
 
-        /** Returns the translated transaction description for a payload type. */
-        static QString pasteTransactionName(ClipboardData::Type type);
-        /** Returns the translated deletion description. @pre document is non-null. */
-        static QString deleteTransactionName(const Document *document);
+        /** Returns the translated transaction description for a payload. */
+        static QString pasteTransactionName(const ClipboardData &data);
+        /** Returns the translated deletion description with count. @pre document is non-null. */
+        static QString deleteTransactionName(const Document *document, int count);
 
     Q_SIGNALS:
         /** Notifies that paste availability changed. */

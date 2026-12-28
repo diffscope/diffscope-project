@@ -209,7 +209,7 @@ namespace Core::Internal {
         moves.reserve(notes.size());
         for (auto *note : notes)
             moves.append({.note = note, .keyNumber = note->keyNumber() + semitone});
-        document->transactionController()->beginScopedTransaction(tr("Shifting note pitch"), [=, this] {
+        document->transactionController()->beginScopedTransaction(tr("Shifting pitch of %Ln note(s)", nullptr, static_cast<int>(moves.size())), [=, this] {
             const auto result = CoreInterface::moveNotes(document, moves);
             if (result == NoteMoveResult::KeyNumberOutOfRange)
                 windowInterface->sendNotification(m_pitchOutOfRangeNotification, ProjectWindowInterface::AutoHide);

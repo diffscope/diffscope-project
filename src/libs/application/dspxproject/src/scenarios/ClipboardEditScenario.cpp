@@ -19,6 +19,34 @@
 
 namespace DspxProject {
 
+    static int clipboardItemCount(const ClipboardData &data) {
+        switch (data.type()) {
+            case ClipboardData::Tempo:
+                return static_cast<int>(data.tempos().size());
+            case ClipboardData::Label:
+                return static_cast<int>(data.labels().size());
+            case ClipboardData::KeySignature:
+                return static_cast<int>(data.keySignatures().size());
+            case ClipboardData::Track:
+                return static_cast<int>(data.tracks().size());
+            case ClipboardData::Clip: {
+                qsizetype count = 0;
+                for (const auto &group : data.clips())
+                    count += static_cast<qsizetype>(group.size());
+                return static_cast<int>(count);
+            }
+            case ClipboardData::Note:
+                return static_cast<int>(data.notes().size());
+            case ClipboardData::DynamicMixingAnchor:
+                return static_cast<int>(data.dynamicMixingAnchors().size());
+            case ClipboardData::AnchorNode:
+                return static_cast<int>(data.anchorNodes().size());
+            case ClipboardData::FreeParameter:
+                return 0;
+        }
+        Q_UNREACHABLE_RETURN(0);
+    }
+
     ClipboardEditScenario::ClipboardEditScenario(Document *document, ClipboardEditStrategy *strategy, Clipboard *clipboard, ParameterResamplingScenario *resampling, QObject *parent)
         : QObject(parent), d_ptr(new ClipboardEditScenarioPrivate{.q_ptr = this, .document = document, .strategy = strategy, .clipboard = clipboard, .resampling = resampling}) {
         Q_D(ClipboardEditScenario);
@@ -126,7 +154,7 @@ namespace DspxProject {
             return;
         }
         std::optional<Document::PasteResult> result;
-        document->transactionController()->beginScopedTransaction(pasteTransactionName(type), [&] {
+        document->transactionController()->beginScopedTransaction(pasteTransactionName(data), [&] {
             if (operationValid() && document->pastePosition(data, playheadPosition, *target) == position) {
                 result = document->paste(data, position, *target);
             }
@@ -149,7 +177,7 @@ namespace DspxProject {
         }
         const bool freeParameter = document->selectionModel()->selectionType() == dspx::SelectionModel::ST_FreeParameter;
         bool changed = false;
-        document->transactionController()->beginScopedTransaction(deleteTransactionName(document), [&] {
+        document->transactionController()->beginScopedTransaction(deleteTransactionName(document, document->selectionModel()->selectedCount()), [&] {
             changed = document->deleteSelection();
             return changed;
         }, [strategy = d->strategy] {
@@ -161,52 +189,53 @@ namespace DspxProject {
         return changed;
     }
 
-    QString ClipboardEditScenario::pasteTransactionName(ClipboardData::Type type) {
-        switch (type) {
+    QString ClipboardEditScenario::pasteTransactionName(const ClipboardData &data) {
+        const int count = clipboardItemCount(data);
+        switch (data.type()) {
             case ClipboardData::Tempo:
-                return tr("Pasting tempo");
+                return tr("Pasting %Ln tempo(s)", nullptr, count);
             case ClipboardData::Label:
-                return tr("Pasting label");
+                return tr("Pasting %Ln label(s)", nullptr, count);
             case ClipboardData::KeySignature:
-                return tr("Pasting key signature");
+                return tr("Pasting %Ln key signature(s)", nullptr, count);
             case ClipboardData::Track:
-                return tr("Pasting track");
+                return tr("Pasting %Ln track(s)", nullptr, count);
             case ClipboardData::Clip:
-                return tr("Pasting clip");
+                return tr("Pasting %Ln clip(s)", nullptr, count);
             case ClipboardData::Note:
-                return tr("Pasting note");
+                return tr("Pasting %Ln note(s)", nullptr, count);
             case ClipboardData::DynamicMixingAnchor:
-                return tr("Pasting voice blending anchor");
+                return tr("Pasting %Ln voice blending anchor(s)", nullptr, count);
             case ClipboardData::AnchorNode:
-                return tr("Pasting anchor node");
+                return tr("Pasting %Ln anchor node(s)", nullptr, count);
             case ClipboardData::FreeParameter:
                 return tr("Pasting parameter data");
         }
         Q_UNREACHABLE_RETURN({});
     }
 
-    QString ClipboardEditScenario::deleteTransactionName(const Document *document) {
+    QString ClipboardEditScenario::deleteTransactionName(const Document *document, int count) {
         switch (document->selectionModel()->selectionType()) {
             case dspx::SelectionModel::ST_FreeParameter:
                 return tr("Deleting parameter data");
             case dspx::SelectionModel::ST_Tempo:
-                return tr("Deleting tempo");
+                return tr("Deleting %Ln tempo(s)", nullptr, count);
             case dspx::SelectionModel::ST_Label:
-                return tr("Deleting label");
+                return tr("Deleting %Ln label(s)", nullptr, count);
             case dspx::SelectionModel::ST_KeySignature:
-                return tr("Deleting key signature");
+                return tr("Deleting %Ln key signature(s)", nullptr, count);
             case dspx::SelectionModel::ST_Track:
-                return tr("Deleting track");
+                return tr("Deleting %Ln track(s)", nullptr, count);
             case dspx::SelectionModel::ST_Clip:
-                return tr("Deleting clip");
+                return tr("Deleting %Ln clip(s)", nullptr, count);
             case dspx::SelectionModel::ST_Note:
-                return tr("Deleting note");
+                return tr("Deleting %Ln note(s)", nullptr, count);
             case dspx::SelectionModel::ST_AnchorNode:
-                return tr("Deleting anchor node");
+                return tr("Deleting %Ln anchor node(s)", nullptr, count);
             case dspx::SelectionModel::ST_DynamicMixingAnchor:
-                return tr("Deleting voice blending anchor");
+                return tr("Deleting %Ln voice blending anchor(s)", nullptr, count);
             default:
-                return tr("Deleting selection");
+                return tr("Deleting %Ln item(s)", nullptr, count);
         }
     }
 

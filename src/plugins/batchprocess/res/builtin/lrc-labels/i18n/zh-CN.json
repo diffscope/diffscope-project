@@ -16,6 +16,7 @@
         },
         "import": {
             "title": "将 LRC 导入为标签",
+            "transaction_other": "正在导入 {{count}} 个标签",
             "description": "将 LRC 文件中带时间戳的歌词导入为工程标签。",
             "openTitle": "打开 LRC 歌词文件",
             "failureTitle": "LRC 导入失败",

@@ -64,7 +64,7 @@ namespace DspxProject {
         const auto languages = singerRegistry->singerInfo(sources.architectureId, firstSingerId(singers)).languages();
         const auto targetModel = document->model();
         bool hasUnsupportedLanguage = false;
-        const bool started = document->transactionController()->beginScopedTransaction(EditSourcesScenario::tr("Editing sources"), [&] {
+        const bool started = document->transactionController()->beginScopedTransaction(EditSourcesScenario::tr("Editing sources of %Ln clip(s)", nullptr, static_cast<int>(clips.size())), [&] {
             bool changed = false;
             for (const auto &clip : clips) {
                 if (!clip || clip->model() != targetModel || !sources.applyTo(clip)) {

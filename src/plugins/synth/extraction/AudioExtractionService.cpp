@@ -402,7 +402,7 @@ namespace Synth {
             applyResult.errorMessage = error;
             return applyResult;
         }
-        if (!controller->commitTransaction(transaction, tr("Extracting notes"))) {
+        if (!controller->commitTransaction(transaction, tr("Extracting %Ln note(s)", nullptr, static_cast<int>(result.notes.size())))) {
             controller->abortTransaction(transaction);
             applyResult.outputs.clear();
             applyResult.status = AudioExtractionApplyResult::Failed;
@@ -486,7 +486,7 @@ namespace Synth {
             for (const auto &audio : result.embeddedStems)
                 conflicts.append(store->conflict(audio));
             QString insertError;
-            const auto status = store->apply(result.embeddedStems, conflicts, tr("Separating audio"), [&](const QList<dspx::AudioPathInfo> &paths) {
+            const auto status = store->apply(result.embeddedStems, conflicts, tr("Separating audio into %Ln track(s)", nullptr, static_cast<int>(result.stems.size())), [&](const QList<dspx::AudioPathInfo> &paths) {
                 applyResult.outputs.clear();
                 insertError = insertExtractedClips(window, clip, AudioExtractionType::Separation, result, paths, {}, applyResult.outputs);
                 return insertError.isEmpty();
@@ -627,7 +627,7 @@ namespace Synth {
 
         if (const auto error = insertExtractedClips(window, clip, AudioExtractionType::Separation, result, paths, destinations, applyResult.outputs); !error.isEmpty())
             return abort(error);
-        if (!controller->commitTransaction(transaction, tr("Separating audio")))
+        if (!controller->commitTransaction(transaction, tr("Separating audio into %Ln track(s)", nullptr, static_cast<int>(result.stems.size()))))
             return abort(tr("Could not commit the extracted tracks."));
         applyResult.status = AudioExtractionApplyResult::Applied;
         return applyResult;

@@ -710,7 +710,7 @@ namespace Audio::Internal {
             trimRecordedNoteOverlaps();
         const bool success = !transactionActive || (decision == Discard || !m_changed
                                                        ? controller->abortTransaction(m_transactionId)
-                                                       : controller->commitTransaction(m_transactionId, tr("Recording MIDI")));
+                                                       : controller->commitTransaction(m_transactionId, tr("Recording %Ln MIDI note(s)", nullptr, static_cast<int>(m_recordedNoteSet.size()))));
         if (!success) {
             qCCritical(lcMidiRecording) << "The MIDI recording transaction could not finish.";
             cancelPendingPlayback();

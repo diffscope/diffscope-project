@@ -18,6 +18,7 @@ PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int itemCount: propertyMapper?.selectionModel?.selectedCount ?? 0
     readonly property var singingClip: propertyMapper?.singingClip ?? null
     readonly property string firstLeafSingerId: findFirstLeafSingerId(clipSingerIdProvider.singerTree)
     readonly property var languageOptions: {
@@ -66,7 +67,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "lyric"
             label: qsTr("Lyric")
-            transactionName: qsTr("Editing lyric")
+            transactionName: qsTr("Editing lyric of %Ln note(s)", "", groupBox.itemCount)
         }
 
         LanguagePropertyEditorField {
@@ -75,7 +76,7 @@ PropertyEditorGroupBox {
             languageOptions: groupBox.languageOptions
             key: "language"
             label: qsTr("Language")
-            transactionName: qsTr("Editing language")
+            transactionName: qsTr("Editing language of %Ln note(s)", "", groupBox.itemCount)
         }
 
         FormGroup {
@@ -95,7 +96,7 @@ PropertyEditorGroupBox {
             propertyMapper: groupBox.propertyMapper
             key: "editedPronunciation"
             label: qsTr("Pronunciation (edited)")
-            transactionName: qsTr("Editing pronunciation (edited)")
+            transactionName: qsTr("Editing pronunciation of %Ln note(s)", "", groupBox.itemCount)
         }
     }
 }

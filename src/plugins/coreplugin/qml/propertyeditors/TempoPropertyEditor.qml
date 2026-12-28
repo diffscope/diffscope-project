@@ -16,6 +16,7 @@ PropertyEditorGroupBox {
     id: groupBox
     required property ProjectWindowInterface windowHandle
     required property QtObject propertyMapper
+    readonly property int itemCount: propertyMapper?.selectionModel?.selectedCount ?? 0
     title: qsTr("Basic")
     ColumnLayout {
         width: parent.width
@@ -36,7 +37,7 @@ PropertyEditorGroupBox {
             decimals: 2
             from: 10
             to: 1000
-            transactionName: qsTr("Editing tempo")
+            transactionName: qsTr("Editing %Ln tempo(s)", "", groupBox.itemCount)
         }
     }
 }

@@ -352,7 +352,7 @@ namespace VisualEditor {
             document->selectionModel()->select(entry.item, command, dspx::SelectionModel::ST_KeySignature);
             first = false;
         }
-        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving key signature"));
+        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving %Ln key signature(s)", nullptr, static_cast<int>(entries.size())));
         moveTransactionId = {};
     }
 

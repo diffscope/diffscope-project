@@ -97,7 +97,7 @@ namespace ImportExportManager::Internal {
         }
         readLock.release();
         document->transactionController()->beginScopedTransaction(
-            tr("Importing tracks"),
+            tr("Importing %Ln track(s)", nullptr, static_cast<int>(importedModel.content.tracks.size())),
             [&importedModel, model, trackList, replaceTimeline] {
                 if (replaceTimeline) {
                     model->tempos()->fromOpenDSPX(importedModel.content.timeline.tempos);

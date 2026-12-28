@@ -79,7 +79,7 @@ namespace DspxProject {
             return;
         }
         bool applied = false;
-        document->transactionController()->beginScopedTransaction(tr("Filling lyrics"), [&] {
+        document->transactionController()->beginScopedTransaction(tr("Filling lyrics for %Ln note(s)", nullptr, static_cast<int>(count)), [&] {
             if (std::ranges::any_of(targets, [](const auto &note) { return note.isNull(); })) {
                 return false;
             }

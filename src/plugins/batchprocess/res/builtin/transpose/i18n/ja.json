@@ -1,6 +1,7 @@
 {
     "transpose": {
         "title": "移調",
+        "transaction_other": "{{count}} 個の音符を移調しています",
         "description": "選択した歌声クリップまたは選択した音符を指定した半音数だけ移調します。",
         "selectionWarning": "音符を含む歌声クリップ、または音符を 1 つ以上選択してください。",
         "rangeWarningTitle": "移調失敗",

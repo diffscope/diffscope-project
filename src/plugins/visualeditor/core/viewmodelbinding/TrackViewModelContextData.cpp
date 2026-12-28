@@ -720,7 +720,7 @@ namespace VisualEditor {
         if (toggledTracks.isEmpty()) {
             document->transactionController()->abortTransaction(muteTransactionId);
         } else {
-            document->transactionController()->commitTransaction(muteTransactionId, tr("Editing track mute"));
+            document->transactionController()->commitTransaction(muteTransactionId, tr("Editing mute of %Ln track(s)", nullptr, static_cast<int>(toggledTracks.size())));
         }
         toggledTracks.clear();
         muteTransactionId = {};
@@ -747,7 +747,7 @@ namespace VisualEditor {
         if (toggledTracks.isEmpty()) {
             document->transactionController()->abortTransaction(soloTransactionId);
         } else {
-            document->transactionController()->commitTransaction(soloTransactionId, tr("Editing track solo"));
+            document->transactionController()->commitTransaction(soloTransactionId, tr("Editing solo of %Ln track(s)", nullptr, static_cast<int>(toggledTracks.size())));
         }
         toggledTracks.clear();
         soloTransactionId = {};

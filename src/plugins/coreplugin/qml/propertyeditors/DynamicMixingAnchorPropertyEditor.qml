@@ -42,7 +42,7 @@ PropertyEditorGroupBox {
         if (!transactionId)
             return
         windowHandle.projectDocumentContext.document.transactionController
-            .commitTransaction(transactionId, qsTr("Editing voice blending"))
+            .commitTransaction(transactionId, qsTr("Editing %Ln voice blending anchor(s)", "", propertyMapper?.selectionModel?.selectedCount ?? 0))
         transactionId = 0
     }
 

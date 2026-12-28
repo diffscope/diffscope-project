@@ -16,6 +16,7 @@
         },
         "import": {
             "title": "將 LRC 匯入為標籤",
+            "transaction_other": "正在匯入 {{count}} 個標籤",
             "description": "將 LRC 檔案中帶有時間戳記的歌詞匯入為專案標籤。",
             "openTitle": "開啟 LRC 歌詞檔案",
             "failureTitle": "LRC 匯入失敗",

@@ -100,7 +100,7 @@ module.exports = defineScript({
 
                 const moves = Array.from(notes.values(), note => ({ note, keyNumber: note.keyNumber + semitone }));
                 if (transaction.moveNotes(moves))
-                    transaction.commit(t("transpose.title"));
+                    transaction.commit(t("transpose.transaction", { count: moves.length }));
                 else
                     transaction.abort();
             }

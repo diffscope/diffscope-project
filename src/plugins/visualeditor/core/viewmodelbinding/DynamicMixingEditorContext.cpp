@@ -560,7 +560,7 @@ namespace VisualEditor {
         }
         restoreOperationSelection();
         document->transactionController()->commitTransaction(
-            transactionId, VisualEditor::DynamicMixingEditorContext::tr("Editing voice blending"));
+            transactionId, VisualEditor::DynamicMixingEditorContext::tr("Moving %Ln voice blending anchor(s)", nullptr, static_cast<int>(entries.size())));
         transactionId = {};
         finishOperation();
     }
@@ -593,7 +593,7 @@ namespace VisualEditor {
             return;
         }
         document->transactionController()->commitTransaction(
-            transactionId, VisualEditor::DynamicMixingEditorContext::tr("Deleting voice blending anchor"));
+            transactionId, VisualEditor::DynamicMixingEditorContext::tr("Deleting %Ln voice blending anchor(s)", nullptr, static_cast<int>(deletionItems.size())));
         transactionId = {};
         finishOperation();
     }

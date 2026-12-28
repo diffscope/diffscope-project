@@ -389,8 +389,9 @@ namespace VisualEditor {
             Q_ASSERT(item);
             item->setPosition(viewItem->position());
         }
+        const int count = static_cast<int>(transactionalUpdatedLabels.size());
         transactionalUpdatedLabels.clear();
-        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving label"));
+        document->transactionController()->commitTransaction(moveTransactionId, tr("Moving %Ln label(s)", nullptr, count));
         moveTransactionId = {};
     }
 

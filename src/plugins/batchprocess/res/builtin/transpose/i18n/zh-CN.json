@@ -1,6 +1,7 @@
 {
     "transpose": {
         "title": "移调",
+        "transaction_other": "正在移调 {{count}} 个音符",
         "description": "将所选歌声剪辑或所选音符按指定半音数移调。",
         "selectionWarning": "请选择一个或多个包含音符的歌声剪辑，或选择一个或多个音符。",
         "rangeWarningTitle": "移调失败",

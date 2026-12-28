@@ -16,6 +16,8 @@
         },
         "import": {
             "title": "Import LRC as Labels",
+            "transaction_one": "Importing {{count}} label",
+            "transaction_other": "Importing {{count}} labels",
             "description": "Imports timestamped lyrics from an LRC file as project labels.",
             "openTitle": "Open LRC Lyrics",
             "failureTitle": "LRC Import Failed",
