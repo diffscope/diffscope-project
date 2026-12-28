@@ -157,6 +157,7 @@ SPDX-License-Identifier: Apache-2.0
         <action id="org.diffscope.core.panel.tips" category="Panel" catalog="org.diffscope.core.workspacePanelWidgets" icon="chat_sparkle" triggerable="false" diffscope:componentType="custom"/>
         <action id="org.diffscope.core.panel.recentFiles" category="Panel" catalog="org.diffscope.core.workspacePanelWidgets" icon="history" triggerable="false" diffscope:componentType="custom" />
         <action id="org.diffscope.core.panel.recoveryFiles" category="Panel" catalog="org.diffscope.core.workspacePanelWidgets" icon="document_sync" triggerable="false" diffscope:componentType="custom" />
+        <action id="org.diffscope.core.panel.history" category="Panel" catalog="org.diffscope.core.workspacePanelWidgets" icon="arrow_undo" triggerable="false" diffscope:componentType="custom" />
         <action id="org.diffscope.core.widget.digitalClock" category="Widget" triggerable="false" diffscope:componentType="widget"/>
         <action id="org.diffscope.core.widget.tempoTimeSignatureIndicator" category="Widget" triggerable="false" diffscope:componentType="widget"/>
 

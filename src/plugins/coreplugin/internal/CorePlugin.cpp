@@ -71,6 +71,7 @@
 #include <coreplugin/internal/FillLyricsAddOn.h>
 #include <coreplugin/internal/FindActionsAddOn.h>
 #include <coreplugin/internal/GeneralPage.h>
+#include <coreplugin/internal/HistoryAddOn.h>
 #include <coreplugin/internal/HomeAddOn.h>
 #include <coreplugin/internal/InsertItemAddOn.h>
 #include <coreplugin/internal/ItemSelectorAddOn.h>
@@ -356,6 +357,7 @@ namespace Core::Internal {
         ProjectWindowInterfaceRegistry::instance()->attach<FillLyricsAddOn>();
         ProjectWindowInterfaceRegistry::instance()->attach<InsertItemAddOn>();
         ProjectWindowInterfaceRegistry::instance()->attach<UndoAddOn>();
+        ProjectWindowInterfaceRegistry::instance()->attach<HistoryAddOn>();
         ProjectWindowInterfaceRegistry::instance()->attach<TimelineAddOn>();
         ProjectWindowInterfaceRegistry::instance()->attach<ProjectStartupTimerAddOn>();
         HomeWindowInterfaceRegistry::instance()->attach<RecentFileAddOn>();
