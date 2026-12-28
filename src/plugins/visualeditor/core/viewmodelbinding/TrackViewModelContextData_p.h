@@ -7,6 +7,7 @@
 #include <QColor>
 #include <QHash>
 #include <QObject>
+#include <QSet>
 
 #include <transactional/TransactionController.h>
 #include <visualeditor/ProjectViewModelContext.h>
@@ -67,12 +68,14 @@ namespace VisualEditor {
         QState *moveAbortingState;
 
         QState *mutePendingState;
-        QState *muteEditingState;
-        QState *muteFinishingState;
+        QState *muteProgressingState;
+        QState *muteCommittingState;
+        QState *muteAbortingState;
 
         QState *soloPendingState;
-        QState *soloEditingState;
-        QState *soloFinishingState;
+        QState *soloProgressingState;
+        QState *soloCommittingState;
+        QState *soloAbortingState;
 
         QState *namePendingState;
         QState *nameProgressingState;
@@ -102,6 +105,7 @@ namespace VisualEditor {
         Core::TransactionController::TransactionId heightTransactionId{};
 
         dspx::Track *targetTrack{};
+        QSet<dspx::Track *> toggledTracks;
         bool moveChanged{false};
         bool gainChanged{false};
         bool panChanged{false};
@@ -126,10 +130,12 @@ namespace VisualEditor {
         void onMoveAbortingStateEntered();
 
         void onMutePendingStateEntered();
-        void onMuteFinishingStateEntered();
+        void onMuteCommittingStateEntered();
+        void onMuteAbortingStateEntered();
 
         void onSoloPendingStateEntered();
-        void onSoloFinishingStateEntered();
+        void onSoloCommittingStateEntered();
+        void onSoloAbortingStateEntered();
 
         void onNamePendingStateEntered();
         void onNameCommittingStateEntered();
@@ -159,12 +165,14 @@ namespace VisualEditor {
         void muteTransactionWillStart();
         void muteTransactionStarted();
         void muteTransactionNotStarted();
-        void muteTransactionWillFinish();
+        void muteTransactionWillCommit();
+        void muteTransactionWillAbort();
 
         void soloTransactionWillStart();
         void soloTransactionStarted();
         void soloTransactionNotStarted();
-        void soloTransactionWillFinish();
+        void soloTransactionWillCommit();
+        void soloTransactionWillAbort();
 
         void nameTransactionWillStart();
         void nameTransactionStarted();

@@ -61,12 +61,14 @@ namespace VisualEditor {
         moveAbortingState = new QState;
 
         mutePendingState = new QState;
-        muteEditingState = new QState;
-        muteFinishingState = new QState;
+        muteProgressingState = new QState;
+        muteCommittingState = new QState;
+        muteAbortingState = new QState;
 
         soloPendingState = new QState;
-        soloEditingState = new QState;
-        soloFinishingState = new QState;
+        soloProgressingState = new QState;
+        soloCommittingState = new QState;
+        soloAbortingState = new QState;
 
         namePendingState = new QState;
         nameProgressingState = new QState;
@@ -96,12 +98,14 @@ namespace VisualEditor {
         stateMachine->addState(moveAbortingState);
 
         stateMachine->addState(mutePendingState);
-        stateMachine->addState(muteEditingState);
-        stateMachine->addState(muteFinishingState);
+        stateMachine->addState(muteProgressingState);
+        stateMachine->addState(muteCommittingState);
+        stateMachine->addState(muteAbortingState);
 
         stateMachine->addState(soloPendingState);
-        stateMachine->addState(soloEditingState);
-        stateMachine->addState(soloFinishingState);
+        stateMachine->addState(soloProgressingState);
+        stateMachine->addState(soloCommittingState);
+        stateMachine->addState(soloAbortingState);
 
         stateMachine->addState(namePendingState);
         stateMachine->addState(nameProgressingState);
@@ -137,16 +141,20 @@ namespace VisualEditor {
         moveAbortingState->addTransition(idleState);
 
         idleState->addTransition(this, &TrackViewModelContextData::muteTransactionWillStart, mutePendingState);
-        mutePendingState->addTransition(this, &TrackViewModelContextData::muteTransactionStarted, muteEditingState);
+        mutePendingState->addTransition(this, &TrackViewModelContextData::muteTransactionStarted, muteProgressingState);
         mutePendingState->addTransition(this, &TrackViewModelContextData::muteTransactionNotStarted, idleState);
-        muteEditingState->addTransition(this, &TrackViewModelContextData::muteTransactionWillFinish, muteFinishingState);
-        muteFinishingState->addTransition(idleState);
+        muteProgressingState->addTransition(this, &TrackViewModelContextData::muteTransactionWillCommit, muteCommittingState);
+        muteProgressingState->addTransition(this, &TrackViewModelContextData::muteTransactionWillAbort, muteAbortingState);
+        muteCommittingState->addTransition(idleState);
+        muteAbortingState->addTransition(idleState);
 
         idleState->addTransition(this, &TrackViewModelContextData::soloTransactionWillStart, soloPendingState);
-        soloPendingState->addTransition(this, &TrackViewModelContextData::soloTransactionStarted, soloEditingState);
+        soloPendingState->addTransition(this, &TrackViewModelContextData::soloTransactionStarted, soloProgressingState);
         soloPendingState->addTransition(this, &TrackViewModelContextData::soloTransactionNotStarted, idleState);
-        soloEditingState->addTransition(this, &TrackViewModelContextData::soloTransactionWillFinish, soloFinishingState);
-        soloFinishingState->addTransition(idleState);
+        soloProgressingState->addTransition(this, &TrackViewModelContextData::soloTransactionWillCommit, soloCommittingState);
+        soloProgressingState->addTransition(this, &TrackViewModelContextData::soloTransactionWillAbort, soloAbortingState);
+        soloCommittingState->addTransition(idleState);
+        soloAbortingState->addTransition(idleState);
 
         idleState->addTransition(this, &TrackViewModelContextData::nameTransactionWillStart, namePendingState);
         namePendingState->addTransition(this, &TrackViewModelContextData::nameTransactionStarted, nameProgressingState);
@@ -229,18 +237,25 @@ namespace VisualEditor {
         connect(mutePendingState, &QState::exited, this, [=] {
             logExited("Mute pending state");
         });
-        connect(muteEditingState, &QState::entered, this, [=] {
-            logEntered("Mute editing state");
+        connect(muteProgressingState, &QState::entered, this, [=] {
+            logEntered("Mute progressing state");
         });
-        connect(muteEditingState, &QState::exited, this, [=] {
-            logExited("Mute editing state");
+        connect(muteProgressingState, &QState::exited, this, [=] {
+            logExited("Mute progressing state");
         });
-        connect(muteFinishingState, &QState::entered, this, [=, this] {
-            logEntered("Mute finishing state");
-            onMuteFinishingStateEntered();
+        connect(muteCommittingState, &QState::entered, this, [=, this] {
+            logEntered("Mute committing state");
+            onMuteCommittingStateEntered();
         });
-        connect(muteFinishingState, &QState::exited, this, [=] {
-            logExited("Mute finishing state");
+        connect(muteCommittingState, &QState::exited, this, [=] {
+            logExited("Mute committing state");
+        });
+        connect(muteAbortingState, &QState::entered, this, [=, this] {
+            logEntered("Mute aborting state");
+            onMuteAbortingStateEntered();
+        });
+        connect(muteAbortingState, &QState::exited, this, [=] {
+            logExited("Mute aborting state");
         });
 
         connect(soloPendingState, &QState::entered, this, [=, this] {
@@ -250,18 +265,25 @@ namespace VisualEditor {
         connect(soloPendingState, &QState::exited, this, [=] {
             logExited("Solo pending state");
         });
-        connect(soloEditingState, &QState::entered, this, [=] {
-            logEntered("Solo editing state");
+        connect(soloProgressingState, &QState::entered, this, [=] {
+            logEntered("Solo progressing state");
         });
-        connect(soloEditingState, &QState::exited, this, [=] {
-            logExited("Solo editing state");
+        connect(soloProgressingState, &QState::exited, this, [=] {
+            logExited("Solo progressing state");
         });
-        connect(soloFinishingState, &QState::entered, this, [=, this] {
-            logEntered("Solo finishing state");
-            onSoloFinishingStateEntered();
+        connect(soloCommittingState, &QState::entered, this, [=, this] {
+            logEntered("Solo committing state");
+            onSoloCommittingStateEntered();
         });
-        connect(soloFinishingState, &QState::exited, this, [=] {
-            logExited("Solo finishing state");
+        connect(soloCommittingState, &QState::exited, this, [=] {
+            logExited("Solo committing state");
+        });
+        connect(soloAbortingState, &QState::entered, this, [=, this] {
+            logEntered("Solo aborting state");
+            onSoloAbortingStateEntered();
+        });
+        connect(soloAbortingState, &QState::exited, this, [=] {
+            logExited("Solo aborting state");
         });
 
         connect(namePendingState, &QState::entered, this, [=, this] {
@@ -486,16 +508,30 @@ namespace VisualEditor {
             }
         });
         connect(viewItem, &sflow::TrackViewModel::muteChanged, item, [=, this] {
-            if (!stateMachine->configuration().contains(muteEditingState)) {
+            if (viewItem->isMute() == item->mute()) {
+                return;
+            }
+            if (!stateMachine->configuration().contains(muteProgressingState)) {
                 viewItem->setMute(item->mute());
                 return;
             }
+            if (!toggledTracks.remove(item)) {
+                toggledTracks.insert(item);
+            }
+            item->setMute(viewItem->isMute());
         });
         connect(viewItem, &sflow::TrackViewModel::soloChanged, item, [=, this] {
-            if (!stateMachine->configuration().contains(soloEditingState)) {
+            if (viewItem->isSolo() == item->solo()) {
+                return;
+            }
+            if (!stateMachine->configuration().contains(soloProgressingState)) {
                 viewItem->setSolo(item->solo());
                 return;
             }
+            if (!toggledTracks.remove(item)) {
+                toggledTracks.insert(item);
+            }
+            item->setSolo(viewItem->isSolo());
         });
         connect(viewItem, &sflow::TrackViewModel::gainChanged, item, [=, this] {
             if (!stateMachine->configuration().contains(gainProgressingState)) {
@@ -577,21 +613,13 @@ namespace VisualEditor {
             Q_EMIT moveTransactionWillAbort();
         });
 
-        connect(controller, &sflow::TrackListInteractionController::muteEditingStarted, this, [=, this](QQuickItem *, int index) {
-            targetTrack = trackList->item(index);
-            Q_EMIT muteTransactionWillStart();
-        });
-        connect(controller, &sflow::TrackListInteractionController::muteEditingFinished, this, [=, this](QQuickItem *, int) {
-            Q_EMIT muteTransactionWillFinish();
-        });
+        connect(controller, &sflow::TrackListInteractionController::muteEditingStarted, this, &TrackViewModelContextData::muteTransactionWillStart);
+        connect(controller, &sflow::TrackListInteractionController::muteEditingCommitted, this, &TrackViewModelContextData::muteTransactionWillCommit);
+        connect(controller, &sflow::TrackListInteractionController::muteEditingAborted, this, &TrackViewModelContextData::muteTransactionWillAbort);
 
-        connect(controller, &sflow::TrackListInteractionController::soloEditingStarted, this, [=, this](QQuickItem *, int index) {
-            targetTrack = trackList->item(index);
-            Q_EMIT soloTransactionWillStart();
-        });
-        connect(controller, &sflow::TrackListInteractionController::soloEditingFinished, this, [=, this](QQuickItem *, int) {
-            Q_EMIT soloTransactionWillFinish();
-        });
+        connect(controller, &sflow::TrackListInteractionController::soloEditingStarted, this, &TrackViewModelContextData::soloTransactionWillStart);
+        connect(controller, &sflow::TrackListInteractionController::soloEditingCommitted, this, &TrackViewModelContextData::soloTransactionWillCommit);
+        connect(controller, &sflow::TrackListInteractionController::soloEditingAborted, this, &TrackViewModelContextData::soloTransactionWillAbort);
 
         connect(controller, &sflow::TrackListInteractionController::nameEditingStarted, this, [=, this](QQuickItem *, int index) {
             targetTrack = trackList->item(index);
@@ -688,22 +716,20 @@ namespace VisualEditor {
         }
     }
 
-    void TrackViewModelContextData::onMuteFinishingStateEntered() {
-        if (!targetTrack || muteTransactionId == Core::TransactionController::TransactionId::Invalid) {
-            targetTrack = {};
-            return;
-        }
-        auto viewItem = trackViewItemMap.value(targetTrack);
-        Q_ASSERT(viewItem);
-        const bool newValue = viewItem->isMute();
-        if (newValue == targetTrack->mute()) {
+    void TrackViewModelContextData::onMuteCommittingStateEntered() {
+        if (toggledTracks.isEmpty()) {
             document->transactionController()->abortTransaction(muteTransactionId);
         } else {
-            targetTrack->setMute(newValue);
             document->transactionController()->commitTransaction(muteTransactionId, tr("Editing track mute"));
         }
+        toggledTracks.clear();
         muteTransactionId = {};
-        targetTrack = {};
+    }
+
+    void TrackViewModelContextData::onMuteAbortingStateEntered() {
+        document->transactionController()->abortTransaction(muteTransactionId);
+        toggledTracks.clear();
+        muteTransactionId = {};
     }
 
     void TrackViewModelContextData::onSoloPendingStateEntered() {
@@ -717,22 +743,20 @@ namespace VisualEditor {
         }
     }
 
-    void TrackViewModelContextData::onSoloFinishingStateEntered() {
-        if (!targetTrack || soloTransactionId == Core::TransactionController::TransactionId::Invalid) {
-            targetTrack = {};
-            return;
-        }
-        auto viewItem = trackViewItemMap.value(targetTrack);
-        Q_ASSERT(viewItem);
-        const bool newValue = viewItem->isSolo();
-        if (newValue == targetTrack->solo()) {
+    void TrackViewModelContextData::onSoloCommittingStateEntered() {
+        if (toggledTracks.isEmpty()) {
             document->transactionController()->abortTransaction(soloTransactionId);
         } else {
-            targetTrack->setSolo(newValue);
             document->transactionController()->commitTransaction(soloTransactionId, tr("Editing track solo"));
         }
+        toggledTracks.clear();
         soloTransactionId = {};
-        targetTrack = {};
+    }
+
+    void TrackViewModelContextData::onSoloAbortingStateEntered() {
+        document->transactionController()->abortTransaction(soloTransactionId);
+        toggledTracks.clear();
+        soloTransactionId = {};
     }
 
     void TrackViewModelContextData::onNamePendingStateEntered() {

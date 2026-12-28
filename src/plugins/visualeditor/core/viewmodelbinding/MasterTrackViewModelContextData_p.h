@@ -45,8 +45,9 @@ namespace VisualEditor {
         QState *idleState{};
 
         QState *mutePendingState{};
-        QState *muteEditingState{};
-        QState *muteFinishingState{};
+        QState *muteProgressingState{};
+        QState *muteCommittingState{};
+        QState *muteAbortingState{};
 
         QState *gainPendingState{};
         QState *gainProgressingState{};
@@ -67,6 +68,7 @@ namespace VisualEditor {
         Core::TransactionController::TransactionId panTransactionId{};
         Core::TransactionController::TransactionId multiChannelTransactionId{};
 
+        bool initialMute{};
         bool gainChanged{false};
         bool panChanged{false};
 
@@ -76,7 +78,8 @@ namespace VisualEditor {
         sflow::TrackListInteractionController *createController(QObject *parent);
 
         void onMutePendingStateEntered();
-        void onMuteFinishingStateEntered();
+        void onMuteCommittingStateEntered();
+        void onMuteAbortingStateEntered();
 
         void onGainPendingStateEntered();
         void onGainCommittingStateEntered();
@@ -93,7 +96,8 @@ namespace VisualEditor {
         void muteTransactionWillStart();
         void muteTransactionStarted();
         void muteTransactionNotStarted();
-        void muteTransactionWillFinish();
+        void muteTransactionWillCommit();
+        void muteTransactionWillAbort();
 
         void gainTransactionWillStart();
         void gainTransactionStarted();

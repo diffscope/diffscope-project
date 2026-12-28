@@ -39,8 +39,9 @@ namespace VisualEditor {
         idleState = new QState;
 
         mutePendingState = new QState;
-        muteEditingState = new QState;
-        muteFinishingState = new QState;
+        muteProgressingState = new QState;
+        muteCommittingState = new QState;
+        muteAbortingState = new QState;
 
         gainPendingState = new QState;
         gainProgressingState = new QState;
@@ -59,8 +60,9 @@ namespace VisualEditor {
         stateMachine->addState(idleState);
 
         stateMachine->addState(mutePendingState);
-        stateMachine->addState(muteEditingState);
-        stateMachine->addState(muteFinishingState);
+        stateMachine->addState(muteProgressingState);
+        stateMachine->addState(muteCommittingState);
+        stateMachine->addState(muteAbortingState);
 
         stateMachine->addState(gainPendingState);
         stateMachine->addState(gainProgressingState);
@@ -80,10 +82,12 @@ namespace VisualEditor {
         stateMachine->start();
 
         idleState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionWillStart, mutePendingState);
-        mutePendingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionStarted, muteEditingState);
+        mutePendingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionStarted, muteProgressingState);
         mutePendingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionNotStarted, idleState);
-        muteEditingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionWillFinish, muteFinishingState);
-        muteFinishingState->addTransition(idleState);
+        muteProgressingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionWillCommit, muteCommittingState);
+        muteProgressingState->addTransition(this, &MasterTrackViewModelContextData::muteTransactionWillAbort, muteAbortingState);
+        muteCommittingState->addTransition(idleState);
+        muteAbortingState->addTransition(idleState);
 
         idleState->addTransition(this, &MasterTrackViewModelContextData::gainTransactionWillStart, gainPendingState);
         gainPendingState->addTransition(this, &MasterTrackViewModelContextData::gainTransactionStarted, gainProgressingState);
@@ -124,18 +128,25 @@ namespace VisualEditor {
         connect(mutePendingState, &QState::exited, this, [=] {
             logExited("Mute pending state");
         });
-        connect(muteEditingState, &QState::entered, this, [=] {
-            logEntered("Mute editing state");
+        connect(muteProgressingState, &QState::entered, this, [=] {
+            logEntered("Mute progressing state");
         });
-        connect(muteEditingState, &QState::exited, this, [=] {
-            logExited("Mute editing state");
+        connect(muteProgressingState, &QState::exited, this, [=] {
+            logExited("Mute progressing state");
         });
-        connect(muteFinishingState, &QState::entered, this, [=, this] {
-            logEntered("Mute finishing state");
-            onMuteFinishingStateEntered();
+        connect(muteCommittingState, &QState::entered, this, [=, this] {
+            logEntered("Mute committing state");
+            onMuteCommittingStateEntered();
         });
-        connect(muteFinishingState, &QState::exited, this, [=] {
-            logExited("Mute finishing state");
+        connect(muteCommittingState, &QState::exited, this, [=] {
+            logExited("Mute committing state");
+        });
+        connect(muteAbortingState, &QState::entered, this, [=, this] {
+            logEntered("Mute aborting state");
+            onMuteAbortingStateEntered();
+        });
+        connect(muteAbortingState, &QState::exited, this, [=] {
+            logExited("Mute aborting state");
         });
 
         connect(gainPendingState, &QState::entered, this, [=, this] {
@@ -257,10 +268,14 @@ namespace VisualEditor {
         });
 
         connect(masterTrackViewModel, &sflow::TrackViewModel::muteChanged, this, [=, this] {
-            if (!stateMachine->configuration().contains(muteEditingState)) {
+            if (masterTrackViewModel->isMute() == model->mute()) {
+                return;
+            }
+            if (!stateMachine->configuration().contains(muteProgressingState)) {
                 masterTrackViewModel->setMute(model->mute());
                 return;
             }
+            model->setMute(masterTrackViewModel->isMute());
         });
         connect(masterTrackViewModel, &sflow::TrackViewModel::gainChanged, this, [=, this] {
             if (!stateMachine->configuration().contains(gainProgressingState)) {
@@ -303,12 +318,9 @@ namespace VisualEditor {
         controller->setPrimaryItemInteraction(sflow::TrackListInteractionController::None);
         controller->setSecondaryItemInteraction(sflow::TrackListInteractionController::None);
 
-        connect(controller, &sflow::TrackListInteractionController::muteEditingStarted, this, [=, this](QQuickItem *, int) {
-            Q_EMIT muteTransactionWillStart();
-        });
-        connect(controller, &sflow::TrackListInteractionController::muteEditingFinished, this, [=, this](QQuickItem *, int) {
-            Q_EMIT muteTransactionWillFinish();
-        });
+        connect(controller, &sflow::TrackListInteractionController::muteEditingStarted, this, &MasterTrackViewModelContextData::muteTransactionWillStart);
+        connect(controller, &sflow::TrackListInteractionController::muteEditingCommitted, this, &MasterTrackViewModelContextData::muteTransactionWillCommit);
+        connect(controller, &sflow::TrackListInteractionController::muteEditingAborted, this, &MasterTrackViewModelContextData::muteTransactionWillAbort);
 
         connect(controller, &sflow::TrackListInteractionController::gainEditingStarted, this, [=, this](QQuickItem *, int) {
             Q_EMIT gainTransactionWillStart();
@@ -343,6 +355,7 @@ namespace VisualEditor {
     void MasterTrackViewModelContextData::onMutePendingStateEntered() {
         muteTransactionId = document->transactionController()->beginTransaction();
         if (muteTransactionId != Core::TransactionController::TransactionId::Invalid) {
+            initialMute = model->mute();
             Q_EMIT muteTransactionStarted();
         } else {
             qCWarning(lcMasterTrackViewModelContextData) << "Failed to change master track mute because the transaction could not start.";
@@ -351,17 +364,17 @@ namespace VisualEditor {
         }
     }
 
-    void MasterTrackViewModelContextData::onMuteFinishingStateEntered() {
-        if (muteTransactionId == Core::TransactionController::TransactionId::Invalid) {
-            return;
-        }
-        const bool newValue = masterTrackViewModel->isMute();
-        if (newValue == model->mute()) {
+    void MasterTrackViewModelContextData::onMuteCommittingStateEntered() {
+        if (model->mute() == initialMute) {
             document->transactionController()->abortTransaction(muteTransactionId);
         } else {
-            model->setMute(newValue);
             document->transactionController()->commitTransaction(muteTransactionId, tr("Editing master mute"));
         }
+        muteTransactionId = {};
+    }
+
+    void MasterTrackViewModelContextData::onMuteAbortingStateEntered() {
+        document->transactionController()->abortTransaction(muteTransactionId);
         muteTransactionId = {};
     }
 
