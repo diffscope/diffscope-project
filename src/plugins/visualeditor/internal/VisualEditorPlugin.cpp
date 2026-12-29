@@ -100,6 +100,9 @@ namespace VisualEditor::Internal {
         colorSchemeManager->registerPresetFragment(QStringLiteral("dark"), QStringLiteral(":/diffscope/visualeditor/colorschemes/dark.json"));
         colorSchemeManager->registerPresetFragment(QStringLiteral("light"), QStringLiteral(":/diffscope/visualeditor/colorschemes/light.json"));
         colorSchemeManager->registerPresetFragment(QStringLiteral("high-contrast"), QStringLiteral(":/diffscope/visualeditor/colorschemes/high-contrast.json"));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("cozy"), QStringLiteral(":/diffscope/visualeditor/colorschemes/cozy.json"));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("soft"), QStringLiteral(":/diffscope/visualeditor/colorschemes/soft.json"));
+        colorSchemeManager->registerPresetFragment(QStringLiteral("neutral"), QStringLiteral(":/diffscope/visualeditor/colorschemes/neutral.json"));
     }
 
     void VisualEditorPlugin::initializeEditorPreference() {

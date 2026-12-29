@@ -19,6 +19,7 @@
 #include <QImage>
 #include <QJSEngine>
 #include <QJSValue>
+#include <QJsonObject>
 #include <QLoggingCategory>
 #include <QMetaObject>
 #include <QPointer>
@@ -37,6 +38,9 @@
 #include <SVSCraftCore/SVSCraftNamespace.h>
 #include <SVSCraftQuick/MessageBox.h>
 
+#include <colorscheme/ColorSchemeManager.h>
+#include <colorscheme/ColorSchemePresetInfo.h>
+#include <colorscheme/ColorSchemeTypes.h>
 #include <dspxproject/ProjectTimeline.h>
 #include <uishell/DialogPositioner.h>
 #include <coreplugin/ActionWindowInterfaceBase.h>
@@ -246,9 +250,12 @@ namespace BatchProcess::Internal {
             return result;
         }
 
-        QJSValue hostFailure(const QString &message) const {
+        QJSValue hostFailure(const QString &message, const QString &colorSchemeCode = {}) const {
             auto error = m_engine->newObject();
             error.setProperty(QStringLiteral("windowError"), false);
+            if (!colorSchemeCode.isEmpty()) {
+                error.setProperty(QStringLiteral("colorSchemeCode"), colorSchemeCode);
+            }
             error.setProperty(QStringLiteral("message"), message);
             auto result = m_engine->newObject();
             result.setProperty(QStringLiteral("ok"), false);
@@ -676,7 +683,164 @@ namespace BatchProcess::Internal {
             return success();
         }
 
+        Q_INVOKABLE QJSValue colorSchemePresets() const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            const auto presets = Core::CoreInterface::colorSchemeManager()->presets();
+            auto result = m_engine->newArray(static_cast<uint>(presets.size()));
+            quint32 index = 0;
+            for (const auto &info : presets) {
+                result.setProperty(index++, colorSchemePreset(info));
+            }
+            return success(result);
+        }
+
+        Q_INVOKABLE QJSValue currentColorSchemePresetId() const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            return success(Core::CoreInterface::colorSchemeManager()->currentPresetId());
+        }
+
+        Q_INVOKABLE QJSValue hasColorSchemeOverrides() const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            return success(Core::CoreInterface::colorSchemeManager()->hasRuntimeOverride());
+        }
+
+        Q_INVOKABLE QJSValue applyColorSchemePreset(const QString &id) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            if (!manager->hasPreset(id)) {
+                return missingPresetFailure(id);
+            }
+            manager->setCurrentPresetId(id);
+            manager->clearRuntimeOverride();
+            Core::CoreInterface::saveAndApplyColorScheme();
+            return success();
+        }
+
+        Q_INVOKABLE QJSValue exportColorSchemePreset(const QString &id) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            const auto presetId = id.isEmpty() ? manager->currentPresetId() : id;
+            QString error;
+            const auto document = manager->exportPresetToJson(presetId, &error, id.isEmpty());
+            if (document.isEmpty()) {
+                return hostFailure(error, QStringLiteral("presetNotFound"));
+            }
+            return success(m_engine->toScriptValue(document));
+        }
+
+        Q_INVOKABLE QJSValue importColorSchemePreset(const QJsonObject &document) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            const auto name = document.value(QStringLiteral("name")).toString().trimmed();
+            if (auto failure = validatePresetName(name); !failure.isUndefined()) {
+                return failure;
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            QString id;
+            QString error;
+            if (!manager->importPresetFromJson(document, &id, &error)) {
+                return hostFailure(error, QStringLiteral("importFailed"));
+            }
+            Core::CoreInterface::saveAndApplyColorScheme();
+            return success(colorSchemePreset(manager->presetInfo(id)));
+        }
+
+        Q_INVOKABLE QJSValue saveColorSchemeAs(const QString &name, const QString &sourcePresetId) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            if (auto failure = validatePresetName(name.trimmed()); !failure.isUndefined()) {
+                return failure;
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            const auto id = sourcePresetId.isEmpty() ? manager->currentPresetId() : sourcePresetId;
+            if (!manager->hasPreset(id)) {
+                return missingPresetFailure(id);
+            }
+            QString savedId;
+            QString error;
+            if (!manager->saveUserPreset(id, name, sourcePresetId.isEmpty(), &savedId, &error)) {
+                return hostFailure(error, QStringLiteral("saveFailed"));
+            }
+            return success(colorSchemePreset(manager->presetInfo(savedId)));
+        }
+
+        Q_INVOKABLE QJSValue renameColorSchemePreset(const QString &id, const QString &name) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            if (!manager->hasPreset(id)) {
+                return missingPresetFailure(id);
+            }
+            if (auto failure = validatePresetName(name.trimmed(), id); !failure.isUndefined()) {
+                return failure;
+            }
+            QString error;
+            if (!manager->renameUserPreset(id, name, &error)) {
+                return hostFailure(error, QStringLiteral("renameFailed"));
+            }
+            return success();
+        }
+
+        Q_INVOKABLE QJSValue removeColorSchemePreset(const QString &id) const {
+            if (!executionIsActive()) {
+                return inactiveColorSchemeFailure();
+            }
+            auto *manager = Core::CoreInterface::colorSchemeManager();
+            if (!manager->hasPreset(id)) {
+                return missingPresetFailure(id);
+            }
+            QString error;
+            if (!manager->removeUserPreset(id, &error)) {
+                return hostFailure(error, QStringLiteral("removeFailed"));
+            }
+            Core::CoreInterface::saveAndApplyColorScheme();
+            return success();
+        }
+
     private:
+        QJSValue colorSchemePreset(const ColorScheme::ColorSchemePresetInfo &info) const {
+            auto preset = m_engine->newObject();
+            preset.setProperty(QStringLiteral("id"), info.id());
+            preset.setProperty(QStringLiteral("name"), info.name());
+            preset.setProperty(QStringLiteral("builtIn"), info.isBuiltIn());
+            preset.setProperty(QStringLiteral("appearance"), ColorScheme::appearanceToString(info.appearance()));
+            return preset;
+        }
+
+        QJSValue inactiveColorSchemeFailure() const {
+            return hostFailure(QStringLiteral("Color scheme operations require an executing script."), QStringLiteral("unsupportedOperation"));
+        }
+
+        QJSValue missingPresetFailure(const QString &id) const {
+            return hostFailure(QStringLiteral("Preset '%1' was not found.").arg(id), QStringLiteral("presetNotFound"));
+        }
+
+        QJSValue validatePresetName(const QString &name, const QString &exceptId = {}) const {
+            if (name.isEmpty()) {
+                return hostFailure(QStringLiteral("Preset names must contain a non-whitespace character."), QStringLiteral("invalidName"));
+            }
+            const auto presets = Core::CoreInterface::colorSchemeManager()->presets();
+            for (const auto &preset : presets) {
+                if (preset.id() != exceptId && preset.name() == name) {
+                    return hostFailure(QStringLiteral("A preset with this name already exists."), QStringLiteral("duplicateName"));
+                }
+            }
+            return {};
+        }
+
         static bool execDialog(QObject *dialog) {
             const BatchProcessInterface::ScopedWatchdogPause watchdogPause;
             QEventLoop eventLoop;

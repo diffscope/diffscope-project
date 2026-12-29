@@ -42,39 +42,16 @@ namespace Core::Internal {
             if (info.id() == u"high-contrast") {
                 return ColorSchemePage::tr("DiffScope High Contrast");
             }
-            return info.name();
-        }
-
-        QVariantMap preview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
-            QVariantMap result{
-                {QStringLiteral("theme"), CoreColorSchemeProvider::themePreview(snapshot)},
-                {QStringLiteral("tracks"), CoreColorSchemeProvider::trackColors(snapshot)},
-            };
-            if (snapshot.contains(QStringLiteral("editor.arrangement.background"))) {
-                result.insert(QStringLiteral("palette"), QVariantMap{
-                    {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
-                    {QStringLiteral("accentForegroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.accent.primary"))},
-                    {QStringLiteral("splitterColor"), snapshot.color(QStringLiteral("ui.splitter"))},
-                    {QStringLiteral("timelineBackgroundColor"), snapshot.color(QStringLiteral("editor.timeline.background"))},
-                    {QStringLiteral("timelineMajorTickColor"), snapshot.color(QStringLiteral("editor.timeline.majorTick"))},
-                    {QStringLiteral("timelineMinorTickColor"), snapshot.color(QStringLiteral("editor.timeline.minorTick"))},
-                    {QStringLiteral("playheadPrimaryColor"), snapshot.color(QStringLiteral("editor.indicator.playheadPrimary"))},
-                    {QStringLiteral("arrangementBackgroundColor"), snapshot.color(QStringLiteral("editor.arrangement.background"))},
-                    {QStringLiteral("trackDividerColor"), snapshot.color(QStringLiteral("editor.arrangement.trackDivider"))},
-                    {QStringLiteral("trackListBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.background"))},
-                    {QStringLiteral("trackListItemBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.itemBackground"))},
-                    {QStringLiteral("whiteKeyColor"), snapshot.color(QStringLiteral("music.clavier.whiteKey"))},
-                    {QStringLiteral("blackKeyColor"), snapshot.color(QStringLiteral("music.clavier.blackKey"))},
-                    {QStringLiteral("editAreaPrimaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.blackKeyRow"))},
-                    {QStringLiteral("editAreaSecondaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.whiteKeyRow"))},
-                    {QStringLiteral("pianoRollOctaveLineColor"), snapshot.color(QStringLiteral("editor.pianoRoll.octaveLine"))},
-                    {QStringLiteral("scalePrimaryColor"), snapshot.color(QStringLiteral("editor.grid.bar"))},
-                    {QStringLiteral("scaleSecondaryColor"), snapshot.color(QStringLiteral("editor.grid.beat"))},
-                    {QStringLiteral("scaleTertiaryColor"), snapshot.color(QStringLiteral("editor.grid.subdivision"))},
-                    {QStringLiteral("clipThumbnailColorChange"), QVariant::fromValue(snapshot.colorChange(QStringLiteral("editor.clip.bodyChange")))},
-                });
+            if (info.id() == u"cozy") {
+                return ColorSchemePage::tr("DiffScope Cozy");
             }
-            return result;
+            if (info.id() == u"soft") {
+                return ColorSchemePage::tr("DiffScope Soft");
+            }
+            if (info.id() == u"neutral") {
+                return ColorSchemePage::tr("DiffScope Neutral");
+            }
+            return info.name();
         }
 
     }
@@ -143,10 +120,7 @@ namespace Core::Internal {
         }
         manager->setCurrentPresetId(m_draft->currentPresetId());
         manager->setRuntimeOverride(m_draft->runtimeOverrideVariables(), m_draft->runtimeOverrideValues());
-        CoreColorSchemeProvider::savePersistedState(manager);
-        if (manager->evaluateCurrent() != manager->currentSnapshot()) {
-            manager->apply();
-        }
+        CoreInterface::saveAndApplyColorScheme();
         return ISettingPage::accept();
     }
 
@@ -202,7 +176,7 @@ namespace Core::Internal {
 
     QVariantMap ColorSchemePage::accentPreview(const QString &presetId, int accentIndex) const {
         const auto overrides = CoreColorSchemeProvider::accentOverrides(m_draft->evaluatePreset(presetId), accentIndex);
-        return preview(m_draft->evaluatePreset(presetId, overrides.variables, overrides.values));
+        return CoreColorSchemeProvider::schemePreview(m_draft->evaluatePreset(presetId, overrides.variables, overrides.values));
     }
 
     void ColorSchemePage::savePresetAs(QWindow *window, int index, int accentIndex) {
@@ -304,7 +278,7 @@ namespace Core::Internal {
                 {QStringLiteral("name"), localizedPresetName(info)},
                 {QStringLiteral("builtIn"), info.isBuiltIn()},
                 {QStringLiteral("unsaved"), false},
-                {QStringLiteral("preview"), preview(m_draft->evaluatePreset(info.id()))},
+                {QStringLiteral("preview"), CoreColorSchemeProvider::schemePreview(m_draft->evaluatePreset(info.id()))},
             });
         }
         if (m_draft->hasRuntimeOverride()) {
@@ -314,7 +288,7 @@ namespace Core::Internal {
                 {QStringLiteral("name"), localizedPresetName(m_draft->presetInfo(m_draft->currentPresetId()))},
                 {QStringLiteral("builtIn"), false},
                 {QStringLiteral("unsaved"), true},
-                {QStringLiteral("preview"), preview(m_draft->evaluateCurrent())},
+                {QStringLiteral("preview"), CoreColorSchemeProvider::schemePreview(m_draft->evaluateCurrent())},
             });
         }
         m_presets = std::move(list);

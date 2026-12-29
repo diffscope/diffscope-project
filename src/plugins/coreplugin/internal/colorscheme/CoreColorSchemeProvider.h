@@ -31,7 +31,7 @@ namespace Core::Internal {
         };
 
         static AccentOverrides accentOverrides(const ColorScheme::ColorSchemeSnapshot &snapshot, int index);
-        static QVariantMap themePreview(const ColorScheme::ColorSchemeSnapshot &snapshot);
+        static QVariantMap schemePreview(const ColorScheme::ColorSchemeSnapshot &snapshot);
         static QVariantList trackColors(const ColorScheme::ColorSchemeSnapshot &snapshot);
 
         static void loadPersistedState(ColorScheme::ColorSchemeManager *manager);

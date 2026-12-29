@@ -8,6 +8,7 @@
 
 #include <QByteArray>
 #include <QHash>
+#include <QJsonObject>
 #include <QList>
 #include <QString>
 
@@ -40,7 +41,14 @@ namespace ColorScheme {
             QList<ColorSchemeDiagnostic> *diagnostics = nullptr,
             bool requireMetadata = true);
 
-        static QByteArray serializeSchemeDocumentToJson(const RawSchemeDocument &doc);
+        static bool parseSchemeDocumentFromJson(
+            const QJsonObject &root,
+            const QString &sourceName,
+            RawSchemeDocument *outDoc,
+            QList<ColorSchemeDiagnostic> *diagnostics,
+            bool requireMetadata);
+
+        static QJsonObject serializeSchemeDocumentToJson(const RawSchemeDocument &doc);
 
         static ColorSchemeSnapshot evaluate(
             const QString &targetPresetId,

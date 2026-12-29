@@ -5,6 +5,7 @@
 #define DIFFSCOPE_COLORSCHEME_COLORSCHEMEMANAGER_H
 
 #include <QHash>
+#include <QJsonObject>
 #include <QList>
 #include <QObject>
 #include <QScopedPointer>
@@ -76,6 +77,14 @@ namespace ColorScheme {
 
         Q_INVOKABLE void apply();
 
+        bool importPresetFromJson(
+            const QJsonObject &document,
+            QString *importedPresetId = nullptr,
+            QString *errorMessage = nullptr);
+        QJsonObject exportPresetToJson(
+            const QString &presetId,
+            QString *errorMessage = nullptr,
+            bool includeRuntimeOverride = false) const;
         bool importPresetFromFile(
             const QString &filePath,
             QString *importedPresetId = nullptr,

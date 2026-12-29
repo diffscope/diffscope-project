@@ -99,6 +99,7 @@ namespace Core {
         static DspxProject::DocumentPersistenceHookRegistry *dspxPersistenceHookRegistry();
 
         static ColorScheme::ColorSchemeManager *colorSchemeManager();
+        static void saveAndApplyColorScheme();
 
         static TrackColorSchema *trackColorSchema();
         static ClavierColorSchema *clavierColorSchema();

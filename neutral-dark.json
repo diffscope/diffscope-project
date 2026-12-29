@@ -1,0 +1,97 @@
+{
+    "id": "neutral-dark",
+    "name": "DiffScope Neutral Dark",
+    "extends": "dark",
+    "variables": {
+        "accent": "#e0e0e0",
+        "bg.primary": "#212121",
+        "bg.secondary": "#242424",
+        "bg.tertiary": "#272727",
+        "bg.quaternary": "#323232",
+        "fg.accent": "#161616",
+        "border.control": "#505050",
+        "control.button": "#363636",
+        "control.textField": "#292929",
+        "splitter": "#131313",
+        "paneSeparator": "#373737",
+        "shadow": "#101010",
+        "headerTint": "alpha(0.075)",
+        "hoverOverlay": "topBlend(#ffffff20)",
+        "scaleHighlight": "#99adc2"
+    },
+    "values": {
+        "ui.success": "#8bc59e",
+        "ui.info": "#92b8da",
+        "ui.warning": "#dfad73",
+        "ui.error": "#e48790",
+        "ui.highlight": "#dec183",
+
+        "ui.control.closeButtonHovered": "#b95159",
+        "ui.control.closeButtonPressed": "#903f46",
+        "ui.state.controlPressed": "topBlend(#ffffff10)",
+        "ui.state.controlChecked": "topBlend(#ffffff32)",
+        "ui.state.foregroundHovered": "topBlend(#ffffff80, overlay)",
+        "ui.state.foregroundPressed": "identity",
+
+        "music.clavier.whiteKey": "#f8f8f8",
+        "music.clavier.blackKey": "#242424",
+
+        "music.track.0.color": "#8da0e9",
+        "music.track.1.color": "#b093db",
+        "music.track.2.color": "#ce8dc4",
+        "music.track.3.color": "#e289a2",
+        "music.track.4.color": "#e58a77",
+        "music.track.5.color": "#da9d65",
+        "music.track.6.color": "#c7b064",
+        "music.track.7.color": "#9fb371",
+        "music.track.8.color": "#77b488",
+        "music.track.9.color": "#67afa4",
+        "music.track.10.color": "#6ab3c2",
+        "music.track.11.color": "#6ba7d4",
+
+        "editor.arrangement.background": "#353535",
+        "editor.track.mute": "#dc9e61",
+        "editor.track.solo": "#81be91",
+        "editor.track.route": "#b29cda",
+
+        "editor.grid.bar": "#000000c7",
+        "editor.timeline.loop": "#bcbcbc",
+        "editor.timeline.loopFlagFill": "@editor.timeline.loop | alpha(0.38)",
+
+        "editor.indicator.playheadPrimary": "#ffffff",
+        "editor.indicator.playheadSecondary": "@editor.indicator.playheadPrimary | alpha(0.67)",
+        "editor.indicator.cursor": "#d0d0d0b3",
+        "editor.indicator.scissor": "#eeeeee",
+        "editor.selection.marqueeFill": "@ui.accent | alpha(0.17)",
+
+        "editor.clip.muted": "#959595",
+        "editor.clip.selectedChange": "oklabLightnessOffset(0.10)",
+        "editor.clip.bodyChange": "alpha(0.19)",
+        "editor.clip.thumbnailChange": "mix(#ffffff, 0.55)",
+        "editor.clip.selectedBorder": "#ffffff",
+        "editor.clip.viewportFillChange": "alpha(0.09)",
+
+        "editor.pianoRoll.whiteKeyRow": "#464646",
+        "editor.pianoRoll.blackKeyRow": "@editor.arrangement.background",
+        "editor.pianoRoll.whiteKeyRowHighlight": "@editor.pianoRoll.whiteKeyRow | topBlend($scaleHighlight | alpha(0.28))",
+        "editor.pianoRoll.blackKeyRowHighlight": "@editor.pianoRoll.blackKeyRow | topBlend($scaleHighlight | alpha(0.28))",
+        "editor.pianoRoll.clavierKeyActive": "#959595",
+
+        "editor.note.selectedChange": "mix(#ffffff, 0.38)",
+        "editor.note.transparentChange": "alpha(0.21)",
+        "editor.note.transparentTextChange": "topBlend(#ffffff)",
+        "editor.note.overlayTrackChange": "alpha(0.58)",
+        "editor.note.selectedBorder": "#ffffff",
+        "editor.phoneme.marker": "#ababab",
+        "editor.phoneme.editedMarker": "#ffffff",
+        "editor.pitch.curve": "#ffffff",
+
+        "editor.meter.background": "#111111",
+        "editor.meter.low": "#73be88",
+        "editor.meter.medium": "#e3b162",
+        "editor.meter.high": "#e67466",
+
+        "audio.graph.responseCurve": "#b8b8b8",
+        "audio.graph.activeCurve": "#ffffff"
+    }
+}

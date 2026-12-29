@@ -10,6 +10,8 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QSaveFile>
 #include <QScopeGuard>
 #include <QSet>
@@ -215,7 +217,7 @@ namespace ColorScheme {
         if (doc.filePath.isEmpty()) {
             doc.filePath = generateUniqueUserPresetFilePath(doc.name);
         }
-        return writeFile(doc.filePath, ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc), errorMessage);
+        return writeFile(doc.filePath, QJsonDocument(ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc)).toJson(), errorMessage);
     }
 
     bool ColorSchemeManagerPrivate::storeUserPreset(RawSchemeDocument doc, QString *savedPresetId, QString *errorMessage) {
@@ -664,6 +666,35 @@ namespace ColorScheme {
         Q_EMIT applied();
     }
 
+    bool ColorSchemeManager::importPresetFromJson(
+        const QJsonObject &document,
+        QString *importedPresetId,
+        QString *errorMessage) {
+        Q_D(ColorSchemeManager);
+        RawSchemeDocument doc;
+        QList<ColorSchemeDiagnostic> diagnostics;
+        if (!ColorSchemeEvaluator::parseSchemeDocumentFromJson(document, {}, &doc, &diagnostics, true) || !diagnostics.isEmpty()) {
+            if (errorMessage) {
+                *errorMessage = diagnostics.first().toString();
+            }
+            return false;
+        }
+        doc.id = d->generateUniqueUserPresetId(doc.id);
+        return d->storeUserPreset(std::move(doc), importedPresetId, errorMessage);
+    }
+
+    QJsonObject ColorSchemeManager::exportPresetToJson(
+        const QString &presetId,
+        QString *errorMessage,
+        bool includeRuntimeOverride) const {
+        Q_D(const ColorSchemeManager);
+        RawSchemeDocument doc;
+        if (!d->buildExportDocument(presetId, includeRuntimeOverride, &doc, errorMessage)) {
+            return {};
+        }
+        return ColorSchemeEvaluator::serializeSchemeDocumentToJson(doc);
+    }
+
     bool ColorSchemeManager::importPresetFromFile(
         const QString &filePath,
         QString *importedPresetId,
@@ -684,13 +715,11 @@ namespace ColorScheme {
         const QString &filePath,
         QString *errorMessage,
         bool includeRuntimeOverride) const {
-        Q_D(const ColorSchemeManager);
-        RawSchemeDocument exportDoc;
-        if (!d->buildExportDocument(presetId, includeRuntimeOverride, &exportDoc, errorMessage)) {
+        const auto document = exportPresetToJson(presetId, errorMessage, includeRuntimeOverride);
+        if (document.isEmpty()) {
             return false;
         }
-
-        return writeFile(filePath, ColorSchemeEvaluator::serializeSchemeDocumentToJson(exportDoc), errorMessage);
+        return writeFile(filePath, QJsonDocument(document).toJson(), errorMessage);
     }
 
     bool ColorSchemeManager::saveUserPreset(

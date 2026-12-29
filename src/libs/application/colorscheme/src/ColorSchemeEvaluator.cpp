@@ -561,24 +561,31 @@ namespace ColorScheme {
         RawSchemeDocument *outDoc,
         QList<ColorSchemeDiagnostic> *diagnostics,
         bool requireMetadata) {
+        QJsonParseError parseError{};
+        const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
+        if (!jsonDoc.isObject()) {
+            if (diagnostics) {
+                const auto message = parseError.error == QJsonParseError::NoError
+                    ? QStringLiteral("Color scheme root must be a JSON object")
+                    : QStringLiteral("JSON parse error: %1").arg(parseError.errorString());
+                diagnostics->append(ColorSchemeDiagnostic(DiagnosticSeverity::Error, sourceName, -1, message));
+            }
+            return false;
+        }
+        return parseSchemeDocumentFromJson(jsonDoc.object(), sourceName, outDoc, diagnostics, requireMetadata);
+    }
+
+    bool ColorSchemeEvaluator::parseSchemeDocumentFromJson(
+        const QJsonObject &root,
+        const QString &sourceName,
+        RawSchemeDocument *outDoc,
+        QList<ColorSchemeDiagnostic> *diagnostics,
+        bool requireMetadata) {
         auto addDiag = [diagnostics, &sourceName](DiagnosticSeverity severity, const QString &key, const QString &msg) {
             if (diagnostics) {
                 diagnostics->append(ColorSchemeDiagnostic(severity, key.isEmpty() ? sourceName : key, -1, msg));
             }
         };
-
-        QJsonParseError parseError{};
-        const QJsonDocument jsonDoc = QJsonDocument::fromJson(jsonData, &parseError);
-        if (parseError.error != QJsonParseError::NoError) {
-            addDiag(DiagnosticSeverity::Error, sourceName, QStringLiteral("JSON parse error: %1").arg(parseError.errorString()));
-            return false;
-        }
-        if (!jsonDoc.isObject()) {
-            addDiag(DiagnosticSeverity::Error, sourceName, QStringLiteral("Color scheme root must be a JSON object"));
-            return false;
-        }
-
-        const QJsonObject root = jsonDoc.object();
         RawSchemeDocument doc;
 
         if (const auto v = root.value(QStringLiteral("id")); v.isString()) {
@@ -651,7 +658,7 @@ namespace ColorScheme {
         return true;
     }
 
-    QByteArray ColorSchemeEvaluator::serializeSchemeDocumentToJson(const RawSchemeDocument &doc) {
+    QJsonObject ColorSchemeEvaluator::serializeSchemeDocumentToJson(const RawSchemeDocument &doc) {
         QJsonObject root;
         if (!doc.id.isEmpty()) {
             root.insert(QStringLiteral("id"), doc.id);
@@ -677,7 +684,7 @@ namespace ColorScheme {
             valuesObj.insert(it.key(), it.value());
         }
         root.insert(QStringLiteral("values"), valuesObj);
-        return QJsonDocument(root).toJson(QJsonDocument::Indented);
+        return root;
     }
 
     ColorSchemeSnapshot ColorSchemeEvaluator::evaluate(

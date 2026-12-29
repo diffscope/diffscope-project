@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Team OpenVPI
 // SPDX-License-Identifier: Apache-2.0
 
-/** Synchronous access to DiffScope windows, dialogs, file pickers, and notifications. */
+/** Synchronous access to DiffScope windows, dialogs, file pickers, notifications, and color schemes. */
 declare module "diffscope:shell" {
     import type { DirectoryHandle, FileHandle } from "diffscope:fs";
 
@@ -543,4 +543,70 @@ declare module "diffscope:shell" {
     }
 
     export const notifications: Readonly<NotificationService>;
+
+    export type ColorSchemeAppearance = "dark" | "light" | "highContrast";
+
+    export interface ColorSchemePreset {
+        readonly id: string;
+        readonly name: string;
+        readonly builtIn: boolean;
+        readonly appearance: ColorSchemeAppearance;
+    }
+
+    export interface ColorSchemeDocument {
+        id?: string;
+        name: string;
+        appearance?: ColorSchemeAppearance;
+        extends?: string | null;
+        variables?: Record<string, string>;
+        values?: Record<string, string>;
+    }
+
+    export type ColorSchemeErrorCode = "unsupportedOperation" | "presetNotFound" | "invalidName" | "duplicateName"
+        | "importFailed" | "saveFailed" | "renameFailed" | "removeFailed";
+
+    export class ColorSchemeError extends Error {
+        readonly name: "ColorSchemeError";
+        readonly code: ColorSchemeErrorCode;
+        private constructor();
+    }
+
+    /**
+     * Access requires an executing script. Changes persist immediately.
+     * Names are trimmed and must be nonempty and unique across all presets (`invalidName`, `duplicateName`).
+     */
+    export interface ColorSchemeService {
+        /** Each read returns a snapshot in Settings order. */
+        readonly presets: readonly ColorSchemePreset[];
+
+        /** Identifies the base preset even when overrides are active. */
+        readonly currentPresetId: string;
+        readonly hasOverrides: boolean;
+
+        /** Clears overrides even when reapplying the current preset. */
+        applyPreset(id: string): void;
+
+        /**
+         * Creates a user preset without switching to it. The supplied ID is trimmed and
+         * preserved if available. A missing, blank, or conflicting ID generates a new ID.
+         */
+        importPreset(document: ColorSchemeDocument): ColorSchemePreset;
+
+        /**
+         * Returns an editable copy. Omitting the ID includes current overrides.
+         * An explicit ID selects the stored preset, even for the current ID.
+         */
+        exportPreset(id?: string): ColorSchemeDocument & { id: string; values: Record<string, string> };
+
+        /** Copies the same content as `exportPreset(sourcePresetId)` to a new user preset without switching to it. */
+        saveAs(name: string, sourcePresetId?: string): ColorSchemePreset;
+
+        /** Only user presets can be renamed. The ID stays valid. */
+        renamePreset(id: string, name: string): void;
+
+        /** Only user presets can be removed. Removing the current preset applies the default and clears overrides. */
+        removePreset(id: string): void;
+    }
+
+    export const colorSchemes: Readonly<ColorSchemeService>;
 }

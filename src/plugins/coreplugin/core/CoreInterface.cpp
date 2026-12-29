@@ -39,6 +39,7 @@
 #include <SVSCraftQuick/Theme.h>
 
 #include <colorscheme/ColorSchemeManager.h>
+#include <colorscheme/ColorSchemeSnapshot.h>
 
 #include <dspxproject/CheckerRegistry.h>
 #include <dspxproject/Document.h>
@@ -57,6 +58,7 @@
 #include <coreplugin/ProjectWindowInterface.h>
 #include <coreplugin/TrackColorSchema.h>
 #include <coreplugin/internal/BehaviorPreference.h>
+#include <coreplugin/internal/CoreColorSchemeProvider.h>
 #include <coreplugin/internal/CoreProjectLifecycleStrategy.h>
 #include <singercatalog/DefaultLyricManager.h>
 #include <singercatalog/SingerRegistry.h>
@@ -161,6 +163,14 @@ namespace Core {
     ColorScheme::ColorSchemeManager *CoreInterface::colorSchemeManager() {
         Q_ASSERT(instance());
         return instance()->d_func()->colorSchemeManager;
+    }
+
+    void CoreInterface::saveAndApplyColorScheme() {
+        auto *manager = colorSchemeManager();
+        Internal::CoreColorSchemeProvider::savePersistedState(manager);
+        if (manager->evaluateCurrent() != manager->currentSnapshot()) {
+            manager->apply();
+        }
     }
 
     TrackColorSchema *CoreInterface::trackColorSchema() {

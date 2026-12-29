@@ -1,0 +1,17 @@
+{
+    "id": "neutral",
+    "name": "DiffScope Neutral",
+    "extends": "soft",
+    "variables": {
+        "accent": "#e0e0e0",
+        "headerTint": "alpha(0.075)"
+    },
+    "values": {
+        "ui.info": "#92b8da",
+
+        "music.track.0.color": "#8da0e9",
+
+        "audio.graph.responseCurve": "#b8b8b8",
+        "audio.graph.activeCurve": "#ffffff"
+    }
+}

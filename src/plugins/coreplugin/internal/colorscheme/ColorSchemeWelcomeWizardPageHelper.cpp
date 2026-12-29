@@ -17,11 +17,14 @@ namespace Core::Internal {
 
     namespace {
 
-        const std::array<QString, 3> &builtInPresetIds() {
-            static const std::array<QString, 3> ids = {
+        const std::array<QString, 6> &builtInPresetIds() {
+            static const std::array<QString, 6> ids = {
                 QStringLiteral("dark"),
                 QStringLiteral("light"),
                 QStringLiteral("high-contrast"),
+                QStringLiteral("cozy"),
+                QStringLiteral("soft"),
+                QStringLiteral("neutral"),
             };
             return ids;
         }
@@ -44,7 +47,7 @@ namespace Core::Internal {
             const auto snapshot = i == m_currentPresetIndex
                 ? manager->evaluatePreset(ids[i], manager->runtimeOverrideVariables(), manager->runtimeOverrideValues())
                 : manager->evaluatePreset(ids[i]);
-            result.append(CoreColorSchemeProvider::themePreview(snapshot));
+            result.append(CoreColorSchemeProvider::schemePreview(snapshot));
         }
         return result;
     }
@@ -125,11 +128,16 @@ namespace Core::Internal {
             } else {
                 const auto baseSnapshot = manager->evaluatePreset(ids[m_currentPresetIndex]);
                 const auto effectiveSnapshot = manager->evaluateCurrent();
-                const QColor currentAccent = effectiveSnapshot.color(QStringLiteral("ui.accent"));
-                for (int i = 0; i < 12; ++i) {
-                    if (baseSnapshot.color(QStringLiteral("music.track.%1.color").arg(i)) == currentAccent) {
-                        m_currentAccentColorIndex = i;
-                        break;
+                const QColor currentTrackColor = effectiveSnapshot.color(QStringLiteral("music.track.0.color"));
+                const QColor expectedAccent = ids[m_currentPresetIndex] == u"neutral"
+                    ? baseSnapshot.color(QStringLiteral("ui.accent"))
+                    : currentTrackColor;
+                if (effectiveSnapshot.color(QStringLiteral("ui.accent")) == expectedAccent) {
+                    for (int i = 0; i < 12; ++i) {
+                        if (baseSnapshot.color(QStringLiteral("music.track.%1.color").arg(i)) == currentTrackColor) {
+                            m_currentAccentColorIndex = i;
+                            break;
+                        }
                     }
                 }
             }

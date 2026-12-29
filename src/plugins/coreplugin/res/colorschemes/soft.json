@@ -1,0 +1,50 @@
+{
+    "id": "soft",
+    "name": "DiffScope Soft",
+    "extends": "dark",
+    "variables": {
+        "accent": "#8da0e9",
+        "bg.primary": "#212121",
+        "bg.secondary": "#242424",
+        "bg.tertiary": "#272727",
+        "bg.quaternary": "#323232",
+        "fg.accent": "#161616",
+        "border.control": "#505050",
+        "control.button": "#363636",
+        "control.textField": "#292929",
+        "splitter": "#131313",
+        "paneSeparator": "#373737",
+        "shadow": "#101010",
+        "hoverOverlay": "topBlend(#ffffff20)",
+        "headerTint": "alpha(0.12)",
+        "scaleHighlight": "#99adc2"
+    },
+    "values": {
+        "ui.warning": "#dfad73",
+        "ui.error": "#e48790",
+        "ui.highlight": "#dec183",
+
+        "ui.control.closeButtonHovered": "#b95159",
+        "ui.control.closeButtonPressed": "#903f46",
+
+        "ui.state.controlPressed": "topBlend(#ffffff10)",
+        "ui.state.controlChecked": "topBlend(#ffffff32)",
+        "ui.state.foregroundHovered": "topBlend(#ffffff80, overlay)",
+        "ui.state.foregroundPressed": "identity",
+
+        "music.clavier.whiteKey": "#f8f8f8",
+        "music.clavier.blackKey": "#242424",
+
+        "music.track.1.color": "#b093db",
+        "music.track.2.color": "#ce8dc4",
+        "music.track.3.color": "#e289a2",
+        "music.track.4.color": "#e58a77",
+        "music.track.5.color": "#da9d65",
+        "music.track.6.color": "#c7b064",
+        "music.track.7.color": "#9fb371",
+        "music.track.8.color": "#77b488",
+        "music.track.9.color": "#67afa4",
+        "music.track.10.color": "#6ab3c2",
+        "music.track.11.color": "#6ba7d4"
+    }
+}

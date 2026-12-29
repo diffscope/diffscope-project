@@ -1,0 +1,43 @@
+{
+    "values": {
+        "editor.arrangement.background": "#353535",
+        "editor.track.mute": "#dc9e61",
+        "editor.track.solo": "#81be91",
+        "editor.track.route": "#b29cda",
+
+        "editor.grid.bar": "#000000c7",
+        "editor.timeline.loop": "#d9a66d",
+        "editor.timeline.loopFlagFill": "@editor.timeline.loop | alpha(0.38)",
+
+        "editor.indicator.playheadPrimary": "#e48790",
+        "editor.indicator.playheadSecondary": "@editor.indicator.playheadPrimary | alpha(0.67)",
+        "editor.indicator.cursor": "#77bbdebf",
+        "editor.indicator.scissor": "#e48790",
+        "editor.selection.marqueeFill": "@ui.accent | alpha(0.17)",
+
+        "editor.clip.muted": "#959595",
+        "editor.clip.selectedChange": "oklabLightnessOffset(0.10)",
+        "editor.clip.bodyChange": "alpha(0.19)",
+        "editor.clip.thumbnailChange": "mix(#ffffff, 0.55)",
+        "editor.clip.selectedBorder": "#ffffff",
+        "editor.clip.viewportFillChange": "alpha(0.09)",
+
+        "editor.pianoRoll.whiteKeyRow": "#464646",
+        "editor.pianoRoll.blackKeyRow": "@editor.arrangement.background",
+        "editor.pianoRoll.whiteKeyRowHighlight": "@editor.pianoRoll.whiteKeyRow | topBlend($scaleHighlight | alpha(0.28))",
+        "editor.pianoRoll.blackKeyRowHighlight": "@editor.pianoRoll.blackKeyRow | topBlend($scaleHighlight | alpha(0.28))",
+
+        "editor.note.selectedChange": "mix(#ffffff, 0.38)",
+        "editor.note.transparentChange": "alpha(0.21)",
+        "editor.note.transparentTextChange": "topBlend(#ffffff)",
+        "editor.note.overlayTrackChange": "alpha(0.58)",
+        "editor.note.selectedBorder": "#ffffff",
+        "editor.phoneme.marker": "#ababab",
+        "editor.pitch.curve": "#ffffff",
+
+        "editor.meter.background": "#111111",
+        "editor.meter.low": "#73be88",
+        "editor.meter.medium": "#e3b162",
+        "editor.meter.high": "#e67466"
+    }
+}

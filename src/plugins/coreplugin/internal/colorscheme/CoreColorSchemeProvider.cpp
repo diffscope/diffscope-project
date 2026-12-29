@@ -58,21 +58,53 @@ namespace Core::Internal {
                 .arg(color.alpha(), 2, 16, QLatin1Char('0'));
         }
 
+        QVariantMap themePreview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
+            return {
+                {QStringLiteral("accentColor"), snapshot.color(QStringLiteral("ui.accent"))},
+                {QStringLiteral("buttonColor"), snapshot.color(QStringLiteral("ui.control.button"))},
+                {QStringLiteral("textFieldColor"), snapshot.color(QStringLiteral("ui.control.textField"))},
+                {QStringLiteral("borderColor"), snapshot.color(QStringLiteral("ui.border.container"))},
+                {QStringLiteral("backgroundPrimaryColor"), snapshot.color(QStringLiteral("ui.background.primary"))},
+                {QStringLiteral("backgroundSecondaryColor"), snapshot.color(QStringLiteral("ui.background.secondary"))},
+                {QStringLiteral("backgroundTertiaryColor"), snapshot.color(QStringLiteral("ui.background.tertiary"))},
+                {QStringLiteral("backgroundQuaternaryColor"), snapshot.color(QStringLiteral("ui.background.quaternary"))},
+                {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
+                {QStringLiteral("foregroundSecondaryColor"), snapshot.color(QStringLiteral("ui.foreground.secondary"))},
+            };
+        }
+
     }
 
-    QVariantMap CoreColorSchemeProvider::themePreview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
-        return {
-            {QStringLiteral("accentColor"), snapshot.color(QStringLiteral("ui.accent"))},
-            {QStringLiteral("buttonColor"), snapshot.color(QStringLiteral("ui.control.button"))},
-            {QStringLiteral("textFieldColor"), snapshot.color(QStringLiteral("ui.control.textField"))},
-            {QStringLiteral("borderColor"), snapshot.color(QStringLiteral("ui.border.container"))},
-            {QStringLiteral("backgroundPrimaryColor"), snapshot.color(QStringLiteral("ui.background.primary"))},
-            {QStringLiteral("backgroundSecondaryColor"), snapshot.color(QStringLiteral("ui.background.secondary"))},
-            {QStringLiteral("backgroundTertiaryColor"), snapshot.color(QStringLiteral("ui.background.tertiary"))},
-            {QStringLiteral("backgroundQuaternaryColor"), snapshot.color(QStringLiteral("ui.background.quaternary"))},
-            {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
-            {QStringLiteral("foregroundSecondaryColor"), snapshot.color(QStringLiteral("ui.foreground.secondary"))},
+    QVariantMap CoreColorSchemeProvider::schemePreview(const ColorScheme::ColorSchemeSnapshot &snapshot) {
+        QVariantMap result{
+            {QStringLiteral("theme"), themePreview(snapshot)},
+            {QStringLiteral("tracks"), trackColors(snapshot)},
         };
+        if (snapshot.contains(QStringLiteral("editor.arrangement.background"))) {
+            result.insert(QStringLiteral("palette"), QVariantMap{
+                {QStringLiteral("foregroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.primary"))},
+                {QStringLiteral("accentForegroundPrimaryColor"), snapshot.color(QStringLiteral("ui.foreground.accent.primary"))},
+                {QStringLiteral("splitterColor"), snapshot.color(QStringLiteral("ui.splitter"))},
+                {QStringLiteral("timelineBackgroundColor"), snapshot.color(QStringLiteral("editor.timeline.background"))},
+                {QStringLiteral("timelineMajorTickColor"), snapshot.color(QStringLiteral("editor.timeline.majorTick"))},
+                {QStringLiteral("timelineMinorTickColor"), snapshot.color(QStringLiteral("editor.timeline.minorTick"))},
+                {QStringLiteral("playheadPrimaryColor"), snapshot.color(QStringLiteral("editor.indicator.playheadPrimary"))},
+                {QStringLiteral("arrangementBackgroundColor"), snapshot.color(QStringLiteral("editor.arrangement.background"))},
+                {QStringLiteral("trackDividerColor"), snapshot.color(QStringLiteral("editor.arrangement.trackDivider"))},
+                {QStringLiteral("trackListBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.background"))},
+                {QStringLiteral("trackListItemBackgroundColor"), snapshot.color(QStringLiteral("editor.trackList.itemBackground"))},
+                {QStringLiteral("whiteKeyColor"), snapshot.color(QStringLiteral("music.clavier.whiteKey"))},
+                {QStringLiteral("blackKeyColor"), snapshot.color(QStringLiteral("music.clavier.blackKey"))},
+                {QStringLiteral("editAreaPrimaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.blackKeyRow"))},
+                {QStringLiteral("editAreaSecondaryColor"), snapshot.color(QStringLiteral("editor.pianoRoll.whiteKeyRow"))},
+                {QStringLiteral("pianoRollOctaveLineColor"), snapshot.color(QStringLiteral("editor.pianoRoll.octaveLine"))},
+                {QStringLiteral("scalePrimaryColor"), snapshot.color(QStringLiteral("editor.grid.bar"))},
+                {QStringLiteral("scaleSecondaryColor"), snapshot.color(QStringLiteral("editor.grid.beat"))},
+                {QStringLiteral("scaleTertiaryColor"), snapshot.color(QStringLiteral("editor.grid.subdivision"))},
+                {QStringLiteral("clipThumbnailColorChange"), QVariant::fromValue(snapshot.colorChange(QStringLiteral("editor.clip.bodyChange")))},
+            });
+        }
+        return result;
     }
 
     QVariantList CoreColorSchemeProvider::trackColors(const ColorScheme::ColorSchemeSnapshot &snapshot) {
@@ -86,15 +118,17 @@ namespace Core::Internal {
 
     CoreColorSchemeProvider::AccentOverrides CoreColorSchemeProvider::accentOverrides(const ColorScheme::ColorSchemeSnapshot &snapshot, int index) {
         AccentOverrides result;
-        result.variables.insert(
-            QStringLiteral("accent"),
-            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.color").arg(index))));
-        result.values.insert(
-            QStringLiteral("ui.foreground.accent.primary"),
-            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.primary").arg(index))));
-        result.values.insert(
-            QStringLiteral("ui.foreground.accent.secondary"),
-            colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.secondary").arg(index))));
+        if (snapshot.presetId() != u"neutral") {
+            result.variables.insert(
+                QStringLiteral("accent"),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.color").arg(index))));
+            result.values.insert(
+                QStringLiteral("ui.foreground.accent.primary"),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.primary").arg(index))));
+            result.values.insert(
+                QStringLiteral("ui.foreground.accent.secondary"),
+                colorToCssHex(snapshot.color(QStringLiteral("music.track.%1.foreground.secondary").arg(index))));
+        }
 
         for (int i = 0; i < 12; ++i) {
             const int src = (i + index) % 12;

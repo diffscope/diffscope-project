@@ -6,8 +6,10 @@
 #include <algorithm>
 
 #include <QApplication>
+#include <QColor>
 #include <QDirIterator>
 #include <QFontDatabase>
+#include <QImage>
 #include <QImageReader>
 #include <QLoggingCategory>
 #include <QMainWindow>
@@ -20,6 +22,8 @@
 #include <QSplashScreen>
 #include <QThread>
 #include <QTimer>
+#include <QUrl>
+#include <QUrlQuery>
 
 #include <CoreApi/FileOpenEventSource.h>
 #include <CoreApi/applicationinfo.h>
@@ -130,7 +134,37 @@ namespace Core::Internal {
 
         QImage requestImage(const QString &id, QSize *size, const QSize &requestedSize) override {
             qCDebug(lcAppIconImageProvider) << "Requesting icon:" << id << requestedSize;
-            auto sizes = m_iconMap.value(id);
+            const QUrl url(id);
+            const auto iconId = url.path();
+            if (iconId == QStringLiteral("banner")) {
+                QImageReader reader(QStringLiteral(":/diffscope/coreplugin/logos/Banner.png"));
+                auto image = reader.read();
+                if (image.isNull()) {
+                    qCWarning(lcAppIconImageProvider) << "No banner found";
+                    return {};
+                }
+                const auto foregroundColor = QColor(QUrlQuery(url).queryItemValue(QStringLiteral("color")));
+                if (foregroundColor.isValid()) {
+                    image = image.convertToFormat(QImage::Format_ARGB32);
+                    constexpr int maskLeft = 1024;
+                    for (int y = 0; y < image.height(); ++y) {
+                        auto *line = reinterpret_cast<QRgb *>(image.scanLine(y));
+                        for (int x = maskLeft; x < image.width(); ++x) {
+                            const auto pixel = line[x];
+                            const auto alpha = qAlpha(pixel) * foregroundColor.alpha() / 255;
+                            if (alpha == 0)
+                                continue;
+                            line[x] = qRgba(foregroundColor.red(), foregroundColor.green(), foregroundColor.blue(), alpha);
+                        }
+                    }
+                }
+                if (requestedSize.isValid())
+                    image = image.scaled(requestedSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+                if (size)
+                    *size = image.size();
+                return image;
+            }
+            auto sizes = m_iconMap.value(iconId);
             if (sizes.isEmpty()) {
                 qCWarning(lcAppIconImageProvider) << "No icon found for:" << id;
                 return {};
@@ -143,7 +177,7 @@ namespace Core::Internal {
             }
             auto pTargetSize = std::ranges::lower_bound(sizes, qMax(size->width(), size->height()));
             auto targetSize = pTargetSize == sizes.end() ? sizes.last() : *pTargetSize;
-            QDir subDir(m_iconDir.filePath(id));
+            QDir subDir(m_iconDir.filePath(iconId));
             QImageReader reader(subDir.filePath(QString::number(targetSize) + "x" + QString::number(targetSize) + ".png"));
             return reader.read();
         }
@@ -302,6 +336,9 @@ namespace Core::Internal {
         colorSchemeManager->registerBuiltInPreset(QStringLiteral("dark"), QStringLiteral(":/diffscope/coreplugin/colorschemes/dark.json"));
         colorSchemeManager->registerBuiltInPreset(QStringLiteral("light"), QStringLiteral(":/diffscope/coreplugin/colorschemes/light.json"));
         colorSchemeManager->registerBuiltInPreset(QStringLiteral("high-contrast"), QStringLiteral(":/diffscope/coreplugin/colorschemes/high-contrast.json"));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("cozy"), QStringLiteral(":/diffscope/coreplugin/colorschemes/cozy.json"));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("soft"), QStringLiteral(":/diffscope/coreplugin/colorschemes/soft.json"));
+        colorSchemeManager->registerBuiltInPreset(QStringLiteral("neutral"), QStringLiteral(":/diffscope/coreplugin/colorschemes/neutral.json"));
         auto *checkerRegistry = CoreInterface::dspxCheckerRegistry();
         checkerRegistry->registerChecker(new ProjectEditorChecker(checkerRegistry));
         auto *persistenceHookRegistry = CoreInterface::dspxPersistenceHookRegistry();

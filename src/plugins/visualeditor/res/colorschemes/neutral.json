@@ -1,0 +1,13 @@
+{
+    "values": {
+        "editor.timeline.loop": "#bcbcbc",
+
+        "editor.indicator.playheadPrimary": "#ffffff",
+        "editor.indicator.cursor": "#d0d0d0b3",
+        "editor.indicator.scissor": "#eeeeee",
+
+        "editor.pianoRoll.clavierKeyActive": "#959595",
+
+        "editor.phoneme.editedMarker": "#ffffff"
+    }
+}

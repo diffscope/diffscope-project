@@ -101,7 +101,7 @@ namespace BatchProcess::Internal {
         registerDocLink(QStringLiteral("runtime.d.ts"), QStringLiteral("TypeScript declarations for script definitions, actions, methods, panels, and the diffscope:runtime module. The declarations depend on json-schema-2020-12.d.ts."));
         registerDocLink(QStringLiteral("dspx.d.ts"), QStringLiteral("TypeScript definitions of the serialized DSPX data model used by script APIs."));
         registerDocLink(QStringLiteral("fs.d.ts"), QStringLiteral("TypeScript declarations for the diffscope:fs file system access module."));
-        registerDocLink(QStringLiteral("shell.d.ts"), QStringLiteral("TypeScript declarations for diffscope:shell, covering windows, dialogs, file pickers, and notifications. The declarations depend on fs.d.ts."));
+        registerDocLink(QStringLiteral("shell.d.ts"), QStringLiteral("TypeScript declarations for diffscope:shell, covering windows, dialogs, file pickers, notifications, and color schemes. The declarations depend on fs.d.ts."));
         registerDocLink(QStringLiteral("storage.d.ts"), QStringLiteral("TypeScript declarations for diffscope:storage, covering session and persistent key-value storage."));
         registerDocLink(QStringLiteral("json-schema-2020-12.d.ts"), QStringLiteral("TypeScript definitions of JSON Schema Draft 2020-12 used for script method parameters and results."));
         return true;

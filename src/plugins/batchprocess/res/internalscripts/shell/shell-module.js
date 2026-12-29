@@ -20,11 +20,22 @@
         }
     }
 
+    class ColorSchemeError extends Error {
+        constructor(message, code) {
+            super(message);
+            this.name = "ColorSchemeError";
+            this.code = code;
+        }
+    }
+
     const unwrapResult = (result, window = null) => {
         if (!result || result.ok !== true) {
             const error = result && result.error;
             if (error && error.windowError === true) {
                 throw new WindowError(error.message, error.code, window);
+            }
+            if (error && error.colorSchemeCode) {
+                throw new ColorSchemeError(error.message, error.colorSchemeCode);
             }
             throw new Error(error && typeof error.message === "string"
                 ? error.message
@@ -539,10 +550,56 @@
         },
     });
 
+    const optionalPresetId = (id, name) => id === undefined ? "" : requireString(id, name, true);
+
+    const colorSchemes = Object.freeze({
+        get presets() {
+            return Object.freeze(unwrapResult(bridge.colorSchemePresets()).map(Object.freeze));
+        },
+
+        get currentPresetId() {
+            return unwrapResult(bridge.currentColorSchemePresetId());
+        },
+
+        get hasOverrides() {
+            return unwrapResult(bridge.hasColorSchemeOverrides());
+        },
+
+        applyPreset(id) {
+            unwrapResult(bridge.applyColorSchemePreset(requireString(id, "id", true)));
+        },
+
+        importPreset(document) {
+            return Object.freeze(unwrapResult(bridge.importColorSchemePreset(requireObject(document, "document"))));
+        },
+
+        exportPreset(id) {
+            return unwrapResult(bridge.exportColorSchemePreset(optionalPresetId(id, "id")));
+        },
+
+        saveAs(name, sourcePresetId) {
+            const preset = unwrapResult(bridge.saveColorSchemeAs(
+                requireString(name, "name"),
+                optionalPresetId(sourcePresetId, "sourcePresetId")
+            ));
+            return Object.freeze(preset);
+        },
+
+        renamePreset(id, name) {
+            unwrapResult(bridge.renameColorSchemePreset(requireString(id, "id", true), requireString(name, "name")));
+        },
+
+        removePreset(id) {
+            unwrapResult(bridge.removeColorSchemePreset(requireString(id, "id", true)));
+        },
+    });
+
+    Object.freeze(ColorSchemeError.prototype);
+    Object.freeze(ColorSchemeError);
     Object.freeze(Window.prototype);
     Object.freeze(WindowError.prototype);
     Object.freeze(WindowError);
 
-    const exports = Object.freeze({ dialogs, notifications, WindowError });
+    const exports = Object.freeze({ dialogs, notifications, colorSchemes, WindowError, ColorSchemeError });
     return Object.freeze({ exports, bridge, wrapWindow, unwrapWindow });
 })
