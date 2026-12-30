@@ -24,7 +24,7 @@ namespace VisualEditor::Internal {
         EditorPreference::ScrollModifier alternateAxisModifier{};
         EditorPreference::ScrollModifier zoomModifier{};
         EditorPreference::ScrollModifier pageModifier{};
-        bool usePageModifierAsAlternateAxisZoom{};
+        bool usePageModifierAsAlternateAxisZoom{true};
         bool middleButtonAutoScroll{};
         EditorPreference::ParameterShiftMode preferredParameterShiftMode{sflow::ParameterEditorInteractionController::TranslateValues};
         EditorPreference::ParameterScaleMode preferredParameterScaleMode{sflow::ParameterEditorInteractionController::ScaleToEndpoints};
@@ -92,7 +92,7 @@ namespace VisualEditor::Internal {
         emit zoomModifierChanged();
         d->pageModifier = settings->value("pageModifier", QVariant::fromValue(defaultPageModifier)).value<ScrollModifier>();
         emit pageModifierChanged();
-        d->usePageModifierAsAlternateAxisZoom = settings->value("usePageModifierAsAlternateAxisZoom", false).toBool();
+        d->usePageModifierAsAlternateAxisZoom = settings->value("usePageModifierAsAlternateAxisZoom", true).toBool();
         emit usePageModifierAsAlternateAxisZoomChanged();
         d->middleButtonAutoScroll = settings->value("middleButtonAutoScroll", false).toBool();
         emit middleButtonAutoScrollChanged();

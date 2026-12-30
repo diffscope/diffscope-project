@@ -21,7 +21,7 @@ ScrollView {
     property int alternateAxisModifier: 0
     property int zoomModifier: 0
     property int pageModifier: 0
-    property bool usePageModifierAsAlternateAxisZoom: false
+    property bool usePageModifierAsAlternateAxisZoom: true
     property bool middleButtonAutoScroll: false
     property int preferredParameterShiftMode: ParameterEditorInteractionController.TranslateValues
     property int preferredParameterScaleMode: ParameterEditorInteractionController.ScaleToEndpoints
@@ -190,16 +190,16 @@ ScrollView {
 
                     RowLayout {
                         RadioButton {
-                            text: qsTr("Scroll by page")
-                            TextMatcherItem on text { matcher: page.matcher }
-                            checked: !page.usePageModifierAsAlternateAxisZoom
-                            onClicked: page.usePageModifierAsAlternateAxisZoom = false
-                        }
-                        RadioButton {
                             text: qsTr("Horizontal zoom")
                             TextMatcherItem on text { matcher: page.matcher }
                             checked: page.usePageModifierAsAlternateAxisZoom
                             onClicked: page.usePageModifierAsAlternateAxisZoom = true
+                        }
+                        RadioButton {
+                            text: qsTr("Scroll by page")
+                            TextMatcherItem on text { matcher: page.matcher }
+                            checked: !page.usePageModifierAsAlternateAxisZoom
+                            onClicked: page.usePageModifierAsAlternateAxisZoom = false
                         }
                     }
                     Item {

@@ -89,18 +89,18 @@ WelcomeWizardPage {
 
                 RowLayout {
                     RadioButton {
-                        text: qsTr("Scroll by page")
-                        checked: !EditorPreference.usePageModifierAsAlternateAxisZoom
-                        onClicked: {
-                            EditorPreference.usePageModifierAsAlternateAxisZoom = false
-                            EditorPreference.save()
-                        }
-                    }
-                    RadioButton {
                         text: qsTr("Horizontal zoom")
                         checked: EditorPreference.usePageModifierAsAlternateAxisZoom
                         onClicked: {
                             EditorPreference.usePageModifierAsAlternateAxisZoom = true
+                            EditorPreference.save()
+                        }
+                    }
+                    RadioButton {
+                        text: qsTr("Scroll by page")
+                        checked: !EditorPreference.usePageModifierAsAlternateAxisZoom
+                        onClicked: {
+                            EditorPreference.usePageModifierAsAlternateAxisZoom = false
                             EditorPreference.save()
                         }
                     }
