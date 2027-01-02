@@ -17,6 +17,7 @@
 ;
 
 #define MyAppName "@APPLICATION_NAME@"
+#define MyAppId "org.diffscope." + MyAppName
 #define MyAppDisplayName "@APPLICATION_DISPLAY_NAME@"
 #define MyAppVersion "@APPLICATION_SEMVER@"
 #define MyAppOrgName "@APPLICATION_ORG_NAME@"
@@ -39,7 +40,7 @@
 
 
 [Setup]
-AppId=org.diffscope.{#MyAppName}
+AppId={#MyAppId}
 AppName={#MyAppDisplayName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
@@ -74,6 +75,26 @@ Name: "associateproject"; Description: "{cm:AssocFileExtension,{#MyAppDisplayNam
 Name: "associatepackage"; Description: "{cm:AssocFileExtension,{#MyAppDisplayName},.dspk}"; GroupDescription: "File associations:"; Flags: checkedonce
 
 [Code]
+var
+    UpgradeInPlace: Boolean;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+    PreviousAppDir: String;
+begin
+    UpgradeInPlace :=
+        RegQueryStringValue(HKA, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#MyAppId}_is1',
+            'Inno Setup: App Path', PreviousAppDir) and
+        (CompareText(PreviousAppDir, ExpandConstant('{app}')) = 0) and
+        FileExists(ExpandConstant('{app}\{#MyAppExeName}'));
+    Result := '';
+end;
+
+function IsDiffScopeUpgrade: Boolean;
+begin
+    Result := UpgradeInPlace;
+end;
+
 function FullInstallationMessage(Param: String): String;
 begin
     Result := SetupMessage(msgFullInstallation);
@@ -99,6 +120,12 @@ Name: "program"; Description: "{#MyAppDisplayName}"; Types: full compact custom;
 
 [Dirs]
 Name: "{commoncf64}\{#MyAppOrgName}\{#MyAppName}\plugins"; Check: IsAdminInstallMode
+
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\bin"; Check: IsDiffScopeUpgrade
+Type: filesandordirs; Name: "{app}\lib"; Check: IsDiffScopeUpgrade
+Type: filesandordirs; Name: "{app}\qml"; Check: IsDiffScopeUpgrade
+Type: filesandordirs; Name: "{app}\share"; Check: IsDiffScopeUpgrade
 
 [Files]
 Source: "{#MyAppInstalledDir}\*"; DestDir: "{app}"; Components: program; Flags: ignoreversion recursesubdirs createallsubdirs
